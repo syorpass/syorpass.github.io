@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy | Syorpass</title>
+    <meta name="description" content="What Syorpass stores, who can see it and how to have it deleted." />
+    <link rel="icon" href="assets/brand-shield.svg?v=20260713-02" />
+    <style>
+      @font-face { font-family: "Fredoka Local"; src: url("assets/fonts/fredoka-latin.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+      * { box-sizing: border-box; }
+      body { margin: 0; padding: 24px 16px 48px; background: #1c1638; color: #fff7ea; font: 500 18px/1.55 "Fredoka Local", system-ui, sans-serif; }
+      main { max-width: 760px; margin: 0 auto; }
+      .logo { display: block; width: min(300px, 70vw); margin: 0 auto 24px; }
+      .logo img { display: block; width: 100%; height: auto; }
+      article { padding: clamp(24px, 5vw, 48px); border-radius: 32px; background: #efddb8; color: #3a2468; box-shadow: inset 0 -9px 0 rgba(120, 84, 40, .2), 0 18px 40px rgba(6, 4, 28, .45); }
+      h1 { margin: 0; font-size: clamp(32px, 6vw, 46px); font-weight: 700; line-height: 1.1; }
+      h2 { margin: 32px 0 8px; font-size: 24px; font-weight: 700; line-height: 1.2; }
+      p, ul { margin: 0 0 12px; }
+      ul { padding-left: 24px; }
+      li { margin-bottom: 8px; }
+      b { font-weight: 700; }
+      a { color: #4a2bb0; text-underline-offset: 4px; }
+      a:focus-visible { outline: 4px solid #6b4bd8; outline-offset: 3px; border-radius: 4px; }
+      .when { color: #5d4a7e; }
+      .back { display: inline-block; margin-top: 20px; padding: 12px 26px 17px; border-radius: 19px; background: #3ee0a8; color: #22143f; font-weight: 700; text-decoration: none; box-shadow: inset 0 -6px 0 rgba(30, 8, 60, .2); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="logo" href="./"><img src="assets/challenge/logo.webp" width="966" height="300" alt="syorpass" /></a>
+      <article>
+        <h1>Privacy</h1>
+        <p class="when">Last updated November 24, 2026</p>
+        <p>Syorpass is a free practice app for the Civil Service Exam, made by one person. It is not part of, or endorsed by, the Civil Service Commission. There are no ads, no ad tracking, and your data is never sold.</p>
+
+        <h2>What is saved</h2>
+        <ul>
+          <li><b>If you use Google:</b> Google sends your name, email and picture link. They are kept with your sign-in. Your profile and your friends only get the nickname you pick. Syorpass never sees your Google password, contacts or files.</li>
+          <li><b>If you have an email account:</b> your name, nickname and email. Your password is stored scrambled, so nobody can read it.</li>
+          <li><b>If you play as a guest:</b> your nickname and your challenge answers. No email.</li>
+          <li><b>When you study:</b> your exams, answers, flags, scores, timing, and when you pause or switch away from an exam.</li>
+          <li><b>When you play a challenge:</b> your nickname, answers, how fast you answered, and points.</li>
+          <li><b>Sign-in records:</b> our database provider keeps things like your IP address and browser type for security.</li>
+          <li><b>On your device:</b> your sign-in, answers not saved yet, and settings like sound and theme.</li>
+        </ul>
+
+        <h2>What it is used for</h2>
+        <p>Signing you in, saving your progress, showing your results, running challenges, and keeping the app safe from bots and abuse. Nothing else.</p>
+
+        <h2>Who can see it</h2>
+        <ul>
+          <li><b>Friends in your challenge:</b> your nickname and whether you finished. Your answers, speed and points show once results are out.</li>
+          <li><b>The person who runs Syorpass:</b> accounts, exam results, answers and timing, to run the app and fix problems.</li>
+          <li><b>Nobody else.</b> Other players can't see your email, your exams or your practice.</li>
+        </ul>
+
+        <h2>Services behind the app</h2>
+        <ul>
+          <li><b>Supabase</b> stores the data and handles sign-in.</li>
+          <li><b>Google</b> signs you in, if you choose it.</li>
+          <li><b>GitHub Pages</b> and <b>jsDelivr</b> deliver the app's files.</li>
+          <li><b>Cloudflare Turnstile</b> checks that a person, not a bot, is signing in.</li>
+        </ul>
+        <p>They may keep technical records, like your IP address, under their own privacy policies. Their computers may be outside the Philippines.</p>
+
+        <h2>How long it is kept</h2>
+        <p>Until you ask for it to be deleted. If a run is removed for you, a copy stays in a private log so mistakes can be undone. That copy is deleted too when you ask. Clearing your browser as a guest does not delete what was already saved.</p>
+
+        <h2>Your choices</h2>
+        <p>You can change your name and nickname in Account settings. You can also ask to see, correct or delete everything about you. Email <b data-contact>[contact email]</b> from the address you signed in with. Guests: tell us your nickname and a challenge code. You can also remove Syorpass from your <a href="https://myaccount.google.com/connections">Google connections</a>.</p>
+        <p>In the Philippines, the Data Privacy Act of 2012 gives you these rights. You can also bring a complaint to the <a href="https://privacy.gov.ph">National Privacy Commission</a>.</p>
+
+        <h2>Age</h2>
+        <p>Syorpass accounts are for people 13 and older. If a younger child made one, email us and it will be deleted.</p>
+
+        <h2>Changes</h2>
+        <p>If this page changes, the date at the top changes with it.</p>
+        <a class="back" href="./">Back to Syorpass</a>
+      </article>
+    </main>
+  </body>
+</html>

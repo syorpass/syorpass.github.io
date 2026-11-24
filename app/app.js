@@ -3734,7 +3734,7 @@
     return `${chIconButton(`data-action="${back}"`, back === "ch-home" ? "Back to practice" : "Back", back === "ch-home" ? CH_X : CH_BACK)}<strong class="chx-title">${escapeHtml(title)}</strong><span class="chx-grow"></span>${extra}${chSoundButton()}`;
   }
 
-  const CH_NOTE = `<p class="chx-legal">Independent practice tool. Not affiliated with or endorsed by the Civil Service Commission.</p>`;
+  const CH_NOTE = `<p class="chx-legal">Independent practice tool. Not affiliated with or endorsed by the Civil Service Commission. <a href="privacy.html">Privacy</a></p>`;
 
   // ---- Friends: your challenges, a new one, or a code ----
   function renderFriends() {
@@ -4879,6 +4879,7 @@
             <label class="gx-field">Email <small>(used to sign in)</small><input name="email" value="${escapeAttr(profile.email)}" disabled /></label>
             ${app.session?.user?.app_metadata?.providers?.includes("email") === false ? "" : `<button class="gx-btn" data-action="open-password" type="button">Change password</button>`}
             <div class="gx-audio-settings">${audioSettingsBlock()}</div>
+            <a class="gx-link" href="privacy.html">Privacy</a>
             <div class="gx-modal-actions">
               <button class="gx-btn is-quiet" data-action="signout" type="button">Sign out</button>
               <button class="gx-btn is-primary" data-action="profile-submit" type="button" ${app.busyAction === "profile" ? "disabled" : ""}>${app.busyAction === "profile" ? "SAVING…" : "SAVE CHANGES"}</button>
