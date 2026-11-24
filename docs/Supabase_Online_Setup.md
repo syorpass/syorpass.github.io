@@ -63,7 +63,7 @@ Dashboard settings:
 
 - Authentication > Sign In / Providers > Email: enabled
 - Minimum password length: `8`
-- Required email confirmation: disabled for immediate access
+- Confirm email: on since 2026-11-24 (accounts made before that are already confirmed)
 - Password reset: enabled through Supabase email
 
 Invite gate:
@@ -74,7 +74,11 @@ Invite gate:
 
 The shared invite code is not committed to the repo. The SQL stores only its SHA-256 hash.
 
-## Google and guests (branch `challenges`, not applied)
+## Google and guests (branch `challenges`)
+
+Status 2026-11-24: steps 1 and 2 are done (live check 28/28; row counts, the 16 older
+policies and the old hook permissions unchanged). Google, anonymous sign-ins and CAPTCHA
+are still off and the new screens are not live.
 
 New players use Google or join a challenge as a guest. Existing email accounts keep
 signing in. New email accounts still need an invite code. The order matters:
