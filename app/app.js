@@ -1033,7 +1033,7 @@
     root.classList.toggle("fixture-mode", app.fixtureMode);
 
     if (app.view.name === "boot") return renderLoading();
-    if (app.view.name === "fatal") return renderFatal(app.fatal?.title || "Application unavailable", app.fatal?.message || "The reviewer could not start.");
+    if (app.view.name === "fatal") return renderFatal(app.fatal?.title || "Application unavailable", app.fatal?.message || "Syorpass could not start.");
     if (app.view.name === "config") return renderConfig();
     if (app.view.name === "create") return renderCreateAccount();
     if (app.view.name === "signin") return renderSignIn();
@@ -1054,8 +1054,8 @@
   function renderLoading() {
     root.innerHTML = gxPublicPage(`
       <section class="gx-system" aria-live="polite">
-        ${gxBrandMark(64)}
-        <h1>Loading your reviewer</h1>
+        <img class="gx-mark is-large" src="assets/icon.png" alt="" />
+        <h1>Loading Syorpass</h1>
         <div class="gx-dots" role="progressbar" aria-label="Loading"><i></i><i></i><i></i></div>
         <p class="gx-muted">Checking your account, question bank and saved progress.</p>
       </section>`, { bare: true });
@@ -1402,8 +1402,9 @@
     return false;
   }
 
-  function gxBrandMark(size = 30) {
-    return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--primary)"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="var(--on-primary)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  // Wide screens show the wordmark, narrow ones the icon (game.css).
+  function gxBrand() {
+    return `<strong class="gx-brand"><span class="gx-logo" role="img" aria-label="Syorpass"></span></strong>`;
   }
 
   function gxPublicPage(content, { bare = false } = {}) {
@@ -1412,7 +1413,7 @@
       <div class="gx" data-theme="${theme}">
         <div class="gx-page">
           <header class="gx-appbar">
-            <strong class="gx-brand">${gxBrandMark()}<span>CSC Reviewer</span></strong>
+            ${gxBrand()}
             <div class="gx-appbar-end"><button class="gx-icon-btn" data-action="toggle-theme" type="button" aria-label="Switch to ${theme === "light" ? "dark" : "light"} theme">${gxIcon(theme === "light" ? "moon" : "sun")}</button></div>
           </header>
           <main class="gx-pagebody ${bare ? "gx-center" : ""}">${content}</main>
@@ -2893,7 +2894,7 @@
       <div class="gx" data-theme="${theme}">
         <div class="gx-page">
           <header class="gx-appbar">
-            <strong class="gx-brand"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--primary)"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="var(--on-primary)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>CSC Reviewer</span></strong>
+            ${gxBrand()}
             <nav class="gx-navlinks" aria-label="Main">
               ${routes.map(([key, label, action]) => `<button class="${route === key ? "is-active" : ""}" data-action="${action}" type="button" ${route === key ? "aria-current=\"page\"" : ""}>${label}</button>`).join("")}
             </nav>
@@ -3322,7 +3323,7 @@
       <div class="gx" data-theme="${theme}">
         <div class="gx-page">
           <header class="gx-appbar">
-            <strong class="gx-brand">${gxBrandMark()}<span>${escapeHtml(versionLabel)} · Paper</span></strong>
+            <strong class="gx-brand"><img class="gx-mark" src="assets/icon.png" alt="" /><span>${escapeHtml(versionLabel)} · Paper</span></strong>
             <div class="gx-appbar-end gx-paper-bar">
               <button class="gx-btn is-quiet" data-action="print-paper-sheets" type="button">Print sheets</button>
               <button class="gx-btn" data-action="paper-save-exit" type="button">Save and exit</button>
@@ -4764,47 +4765,6 @@
     return `<div class="empty-inline"><strong>${escapeHtml(title)}</strong><span>${escapeHtml(body)}</span></div>`;
   }
 
-  function signedHeader(active = "dashboard") {
-    const profile = app.profile;
-    const activeRoute = active === "results" || active === "review" ? "recent" : active;
-    const routes = [
-      ["dashboard", "Home", "dashboard", "target"],
-      ["setup", "Mock Exam", "setup-page", "notebook-tabs"],
-      ["practice", "Practice & Review", "practice-page", "brain-circuit"],
-      ["recent", "Progress", "recent-page", "history"]
-    ];
-    return `
-      <header class="app-header signed-header study-hub-header">
-        <div class="brand">${logo()}${brandText()}</div>
-        <nav class="signed-primary-nav" aria-label="Primary navigation">
-          ${routes.map(([route, label, action, iconName]) => `<button class="${activeRoute === route ? "active" : ""}" data-action="${action}" type="button" aria-label="${escapeAttr(label)}" title="${escapeAttr(label)}"><span class="nav-glyph">${localIcon(iconName)}</span><span class="nav-label">${escapeHtml(label)}</span></button>`).join("")}
-        </nav>
-        <div class="header-actions">
-          <div class="header-audio-control"><button class="icon-only header-audio-button" data-action="toggle-audio-menu" type="button" aria-label="Sound and effects" aria-expanded="${app.audioMenuOpen ? "true" : "false"}">${icon(app.audio.sfx ? "music" : "volume-off")}</button>${audioPopover()}</div>
-          <button class="account-button" data-action="account-settings" type="button">${avatar(profile)}<span>${escapeHtml(displayName(profile))}</span>${icon("chev")}</button>
-        </div>
-      </header>
-    `;
-  }
-
-  function authedShell(content, active = "dashboard") {
-    return cockpitFrame(`${signedHeader(active)}<main class="signed-main">${content}</main>${profileModal()}${passwordModal()}${confirmationModal()}${mobileBottomNav(active)}`, `signed-frame view-${active}`);
-  }
-
-  function sideShell(active, content) {
-    return cockpitFrame(`
-      ${signedHeader(active)}
-      <div class="side-layout top-shell-layout">
-        <main class="side-content">${content}</main>
-      </div>
-      ${profileModal()}
-      ${passwordModal()}
-      ${confirmationModal()}
-      ${toast()}
-      ${mobileBottomNav(active)}
-    `, `signed-frame view-${active}`);
-  }
-
   function cockpitFrame(content, className = "") {
     return `<div class="cockpit-viewport ${escapeAttr(className)}"><div class="cockpit-frame">${content}</div></div>`;
   }
@@ -4818,18 +4778,6 @@
     ];
     const route = active === "results" || active === "review" ? "recent" : active;
     return `<nav class="mobile-bottom-nav" aria-label="Mobile navigation">${items.map(([key, label, action, glyph]) => `<button class="${route === key ? "active" : ""}" data-action="${action}" type="button">${icon(glyph)}<span>${label}</span></button>`).join("")}</nav>`;
-  }
-
-  function brandBlock() {
-    return `<div class="brand large">${logo()}${brandText()}</div>`;
-  }
-
-  function brandText() {
-    return `<div><strong>CSC Practice Reviewer</strong><span>Independent mock exam and review tool</span></div>`;
-  }
-
-  function logo() {
-    return `<img class="logo" src="assets/brand-shield.svg" alt="CSC Practice Reviewer logo" />`;
   }
 
   function sideNavItem(route, label, iconName, active) {

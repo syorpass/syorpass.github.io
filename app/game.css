@@ -320,6 +320,10 @@ html body #app .gx .exam-time-value, html body #app .gx .exam-answered-value { d
 .gx-page { min-height: 100%; display: flex; flex-direction: column; }
 .gx-appbar { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; gap: 16px; padding: 14px 40px; border-bottom: 2px solid var(--surface-2); background: var(--bg); }
 .gx-brand { display: flex; align-items: center; gap: 10px; margin-right: 20px; font-size: 19px; font-weight: 900; white-space: nowrap; }
+.gx-logo { display: block; width: 132px; height: 41px; background: url("assets/challenge/logo.webp") center / contain no-repeat; }
+.gx[data-theme="light"] .gx-logo { background-image: url("assets/challenge/logo-ink.webp"); }
+.gx-mark { width: 34px; height: 34px; }
+.gx-mark.is-large { width: 96px; height: 96px; }
 .gx-navlinks { display: flex; gap: 4px; }
 .gx-navlinks button { min-height: 44px; padding: 0 16px; border: 2px solid transparent; border-radius: 12px; background: transparent; color: var(--muted); font-weight: 800; }
 .gx-navlinks button:hover { color: var(--text); }
@@ -415,7 +419,8 @@ a.gx-btn { text-decoration: none; }
 @media (max-width: 900px) {
   .gx-appbar { padding: 10px 16px; }
   .gx-navlinks, .gx-appbar-end .header-audio-control { display: none; }
-  .gx-brand span { display: none; }
+  .gx-brand span:not(.gx-logo) { display: none; }
+  .gx[data-theme] .gx-logo { width: 38px; height: 38px; background-image: url("assets/icon.png"); }
   .gx-tabbar { position: sticky; bottom: 0; z-index: 4; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid var(--surface-2); background: var(--bg); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
   .gx-tabbar button { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 54px; border: 0; border-radius: 12px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 800; }
   .gx-tabbar button.is-active { color: var(--primary); background: var(--surface); }
@@ -716,7 +721,7 @@ a.gx-btn { text-decoration: none; }
   .gx.is-entering .gx-line circle, .gx-stim.is-next .gx-line circle, .gx.is-entering .gx-line .gx-line-value, .gx-stim.is-next .gx-line .gx-line-value { animation: gx-fade .4s ease 1s both; }
   .gx.is-entering .gx-seal-chip.is-earned { animation: gx-pop-in .45s cubic-bezier(.34, 1.4, .64, 1) .3s both; }
   .gx.is-entering .gx-seal-chip.is-earned:nth-child(odd) { animation-delay: .4s; }
-  .gx.is-entering .gx-avatar, .gx.is-entering .gx-brand svg { animation: gx-pop-in .5s cubic-bezier(.34, 1.4, .64, 1) .1s both; }
+  .gx.is-entering .gx-avatar, .gx.is-entering .gx-brand > * { animation: gx-pop-in .5s cubic-bezier(.34, 1.4, .64, 1) .1s both; }
 
   /* Next question: the question column slides in; choices and tiles follow one by one. */
   .gx-qcol.is-next, .gx-review-main.is-next { animation: gx-in-right .32s cubic-bezier(.22, 1, .36, 1) both; }

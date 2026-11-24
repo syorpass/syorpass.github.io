@@ -170,8 +170,8 @@
     root.innerHTML = `
       <div class="admin-login-shell">
         <section class="admin-login-copy">
-          <img src="assets/brand-shield.svg" alt="" />
-          <p class="eyebrow">PRIVATE REVIEWER</p>
+          <img src="assets/icon.png" alt="" />
+          <p class="eyebrow">SYORPASS</p>
           <h1>Administration</h1>
           <p>Private records with controlled, audited attempt deletion.</p>
         </section>
@@ -181,7 +181,7 @@
             <h2>Admin sign in</h2>
           </div>
           ${state.error ? `<p class="message error" role="alert">${escapeHtml(state.error)}</p>` : ""}
-          ${denied ? `<p class="message">Use the dedicated administrator credentials, not a reviewer account.</p>` : ""}
+          ${denied ? `<p class="message">Use the dedicated administrator credentials, not a player account.</p>` : ""}
           <label>Username<input name="username" value="${ADMIN_USERNAME}" autocomplete="off" required /></label>
           <label>Password<span class="password-field"><input name="password" type="password" autocomplete="new-password" required /><button type="button" data-action="toggle-password" aria-label="Show password">Show</button></span></label>
           <button class="primary" type="submit" ${state.loading ? "disabled" : ""}>${state.loading ? "Signing in..." : "Sign in"}</button>
@@ -203,7 +203,7 @@
     root.innerHTML = `
       <div class="admin-shell">
         <header class="admin-header">
-          <div class="brand"><img src="assets/brand-shield.svg" alt="" /><div><strong>CSC Practice Reviewer</strong><span>Administration</span></div></div>
+          <div class="brand"><img src="assets/icon.png" alt="" /><div><strong>Syorpass</strong><span>Administration</span></div></div>
           <div class="header-actions"><button type="button" data-action="refresh">Refresh data</button><button type="button" data-action="signout">Sign out</button></div>
         </header>
         <main class="admin-main">
@@ -212,7 +212,7 @@
           ${state.notice && !state.selectedAttemptId ? `<p class="message success" role="status">${escapeHtml(state.notice)}</p>` : ""}
 
           <section class="metric-grid" aria-label="General statistics">
-            ${metric("Registered users", state.profiles.length, "Profiles in the reviewer")}
+            ${metric("Registered users", state.profiles.length, "Profiles in the app")}
             ${metric("Total attempts", state.attempts.length, `${active.length} currently active`)}
             ${metric("Completed", completed.length, "Submitted or timed out")}
             ${metric("Average score", average === null ? "--" : `${average}%`, completed.length ? "Across completed attempts" : "No completed attempts")}
