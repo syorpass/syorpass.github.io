@@ -76,6 +76,10 @@ function measure() {
   if (card && card.scrollHeight > card.clientHeight + 1) bad.push(`card +${card.scrollHeight - card.clientHeight}`);
   const wrap = document.querySelector(".chx-stagewrap");
   if (wrap) document.querySelectorAll(".chx-win b,.chx-win img").forEach((e) => { const r = R(e), w = R(wrap); if (r.top < w.top - 1 || r.left < w.left - 1 || r.right > w.right + 1) bad.push("cropped " + e.textContent); });
+  // What you type must be readable: the painted text color (text-fill, not color) against the field.
+  const lum = (c) => { const v = c.match(/[\d.]+/g).slice(0, 3).map((x) => { x /= 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return v[0] * .2126 + v[1] * .7152 + v[2] * .0722; };
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+  document.querySelectorAll(".chx input:not([type=checkbox])").forEach((e) => { const c = getComputedStyle(e), h = getComputedStyle(e, "::placeholder"); for (const [what, color] of [["typed", c.webkitTextFillColor], ["placeholder", h.webkitTextFillColor], ["caret", c.caretColor]]) if (ratio(color, c.backgroundColor) < 4.5) bad.push(`${what} text unreadable in ${e.id || e.name || e.placeholder}: ${color}`); });
   if (gx && gx.scrollWidth > gx.clientWidth + 1) bad.push("sideways");
   if (gx?.matches(".is-play,.is-race,.is-podium") && innerWidth > 720 && gx.scrollHeight > gx.clientHeight + 1) bad.push(`tall +${gx.scrollHeight - gx.clientHeight}`);
   const sample = gx?.querySelector("h1,h2,.chx-tile,.chx-title");

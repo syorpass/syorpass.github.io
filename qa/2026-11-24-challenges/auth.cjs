@@ -103,6 +103,10 @@ function measure() {
   if (card) gx.querySelectorAll(".chx-crowd img").forEach((e) => { const a = R(e), b = R(card); if (a.width && a.left < b.right - 12 && a.right > b.left + 12 && a.top < b.bottom - 2 && a.bottom > b.top) bad.push(`animal over the card ${e.src.split("/").pop()}`); });
   const box = gx.querySelector("[type=checkbox]");
   if (box && (R(box).width < 24 || getComputedStyle(box).opacity === "0" || !/255, 247, 234/.test(getComputedStyle(box).backgroundColor))) bad.push("checkbox not visible");
+  // What you type must be readable: the painted text color (text-fill, not color) against the field.
+  const lum = (c) => { const v = c.match(/[\d.]+/g).slice(0, 3).map((x) => { x /= 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return v[0] * .2126 + v[1] * .7152 + v[2] * .0722; };
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+  document.querySelectorAll(".chx input:not([type=checkbox])").forEach((e) => { const c = getComputedStyle(e), h = getComputedStyle(e, "::placeholder"); for (const [what, color] of [["typed", c.webkitTextFillColor], ["placeholder", h.webkitTextFillColor], ["caret", c.caretColor]]) if (ratio(color, c.backgroundColor) < 4.5) bad.push(`${what} text unreadable in ${e.id || e.name || e.placeholder}: ${color}`); });
   if (gx.scrollWidth > gx.clientWidth + 1) bad.push("sideways");
   if (innerWidth > 720 && card && gx.scrollHeight > gx.clientHeight + 1) bad.push(`scrolls +${gx.scrollHeight - gx.clientHeight}`);
   if (!/Fredoka/.test(getComputedStyle(gx.querySelector("button,h1,input")).fontFamily)) bad.push("font");
