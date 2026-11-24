@@ -1,7 +1,7 @@
 -- Security check for supabase/guests.sql. Run it in the Supabase SQL editor after guests.sql; no passwords needed.
 -- It borrows two existing accounts' internal ids (a member A and a second person G), gives G a guest token, and acts as
 -- each through the database role and JWT claims, exactly like real API requests. It ALWAYS rolls back by raising its
--- result. Expected output: an error that starts with "GUEST CHECK: 27/27 passed".
+-- result. Expected output: an error that starts with "GUEST CHECK: 28/28 passed".
 
 do $$
 declare
@@ -37,25 +37,26 @@ begin
   insert into public.attempts (user_id, mode, title, exam_version_id, status, total_questions) values (a, 'practice', 'check', 'v01', 'in_progress', 10) returning id into attempt;
   if attempt is not null then passed := passed + 1; else failures := failures || ' | member cannot save an attempt'; end if;
 
-  -- What a guest cannot do (9-18)
+  -- What a guest cannot do (9-19)
   perform set_config('request.jwt.claims', as_guest, true);
   total := total + 1; begin perform public.create_challenge('x', array['v01-q001','v01-q002','v01-q003','v01-q004','v01-q005'], array[50,50,50,50,50], array['t'], 1); failures := failures || ' | guest hosted'; exception when insufficient_privilege then passed := passed + 1; end;
   total := total + 1; begin insert into public.attempts (user_id, mode, title, exam_version_id, status, total_questions) values (g, 'full', 'x', 'v01', 'in_progress', 170); failures := failures || ' | guest saved an attempt'; exception when insufficient_privilege then passed := passed + 1; end;
   total := total + 1; begin insert into public.profiles (user_id, name, email) values (g, 'x', ''); failures := failures || ' | guest wrote a profile'; exception when insufficient_privilege then passed := passed + 1; end;
   total := total + 1; begin insert into public.setup_drafts (user_id) values (g); failures := failures || ' | guest wrote a draft'; exception when insufficient_privilege then passed := passed + 1; end;
   total := total + 1; begin insert into public.pause_events (attempt_id, user_id) values (attempt, g); failures := failures || ' | guest wrote a pause'; exception when insufficient_privilege then passed := passed + 1; end;
+  total := total + 1; begin insert into public.attempt_answers (attempt_id, user_id, question_id, position, display_number, section, subtopic, prompt, correct_choice) values (attempt, g, 'x', 0, 1, 's', 't', 'p', 'A'); failures := failures || ' | guest wrote an attempt answer'; exception when insufficient_privilege then passed := passed + 1; end;
   total := total + 1; select count(*) into n from public.profiles; if n = 0 then passed := passed + 1; else failures := failures || ' | guest read profiles'; end if;
   total := total + 1; select count(*) into n from public.attempts; if n = 0 then passed := passed + 1; else failures := failures || ' | guest read attempts'; end if;
   total := total + 1; update public.profiles set notes = 'x' where user_id = g; get diagnostics n = row_count; if n = 0 then passed := passed + 1; else failures := failures || ' | guest changed a profile'; end if;
   total := total + 1; select count(*) into n from public.challenges where id = cid; if n = 0 then passed := passed + 1; else failures := failures || ' | guest saw a challenge before joining'; end if;
   total := total + 1; begin perform 1 from private.guest_claims; failures := failures || ' | guest read claim tokens'; exception when insufficient_privilege then passed := passed + 1; end;
 
-  -- What a guest can do (19-21)
+  -- What a guest can do (20-22)
   total := total + 1; r := public.join_challenge(ccode); if (r->>'id')::uuid = cid then passed := passed + 1; else failures := failures || ' | guest cannot join'; end if;
   total := total + 1; r := public.submit_challenge_answer(cid, 0, 'A', 25000, true); if (r->>'points')::integer = 750 then passed := passed + 1; else failures := failures || ' | guest answer not scored'; end if;
   total := total + 1; select count(*) into n from public.challenge_players where challenge_id = cid and display_name = 'Guest Kid'; if n = 1 then passed := passed + 1; else failures := failures || ' | guest nickname missing'; end if;
 
-  -- Saving a guest's progress (22-27)
+  -- Saving a guest's progress (23-28)
   total := total + 1; begin perform public.claim_guest('x'); failures := failures || ' | a guest claimed'; exception when insufficient_privilege then passed := passed + 1; end;
   token := public.start_guest_claim();
   perform set_config('request.jwt.claims', as_member, true);
