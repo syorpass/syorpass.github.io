@@ -78,8 +78,11 @@ The shared invite code is not committed to the repo. The SQL stores only its SHA
 
 Status 2026-11-24: steps 1 and 2 are done (live check 28/28; row counts, the 16 older
 policies and the old hook permissions unchanged). Step 3 is done: Google is on and
-one real sign-in through `http://localhost:4173/` worked. Anonymous sign-ins and CAPTCHA
-are still off and the new screens are not live. The Google app is in Testing, so only
+one real sign-in through `http://localhost:4173/` worked. Step 4 is on for
+testing: a real guest joined a real challenge and signed in with Google afterwards. Not
+yet seen live: a guest answering, and a seat moving (that guest saved into the account
+that hosts the challenge, so nothing had to move). CAPTCHA is still off and the new
+screens are not live. The Google app is in Testing, so only
 listed test users can sign in: Google unlocks Publish app only after the Branding page
 is complete (home page and a public privacy policy, which does not exist yet). Remove
 the `http://localhost:4173` origin from the Google client after testing.
