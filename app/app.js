@@ -3647,7 +3647,7 @@
     const pool = questionBank.filter((question) => skills.includes(question.cscSkill) && (!question.stimulus || question.stimulus.kind === "figures") && toArray(question.choices).length >= 4);
     const fresh = pool.filter((question) => !seen.has(question.id));
     const source = fresh.length >= count ? fresh : pool;
-    const picked = seededShuffle(source, Math.floor(Math.random() * 2147483647)).slice(0, count);
+    const picked = window.CSC_PICK.distinct(seededShuffle(source, Math.floor(Math.random() * 2147483647)), count);
     return { ids: picked.map((question) => question.id), timers: picked.map((question) => Math.max(10, Math.min(180, Math.round(Number(question.expectedSeconds) || 60)))) };
   }
 
@@ -6434,7 +6434,7 @@
 
   async function startPractice(category, count, difficulty) {
     const pool = buildPracticePool(category, difficulty, count);
-    const selected = pool.slice(0, count).map((question, index) => ({ question, displayNumber: index + 1, originalItemNumber: question.itemNumber }));
+    const selected = window.CSC_PICK.distinct(pool, count).map((question, index) => ({ question, displayNumber: index + 1, originalItemNumber: question.itemNumber }));
     const attempt = await createAttempt({
       mode: "practice",
       title: `${sectionLabel(category)} Practice`,
