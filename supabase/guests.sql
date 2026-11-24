@@ -1,4 +1,4 @@
--- Guests and Google sign-in. NOT APPLIED YET: needs the project owner's approval before it runs.
+-- Guests and Google sign-in. Applied to the live project on 2026-11-24 after the owner's approval.
 -- Run after schema.sql, admin_console.sql and challenges.sql. No existing row, table or policy is changed or removed;
 -- one function (the invite-code hook) is replaced. Rollback is at the bottom.
 --
