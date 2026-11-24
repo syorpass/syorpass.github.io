@@ -627,7 +627,7 @@ a.gx-btn { text-decoration: none; }
   .gx-steps li:not(.is-current) b { font-size: 15px; }
 }
 /* cockpit-theme.css paints every #app input dark with !important; the game theme owns its fields. */
-#app .gx input:not([type="radio"]):not([type="checkbox"]):not([type="range"]):not(.chx-input), #app .gx select { background: var(--bg) !important; color: var(--text) !important; border-color: var(--line) !important; }
+#app .gx input:not([type="radio"]):not([type="checkbox"]):not([type="range"]):not(.chx-input), #app .gx select { background: var(--bg) !important; color: var(--text) !important; -webkit-text-fill-color: var(--text) !important; border-color: var(--line) !important; }
 
 /* ---- Question display audit: sequences, grids, drawn glyphs ---- */
 .gx-glyph { display: inline-block; width: 1em; height: 1em; vertical-align: -0.14em; }

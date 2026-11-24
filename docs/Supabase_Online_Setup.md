@@ -77,8 +77,12 @@ The shared invite code is not committed to the repo. The SQL stores only its SHA
 ## Google and guests (branch `challenges`)
 
 Status 2026-11-24: steps 1 and 2 are done (live check 28/28; row counts, the 16 older
-policies and the old hook permissions unchanged). Google, anonymous sign-ins and CAPTCHA
-are still off and the new screens are not live.
+policies and the old hook permissions unchanged). Step 3 is done: Google is on and
+one real sign-in through `http://localhost:4173/` worked. Anonymous sign-ins and CAPTCHA
+are still off and the new screens are not live. The Google app is in Testing, so only
+listed test users can sign in: Google unlocks Publish app only after the Branding page
+is complete (home page and a public privacy policy, which does not exist yet). Remove
+the `http://localhost:4173` origin from the Google client after testing.
 
 New players use Google or join a challenge as a guest. Existing email accounts keep
 signing in. New email accounts still need an invite code. The order matters:
