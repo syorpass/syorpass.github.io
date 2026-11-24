@@ -165,7 +165,7 @@ h3 { margin: 0; font-size: 21px; }
 }
 
 .brand { display: flex; align-items: center; gap: 14px; }
-.brand img { width: 43px; height: 52px; }
+.brand img { width: 48px; height: 48px; }
 .brand div { display: grid; }
 .brand strong { font-size: 22px; line-height: 1.05; }
 .brand span { color: var(--cyan); font-size: 14px; }
@@ -291,7 +291,7 @@ tr[data-user-id].selected td:first-child { box-shadow: inset 3px 0 var(--cyan); 
   .admin-login-card { padding: 24px 18px; }
   .admin-header { align-items: flex-start; padding: 12px 16px; }
   .brand strong { font-size: 18px; }
-  .brand img { width: 35px; }
+  .brand img { width: 36px; height: 36px; }
   .header-actions { flex-direction: column; }
   .header-actions button { min-height: 34px; padding: 5px 9px; }
   .admin-main { width: calc(100% - 24px); padding-top: 24px; }

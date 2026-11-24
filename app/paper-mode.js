@@ -83,7 +83,7 @@
     context.fillStyle = "#071a23";
     context.font = "800 54px Arial, sans-serif";
     context.textAlign = "center";
-    context.fillText("CSC PRACTICE REVIEWER", WIDTH / 2, 112);
+    context.fillText("SYORPASS", WIDTH / 2, 112);
     context.font = "700 29px Arial, sans-serif";
     context.fillText("PAPER ANSWER SHEET", WIDTH / 2, 158);
     context.font = "24px Arial, sans-serif";
