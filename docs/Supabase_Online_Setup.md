@@ -74,6 +74,32 @@ Invite gate:
 
 The shared invite code is not committed to the repo. The SQL stores only its SHA-256 hash.
 
+## Google and guests (branch `challenges`, not applied)
+
+New players use Google or join a challenge as a guest. Existing email accounts keep
+signing in. New email accounts still need an invite code. The order matters:
+
+1. Authentication > Sign In / Providers > Email > **Confirm email: ON**. With it off,
+   someone can register an address they don't own and wait for its owner to sign in
+   with Google, because Supabase links accounts that share an email. Existing accounts
+   are already confirmed and keep working. Leave **Manual linking OFF**.
+2. SQL editor: run `supabase/guests.sql`, then `supabase/guests_rls_check.sql`. The
+   check rolls itself back and must report `GUEST CHECK: 28/28 passed` (as an error).
+3. Google Cloud: create an OAuth client (Web application) with the callback URL that
+   Supabase shows under Providers > Google. Put its id and secret in Supabase and turn
+   Google ON. Scopes: email and profile only.
+4. Authentication > Sign In / Providers > **Allow anonymous sign-ins: ON**. The default
+   limit is 30 guests per hour per network (Rate Limits page).
+5. Cloudflare Turnstile: create a widget for `zenon-dev98.github.io`. Save the site key
+   as the GitHub repository *variable* `TURNSTILE_SITE_KEY` (it is public) and the secret
+   key only in Supabase (Authentication > Attack Protection).
+6. Merge and deploy the new screens, then check that log in works.
+7. Only now turn **CAPTCHA protection ON** in Supabase. It also covers password sign-in,
+   the admin console and password reset, so turning it on before step 6 locks everyone out.
+
+Rollback: turn CAPTCHA and anonymous sign-ins off first, then follow the block at the
+bottom of `supabase/guests.sql`.
+
 ## Redirect URLs
 
 Add these during local development:

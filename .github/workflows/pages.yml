@@ -29,7 +29,8 @@ jobs:
           cat > app/supabase-config.js <<'EOF'
           window.CSC_SUPABASE_CONFIG = {
             url: "${{ secrets.SUPABASE_URL }}",
-            publishableKey: "${{ secrets.SUPABASE_PUBLISHABLE_KEY }}"
+            publishableKey: "${{ secrets.SUPABASE_PUBLISHABLE_KEY }}",
+            turnstileSiteKey: "${{ vars.TURNSTILE_SITE_KEY }}"
           };
           EOF
 

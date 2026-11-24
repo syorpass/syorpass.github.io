@@ -66,9 +66,18 @@
       return renderLogin();
     }
 
+    let captchaToken;
+    try {
+      captchaToken = await window.CSC_CAPTCHA();
+    } catch (error) {
+      state.loading = false;
+      state.error = error.message;
+      return renderLogin();
+    }
     const { data, error } = await state.client.auth.signInWithPassword({
       email: ADMIN_EMAIL,
-      password: String(values.password || "")
+      password: String(values.password || ""),
+      options: { captchaToken }
     });
     if (error) {
       state.loading = false;

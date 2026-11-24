@@ -49,6 +49,11 @@
     "fatal",
     "create",
     "create-loading",
+    "signup",
+    "guest-name",
+    "google-name",
+    "guest-friends",
+    "save-progress",
     "select",
     "signin-loading",
     "forgot-password",
@@ -143,6 +148,11 @@
     modalReturn: null,
     dialogError: "",
     resetEmail: "",
+    authCode: "",
+    authNotice: "",
+    enteredUser: "",
+    entering: null,
+    needsName: false,
     fatal: null,
     busyAction: "",
     examNavOpen: false,
@@ -240,6 +250,15 @@
 
     // Reset-email links carry type=recovery in the hash; supabase-js consumes it (and fires PASSWORD_RECOVERY) before our listener exists.
     app.passwordRecovery = /(^|[#&])type=recovery(&|$)/.test(location.hash);
+    // A cancelled or refused Google sign-in comes back as an error in the address. It is removed before supabase-js sees
+    // it (some versions then end the guest session that is still signed in), and its text is never shown.
+    const signInFailed = /[?#&]error(_code|_description)?=/.test(location.search + location.hash);
+    if (signInFailed) {
+      const url = new URL(location.href);
+      ["error", "error_code", "error_description"].forEach((name) => url.searchParams.delete(name));
+      url.hash = "";
+      history.replaceState(null, "", url);
+    }
     try {
       app.client = window.supabase.createClient(
         window.CSC_SUPABASE_CONFIG.url.replace(/\/rest\/v1\/?$/, ""),
@@ -249,29 +268,32 @@
       const { data, error } = await app.client.auth.getSession();
       if (error) throw error;
       app.session = data.session;
-      app.client.auth.onAuthStateChange(async (event, session) => {
-        const hadSession = Boolean(app.session);
+      app.client.auth.onAuthStateChange((event, session) => {
+        if (event === "INITIAL_SESSION") return;
         app.session = session;
         if (event === "PASSWORD_RECOVERY") app.passwordRecovery = true;
         if (session) {
-          if (!hadSession || app.view.name === "boot" || app.view.name === "create" || app.view.name === "signin") {
-            await loadUserData();
-            app.modal = null;
-            setView(requestedView() || { name: "dashboard" });
-          }
-          if (app.passwordRecovery && app.modal !== "password") openModal("password");
+          // supabase-js must not be called inside its own callback, and enterApp() runs once per sign-in.
+          if (session.user.id !== app.enteredUser) setTimeout(() => app.session && app.session.user.id !== app.enteredUser && enterApp().catch((error) => showToast(readableError(error))), 0);
+          else if (app.passwordRecovery && app.modal !== "password") openModal("password");
         } else {
           app.modal = null;
           app.profile = null;
           app.attempts = [];
+          app.ch = null;
+          app.enteredUser = "";
+          app.authCode = "";
+          auStore(AU_CODE_KEY, "");
+          auStore(AU_CLAIM_KEY, "");
           setView({ name: "create" });
         }
       });
       if (app.session) {
-        await loadUserData();
-        setView(requestedView() || { name: "dashboard" });
-        if (app.passwordRecovery) openModal("password");
+        await enterApp();
+        if (signInFailed) showToast("Google sign-in didn't finish. Nothing changed.");
       } else {
+        if (signInFailed) app.authNotice = "Sign-in didn't finish. Try again.";
+        requestedView();
         setView({ name: "create" });
       }
     } catch (error) {
@@ -287,6 +309,12 @@
 
   function requestedView() {
     const params = new URLSearchParams(location.search);
+    const savedCode = app.session && auStore(AU_CODE_KEY);
+    if (savedCode) {
+      auStore(AU_CODE_KEY, "");
+      chState().joinCode = savedCode;
+      return { name: "friends", step: "join" };
+    }
     const view = params.get("view");
     if (view === "join") {
       chState().joinCode = String(params.get("code") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
@@ -375,15 +403,18 @@
       return setView({ name: "practice" });
     }
 
-    if (fixtureState === "create" || fixtureState === "create-loading") return setView({ name: "create" });
+    if (fixtureState.startsWith("create")) return setView({ name: "create" });
+    if (["guest-name", "google-name", "signup"].includes(fixtureState)) return setView({ name: "create", step: { "guest-name": "guest", "google-name": "name", signup: "how" }[fixtureState] });
+    if (fixtureState.startsWith("guest-") || fixtureState === "save-progress") {
+      app.session.user.is_anonymous = true;
+      app.session.user.user_metadata = { nickname: "Boss Analogy" };
+      app.profile = { ...app.profile, nickname: "Boss Analogy", email: "" };
+      return setView(fixtureState === "save-progress" ? { name: "create", step: "save" } : { name: "friends" });
+    }
     if (["select", "signin-loading", "forgot-password", "forgot-error", "forgot-success"].includes(fixtureState)) {
-      if (fixtureState === "forgot-error") {
-        app.modal = "forgot-password";
-        app.dialogError = "Enter a valid email address.";
-        app.view = { name: "signin" };
-        return render();
-      } else if (fixtureState.startsWith("forgot")) app.modal = fixtureState;
-      return setView({ name: "signin" });
+      setView({ name: "signin", step: { "forgot-password": "forgot", "forgot-error": "forgot", "forgot-success": "sent" }[fixtureState] });
+      if (fixtureState === "forgot-error") auFail("Enter a valid email address.");
+      return;
     }
     if (fixtureState === "setup" || fixtureState === "paper-setup") {
       if (fixtureState === "paper-setup") app.draft.options = { ...app.draft.options, paperMode: true, paperPhase: "answering" };
@@ -535,6 +566,8 @@
     if (draftResult.error && draftResult.error.code !== "PGRST116") throw draftResult.error;
     if (updatesResult.error) throw updatesResult.error;
 
+    app.needsName = !profileResult.data && !user.user_metadata?.nickname && !user.user_metadata?.display_name;
+    if (app.needsName) return;
     app.profile = profileResult.data || await createProfileFromSession();
     app.profile.nickname = app.profile.nickname || user.user_metadata?.nickname || "";
     app.profile.avatar_preset = Number(app.profile.avatar_preset || user.user_metadata?.avatar_preset || 0);
@@ -980,6 +1013,8 @@
 
   function setView(view) {
     const previousView = app.view.name;
+    if (isGuest() && !AU_GUEST_VIEWS.includes(view.name)) view = { name: "friends" };
+    if (isGuest() && view.step === "new") view = { name: "create", step: "save" };
     chLeave(view.name);
     if ((view.name === "create" || view.name === "signin") && app.view.name !== view.name) app.toast = "";
     app.view = view;
@@ -1051,42 +1086,324 @@
       </section>`, { bare: true });
   }
 
+  // ---- Sign-in, guests and "Save my progress" (2026-11-24) ----
+  // New players use Google or join a challenge as a guest (a Supabase anonymous user). Existing email accounts keep
+  // signing in. What a guest may do is decided by supabase/guests.sql, not here.
+  const AU_GUEST_VIEWS = ["boot", "config", "fatal", "create", "signin", "friends", "challenge", "challenge-play"];
+  const AU_CODE_KEY = "csc-join-code";
+  const AU_CLAIM_KEY = "csc-guest-claim";
+  const AU_NAMES = ["Puyat Pero Pogi", "Kape Kapitan", "Bibo Kid", "Tsamba Queen", "Review Reyna", "Late Nagreview", "Boss Analogy", "Lodi ng Math", "Sagot Sniper"];
+  const AU_EYE = `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12q10-15 20 0q-10 15-20 0z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/></svg>`;
+  const AU_DICE = `<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.6"/>${[[8, 8], [16, 8], [12, 12], [8, 16], [16, 16]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.8" fill="currentColor"/>`).join("")}</svg>`;
+  const AU_GOOGLE = `<svg width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8a10.1 10.1 0 01-4.4 6.6v5.5h7.1c4.1-3.8 6.6-9.4 6.6-16.1z"/><path fill="#34A853" d="M24 46c6 0 11-2 14.6-5.4l-7.1-5.5c-2 1.3-4.5 2.1-7.5 2.1-5.7 0-10.6-3.9-12.3-9.1H4.3v5.7A22 22 0 0024 46z"/><path fill="#FBBC05" d="M11.7 28.1a13.200 13.200 0 010-8.400v-5.700H4.300a22 22 0 000 19.800z"/><path fill="#EA4335" d="M24 10.700c3.200 0 6.100 1.100 8.400 3.300l6.300-6.300A22 22 0 004.300 14l7.400 5.700c1.700-5.200 6.600-9 12.300-9z"/></svg>`;
+
+  function isGuest() {
+    return Boolean(app.session?.user?.is_anonymous);
+  }
+
+  // Short-lived and per tab: it only has to survive the trip to Google and back.
+  function auStore(key, value) {
+    try {
+      if (value === undefined) return sessionStorage.getItem(key) || "";
+      if (value) sessionStorage.setItem(key, value);
+      else sessionStorage.removeItem(key);
+    } catch {
+      if (value && key === AU_CLAIM_KEY) throw new Error("This browser blocks storage, so your progress can't be moved. Allow storage and try again.");
+    }
+    return "";
+  }
+
+  function auError(error) {
+    const text = readableError(error);
+    if (/invalid login credentials/i.test(text)) return "That email or password isn't right.";
+    if (/email not confirmed/i.test(text)) return "Open the confirmation link in your email first, then log in.";
+    if (error?.code === "anonymous_provider_disabled" || /anonymous sign-ins are disabled/i.test(text)) return "Guest play isn't open yet.";
+    if (error?.status === 429 || /rate limit/i.test(text)) return "Too many tries from this network. Wait a few minutes and try again.";
+    if (/captcha/i.test(text)) return "The bot check didn't pass. Try again.";
+    if (/failed to fetch|networkerror|load failed/i.test(text)) return "No connection. Check your internet and try again.";
+    return text;
+  }
+
+  // The page is not rebuilt while waiting, so nothing typed is lost.
+  async function auTask(scope, task) {
+    const button = scope.querySelector("[data-au-go]") || scope;
+    const label = button.innerHTML;
+    auFail("");
+    button.disabled = true;
+    button.textContent = button.dataset.auGo || "ONE MOMENT…";
+    try {
+      await task();
+    } catch (error) {
+      auFail(auError(error));
+    } finally {
+      button.disabled = false;
+      button.innerHTML = label;
+    }
+  }
+
+  function auFail(message) {
+    const box = root.querySelector("[data-au-error]");
+    if (!box) return message && showToast(message);
+    box.textContent = message;
+    box.hidden = !message;
+    const input = root.querySelector(".chx-auth .chx-input");
+    if (input) input.setAttribute("aria-invalid", String(Boolean(message)));
+  }
+
+  function auPage(key, card) {
+    const pet = (name, extra = "") => `<img class="${extra}" src="assets/challenge/${name}.webp" alt="" />`;
+    chWorld(`auth-${key}`, {
+      kind: "is-auth",
+      top: `<img class="chx-logo" src="assets/challenge/logo.webp" alt="syorpass" width="966" height="300" />`,
+      body: `<div class="chx-sky" aria-hidden="true"><img class="chx-plane" src="assets/challenge/plane.webp" alt="" /><img src="assets/challenge/star.webp" alt="" style="left: 27%; top: 13%" /><img src="assets/challenge/star.webp" alt="" style="right: 4%; top: 22%" /></div>
+        <main class="chx-main chx-authmain">${card}</main>
+        <div class="chx-crowd" aria-hidden="true"><div>${pet("cat", "is-extra")}${pet("owl")}${pet("fox", "is-extra")}</div><div>${pet("chick")}${pet("penguin")}${pet("panda", "is-extra")}</div></div>
+        ${CH_NOTE}`
+    });
+  }
+
+  function auPanel(key, title, body, back = "show-create") {
+    auPage(key, `<section class="chx-auth" aria-labelledby="au-title">
+      <div class="chx-authhead">${back ? chIconButton(`data-action="${back}"`, back === "signout" ? "Log out" : "Back", CH_BACK) : ""}<h1 id="au-title">${escapeHtml(title)}</h1></div>
+      ${body}
+    </section>`);
+  }
+
+  const AU_ERROR = `<p class="chx-autherror" id="au-error" data-au-error role="alert" hidden></p>`;
+
+  function auGoogleButton() {
+    return `<button class="chx-btn is-white" data-action="au-google" data-au-go="OPENING GOOGLE…" type="button">${AU_GOOGLE}CONTINUE WITH GOOGLE</button>`;
+  }
+
+  function auNameField(value) {
+    return `<div class="chx-field"><label for="au-nick">Nickname</label><div class="chx-fieldrow"><input id="au-nick" class="chx-input" name="nick" maxlength="20" placeholder="Not your real name" autocomplete="off" aria-describedby="au-error" value="${escapeAttr(value)}" />${chIconButton('data-action="au-dice"', "Spin a random nickname", AU_DICE)}</div></div>`;
+  }
+
+  function auEmailField() {
+    return `<div class="chx-field"><label for="au-email">Email</label><input id="au-email" class="chx-input" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="au-error" value="${escapeAttr(app.resetEmail || "")}" /></div>`;
+  }
+
   function renderCreateAccount() {
-    const busy = app.busyAction === "create";
-    root.innerHTML = gxPublicPage(gxAuthLayout("Start your first mock.", "Saved progress, timing and review history for the Professional exam.", `
-      <form class="gx-card gx-form gx-authcard" data-form="signup">
-        <h2>Create account</h2>
-        <label class="gx-field">Full name<input name="name" autocomplete="name" placeholder="Your full name" required /></label>
-        <label class="gx-field">Email<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required /></label>
-        <div class="gx-authpair">
-          ${gxPasswordField("password", "Password", "new-password", "At least 8 characters")}
-          ${gxPasswordField("confirmPassword", "Confirm password", "new-password", "Repeat it")}
-        </div>
-        <label class="gx-field">Invite code<input name="inviteCode" autocomplete="off" placeholder="From the person who invited you" required /></label>
-        <button class="gx-btn is-primary" data-action="signup-submit" type="button" ${busy ? "disabled" : ""}>${busy ? "CREATING ACCOUNT…" : "CREATE ACCOUNT"}</button>
-        <p class="gx-authswitch">Already have an account? <button class="gx-link" data-action="show-signin" type="button">Sign in</button></p>
-      </form>`));
+    const step = app.view.step || "welcome";
+    if (step === "guest") {
+      return auPanel(`guest-${app.authCode}`, "Who are you?", `<form class="chx-authform" data-form="au-guest" novalidate>
+        <img class="chx-face is-large chx-authface" src="assets/challenge/chick.webp" alt="" />
+        ${auNameField(app.session?.user?.user_metadata?.nickname || "")}
+        ${AU_ERROR}
+        <button class="chx-btn is-mint is-big" data-au-go="JOINING…" type="submit">JOIN THE CHALLENGE</button>
+        <p class="chx-authnote">Got an account? <button class="chx-link" data-action="show-signin" type="button">Log in</button></p>
+      </form>`);
+    }
+    if (step === "name") {
+      return auPanel("name", "Last step", `<form class="chx-authform" data-form="au-name" novalidate>
+        <img class="chx-face is-large chx-authface" src="assets/challenge/chick.webp" alt="" />
+        ${auNameField("")}
+        <label class="chx-authcheck"><input type="checkbox" name="age" />I'm 13 or older</label>
+        ${AU_ERROR}
+        <button class="chx-btn is-mint is-big" data-au-go="SAVING…" type="submit">FINISH</button>
+      </form>`, "signout");
+    }
+    if (step === "how") {
+      return auPanel("how", "Sign up", `<p class="chx-authnote is-left">One tap, no password to remember. Friends only see your nickname.</p>${AU_ERROR}${auGoogleButton()}
+        <p class="chx-authnote">Already playing? <button class="chx-link" data-action="show-signin" type="button">Log in</button></p>`);
+    }
+    if (step === "save") {
+      return auPanel("save", "Save my progress", `<p class="chx-authnote is-left">Sign in once and your challenges move to your account. You can also start your own.</p>${AU_ERROR}${auGoogleButton()}
+        <button class="chx-btn is-violet" data-action="show-signin" type="button">LOG IN WITH EMAIL</button>
+        <p class="chx-authnote">Not you? <button class="chx-link" data-action="au-leave" type="button">Leave guest mode</button></p>`, "ch-list");
+    }
+    auPage(`welcome-${app.authNotice}`, `<section class="chx-auth" aria-labelledby="au-title">
+      <form class="chx-authform" data-form="au-join" novalidate>
+        <h1 id="au-title"><label for="au-code">Got a challenge code?</label></h1>
+        <input id="au-code" class="chx-input is-code" name="code" data-ch-code maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE" aria-describedby="au-error" value="${escapeAttr(chState().joinCode)}" />
+        <p class="chx-autherror" id="au-error" data-au-error role="alert" ${app.authNotice ? "" : "hidden"}>${escapeHtml(app.authNotice || "")}</p>
+        <button class="chx-btn is-mint is-big" type="submit">JOIN</button>
+        <p class="chx-authnote">No account needed.</p>
+      </form>
+      <div class="chx-or">or</div>
+      <div class="chx-authpair"><button class="chx-btn is-yellow" data-action="show-signin" type="button">LOG IN</button><button class="chx-btn is-violet" data-action="au-how" type="button">SIGN UP</button></div>
+    </section>`);
   }
 
   function renderSignIn() {
+    const step = app.view.step || "signin";
+    if (step === "forgot") {
+      return auPanel("forgot", "Reset password", `<form class="chx-authform" data-form="forgot-password" novalidate>
+        ${auEmailField()}${AU_ERROR}
+        <button class="chx-btn is-yellow" data-au-go="SENDING…" type="submit">SEND RESET LINK</button>
+      </form>`, "show-signin");
+    }
+    if (step === "sent") {
+      return auPanel("sent", "Check your email", `<p class="chx-authnote is-left" role="status">If that email has an account, a reset link is on its way. Check spam too, it likes to hide there.</p>
+        <button class="chx-btn is-yellow" data-action="show-signin" type="button">BACK TO LOG IN</button>`, "show-signin");
+    }
     const busy = app.busyAction === "signin";
-    root.innerHTML = gxPublicPage(gxAuthLayout("Welcome back.", "Pick up your unfinished mock, practice your mistakes, or start a new run.", `
-      <form class="gx-card gx-form gx-authcard" data-form="signin" autocomplete="off">
-        <h2>Sign in</h2>
-        <label class="gx-field">Email<input name="email" type="email" autocomplete="off" placeholder="you@example.com" required /></label>
-        ${gxPasswordField("password", "Password", "off", "Your password")}
-        <button class="gx-btn is-primary" data-action="signin-submit" type="button" ${busy ? "disabled" : ""}>${busy ? "SIGNING IN…" : "SIGN IN"}</button>
-        <button class="gx-link" data-action="forgot-password" type="button">Forgot password?</button>
-        <p class="gx-authswitch">New here? <button class="gx-link" data-action="show-create" type="button">Create an account</button></p>
-      </form>`));
+    auPanel(`signin-${busy}`, isGuest() ? "Log in to save" : "Welcome back", `${auGoogleButton()}
+      <form class="chx-authform" data-form="signin" autocomplete="off" novalidate>
+        ${auEmailField()}
+        <div class="chx-field"><label for="au-pass">Password</label><div class="chx-fieldrow chx-pass"><input id="au-pass" class="chx-input" name="password" type="password" autocomplete="off" aria-describedby="au-error" />${chIconButton('data-action="toggle-password"', "Show password", AU_EYE)}</div></div>
+        ${AU_ERROR}
+        <button class="chx-btn is-yellow" data-au-go="LOGGING IN…" type="submit" ${busy ? "disabled" : ""}>${busy ? "LOGGING IN…" : "LOG IN"}</button>
+      </form>
+      <div class="chx-authlinks"><button class="chx-link" data-action="forgot-password" type="button">Forgot password?</button>${isGuest() ? "" : `<button class="chx-link" data-action="au-how" type="button">Sign up</button>`}</div>`, isGuest() ? "au-save" : "show-create");
+  }
+
+  async function auSubmit(form, data) {
+    const name = form.dataset.form;
+    if (name === "au-join") {
+      const code = String(data.code || "").trim().toUpperCase();
+      if (!/^[A-HJ-NP-Z2-9]{6}$/.test(code)) return auFail("Codes are 6 letters and numbers, like K7QX2M."), true;
+      chState().joinCode = app.authCode = code;
+      auStore(AU_CODE_KEY, code);
+      setView({ name: "create", step: "guest" });
+      return true;
+    }
+    if (name === "au-guest") {
+      const nick = auNick(data.nick);
+      if (nick) await auTask(form, () => auPlayAsGuest(nick));
+      return true;
+    }
+    if (name === "au-name") {
+      const nick = auNick(data.nick);
+      if (nick && !data.age) auFail("Tick the box to confirm you are 13 or older.");
+      else if (nick) await auTask(form, () => auFinishAccount(nick));
+      return true;
+    }
+    if (name === "signin") {
+      if (!/^\S+@\S+\.\S+$/.test(String(data.email || "").trim())) auFail("That email looks off. Check it and try again.");
+      else if (!data.password) auFail("Enter your password.");
+      else await auTask(form, () => signIn(data));
+      return true;
+    }
+    if (name === "forgot-password") {
+      await auTask(form, () => sendPasswordReset(data));
+      return true;
+    }
+    return false;
+  }
+
+  function auNick(value) {
+    const nick = String(value || "").trim().replace(/\s+/g, " ");
+    if (nick.length >= 2) return nick;
+    auFail("Pick a nickname with at least 2 letters, or tap the dice.");
+    return "";
+  }
+
+  async function auPlayAsGuest(nick) {
+    if (app.fixtureMode) return showToast("Joining works with a real connection.");
+    if (!app.session) {
+      const captchaToken = await window.CSC_CAPTCHA();
+      const { data, error } = await app.client.auth.signInAnonymously({ options: { data: { nickname: nick }, captchaToken } });
+      if (error) throw error;
+      app.session = data.session;
+    }
+    await enterApp();
+    await chJoin(app.authCode);
+  }
+
+  // A first Google sign-in has no nickname yet. Friends see the nickname, so no profile is made before it is chosen.
+  async function auFinishAccount(nick) {
+    if (app.fixtureMode) return setView({ name: "dashboard" });
+    const { data, error } = await app.client.auth.updateUser({ data: { nickname: nick, display_name: nick } });
+    if (error) throw error;
+    app.session.user = data.user;
+    // The challenge rules read the nickname from the session token, so fetch a fresh one now.
+    await app.client.auth.refreshSession();
+    await enterApp();
+  }
+
+  async function auGoogle() {
+    if (app.fixtureMode) return showToast("Google opens on the live app.");
+    if (isGuest()) await auStartClaim();
+    const { error } = await app.client.auth.signInWithOAuth({ provider: "google", options: { redirectTo: `${location.origin}${location.pathname}`, queryParams: { prompt: "select_account" } } });
+    if (error) throw error;
+  }
+
+  async function auStartClaim() {
+    if (!(await chOutbox().flush())) throw new Error("Your last answers are still saving. Try again in a moment.");
+    auStore(AU_CLAIM_KEY, await chRpc("start_guest_claim"));
+  }
+
+  async function auClaim() {
+    const token = auStore(AU_CLAIM_KEY);
+    if (!token) return "";
+    try {
+      const { moved } = await chRpc("claim_guest", { p_token: token });
+      auStore(AU_CLAIM_KEY, "");
+      return moved ? `Saved. ${chCount(moved, "challenge")} moved to your account.` : "You're signed in. No guest challenges needed moving.";
+    } catch (error) {
+      if (["P0002", "42501"].includes(error?.code)) {
+        auStore(AU_CLAIM_KEY, "");
+        return readableError(error);
+      }
+      return "Your guest challenges haven't moved yet. Reload to try again.";
+    }
+  }
+
+  // Every way in (reload, Google, email, guest) ends here, once per sign-in.
+  function enterApp() {
+    app.entering ||= (async () => {
+      const user = app.session.user;
+      if (app.enteredUser !== user.id) {
+        app.ch = null;
+        app.attempts = [];
+        app.dirtyAttempts.clear();
+        app.dirtyAnswers.clear();
+        app.enteredUser = user.id;
+      }
+      app.authNotice = "";
+      let notice = "";
+      app.needsName = false;
+      if (isGuest()) {
+        // Back on the guest session means the sign-in did not happen: its one-time token is dropped.
+        auStore(AU_CLAIM_KEY, "");
+        app.profile = { user_id: user.id, name: user.user_metadata?.nickname || "Guest", nickname: user.user_metadata?.nickname || "Guest", email: "", avatar_preset: 0 };
+        app.draft = null;
+        app.updates = [];
+      } else {
+        notice = await auClaim();
+        await loadUserData();
+      }
+      app.modal = null;
+      if (app.needsName) setView({ name: "create", step: "name" });
+      else setView(requestedView() || { name: "dashboard" });
+      if (app.passwordRecovery) openModal("password");
+      if (notice) showToast(notice);
+    })().finally(() => { app.entering = null; });
+    return app.entering;
+  }
+
+  async function auHandleClick(target, action) {
+    if (action === "show-create" && !isGuest()) return setView({ name: "create" }), true;
+    if (action === "show-signin") return setView({ name: "signin" }), true;
+    if (action === "forgot-password") {
+      app.resetEmail = root.querySelector("#au-email")?.value || app.resetEmail || "";
+      return setView({ name: "signin", step: "forgot" }), true;
+    }
+    if (action === "au-how") return setView({ name: "create", step: "how" }), true;
+    if (action === "au-save") return setView({ name: "create", step: "save" }), true;
+    if (action === "au-google") return await auTask(target, auGoogle), true;
+    if (action === "au-dice") {
+      const input = root.querySelector("#au-nick");
+      const left = AU_NAMES.filter((name) => name !== input.value);
+      input.value = left[Math.floor(Math.random() * left.length)];
+      return auFail(""), true;
+    }
+    if (action === "au-leave") {
+      if (!target.dataset.sure) {
+        target.dataset.sure = "1";
+        target.textContent = "Tap again to leave. Your guest scores can't come back.";
+        return true;
+      }
+      if (app.fixtureMode) return setView({ name: "create" }), true;
+      await signOut();
+      return true;
+    }
+    return false;
   }
 
   function gxBrandMark(size = 30) {
     return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--primary)"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="var(--on-primary)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  }
-
-  function gxPasswordField(name, label, autocomplete, placeholder) {
-    return `<label class="gx-field">${label}<span class="gx-pass"><input name="${name}" type="password" minlength="8" autocomplete="${autocomplete}" placeholder="${escapeAttr(placeholder)}" required /><button class="password-toggle gx-icon-btn is-bare" data-action="toggle-password" type="button" aria-label="Show password"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>`;
   }
 
   function gxPublicPage(content, { bare = false } = {}) {
@@ -1101,26 +1418,8 @@
           <main class="gx-pagebody ${bare ? "gx-center" : ""}">${content}</main>
           <p class="gx-note gx-public-note">Independent practice tool. Not affiliated with or endorsed by the Civil Service Commission.</p>
         </div>
-        ${forgotPasswordModal()}
         ${toast()}
       </div>`;
-  }
-
-  function gxAuthLayout(title, lead, form) {
-    const perks = [
-      ["Pause and resume", "Unfinished mocks come back exactly where you left them."],
-      ["Instant feedback", "Practice sets check each answer as you go."],
-      ["Earn every seal", "Pass a mock at 80% or better to add it to your shelf."]
-    ];
-    return `<div class="gx-auth">
-      <section class="gx-authcopy">
-        <h1>${escapeHtml(title)}</h1>
-        <p class="gx-authlead">${escapeHtml(lead)}</p>
-        <ul class="gx-perks">${perks.map(([head, body]) => `<li>${gxBrandMark(26)}<span><strong>${head}</strong><small>${body}</small></span></li>`).join("")}</ul>
-        <p class="gx-muted">Invite-only. Your answers and scores stay private to your account.</p>
-      </section>
-      ${form}
-    </div>`;
   }
 
   function renderSetup() {
@@ -3497,10 +3796,14 @@
       return;
     }
     chWorld(`friends-${state.error}-${state.list.map((challenge) => `${challenge.id}${chStatus(challenge).label}${challenge.players.length}`).join()}`, {
-      top: chTop("Challenges", "ch-home", chIconButton('data-action="ch-refresh"', "Refresh challenges", gxIcon("refresh", 24))),
+      top: isGuest()
+        ? `<strong class="chx-title">Hi, ${escapeHtml(displayName(app.profile))}</strong><span class="chx-grow"></span>${chIconButton('data-action="ch-refresh"', "Refresh challenges", gxIcon("refresh", 24))}${chSoundButton()}`
+        : chTop("Challenges", "ch-home", chIconButton('data-action="ch-refresh"', "Refresh challenges", gxIcon("refresh", 24))),
       body: `<main class="chx-main">
         <div class="chx-two">
-          <button class="chx-door is-mint" data-action="ch-new" type="button"><img src="assets/challenge/trophy.webp" alt="" /><span><b>New challenge</b><small>Pick the questions, send the code.</small></span></button>
+          ${isGuest()
+            ? `<button class="chx-door is-mint" data-action="au-save" type="button"><img src="assets/challenge/trophy.webp" alt="" /><span><b>Save my progress</b><small>Clear this browser and it's gone.</small></span></button>`
+            : `<button class="chx-door is-mint" data-action="ch-new" type="button"><img src="assets/challenge/trophy.webp" alt="" /><span><b>New challenge</b><small>Pick the questions, send the code.</small></span></button>`}
           <button class="chx-door is-yellow" data-action="ch-join-open" type="button"><img src="assets/challenge/fox.webp" alt="" /><span><b>Join with a code</b><small>A friend dared you? Go.</small></span></button>
         </div>
         <section class="chx-sheet" aria-labelledby="chx-yours">
@@ -3509,7 +3812,7 @@
           ${state.list.length ? `<div class="chx-list">${state.list.map((challenge) => {
             const status = chStatus(challenge);
             return `<div class="chx-item"><span class="chx-faces">${challenge.players.slice(0, 4).map((player) => chFace(challenge, player.user_id)).join("")}</span><span class="chx-what"><b>${escapeHtml(challenge.title)}</b><small>${chCount(challenge.players.length, "player")} · ${chCount(challenge.question_ids.length, "question")} · ${escapeHtml(challenge.code)}</small></span><em class="is-${status.key}">${escapeHtml(status.label)}</em><button class="chx-btn ${status.key === "play" ? "is-mint" : status.key === "results" ? "is-yellow" : "is-sky"}" data-ch-open="${challenge.id}" type="button">${status.key === "play" ? "PLAY" : status.key === "results" ? "WATCH" : "OPEN"}</button></div>`;
-          }).join("")}</div>` : state.error ? "" : `<div class="chx-center"><img class="chx-face is-large" src="assets/challenge/chick.webp" alt="" /><p>No challenges yet. Start one and drop the code in the group chat.</p></div>`}
+          }).join("")}</div>` : state.error ? "" : `<div class="chx-center"><img class="chx-face is-large" src="assets/challenge/chick.webp" alt="" /><p>${isGuest() ? "No challenges yet. Ask a friend for a code." : "No challenges yet. Start one and drop the code in the group chat."}</p></div>`}
         </section>
         ${CH_NOTE}
       </main>`
@@ -4574,7 +4877,7 @@
             <label class="gx-field">Nickname<input name="nickname" value="${escapeAttr(profile.nickname || firstName(profile.name))}" maxlength="24" placeholder="What should we call you?" /></label>
             <label class="gx-field">Full name<input name="name" value="${escapeAttr(profile.name)}" required /></label>
             <label class="gx-field">Email <small>(used to sign in)</small><input name="email" value="${escapeAttr(profile.email)}" disabled /></label>
-            <button class="gx-btn" data-action="open-password" type="button">Change password</button>
+            ${app.session?.user?.app_metadata?.providers?.includes("email") === false ? "" : `<button class="gx-btn" data-action="open-password" type="button">Change password</button>`}
             <div class="gx-audio-settings">${audioSettingsBlock()}</div>
             <div class="gx-modal-actions">
               <button class="gx-btn is-quiet" data-action="signout" type="button">Sign out</button>
@@ -4698,23 +5001,6 @@
         </section>
       </div>
     `;
-  }
-
-  function forgotPasswordModal() {
-    if (app.modal !== "forgot-password" && app.modal !== "forgot-success") return "";
-    const value = app.resetEmail || document.querySelector("[data-form='signin'] input[name='email']")?.value || app.profile?.email || "";
-    const success = app.modal === "forgot-success";
-    const busy = app.busyAction === "reset";
-    return `
-      <div class="gx-backdrop">
-        <section class="gx-modal" role="dialog" aria-modal="true" aria-labelledby="reset-title" tabindex="-1">
-          <button class="gx-icon-btn is-bare gx-modal-close" data-action="close-modal" type="button" aria-label="Close">${gxIcon("x")}</button>
-          <h2 id="reset-title">${success ? "Check your email" : "Reset your password"}</h2>
-          ${success
-            ? `<p>We sent a reset link to <strong>${escapeHtml(value || "your email")}</strong>. Open it on this device to choose a new password.</p><div class="gx-modal-actions"><button class="gx-btn is-primary" data-action="close-modal" type="button">BACK TO SIGN IN</button></div>`
-            : `<p>Enter the email you use for this reviewer account.</p>${app.dialogError ? `<p class="gx-error" role="alert">${escapeHtml(app.dialogError)}</p>` : ""}<form class="gx-form" data-form="forgot-password"><label class="gx-field">Email<input name="email" type="email" value="${escapeAttr(value)}" autocomplete="email" required /></label><div class="gx-modal-actions"><button class="gx-btn is-quiet" data-action="close-modal" type="button">Cancel</button><button class="gx-btn is-primary" data-action="send-reset" type="button" ${busy ? "disabled" : ""}>${busy ? "SENDING…" : "SEND RESET LINK"}</button></div></form>`}
-        </section>
-      </div>`;
   }
 
   function confirmationModal() {
@@ -5486,15 +5772,13 @@
     const formName = form.dataset.form;
 
     try {
-      if (formName === "signup") await runBusy("create", () => signUp(data));
-      if (formName === "signin") await runBusy("signin", () => signIn(data));
+      if (await auSubmit(form, data)) return;
       if (formName === "setup" && !app.busyAction) { const options = formOptions(form); await runStart(() => startFullExam(options)); }
       if (formName === "profile") await runBusy("profile", () => saveProfile(form));
       if (formName === "change-password") await runBusy("password", () => changePassword(data));
       if (formName === "custom-practice" && !app.busyAction) await runStart(() => startPractice(data.category, Number(data.count), data.difficulty));
-      if (formName === "forgot-password") await runBusy("reset", () => sendPasswordReset(data));
     } catch (error) {
-      if (formName === "forgot-password" || formName === "change-password") {
+      if (formName === "change-password") {
         app.dialogError = readableError(error);
         render();
         return;
@@ -5506,27 +5790,8 @@
   function handleFixtureClick(target, action) {
     const active = getAttempt("fixture-active");
     const submitted = getAttempt("fixture-submitted");
-    if (action === "show-signin") {
-      app.fixtureState = "select";
-      return setView({ name: "signin" }) || true;
-    }
-    if (action === "show-create") {
-      app.fixtureState = "create";
-      return setView({ name: "create" }) || true;
-    }
     if (action === "reload-app") return true;
-    if (action === "forgot-password") {
-      app.resetEmail = "john.smith@email.com";
-      app.modal = "forgot-password";
-      return render() || true;
-    }
-    if (action === "send-reset") {
-      app.resetEmail = formDataFromButton(target).email || "john.smith@email.com";
-      app.fixtureState = "forgot-success";
-      app.modal = "forgot-success";
-      return render() || true;
-    }
-    if (action === "signup-submit" || action === "signin-submit" || action === "dashboard") {
+    if (action === "dashboard") {
       app.fixtureState = "dashboard";
       app.modal = null;
       return setView({ name: "dashboard" }) || true;
@@ -5708,6 +5973,7 @@
     const action = target.dataset.action;
     try {
       if (await chHandleClick(target, action)) return;
+      if (await auHandleClick(target, action)) return;
       if (app.fixtureMode && handleFixtureClick(target, action)) return;
       if (target.dataset.fxLevel) {
         app.audio.effects = target.dataset.fxLevel;
@@ -5728,10 +5994,6 @@
       if (!target.disabled && !target.dataset.choice && !["confirm-submit", "confirm-delete-account", "confirm-delete-attempt", "next-question", "skip-question"].includes(action)) playSound("navigation");
       if (action === "reload-app") return location.reload();
       if (action === "toggle-password") return togglePasswordVisibility(target);
-      if (action === "show-signin") return setView({ name: "signin" });
-      if (action === "show-create") return setView({ name: "create" });
-      if (action === "signup-submit") return await runBusy("create", () => signUp(formDataFromButton(target)));
-      if (action === "signin-submit") return await runBusy("signin", () => signIn(formDataFromButton(target)));
       if (action === "setup-submit") {
         if (app.busyAction) return;
         const options = formOptions(target.closest("form"));
@@ -5779,8 +6041,6 @@
       }
       if (action === "close-modal") return closeModal();
       if (action === "signout") return await signOut();
-      if (action === "forgot-password") return await forgotPassword();
-      if (action === "send-reset") return await runBusy("reset", () => sendPasswordReset(formDataFromButton(target)));
       if (action === "save-setup") return await saveSetupDraft();
       if (action === "resume-exam") return resumeActiveAttempt();
       if (action === "pause-exam") return await pauseAttempt();
@@ -5952,22 +6212,6 @@
         return;
       }
     }
-    if (event.key === "Enter" && !event.shiftKey && event.target instanceof HTMLInputElement) {
-      const form = event.target.closest("form");
-      const action = form?.dataset.form === "signin"
-        ? "signin-submit"
-        : form?.dataset.form === "signup"
-          ? "signup-submit"
-          : form?.dataset.form === "forgot-password"
-            ? "send-reset"
-            : "";
-      const submitter = action ? form.querySelector(`[data-action='${action}']`) : null;
-      if (submitter && !submitter.disabled) {
-        event.preventDefault();
-        submitter.click();
-        return;
-      }
-    }
     const dialog = document.querySelector("[role='dialog'], [role='alertdialog']");
     if (!dialog && app.view.name === "exam" && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
       const editable = event.target.closest?.("input, textarea, select, button, summary, [contenteditable='true'], .audio-popover, .gx-pop");
@@ -6026,32 +6270,6 @@
     }
   }
 
-  async function signUp(data) {
-    const inviteCode = String(data.inviteCode || "").trim();
-    if (data.confirmPassword !== undefined && data.password !== data.confirmPassword) {
-      throw new Error("Passwords do not match.");
-    }
-    const { data: result, error } = await app.client.auth.signUp({
-      email: data.email.trim().toLowerCase(),
-      password: data.password,
-      options: {
-        data: {
-          display_name: data.name.trim(),
-          nickname: firstName(data.name),
-          invite_code: inviteCode
-        }
-      }
-    });
-    if (error) throw error;
-    if (result.session) {
-      app.session = result.session;
-      await loadUserData();
-      setView({ name: "dashboard" });
-    } else {
-      await signIn(data);
-    }
-  }
-
   async function runBusy(action, task) {
     app.busyAction = action;
     render();
@@ -6081,18 +6299,21 @@
   }
 
   async function signIn(data) {
+    if (app.fixtureMode) return setView({ name: "dashboard" });
+    const captchaToken = await window.CSC_CAPTCHA();
+    if (isGuest()) await auStartClaim();
     const { data: result, error } = await app.client.auth.signInWithPassword({
       email: data.email.trim().toLowerCase(),
-      password: data.password
+      password: data.password,
+      options: { captchaToken }
     });
     if (error) throw error;
     app.session = result.session;
-    await loadUserData();
-    setView({ name: "dashboard" });
+    await enterApp();
   }
 
   function togglePasswordVisibility(button) {
-    const field = button.closest(".gx-pass, .field-with-icon");
+    const field = button.closest(".gx-pass, .chx-pass, .field-with-icon");
     const input = field?.querySelector("input");
     if (!input) return;
     const visible = input.type === "password";
@@ -6103,31 +6324,26 @@
 
   async function signOut() {
     await flushDirty({ immediate: true });
+    const next = isGuest() ? "create" : "signin";
     const { error } = await app.client.auth.signOut();
     if (error) throw error;
     app.session = null;
     app.profile = null;
     app.attempts = [];
-    setView({ name: "signin" });
-  }
-
-  function forgotPassword() {
-    app.resetEmail = document.querySelector("[data-form='signin'] input[name='email']")?.value || app.profile?.email || "";
-    app.dialogError = "";
-    openModal("forgot-password");
+    setView({ name: next });
   }
 
   async function sendPasswordReset(data) {
     const email = String(data.email || "").trim().toLowerCase();
     if (!/^\S+@\S+\.\S+$/.test(email)) throw new Error("Enter a valid email address.");
     app.resetEmail = email;
+    if (app.fixtureMode) return setView({ name: "signin", step: "sent" });
     const { error } = await app.client.auth.resetPasswordForEmail(email, {
-      redirectTo: `${location.origin}${location.pathname}`
+      redirectTo: `${location.origin}${location.pathname}`,
+      captchaToken: await window.CSC_CAPTCHA()
     });
     if (error) throw error;
-    app.dialogError = "";
-    app.modal = "forgot-success";
-    render();
+    setView({ name: "signin", step: "sent" });
   }
 
   async function changePassword(data) {
@@ -6140,7 +6356,7 @@
     }
     // A reset-link session already proves email ownership; the forgotten current password cannot be asked for.
     if (!app.passwordRecovery) {
-      const signInResult = await app.client.auth.signInWithPassword({ email, password: currentPassword });
+      const signInResult = await app.client.auth.signInWithPassword({ email, password: currentPassword, options: { captchaToken: await window.CSC_CAPTCHA() } });
       if (signInResult.error) throw signInResult.error;
     }
     const { error } = await app.client.auth.updateUser({ password: newPassword });
