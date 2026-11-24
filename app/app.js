@@ -3283,12 +3283,11 @@
       const id = `fixture-ch-${Date.now()}`;
       state.list.unshift({ id, code: "K7QX2M", host_id: chUserId(), title, question_ids: draw.ids, question_timers: draw.timers, question_types: skills, choice_seed: 12345, created_at: nowIso(), deadline: new Date(Date.now() + state.draft.hours * 3600000).toISOString(), ended_at: null, players: [{ challenge_id: id, user_id: chUserId(), display_name: firstName(displayName(app.profile)), badge: Number(app.profile?.avatar_preset || 0), joined_at: nowIso(), finished_at: null }], answers: [] });
       state.created = { id, code: "K7QX2M" };
-      return render();
+      return;
     }
     const data = await chRpc("create_challenge", { p_title: title, p_question_ids: draw.ids, p_question_timers: draw.timers, p_question_types: skills, p_hours: state.draft.hours });
     state.created = data;
     await chLoad(true);
-    render();
   }
 
   async function chJoin(code) {
@@ -3425,10 +3424,18 @@
     const ms = Math.max(0, Math.min(timer * 1000, Date.now() - chQuestionStart(challenge, index)));
     const correct = Boolean(choice) && choice === question?.correct;
     try {
-      let points = chPoints(correct, ms, timer);
+      // Same formula as submit_challenge_answer(), so the tile reacts at once and the save runs behind it.
+      const points = chPoints(correct, ms, timer);
       if (!app.fixtureMode) {
-        const data = await chRpc("submit_challenge_answer", { p_challenge: challenge.id, p_question_index: index, p_choice: choice, p_answer_ms: Math.round(ms), p_correct: correct });
-        points = Number(data?.points ?? points);
+        const save = chRpc("submit_challenge_answer", { p_challenge: challenge.id, p_question_index: index, p_choice: choice, p_answer_ms: Math.round(ms), p_correct: correct });
+        state.saving = Promise.all([state.saving, save]).catch(async (error) => {
+          state.saving = null;
+          clearTimeout(app.chNext);
+          state.feedback = null;
+          showToast(readableError(error));
+          await chLoad(true);
+          setView({ name: "challenge", challengeId: challenge.id });
+        });
       }
       if (!challenge.answers.some((row) => row.user_id === chUserId() && row.question_index === index)) {
         challenge.answers.push({ challenge_id: challenge.id, user_id: chUserId(), question_index: index, choice, answer_ms: Math.round(ms), correct: correct && points > 0, points });
@@ -3443,7 +3450,7 @@
           gxFxBurst(point.x, point.y, ["#ffffff", "#ffd24d", tile.style.getPropertyValue("--tile") || "#5ee0a0"], 22, 4);
         }
       }
-      setTimeout(() => {
+      app.chNext = setTimeout(() => {
         state.feedback = null;
         if (app.view.name === "challenge-play") render();
       }, 1500);
@@ -3467,6 +3474,8 @@
         // Same rule as finish_challenge(): the last player to finish reveals the results.
         if (challenge.players.every((player) => player.finished_at)) challenge.ended_at = nowIso();
       } else {
+        await state.saving;
+        state.saving = null;
         await chRpc("finish_challenge", { p_challenge: challenge.id });
         await chLoad(true);
       }
@@ -3820,13 +3829,14 @@
     const created = state.created && chFind(state.created.id);
     const draft = state.draft;
     const groups = ["Verbal Ability", "Analytical Ability", "Numerical Ability", "General Information"];
-    return `
-      ${created ? `<section class="gx-card gx-ch-created">
+    if (created) return `<section class="gx-card gx-ch-created">
         <div class="gx-card-head"><h2>Challenge ready</h2><span class="gx-muted">${escapeHtml(created.title)}</span></div>
         <p>Send this code to your friends. Results unlock when everyone finishes, or in ${chTimeLeft(created)}.</p>
         <div class="gx-ch-code">${escapeHtml(created.code)}</div>
         <div class="gx-row"><button class="gx-btn" data-ch-copy="${escapeAttr(created.code)}" type="button">Copy code</button><button class="gx-btn" data-ch-copy="${escapeAttr(chShareLink(created))}" type="button">Copy link</button><button class="gx-btn is-primary" data-ch-play="${created.id}" type="button">PLAY NOW</button></div>
-      </section>` : ""}
+        <button class="gx-link" data-action="ch-done" type="button">Back to your challenges</button>
+      </section>`;
+    return `
       <div class="gx-split">
         <section class="gx-card">
           <div class="gx-card-head"><h2>Start a challenge</h2></div>
@@ -3943,25 +3953,39 @@
     if (action === "ch-create") {
       state.draft.title = root.querySelector("[data-ch-title]")?.value || "";
       state.busy = "create";
-      render();
+      target.disabled = true;
+      target.textContent = "CREATING…";
       try {
         await chCreate();
       } finally {
         state.busy = "";
-        render();
+        if (state.created) {
+          render();
+          root.querySelector(".gx")?.scrollTo(0, 0);
+        } else {
+          target.disabled = false;
+          target.textContent = "CREATE CHALLENGE";
+        }
       }
       return true;
     }
     if (action === "ch-join") {
       state.joinCode = root.querySelector("[data-ch-code]")?.value || "";
       state.busy = "join";
-      render();
+      target.disabled = true;
+      target.textContent = "JOINING…";
       try {
         await chJoin(state.joinCode);
       } finally {
         state.busy = "";
-        if (app.view.name === "practice") render();
+        target.disabled = false;
+        target.textContent = "JOIN";
       }
+      return true;
+    }
+    if (action === "ch-done") {
+      state.created = null;
+      render();
       return true;
     }
     if (action === "ch-refresh") {
