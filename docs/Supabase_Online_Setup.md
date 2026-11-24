@@ -79,10 +79,13 @@ The shared invite code is not committed to the repo. The SQL stores only its SHA
 New players use Google or join a challenge as a guest. Existing email accounts keep
 signing in. New email accounts still need an invite code. The order matters:
 
-1. Authentication > Sign In / Providers > Email > **Confirm email: ON**. With it off,
-   someone can register an address they don't own and wait for its owner to sign in
-   with Google, because Supabase links accounts that share an email. Existing accounts
-   are already confirmed and keep working. Leave **Manual linking OFF**.
+1. Authentication > Sign In / Providers > User Signups > **Confirm email: ON**, then
+   Save changes. With it off, someone can register an address they don't own and wait
+   for its owner to sign in with Google, because Supabase links accounts that share an
+   email. Existing accounts are already confirmed and keep working, so this protects
+   only new ones: look through Authentication > Users for addresses you don't recognise
+   before turning Google on. Until the new screens are live, new invite-code sign-ups on
+   the old page stop at "Email not confirmed". Leave **Allow manual linking OFF**.
 2. SQL editor: run `supabase/guests.sql`, then `supabase/guests_rls_check.sql`. The
    check rolls itself back and must report `GUEST CHECK: 28/28 passed` (as an error).
 3. Google Cloud: create an OAuth client (Web application) with the callback URL that
