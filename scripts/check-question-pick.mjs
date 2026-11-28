@@ -18,13 +18,19 @@ assert.equal(all.length, 3400);
 const shuffle = (list) => list.map((item) => [Math.random(), item]).sort((a, b) => a[0] - b[0]).map((pair) => pair[1]);
 const repeats = (list) => list.reduce((total, question, index) => total + list.slice(index + 1).filter((other) => similar(question, other)).length, 0);
 
-// The case a player reported, in six mocks.
-const obsolete = ["v01-q024", "v02-q024", "v07-q024", "v10-q023", "v13-q023", "v15-q022"].map((id) => byId.get(id));
+// The case a player reported: "obsolete" asked in different wording (the bank itself no longer repeats it).
+const base = byId.get("v01-q024");
+const obsolete = [
+  base,
+  { ...base, id: "x1", prompt: "The office retired an OBSOLETE machine after parts were no longer made. OBSOLETE means ____." },
+  { ...base, id: "x2", prompt: "The obsolete form was replaced. Obsolete means _____.", choices: base.choices.map((choice) => ({ ...choice, text: `${choice.text}!` })) }
+];
 for (const a of obsolete) for (const b of obsolete) assert.ok(similar(a, b), `${a.id} and ${b.id} ask the same word`);
 // "The obsolete rule was ABROGATED" asks about another word.
-assert.ok(!similar(byId.get("v04-q025"), byId.get("v01-q024")));
+assert.ok(!similar({ ...base, id: "x3", prompt: "The obsolete filing rule was ABROGATED when the new regulation took effect. ABROGATED means ____.", choices: [{ id: "A", text: "quietly copied" }, { id: "B", text: "partly explained" }, { id: "C", text: "formally abolished" }, { id: "D", text: "strictly enforced" }] }, base));
 const words = all.filter((question) => question.cscSkill === "Word meaning");
 assert.ok(words.every(word), `no word found in ${words.filter((question) => !word(question)).map((question) => question.id)}`);
+assert.equal(new Set(words.map(word)).size, words.length, "every word-meaning item tests its own word");
 
 const groups = {
   "word meaning, 15": [["Word meaning"], 15],
@@ -48,7 +54,7 @@ for (const [name, [skills, count]] of Object.entries(groups)) {
   console.log(`ok   ${name}: sets with a repeat before ${Math.round(before / 4)}%, now 0%`);
 }
 // Too few different questions: the set is still full, and order is kept.
-assert.deepEqual(distinct(obsolete, 3).map((question) => question.id), ["v01-q024", "v02-q024", "v07-q024"]);
+assert.deepEqual(distinct(obsolete, 3).map((question) => question.id), ["v01-q024", "x1", "x2"]);
 assert.equal(distinct([], 5).length, 0);
 
 const inMock = window.CSC_EXAM_VERSIONS.map((version) => [version.id, version.questions.flatMap((a, index) => version.questions.slice(index + 1).filter((b) => word(a) && word(a) === word(b)).map((b) => `${a.id}+${b.id}`))]).filter((row) => row[1].length);

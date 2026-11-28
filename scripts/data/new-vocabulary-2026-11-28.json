@@ -1,0 +1,1354 @@
+[
+ {
+  "id": "v02-q021",
+  "word": "punctual",
+  "prompt": "The clerk was punctual and opened the service window exactly at eight o'clock. What does punctual mean?",
+  "choices": [
+   "Polite to every visitor at the window",
+   "Arriving or acting on time",
+   "Careful with public funds and supplies",
+   "Quick to finish paperwork"
+  ],
+  "correct": "Arriving or acting on time",
+  "explanation": "Punctual means on time, as shown by opening the window exactly at the scheduled hour."
+ },
+ {
+  "id": "v02-q024",
+  "word": "legible",
+  "prompt": "The form was returned because the applicant's handwriting was not legible. What does legible mean?",
+  "choices": [
+   "Clear enough to be read",
+   "Signed by a witness",
+   "Written in black ink",
+   "Complete in every field"
+  ],
+  "correct": "Clear enough to be read",
+  "explanation": "Legible means clear enough to read; the form came back because no one could read it."
+ },
+ {
+  "id": "v02-q025",
+  "word": "courteous",
+  "prompt": "The guard remained courteous even when the visitor raised his voice. What does courteous mean?",
+  "choices": [
+   "Firm about the rules of the building",
+   "Quiet and nervous around strangers",
+   "Strict and unsmiling",
+   "Polite and respectful"
+  ],
+  "correct": "Polite and respectful",
+  "explanation": "Courteous means polite and respectful toward others, even under pressure."
+ },
+ {
+  "id": "v02-q026",
+  "word": "dalisay",
+  "prompt": "Dalisay ang hangarin ng boluntaryo; wala siyang hinihinging kapalit sa pagtulong. Ano ang kahulugan ng dalisay?",
+  "choices": [
+   "Pansamantala at madaling magbago anumang oras",
+   "Puro at walang halong pansariling interes",
+   "Lihim at hindi ipinaaalam sa iba",
+   "Mabilis at hindi pinag-isipang mabuti"
+  ],
+  "correct": "Puro at walang halong pansariling interes",
+  "explanation": "Ang dalisay ay puro o walang halo; ang hangarin ay walang kapalit na hinihingi."
+ },
+ {
+  "id": "v02-q027",
+  "word": "tumpak",
+  "prompt": "Tumpak ang sukat na itinala ng inhinyero kaya hindi na inulit ang pagsukat. Ano ang kahulugan ng tumpak?",
+  "choices": [
+   "Wasto at eksakto",
+   "Mabagal at maingat",
+   "Malaki at malawak",
+   "Bago at hindi pa nasusubok"
+  ],
+  "correct": "Wasto at eksakto",
+  "explanation": "Ang tumpak ay wasto o eksakto; dahil tama ang sukat, hindi na ito inulit."
+ },
+ {
+  "id": "v03-q021",
+  "word": "frugal",
+  "prompt": "The frugal office reused folders and printed on both sides of each sheet. What does frugal mean?",
+  "choices": [
+   "Careful not to waste money or supplies",
+   "Strict about following the work schedule",
+   "Willing to share supplies with other units",
+   "Quick to replace old equipment with new"
+  ],
+  "correct": "Careful not to waste money or supplies",
+  "explanation": "Frugal means thrifty, avoiding waste of money or materials."
+ },
+ {
+  "id": "v03-q022",
+  "word": "vacant",
+  "prompt": "Applicants were told that two positions in the records unit remain vacant. What does vacant mean?",
+  "choices": [
+   "Reserved for internal staff only",
+   "Recently given a higher salary",
+   "Not filled or occupied",
+   "Moved to another division"
+  ],
+  "correct": "Not filled or occupied",
+  "explanation": "Vacant means empty or unfilled; the positions have no one in them yet."
+ },
+ {
+  "id": "v04-q023",
+  "word": "lucid",
+  "prompt": "The trainer gave a LUCID explanation, so even new staff understood the process on the first try. LUCID means ____.",
+  "choices": [
+   "clear and easy to understand",
+   "long, technical and very detailed",
+   "brief and missing several steps",
+   "formal and hard to follow"
+  ],
+  "correct": "clear and easy to understand",
+  "explanation": "Lucid means clearly expressed and easy to understand."
+ },
+ {
+  "id": "v04-q024",
+  "word": "expedite",
+  "prompt": "The new online form was introduced to EXPEDITE the release of permits. EXPEDITE means ____.",
+  "choices": [
+   "record carefully",
+   "check again",
+   "speed up",
+   "make cheaper"
+  ],
+  "correct": "speed up",
+  "explanation": "To expedite is to make a process happen faster."
+ },
+ {
+  "id": "v04-q029",
+  "word": "naudlot",
+  "prompt": "NAUDLOT ang pagpapagawa ng daan nang maubos ang pondo sa kalagitnaan ng proyekto. Ang NAUDLOT ay pinakamalapit sa ____.",
+  "choices": [
+   "natapos nang maaga",
+   "nadoble ang gastos",
+   "natigil bago natapos",
+   "nailipat sa ibang lugar"
+  ],
+  "correct": "natigil bago natapos",
+  "explanation": "Ang naudlot ay natigil o naputol bago pa natapos."
+ },
+ {
+  "id": "v04-q030",
+  "word": "karampot",
+  "prompt": "KARAMPOT lamang ang natanggap na ayuda kaya hindi ito sapat sa isang linggo. Ang KARAMPOT ay pinakamalapit sa ____.",
+  "choices": [
+   "napakarami at sobra pa",
+   "kakaunting-kakaunti",
+   "huling-huli sa takdang araw",
+   "sobrang mahal para sa lahat"
+  ],
+  "correct": "kakaunting-kakaunti",
+  "explanation": "Ang karampot ay napakaliit na halaga o dami, kaya hindi ito sapat."
+ },
+ {
+  "id": "v05-q021",
+  "word": "durable",
+  "prompt": "The office bought DURABLE chairs that would last for many years of daily use. DURABLE means ____.",
+  "choices": [
+   "light and easy to carry around",
+   "cheap and widely available in stores",
+   "long-lasting and hard to damage",
+   "comfortable and fully adjustable"
+  ],
+  "correct": "long-lasting and hard to damage",
+  "explanation": "Durable means able to last a long time without breaking."
+ },
+ {
+  "id": "v05-q022",
+  "word": "hazardous",
+  "prompt": "Workers wore masks and gloves while handling the HAZARDOUS chemicals. HAZARDOUS means ____.",
+  "choices": [
+   "dangerous or risky",
+   "expensive to buy in large amounts",
+   "difficult to find in the market",
+   "newly delivered"
+  ],
+  "correct": "dangerous or risky",
+  "explanation": "Hazardous means dangerous; protective gear was needed."
+ },
+ {
+  "id": "v05-q024",
+  "word": "meager",
+  "prompt": "The library could buy only a few books because its budget was MEAGER. MEAGER most nearly means ____.",
+  "choices": [
+   "spent ahead of the fiscal year",
+   "very small or insufficient",
+   "carefully divided among units",
+   "approved by the council"
+  ],
+  "correct": "very small or insufficient",
+  "explanation": "Meager means very small or barely enough."
+ },
+ {
+  "id": "v05-q027",
+  "word": "masigla",
+  "prompt": "MASIGLA ang mga kalahok sa palaro; masaya silang tumakbo at nagsigawan. Ang MASIGLA ay pinakamalapit sa ____.",
+  "choices": [
+   "takot at nag-aalangang sumali",
+   "pagod at inaantok sa buong araw",
+   "tahimik at seryoso",
+   "puno ng sigla at buhay"
+  ],
+  "correct": "puno ng sigla at buhay",
+  "explanation": "Ang masigla ay may lakas at buhay, gaya ng masayang kalahok."
+ },
+ {
+  "id": "v05-q028",
+  "word": "bulagsak",
+  "prompt": "BULAGSAK sa paggamit ng pondo ang dating kontratista kaya mabilis itong naubos. Ang BULAGSAK ay pinakamalapit sa ____.",
+  "choices": [
+   "maingat at matipid sa lahat ng gastos",
+   "aksaya at walang ingat",
+   "tapat at masipag sa tungkulin",
+   "mabagal at mahina"
+  ],
+  "correct": "aksaya at walang ingat",
+  "explanation": "Ang bulagsak ay aksaya o walang ingat sa gamit at pera."
+ },
+ {
+  "id": "v05-q030",
+  "word": "lumbay",
+  "prompt": "Bakas ang LUMBAY sa mukha ng mga kawani nang magpaalam ang kanilang retiradong pinuno. Ang LUMBAY ay pinakamalapit sa ____.",
+  "choices": [
+   "lungkot",
+   "galit sa pinuno",
+   "pagod sa trabaho",
+   "inggit"
+  ],
+  "correct": "lungkot",
+  "explanation": "Ang lumbay ay lungkot, gaya ng nararamdaman sa pamamaalam."
+ },
+ {
+  "id": "v06-q022",
+  "word": "fragile",
+  "prompt": "The package was labeled FRAGILE because it held glass laboratory tubes. FRAGILE means ____.",
+  "choices": [
+   "very heavy",
+   "easily broken",
+   "urgently needed",
+   "highly valuable"
+  ],
+  "correct": "easily broken",
+  "explanation": "Fragile means easily broken or damaged."
+ },
+ {
+  "id": "v06-q023",
+  "word": "pertinent",
+  "prompt": "Only PERTINENT documents should be attached, so leave out anything unrelated to the claim. PERTINENT means ____.",
+  "choices": [
+   "relevant to the matter",
+   "signed by an officer",
+   "printed on official paper",
+   "submitted before the deadline"
+  ],
+  "correct": "relevant to the matter",
+  "explanation": "Pertinent means directly relevant to the subject at hand."
+ },
+ {
+  "id": "v06-q024",
+  "word": "inadvertent",
+  "prompt": "The clerk apologized for the INADVERTENT error and corrected the record at once. INADVERTENT means ____.",
+  "choices": [
+   "repeated many times",
+   "done on purpose",
+   "not intentional",
+   "reported by others"
+  ],
+  "correct": "not intentional",
+  "explanation": "Inadvertent means unintentional, done by accident."
+ },
+ {
+  "id": "v06-q026",
+  "word": "hambog",
+  "prompt": "Iniwasan ng mga kasamahan ang HAMBOG na kawani dahil lagi niyang ipinagmamalaki ang sarili. Ang HAMBOG ay pinakamalapit sa ____.",
+  "choices": [
+   "masipag",
+   "tahimik",
+   "matulungin",
+   "mayabang"
+  ],
+  "correct": "mayabang",
+  "explanation": "Ang hambog ay mayabang, laging nagmamalaki sa sarili."
+ },
+ {
+  "id": "v06-q028",
+  "word": "agam-agam",
+  "prompt": "May AGAM-AGAM ang mga residente kung ligtas na bang bumalik sa kanilang bahay. Ang AGAM-AGAM ay pinakamalapit sa ____.",
+  "choices": [
+   "pag-aalinlangan at pangamba",
+   "kasiyahan at malaking pag-asa",
+   "galit at matinding hinanakit",
+   "pagod at gutom"
+  ],
+  "correct": "pag-aalinlangan at pangamba",
+  "explanation": "Ang agam-agam ay alinlangan o pangamba."
+ },
+ {
+  "id": "v07-q021",
+  "word": "reliable",
+  "prompt": "The office hired a RELIABLE courier whose deliveries always arrived as promised. What does RELIABLE mean?",
+  "choices": [
+   "Dependable",
+   "Expensive",
+   "Friendly",
+   "Experienced"
+  ],
+  "correct": "Dependable",
+  "explanation": "Reliable means dependable, as shown by deliveries that always arrive as promised."
+ },
+ {
+  "id": "v07-q022",
+  "word": "eligible",
+  "prompt": "Only employees with two years of service are ELIGIBLE for the training grant. What does ELIGIBLE mean?",
+  "choices": [
+   "Required to attend every session",
+   "Willing to apply",
+   "Qualified to take part",
+   "Paid in advance for the course"
+  ],
+  "correct": "Qualified to take part",
+  "explanation": "Eligible means meeting the conditions to qualify."
+ },
+ {
+  "id": "v07-q024",
+  "word": "tedious",
+  "prompt": "Encoding thousands of old records by hand was a TEDIOUS task. What does TEDIOUS mean?",
+  "choices": [
+   "Dangerous and risky",
+   "Long and tiresome",
+   "Easy and quick",
+   "New and exciting"
+  ],
+  "correct": "Long and tiresome",
+  "explanation": "Tedious means long, repetitive and tiring."
+ },
+ {
+  "id": "v07-q025",
+  "word": "scrutinize",
+  "prompt": "The audit team will SCRUTINIZE every voucher before closing the books. What does SCRUTINIZE mean?",
+  "choices": [
+   "Examine very closely",
+   "Sign quickly without reading",
+   "Store safely in a locked cabinet",
+   "Count roughly"
+  ],
+  "correct": "Examine very closely",
+  "explanation": "To scrutinize is to examine with close attention to detail."
+ },
+ {
+  "id": "v07-q027",
+  "word": "maramot",
+  "prompt": "MARAMOT ang may-ari ng bodega; ayaw niyang magpahiram ng kahit isang upuan para sa pulong. Ano ang kahulugan ng MARAMOT?",
+  "choices": [
+   "Mapagbigay",
+   "Maalalahanin",
+   "Masipag",
+   "Madamot"
+  ],
+  "correct": "Madamot",
+  "explanation": "Ang maramot ay madamot, ayaw magbahagi o magpahiram."
+ },
+ {
+  "id": "v07-q028",
+  "word": "sinupin",
+  "prompt": "Inatasan ang kawani na SINUPIN ang mga lumang talaan bago ilipat ang tanggapan. Ano ang kahulugan ng SINUPIN?",
+  "choices": [
+   "Itapon pagkatapos ng isang taon",
+   "Tipunin at ayusin nang maingat",
+   "Basahin nang malakas sa pulong",
+   "Ipamigay sa publiko"
+  ],
+  "correct": "Tipunin at ayusin nang maingat",
+  "explanation": "Ang sinupin ay tipunin at ayusin nang maayos at maingat."
+ },
+ {
+  "id": "v07-q029",
+  "word": "lagom",
+  "prompt": "Sa dulo ng ulat ay may LAGOM ng mga natuklasan para sa abalang mambabasa. Ang LAGOM ay pinakamalapit sa ____.",
+  "choices": [
+   "buod",
+   "paliwanag",
+   "patunay",
+   "tanong"
+  ],
+  "correct": "buod",
+  "explanation": "Ang lagom ay buod o maikling pagsasama ng mahahalagang punto."
+ },
+ {
+  "id": "v08-q022",
+  "word": "vague",
+  "prompt": "The memo was so VAGUE that staff did not know which forms to use. Which word is closest in meaning to VAGUE?",
+  "choices": [
+   "Strict",
+   "Lengthy",
+   "Urgent",
+   "Unclear"
+  ],
+  "correct": "Unclear",
+  "explanation": "Vague means unclear or not specific."
+ },
+ {
+  "id": "v08-q023",
+  "word": "cordial",
+  "prompt": "The visiting team received a CORDIAL welcome from the municipal staff. CORDIAL most nearly means",
+  "choices": [
+   "Warm and friendly",
+   "Short, formal and businesslike",
+   "Loud, crowded and confusing",
+   "Late and hurried"
+  ],
+  "correct": "Warm and friendly",
+  "explanation": "Cordial means warm and friendly."
+ },
+ {
+  "id": "v08-q024",
+  "word": "perfunctory",
+  "prompt": "The inspection was PERFUNCTORY; the inspector glanced at the room and signed the form. Which phrase best explains PERFUNCTORY?",
+  "choices": [
+   "Done with great care and patience",
+   "Repeated every week without fail",
+   "Done quickly with little care",
+   "Done by a large team"
+  ],
+  "correct": "Done quickly with little care",
+  "explanation": "A perfunctory act is done routinely and carelessly, only to get it over with."
+ },
+ {
+  "id": "v08-q025",
+  "word": "conducive",
+  "prompt": "A quiet, well-lit room is CONDUCIVE to careful reading of documents. Which phrase best explains CONDUCIVE?",
+  "choices": [
+   "Required by law",
+   "Too costly for most offices",
+   "Harmful to good work",
+   "Helpful in bringing about"
+  ],
+  "correct": "Helpful in bringing about",
+  "explanation": "Conducive means tending to help produce a result."
+ },
+ {
+  "id": "v08-q026",
+  "word": "tagubilin",
+  "prompt": "Iniwan ng pinuno ang TAGUBILIN na isara ang lahat ng bintana bago umuwi. Ano ang pinakamalapit na kahulugan ng TAGUBILIN?",
+  "choices": [
+   "Reklamo",
+   "Bilin o utos",
+   "Paalala sa sarili",
+   "Pasasalamat"
+  ],
+  "correct": "Bilin o utos",
+  "explanation": "Ang tagubilin ay bilin o utos na dapat sundin."
+ },
+ {
+  "id": "v08-q027",
+  "word": "dungis",
+  "prompt": "Ibinalik ang sertipiko dahil may DUNGIS ng tinta sa pirma. Ano ang ibig sabihin ng DUNGIS?",
+  "choices": [
+   "Mantsa o dumi",
+   "Punit o butas",
+   "Kulang na pahina",
+   "Maling pangalan"
+  ],
+  "correct": "Mantsa o dumi",
+  "explanation": "Ang dungis ay mantsa o dumi."
+ },
+ {
+  "id": "v08-q028",
+  "word": "lipos",
+  "prompt": "LIPOS ng galak ang mga magulang nang tanggapin ng anak ang diploma. Ano ang pinakamalapit na kahulugan ng LIPOS?",
+  "choices": [
+   "Kulang sa pagmamahal",
+   "Hiwalay sa isa't isa",
+   "Puno o puspos",
+   "Takot sa susunod na araw"
+  ],
+  "correct": "Puno o puspos",
+  "explanation": "Ang lipos ay puno o puspos, gaya ng pusong punô ng galak."
+ },
+ {
+  "id": "v08-q029",
+  "word": "kalakip",
+  "prompt": "Basahin ang KALAKIP na listahan ng mga dokumentong kailangang dalhin. Ano ang pinakamalapit na kahulugan ng KALAKIP?",
+  "choices": [
+   "Nawawala pa sa ngayon",
+   "Luma na at hindi na ginagamit",
+   "Ipinadala sa ibang tanggapan",
+   "Kasamang nakadikit o nakalakip"
+  ],
+  "correct": "Kasamang nakadikit o nakalakip",
+  "explanation": "Ang kalakip ay kasama o nakalakip sa sulat o dokumento."
+ },
+ {
+  "id": "v08-q030",
+  "word": "exacerbate",
+  "prompt": "Ignoring the leak will only EXACERBATE the damage to the ceiling. Which meaning of EXACERBATE fits the sentence?",
+  "choices": [
+   "Hide from view",
+   "Make worse",
+   "Pay for",
+   "Measure exactly"
+  ],
+  "correct": "Make worse",
+  "explanation": "To exacerbate is to make a bad situation worse."
+ },
+ {
+  "id": "v09-q021",
+  "word": "reluctant",
+  "prompt": "The witness was RELUCTANT to speak until she was assured of her safety. What does RELUCTANT mean?",
+  "choices": [
+   "Eager",
+   "Proud of herself",
+   "Unwilling",
+   "Unable to remember"
+  ],
+  "correct": "Unwilling",
+  "explanation": "Reluctant means unwilling or hesitant."
+ },
+ {
+  "id": "v09-q023",
+  "word": "abrupt",
+  "prompt": "The meeting came to an ABRUPT end when the power went out. What does ABRUPT mean?",
+  "choices": [
+   "Planned well in advance",
+   "Peaceful and orderly",
+   "Delayed by an hour",
+   "Sudden and unexpected"
+  ],
+  "correct": "Sudden and unexpected",
+  "explanation": "Abrupt means sudden and unexpected."
+ },
+ {
+  "id": "v09-q024",
+  "word": "superfluous",
+  "prompt": "The editor removed SUPERFLUOUS words so the memo would fit on one page. What does SUPERFLUOUS mean?",
+  "choices": [
+   "Formal and polite",
+   "More than is needed",
+   "Hard to pronounce",
+   "Taken from another text"
+  ],
+  "correct": "More than is needed",
+  "explanation": "Superfluous means unnecessary, beyond what is needed."
+ },
+ {
+  "id": "v09-q026",
+  "word": "pagal",
+  "prompt": "PAGAL na ang mga rescuer matapos ang dalawang araw na tuloy-tuloy na paghahanap. Ano ang kahulugan ng PAGAL?",
+  "choices": [
+   "Galit sa mga nawawala",
+   "Gutom at uhaw",
+   "Takot sa dilim",
+   "Pagod na pagod"
+  ],
+  "correct": "Pagod na pagod",
+  "explanation": "Ang pagal ay pagod na pagod."
+ },
+ {
+  "id": "v09-q027",
+  "word": "gunita",
+  "prompt": "Nanatili sa GUNITA ng bayan ang matinding baha noong nakaraang dekada. Ang GUNITA ay pinakamalapit sa ____.",
+  "choices": [
+   "alaala",
+   "panaginip",
+   "balita",
+   "plano"
+  ],
+  "correct": "alaala",
+  "explanation": "Ang gunita ay alaala ng nakaraan."
+ },
+ {
+  "id": "v09-q028",
+  "word": "hinuha",
+  "prompt": "Batay sa mga basang bakas, ang HINUHA ng guwardiya ay may pumasok mula sa likod. Ano ang pinakamalapit na kahulugan ng HINUHA?",
+  "choices": [
+   "Utos ng nakatataas",
+   "Pangakong hindi natupad",
+   "Palagay batay sa nakita",
+   "Ulat na nakasulat at pirmado"
+  ],
+  "correct": "Palagay batay sa nakita",
+  "explanation": "Ang hinuha ay palagay o konklusyon mula sa ebidensiya."
+ },
+ {
+  "id": "v09-q029",
+  "word": "pakundangan",
+  "prompt": "Walang PAKUNDANGAN siyang sumabat habang nagsasalita ang matandang saksi. Ano ang kahulugan ng PAKUNDANGAN?",
+  "choices": [
+   "Pag-iingat sa bawat sinasabi",
+   "Takot sa parusa ng hukuman",
+   "Pag-aalala sa oras ng pagdinig",
+   "Paggalang o pagsasaalang-alang"
+  ],
+  "correct": "Paggalang o pagsasaalang-alang",
+  "explanation": "Ang pakundangan ay paggalang; ang walang pakundangan ay walang galang."
+ },
+ {
+  "id": "v10-q021",
+  "word": "hostile",
+  "prompt": "The negotiators kept calm even though the crowd was HOSTILE. HOSTILE means",
+  "choices": [
+   "Curious",
+   "Large and growing",
+   "Unfriendly",
+   "Silent and still"
+  ],
+  "correct": "Unfriendly",
+  "explanation": "Hostile means unfriendly or aggressive."
+ },
+ {
+  "id": "v10-q022",
+  "word": "augment",
+  "prompt": "The city hired temporary staff to AUGMENT its health workers during the outbreak. AUGMENT means",
+  "choices": [
+   "Replace completely",
+   "Train and supervise",
+   "Pay overtime",
+   "Increase or add to"
+  ],
+  "correct": "Increase or add to",
+  "explanation": "To augment is to add to or make larger."
+ },
+ {
+  "id": "v10-q023",
+  "word": "confidential",
+  "prompt": "Medical records are CONFIDENTIAL and may be shared only with authorized persons. CONFIDENTIAL means",
+  "choices": [
+   "Free of charge for everyone",
+   "Private or secret",
+   "Easy to find online",
+   "Recently updated"
+  ],
+  "correct": "Private or secret",
+  "explanation": "Confidential means meant to be kept private."
+ },
+ {
+  "id": "v10-q025",
+  "word": "apprehensive",
+  "prompt": "Residents were APPREHENSIVE about the dam's water level after three days of rain. APPREHENSIVE means",
+  "choices": [
+   "Pleased with the update",
+   "Uninformed of the risk",
+   "Angry",
+   "Worried or anxious"
+  ],
+  "correct": "Worried or anxious",
+  "explanation": "Apprehensive means worried that something bad may happen."
+ },
+ {
+  "id": "v10-q026",
+  "word": "mapaniil",
+  "prompt": "Tinutulan ng mga manggagawa ang MAPANIIL na patakarang nagbawal sa kanilang pagpupulong. Ano ang kahulugan ng MAPANIIL?",
+  "choices": [
+   "Makatarungan",
+   "Bago",
+   "Mapang-api",
+   "Pansamantala"
+  ],
+  "correct": "Mapang-api",
+  "explanation": "Ang mapaniil ay mapang-api o naniniil ng kalayaan."
+ },
+ {
+  "id": "v10-q027",
+  "word": "mahinuhod",
+  "prompt": "MAHINUHOD ang bagong kawani; sinusunod niya ang tagubilin nang hindi nagrereklamo. Ang MAHINUHOD ay",
+  "choices": [
+   "Masunurin at mapagbigay",
+   "Mabagal at malilimutin sa gawain",
+   "Mayabang at palasagot sa pinuno",
+   "Mahiyain at tahimik"
+  ],
+  "correct": "Masunurin at mapagbigay",
+  "explanation": "Ang mahinuhod ay masunurin at madaling sumang-ayon."
+ },
+ {
+  "id": "v11-q022",
+  "word": "vigilant",
+  "prompt": "The VIGILANT guard noticed the unlocked side door during his round. VIGILANT means",
+  "choices": [
+   "Strict with visitors",
+   "Watchful and alert",
+   "Tired and sleepy",
+   "New to the job"
+  ],
+  "correct": "Watchful and alert",
+  "explanation": "Vigilant means keeping careful watch for danger or problems."
+ },
+ {
+  "id": "v11-q024",
+  "word": "lenient",
+  "prompt": "The new supervisor was LENIENT and allowed staff extra time to submit reports. LENIENT means",
+  "choices": [
+   "Absent from the office",
+   "Demanding and harsh",
+   "Not strict; tolerant",
+   "Unfair to new staff"
+  ],
+  "correct": "Not strict; tolerant",
+  "explanation": "Lenient means tolerant, not strict or harsh."
+ },
+ {
+  "id": "v11-q030",
+  "word": "alintana",
+  "prompt": "Hindi ALINTANA ng mga boluntaryo ang init ng araw habang namimigay ng tubig. Sa pangungusap, ang ALINTANA ay pinakamalapit sa ____.",
+  "choices": [
+   "kinatatakutan nang labis",
+   "inaasahan at hinihintay",
+   "ipinagmamalaki sa lahat",
+   "pinapansin o iniintindi"
+  ],
+  "correct": "pinapansin o iniintindi",
+  "explanation": "Ang alintana ay pinapansin o iniintindi; ang hindi alintana ay hindi ininda."
+ },
+ {
+  "id": "v12-q021",
+  "word": "adequate",
+  "prompt": "The room had adequate ventilation for the forty participants. Adequate means _____.",
+  "choices": [
+   "too much for the purpose",
+   "newly installed",
+   "poorly maintained",
+   "enough for the need"
+  ],
+  "correct": "enough for the need",
+  "explanation": "Adequate means sufficient or enough for the purpose."
+ },
+ {
+  "id": "v12-q022",
+  "word": "disclose",
+  "prompt": "Officials must disclose any business interest that may affect their decisions. Disclose means _____.",
+  "choices": [
+   "reduce",
+   "reveal",
+   "remove",
+   "renew"
+  ],
+  "correct": "reveal",
+  "explanation": "To disclose is to make known or reveal."
+ },
+ {
+  "id": "v12-q023",
+  "word": "frequent",
+  "prompt": "Frequent power interruptions forced the office to buy a generator. Frequent means _____.",
+  "choices": [
+   "happening often",
+   "lasting very long",
+   "caused by storms",
+   "ending suddenly"
+  ],
+  "correct": "happening often",
+  "explanation": "Frequent means happening often."
+ },
+ {
+  "id": "v12-q024",
+  "word": "accessible",
+  "prompt": "The new ramp made the municipal hall accessible to wheelchair users. Accessible means _____.",
+  "choices": [
+   "attractive to tourists",
+   "affordable for every family",
+   "able to be reached or used",
+   "officially approved"
+  ],
+  "correct": "able to be reached or used",
+  "explanation": "Accessible means able to be reached, entered or used."
+ },
+ {
+  "id": "v12-q025",
+  "word": "ambivalent",
+  "prompt": "Staff were ambivalent about the transfer: they liked the new office but not the longer commute. Ambivalent means _____.",
+  "choices": [
+   "fully satisfied with the move",
+   "having mixed feelings",
+   "completely opposed to the plan",
+   "not yet informed"
+  ],
+  "correct": "having mixed feelings",
+  "explanation": "Ambivalent means having mixed or conflicting feelings."
+ },
+ {
+  "id": "v12-q026",
+  "word": "tiwalag",
+  "prompt": "Ang kasaping lumabag sa tuntunin ay itinuring nang tiwalag sa samahan. Ano ang kahulugan ng tiwalag?",
+  "choices": [
+   "Bagong tanggap",
+   "Pansamantalang pinuno",
+   "Pinarangalan",
+   "Hiwalay o inalis na"
+  ],
+  "correct": "Hiwalay o inalis na",
+  "explanation": "Ang tiwalag ay hiwalay o tinanggal na sa samahan."
+ },
+ {
+  "id": "v12-q029",
+  "word": "mailap",
+  "prompt": "Mailap ang mga saksi kaya nahirapan ang imbestigador na makausap sila. Ano ang kahulugan ng mailap?",
+  "choices": [
+   "Maingay at magulo sa pagdinig",
+   "Mabait at matulungin sa lahat",
+   "Mahirap lapitan o kausapin",
+   "Matanda at mahina"
+  ],
+  "correct": "Mahirap lapitan o kausapin",
+  "explanation": "Ang mailap ay mahirap lapitan, mahuli o makausap."
+ },
+ {
+  "id": "v12-q030",
+  "word": "dalumat",
+  "prompt": "Sa seminar, ipinaliwanag ang dalumat ng serbisyo publiko bilang tiwala ng bayan. Ano ang kahulugan ng dalumat?",
+  "choices": [
+   "Konsepto o kaisipan",
+   "Panuntunan sa pananamit",
+   "Bayad sa serbisyo",
+   "Talaan ng pagdalo"
+  ],
+  "correct": "Konsepto o kaisipan",
+  "explanation": "Ang dalumat ay konsepto o malalim na kaisipan."
+ },
+ {
+  "id": "v13-q022",
+  "word": "thorough",
+  "prompt": "The inspector was thorough and checked every room, pipe, and exit. Thorough means _____.",
+  "choices": [
+   "quick and informal",
+   "polite but distant to everyone",
+   "late but careful",
+   "complete and careful"
+  ],
+  "correct": "complete and careful",
+  "explanation": "Thorough means complete and careful, leaving nothing out."
+ },
+ {
+  "id": "v13-q023",
+  "word": "scarce",
+  "prompt": "Clean water became scarce after the typhoon damaged the pumping station. Scarce means _____.",
+  "choices": [
+   "expensive but available",
+   "free for everyone",
+   "in short supply",
+   "brought from abroad"
+  ],
+  "correct": "in short supply",
+  "explanation": "Scarce means in short supply."
+ },
+ {
+  "id": "v13-q025",
+  "word": "lethargic",
+  "prompt": "After the long night shift, the guards felt lethargic and slow. Lethargic most nearly means _____.",
+  "choices": [
+   "angry and impatient with others",
+   "proud of their work",
+   "alert, rested and ready",
+   "sluggish and without energy"
+  ],
+  "correct": "sluggish and without energy",
+  "explanation": "Lethargic means tired, slow and lacking energy."
+ },
+ {
+  "id": "v13-q026",
+  "word": "adhika",
+  "prompt": "Ang adhika ng pangkat ay maabot ang bawat barangay bago matapos ang taon. Ano ang kahulugan ng adhika?",
+  "choices": [
+   "Suliraning hindi malutas",
+   "Mithiin o layunin",
+   "Gastusin ng tanggapan",
+   "Kasunduan"
+  ],
+  "correct": "Mithiin o layunin",
+  "explanation": "Ang adhika ay mithiin o layuning gustong makamit."
+ },
+ {
+  "id": "v13-q027",
+  "word": "sigalot",
+  "prompt": "Nauwi sa sigalot ang hindi pagkakaunawaan ng dalawang pangkat. Ang sigalot ay _____.",
+  "choices": [
+   "alitan o gulo",
+   "kasunduang nilagdaan",
+   "paligsahan sa barangay",
+   "pagdiriwang"
+  ],
+  "correct": "alitan o gulo",
+  "explanation": "Ang sigalot ay alitan o gulo."
+ },
+ {
+  "id": "v13-q028",
+  "word": "marilag",
+  "prompt": "Marilag ang bagong ayos na liwasan kaya maraming bisita ang dumarayo. Ang marilag ay _____.",
+  "choices": [
+   "mahal ang bayad sa pagpasok",
+   "malayo at tago",
+   "maganda at kahanga-hanga",
+   "maingay at masikip tuwing gabi"
+  ],
+  "correct": "maganda at kahanga-hanga",
+  "explanation": "Ang marilag ay maganda at kahanga-hanga."
+ },
+ {
+  "id": "v14-q025",
+  "word": "Deliberate",
+  "prompt": "The delay was deliberate, meant to give the board time to read the report. Deliberate means _____.",
+  "choices": [
+   "accidental and unexpected",
+   "unexplained",
+   "done on purpose",
+   "very long and boring"
+  ],
+  "correct": "done on purpose",
+  "explanation": "A deliberate act is done intentionally and with thought."
+ },
+ {
+  "id": "v14-q026",
+  "word": "Himutok",
+  "prompt": "Nakinig ang pinuno sa himutok ng mga kawaning hindi pa nababayaran. Ang himutok ay _____.",
+  "choices": [
+   "hinaing o sama ng loob",
+   "papuri at pasasalamat",
+   "mungkahing bagong proyekto",
+   "ulat ng pananalapi"
+  ],
+  "correct": "hinaing o sama ng loob",
+  "explanation": "Ang himutok ay hinaing o pagpapahayag ng sama ng loob."
+ },
+ {
+  "id": "v15-q021",
+  "word": "Essential",
+  "prompt": "A valid ID is essential for every transaction at the counter. Essential means _____.",
+  "choices": [
+   "optional for senior citizens",
+   "absolutely necessary",
+   "recently required",
+   "rarely asked for by staff"
+  ],
+  "correct": "absolutely necessary",
+  "explanation": "Essential means absolutely necessary."
+ },
+ {
+  "id": "v15-q022",
+  "word": "Diverse",
+  "prompt": "The committee was diverse, with members from different regions, ages, and professions. Diverse means _____.",
+  "choices": [
+   "small and close-knit",
+   "temporary",
+   "experienced in public service",
+   "varied or different"
+  ],
+  "correct": "varied or different",
+  "explanation": "Diverse means made up of many different kinds."
+ },
+ {
+  "id": "v15-q023",
+  "word": "Prohibit",
+  "prompt": "Agency rules prohibit staff from accepting gifts from applicants. Prohibit means _____.",
+  "choices": [
+   "forbid",
+   "allow",
+   "record",
+   "report"
+  ],
+  "correct": "forbid",
+  "explanation": "To prohibit is to forbid by rule or law."
+ },
+ {
+  "id": "v15-q024",
+  "word": "Clarify",
+  "prompt": "The officer issued a memo to clarify which forms are still accepted. Clarify means _____.",
+  "choices": [
+   "replace with a newer version",
+   "shorten",
+   "make clear",
+   "translate into Filipino"
+  ],
+  "correct": "make clear",
+  "explanation": "To clarify is to make something clear or easier to understand."
+ },
+ {
+  "id": "v15-q025",
+  "word": "Dissent",
+  "prompt": "One member voiced her dissent, saying the plan ignored the farmers' views. Dissent means _____.",
+  "choices": [
+   "approval",
+   "silence during the vote",
+   "summary of the discussion",
+   "disagreement"
+  ],
+  "correct": "disagreement",
+  "explanation": "Dissent is disagreement with an official or majority view."
+ },
+ {
+  "id": "v15-q026",
+  "word": "Mapagparaya",
+  "prompt": "Mapagparaya ang pinuno at hinayaan ang iba na mauna sa pila. Ang mapagparaya ay _____.",
+  "choices": [
+   "mainipin at palautos sa kapwa",
+   "nagbibigay-daan sa iba",
+   "mahiyain at laging tahimik",
+   "masungit sa kapwa"
+  ],
+  "correct": "nagbibigay-daan sa iba",
+  "explanation": "Ang mapagparaya ay maunawain at handang magbigay-daan sa iba."
+ },
+ {
+  "id": "v15-q027",
+  "word": "Kinagisnan",
+  "prompt": "Ang pagbabayanihan ay kinagisnang gawi ng mga taga-nayon. Ang kinagisnan ay _____.",
+  "choices": [
+   "nakasanayan mula pagkabata",
+   "bagong natutunan sa paaralan",
+   "ipinagbabawal ng batas",
+   "hiniram sa ibang bansa kamakailan"
+  ],
+  "correct": "nakasanayan mula pagkabata",
+  "explanation": "Ang kinagisnan ay kinalakihan o nakasanayan mula pagkabata."
+ },
+ {
+  "id": "v15-q028",
+  "word": "Masalapi",
+  "prompt": "Masalapi ang negosyante kaya nakapagbigay siya ng malaking donasyon. Ang masalapi ay _____.",
+  "choices": [
+   "mapagbigay sa mahihirap",
+   "matalino sa negosyo",
+   "masipag",
+   "mayaman sa pera"
+  ],
+  "correct": "mayaman sa pera",
+  "explanation": "Ang masalapi ay maraming pera o mayaman."
+ },
+ {
+  "id": "v15-q029",
+  "word": "Pag-aatubili",
+  "prompt": "Napansin ang pag-aatubili ng aplikante bago niya pinirmahan ang kontrata. Ang pag-aatubili ay _____.",
+  "choices": [
+   "pagmamadali",
+   "pagtanggi sa alok",
+   "pag-aalangan",
+   "pagkalimot sa usapan"
+  ],
+  "correct": "pag-aalangan",
+  "explanation": "Ang pag-aatubili ay pag-aalangan o pagdadalawang-isip."
+ },
+ {
+  "id": "v16-q021",
+  "word": "Hesitant",
+  "prompt": "The new clerk was hesitant to answer the phone on her first day. Hesitant means _____.",
+  "choices": [
+   "eager to help everyone",
+   "rude to callers",
+   "unsure and slow to act",
+   "late"
+  ],
+  "correct": "unsure and slow to act",
+  "explanation": "Hesitant means uncertain and slow to act or speak."
+ },
+ {
+  "id": "v16-q022",
+  "word": "Modest",
+  "prompt": "The office asked for a modest increase that would cover only rising costs. Modest means _____.",
+  "choices": [
+   "small or moderate",
+   "secret and unannounced",
+   "sudden",
+   "illegal under the rules"
+  ],
+  "correct": "small or moderate",
+  "explanation": "Modest means limited in size or amount."
+ },
+ {
+  "id": "v16-q023",
+  "word": "Convene",
+  "prompt": "The mayor will convene the disaster council before the storm arrives. Convene means _____.",
+  "choices": [
+   "dismiss everyone from the hall",
+   "praise",
+   "replace with new members",
+   "call together for a meeting"
+  ],
+  "correct": "call together for a meeting",
+  "explanation": "To convene is to call people together for a meeting."
+ },
+ {
+  "id": "v16-q024",
+  "word": "Commend",
+  "prompt": "The director wrote a letter to commend the team for its quick response. Commend means _____.",
+  "choices": [
+   "warn about future mistakes",
+   "praise formally",
+   "transfer to another unit",
+   "question"
+  ],
+  "correct": "praise formally",
+  "explanation": "To commend is to praise formally."
+ },
+ {
+  "id": "v16-q029",
+  "word": "Sukab",
+  "prompt": "Itinuring na sukab ang kawaning nagbenta ng lihim na impormasyon ng tanggapan. Ang sukab ay _____.",
+  "choices": [
+   "masipag",
+   "baguhan",
+   "taksil",
+   "nagbitiw"
+  ],
+  "correct": "taksil",
+  "explanation": "Ang sukab ay taksil, isang taong nagkanulo sa tiwala."
+ },
+ {
+  "id": "v16-q030",
+  "word": "Tampalasan",
+  "prompt": "Pinagsabihan ang tampalasang bisita na nagmura sa kawani ng tanggapan. Ang tampalasan ay _____.",
+  "choices": [
+   "walang galang at lapastangan",
+   "naliligaw at nalilito sa daan",
+   "mahiyain at tahimik",
+   "bagong dating sa bayan mula probinsya"
+  ],
+  "correct": "walang galang at lapastangan",
+  "explanation": "Ang tampalasan ay walang galang o lapastangan."
+ },
+ {
+  "id": "v17-q022",
+  "word": "Tranquil",
+  "prompt": "The garden behind the hall offered a tranquil place to rest. Tranquil means _____.",
+  "choices": [
+   "crowded with visitors",
+   "calm and peaceful",
+   "dangerous at night",
+   "expensive"
+  ],
+  "correct": "calm and peaceful",
+  "explanation": "Tranquil means calm, quiet and peaceful."
+ },
+ {
+  "id": "v17-q027",
+  "word": "Pagsusumamo",
+  "prompt": "Hindi pinansin ang pagsusumamo ng mga residente na ayusin ang tulay. Ang pagsusumamo ay _____.",
+  "choices": [
+   "pagbabanta",
+   "taimtim na pakiusap",
+   "pagrereklamo sa radyo",
+   "pagbabayad ng buwis"
+  ],
+  "correct": "taimtim na pakiusap",
+  "explanation": "Ang pagsusumamo ay taimtim at mapagpakumbabang pakiusap."
+ },
+ {
+  "id": "v17-q028",
+  "word": "Tumalima",
+  "prompt": "Agad na tumalima ang mga kawani sa utos na lumikas. Ang tumalima ay _____.",
+  "choices": [
+   "sumunod",
+   "tumutol",
+   "nagtanong",
+   "nagtago"
+  ],
+  "correct": "sumunod",
+  "explanation": "Ang tumalima ay sumunod sa utos."
+ },
+ {
+  "id": "v17-q029",
+  "word": "Alipusta",
+  "prompt": "Hindi dapat alipustain ang sinumang humihingi ng tulong sa tanggapan. Ang alipustain ay _____.",
+  "choices": [
+   "pagbayarin nang doble",
+   "pagpilahin sa labas",
+   "hamakin o insultuhin",
+   "pauwiin nang maaga"
+  ],
+  "correct": "hamakin o insultuhin",
+  "explanation": "Ang alipustain ay hamakin o insultuhin."
+ },
+ {
+  "id": "v17-q030",
+  "word": "Hilahil",
+  "prompt": "Sa kabila ng hilahil ng digmaan, nanatiling bukas ang paaralan ng bayan. Ang hilahil ay _____.",
+  "choices": [
+   "pagdiriwang",
+   "kapayapaan sa buong bayan",
+   "kayamanan at kasaganaan ng lupa",
+   "matinding hirap o pagdurusa"
+  ],
+  "correct": "matinding hirap o pagdurusa",
+  "explanation": "Ang hilahil ay matinding hirap o pagdurusa."
+ },
+ {
+  "id": "v18-q021",
+  "word": "Consistent",
+  "prompt": "Her reports were consistent, using the same format and terms every month. Consistent means _____.",
+  "choices": [
+   "the same over time",
+   "very long and detailed",
+   "late",
+   "handwritten on yellow paper"
+  ],
+  "correct": "the same over time",
+  "explanation": "Consistent means unchanging and the same over time."
+ },
+ {
+  "id": "v18-q024",
+  "word": "Obstinate",
+  "prompt": "The obstinate applicant refused every alternative the clerk offered. Obstinate means _____.",
+  "choices": [
+   "polite",
+   "stubborn",
+   "confused",
+   "grateful"
+  ],
+  "correct": "stubborn",
+  "explanation": "Obstinate means stubbornly refusing to change one's mind."
+ },
+ {
+  "id": "v19-q021",
+  "word": "Compliant",
+  "prompt": "The building was found compliant with the fire code after the inspection. Compliant means _____.",
+  "choices": [
+   "damaged by the earthquake",
+   "following the rules",
+   "newly built",
+   "closed to the public for good"
+  ],
+  "correct": "following the rules",
+  "explanation": "Compliant means meeting rules or standards."
+ },
+ {
+  "id": "v19-q029",
+  "word": "Masinsin",
+  "prompt": "Masinsin ang naging pag-uusap ng dalawang panig bago sila nagkasundo. Ang masinsin ay _____.",
+  "choices": [
+   "maikli at mababaw",
+   "maingay at magulo",
+   "biglaan at padalos-dalos",
+   "malalim at detalyado"
+  ],
+  "correct": "malalim at detalyado",
+  "explanation": "Ang masinsin ay malalim, seryoso at detalyado."
+ },
+ {
+  "id": "v20-q021",
+  "word": "Deteriorate",
+  "prompt": "Without repairs, the old bridge will continue to deteriorate. Deteriorate means _____.",
+  "choices": [
+   "improve with age",
+   "move",
+   "become worse",
+   "close for repairs"
+  ],
+  "correct": "become worse",
+  "explanation": "To deteriorate is to become worse over time."
+ },
+ {
+  "id": "v20-q022",
+  "word": "Inevitable",
+  "prompt": "With the river still rising, evacuation seemed inevitable. Inevitable means _____.",
+  "choices": [
+   "certain to happen",
+   "unnecessary",
+   "already finished",
+   "against the rules"
+  ],
+  "correct": "certain to happen",
+  "explanation": "Inevitable means certain to happen and unavoidable."
+ },
+ {
+  "id": "v20-q023",
+  "word": "Adjourn",
+  "prompt": "The chair moved to adjourn the meeting after the last item was discussed. Adjourn means _____.",
+  "choices": [
+   "begin the first session",
+   "record",
+   "repeat",
+   "end or suspend"
+  ],
+  "correct": "end or suspend",
+  "explanation": "To adjourn is to end or suspend a meeting."
+ },
+ {
+  "id": "v20-q024",
+  "word": "Comprehensive",
+  "prompt": "The plan was comprehensive, covering warning, evacuation, relief, and recovery. Comprehensive means _____.",
+  "choices": [
+   "short",
+   "covering all parts",
+   "expensive to carry out",
+   "secret and known to few"
+  ],
+  "correct": "covering all parts",
+  "explanation": "Comprehensive means including all or nearly all parts."
+ },
+ {
+  "id": "v20-q025",
+  "word": "Lavish",
+  "prompt": "Auditors questioned the lavish party paid for with public funds. Lavish means _____.",
+  "choices": [
+   "small and simple",
+   "very costly and showy",
+   "held in secret at night",
+   "cancelled at once"
+  ],
+  "correct": "very costly and showy",
+  "explanation": "Lavish means very costly, generous or showy."
+ },
+ {
+  "id": "v20-q026",
+  "word": "Daglian",
+  "prompt": "Daglian ang paglikas nang biglang umapaw ang ilog. Ang daglian ay _____.",
+  "choices": [
+   "planado nang ilang linggo",
+   "mabagal",
+   "pansamantala at walang bayad",
+   "biglaan at mabilisan"
+  ],
+  "correct": "biglaan at mabilisan",
+  "explanation": "Ang daglian ay biglaan at mabilisan."
+ },
+ {
+  "id": "v20-q027",
+  "word": "Dalubhasa",
+  "prompt": "Isang dalubhasa sa geolohiya ang sumuri sa lupa bago itayo ang paaralan. Ang dalubhasa ay _____.",
+  "choices": [
+   "eksperto",
+   "estudyante",
+   "kontratista",
+   "boluntaryo"
+  ],
+  "correct": "eksperto",
+  "explanation": "Ang dalubhasa ay eksperto sa isang larangan."
+ },
+ {
+  "id": "v20-q028",
+  "word": "Mabunga",
+  "prompt": "Mabunga ang pulong dahil nakabuo sila ng malinaw na plano. Ang mabunga ay _____.",
+  "choices": [
+   "mahaba at nakakapagod",
+   "maingay",
+   "may magandang resulta",
+   "magastos at walang saysay"
+  ],
+  "correct": "may magandang resulta",
+  "explanation": "Ang mabunga ay may magandang kinalabasan o resulta."
+ },
+ {
+  "id": "v20-q029",
+  "word": "Taimtim",
+  "prompt": "Taimtim na nanalangin ang mga residente para sa ligtas na pagbabalik ng mga rescuer. Ang taimtim ay _____.",
+  "choices": [
+   "mabilis at madalian",
+   "pilit",
+   "malakas at maingay na pagdarasal",
+   "taos-puso at tapat"
+  ],
+  "correct": "taos-puso at tapat",
+  "explanation": "Ang taimtim ay taos-puso, seryoso at tapat."
+ },
+ {
+  "id": "v20-q030",
+  "word": "Balatkayo",
+  "prompt": "Ang tulong ay balatkayo lamang; ang tunay na pakay ay makakuha ng boto. Ang balatkayo ay _____.",
+  "choices": [
+   "pagkukunwari",
+   "pagtulong",
+   "pagsasakripisyo",
+   "pagbabantay"
+  ],
+  "correct": "pagkukunwari",
+  "explanation": "Ang balatkayo ay pagkukunwari o pagtatakip ng tunay na layunin."
+ }
+]
