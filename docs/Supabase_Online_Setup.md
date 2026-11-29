@@ -89,6 +89,8 @@ the `http://localhost:4173` origin from the Google client after testing.
 Steps 4 and 5 are done (2026-11-29): anonymous sign-ins are on, the Turnstile widget "Syorpass" exists, its
 site key is the repository variable `TURNSTILE_SITE_KEY`, and the secret is saved in Supabase with CAPTCHA
 protection still off.
+Steps 6 and 7 are done: the release went live on 2026-11-29 (main f79692a), the owner logged in on the live
+site, and CAPTCHA protection was switched on 2026-11-30 (a request without a token now gets `captcha_failed`).
 
 New players use Google or join a challenge as a guest. Existing email accounts keep
 signing in. New email accounts still need an invite code. The order matters:
