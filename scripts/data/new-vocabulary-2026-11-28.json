@@ -144,16 +144,16 @@
  },
  {
   "id": "v05-q021",
-  "word": "durable",
-  "prompt": "The office bought DURABLE chairs that would last for many years of daily use. DURABLE means ____.",
+  "word": "dilapidated",
+  "prompt": "The inspectors condemned the DILAPIDATED barangay hall after finding rotted beams and a sagging roof. DILAPIDATED means ____.",
   "choices": [
-   "light and easy to carry around",
-   "cheap and widely available in stores",
-   "long-lasting and hard to damage",
-   "comfortable and fully adjustable"
+   "newly painted and repaired",
+   "crowded with waiting visitors",
+   "in poor condition from age or neglect",
+   "built without a valid building permit from the city"
   ],
-  "correct": "long-lasting and hard to damage",
-  "explanation": "Durable means able to last a long time without breaking."
+  "correct": "in poor condition from age or neglect",
+  "explanation": "Dilapidated means run-down and falling apart from age or neglect."
  },
  {
   "id": "v05-q022",
@@ -222,16 +222,16 @@
  },
  {
   "id": "v06-q022",
-  "word": "fragile",
-  "prompt": "The package was labeled FRAGILE because it held glass laboratory tubes. FRAGILE means ____.",
+  "word": "precarious",
+  "prompt": "The shed stood in a PRECARIOUS position at the edge of the eroding riverbank. PRECARIOUS means ____.",
   "choices": [
-   "very heavy",
-   "easily broken",
-   "urgently needed",
-   "highly valuable"
+   "clearly marked on maps",
+   "dangerously unstable or insecure",
+   "owned by the government",
+   "hidden from view of the main provincial road"
   ],
-  "correct": "easily broken",
-  "explanation": "Fragile means easily broken or damaged."
+  "correct": "dangerously unstable or insecure",
+  "explanation": "Precarious means dangerously uncertain or likely to fall."
  },
  {
   "id": "v06-q023",
@@ -287,16 +287,16 @@
  },
  {
   "id": "v07-q021",
-  "word": "reliable",
-  "prompt": "The office hired a RELIABLE courier whose deliveries always arrived as promised. What does RELIABLE mean?",
+  "word": "conscientious",
+  "prompt": "A CONSCIENTIOUS clerk double-checks every entry even when no one is watching. What does CONSCIENTIOUS mean?",
   "choices": [
-   "Dependable",
-   "Expensive",
-   "Friendly",
-   "Experienced"
+   "Careful and guided by a sense of duty",
+   "Quick to finish and go home early",
+   "Friendly with everyone at the counter",
+   "Experienced in many different offices"
   ],
-  "correct": "Dependable",
-  "explanation": "Reliable means dependable, as shown by deliveries that always arrive as promised."
+  "correct": "Careful and guided by a sense of duty",
+  "explanation": "Conscientious means careful and thorough because of a sense of duty."
  },
  {
   "id": "v07-q022",
@@ -586,16 +586,16 @@
  },
  {
   "id": "v10-q021",
-  "word": "hostile",
-  "prompt": "The negotiators kept calm even though the crowd was HOSTILE. HOSTILE means",
+  "word": "belligerent",
+  "prompt": "Guards escorted the BELLIGERENT visitor out after he shoved a clerk and shouted threats. BELLIGERENT means",
   "choices": [
-   "Curious",
-   "Large and growing",
-   "Unfriendly",
-   "Silent and still"
+   "Confused about directions",
+   "Late for an appointment",
+   "Aggressive and ready to fight",
+   "Quietly disappointed with the long wait"
   ],
-  "correct": "Unfriendly",
-  "explanation": "Hostile means unfriendly or aggressive."
+  "correct": "Aggressive and ready to fight",
+  "explanation": "Belligerent means hostile and aggressive, eager to fight."
  },
  {
   "id": "v10-q022",
