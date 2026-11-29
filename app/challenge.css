@@ -194,20 +194,27 @@
   .chx-pen i { flex: none; width: calc((100% - var(--ph) * 2.19) * var(--left)); margin: 0 -1px; background: url("assets/challenge/pen-mid.webp") 0 0 / 8px 100% repeat-x; transition: width .12s linear; }
   .chx-penbox.is-low .chx-num { color: #ffa3ae; }
   .chx-penbox.is-low .chx-pen { animation: chx-jit .22s linear infinite; }
-  .chx-stage { position: relative; z-index: 1; flex: 1 1 0; min-height: 0; display: flex; padding: 8px var(--pad); }
-  .chx-paper { position: relative; flex: 1; min-width: 0; max-width: 1400px; margin: 0 auto; display: flex; }
+  .chx-stage { position: relative; z-index: 1; flex: 0 1 auto; min-height: 0; display: flex; margin-top: auto; padding: 8px var(--pad); }
+  /* The paper keeps one height for short questions, so the answer tiles stay put from question to question. */
+  .chx-card { min-height: clamp(190px, 33vh, 330px); }
+  .chx-stage + .chx-tiles.chx-tiles { margin-bottom: auto; }
+  .chx-paper { position: relative; flex: 1; min-width: 0; max-width: 1180px; margin: 0 auto; display: flex; }
   .chx-paper::before, .chx-paper::after { content: ""; position: absolute; inset: 6px 2px 0; border-radius: 30px; background: #cdb78c; transform: rotate(.75deg); box-shadow: 0 18px 40px rgba(6, 4, 28, .45); }
   .chx-paper::after { background: #ddcaa0; transform: rotate(-.5deg); box-shadow: none; }
   .chx-card { position: relative; z-index: 1; flex: 1; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: clamp(10px, 2vh, 24px); padding: clamp(14px, 2.4vh, 30px) clamp(16px, 3vw, 56px) clamp(22px, 3.2vh, 36px); border-radius: 30px; background: var(--paper); color: var(--ink); text-align: center; overflow-y: auto; box-shadow: inset 0 -9px 0 rgba(120, 84, 40, .2); }
   .chx-fit { display: flex; flex-direction: column; align-items: center; gap: clamp(10px, 2vh, 24px); width: 100%; min-width: 0; }
   .chx-topic { padding: 6px 20px 7px; border-radius: 999px; background: var(--ink); color: #ffe6ae; font-size: clamp(14px, 2.1vh, 19px); }
   .chx-card :is(.gx-prompt, .gx-lead) { max-width: none; margin: 0; font-weight: 700; line-height: 1.16; color: var(--ink); text-align: center; text-wrap: balance; }
-  .chx-card .gx-lead { font-size: clamp(24px, min(4.2vw, 6vh), 52px); }
-  .chx-card.is-s .gx-prompt { font-size: clamp(34px, min(6.2vw, 10.4vh), 88px); }
-  .chx-card.is-m .gx-prompt { font-size: clamp(25px, min(4.4vw, 6.8vh), 56px); }
-  .chx-card.is-l .gx-prompt { font-size: clamp(20px, min(3.3vw, 5.2vh), 44px); font-weight: 600; line-height: 1.28; }
+  .chx-card .gx-lead { font-size: clamp(22px, min(2.9vw, 5.2vh), 42px); }
+  .chx-card.is-s .gx-prompt { font-size: clamp(30px, min(4.4vw, 8.6vh), 70px); }
+  .chx-card.is-m .gx-prompt { font-size: clamp(24px, min(3.3vw, 6vh), 46px); }
+  .chx-card.is-l .gx-prompt { font-size: clamp(20px, min(2.5vw, 4.6vh), 36px); font-weight: 600; line-height: 1.28; }
   .chx-card :is(.gx-analogy, .gx-seqrow) { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: clamp(8px, 1.3vw, 22px); width: auto; max-width: none; margin: 0; }
-  .chx-card .gx-tile { width: auto; min-width: 1.4em; min-height: 0; height: auto; display: grid; place-items: center; padding: clamp(8px, 1.5vh, 18px) clamp(14px, 1.8vw, 30px) clamp(13px, 2.2vh, 24px); border: 0; border-radius: 22px; background: #6b4bd8; color: #fff7ea; font-size: clamp(22px, min(3.3vw, 7.2vh), 62px); font-weight: 700; line-height: 1.1; box-shadow: inset 0 -8px 0 rgba(34, 20, 63, .2); }
+  .chx-card .gx-analogy { flex-wrap: nowrap; }
+  /* Words never break inside a tile; a long pair shrinks as a whole (chFit) instead. */
+  .chx-card .gx-analogy > * { flex-shrink: 0; }
+  .chx-card .gx-analogy .gx-tile, .chx-card .gx-isto { white-space: nowrap; }
+  .chx-card .gx-tile { width: auto; min-width: 1.4em; min-height: 0; height: auto; display: grid; place-items: center; padding: clamp(8px, 1.5vh, 18px) clamp(14px, 1.8vw, 30px) clamp(13px, 2.2vh, 24px); border: 0; border-radius: 22px; background: #6b4bd8; color: #fff7ea; font-size: clamp(20px, min(2.6vw, 6vh), 50px); font-weight: 700; line-height: 1.1; box-shadow: inset 0 -8px 0 rgba(34, 20, 63, .2); }
   .chx-card .gx-tile:nth-of-type(4n + 2) { background: #c2453c; }
   .chx-card .gx-tile:nth-of-type(4n + 3) { background: #1f7f78; }
   .chx-card .gx-tile:nth-of-type(4n) { background: #3a63c4; }
@@ -220,7 +227,7 @@
   .chx-card .gx-figtile, .chx-card .gx-figtile:nth-of-type(n) { width: clamp(72px, min(11vw, 17vh), 150px); aspect-ratio: 1; padding: 8px 8px 14px; background: #fff7ea; color: var(--dark); }
   .chx-card .gx-figtile.is-blank { background: #dcc594; color: #b4483a; }
   .chx-card .gx-figtile svg { width: 100%; height: 100%; }
-  .chx-tiles { position: relative; z-index: 1; flex: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: clamp(10px, 1.5vw, 18px); width: 100%; max-width: calc(1400px + 2 * var(--pad)); height: clamp(240px, 42vh, 400px); margin: 0 auto; padding: 8px var(--pad) clamp(16px, 2.6vh, 28px); box-sizing: border-box; }
+  .chx-tiles { position: relative; z-index: 1; flex: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: clamp(10px, 1.5vw, 18px); width: 100%; max-width: calc(1180px + 2 * var(--pad)); height: clamp(210px, 35vh, 330px); margin: 0 auto; padding: 8px var(--pad) clamp(16px, 2.6vh, 28px); box-sizing: border-box; }
   .chx-tile { --tile: #ffc93c; position: relative; min-width: 0; min-height: 0; display: flex; align-items: center; gap: clamp(10px, 1.4vw, 24px); padding: 6px clamp(12px, 1.8vw, 30px) 14px; border: 0; border-radius: 26px; background: var(--tile); color: var(--dark); text-align: left; box-shadow: inset 0 -9px 0 rgba(30, 8, 60, .2), 0 10px 22px rgba(6, 4, 28, .35); cursor: pointer; transition: transform .16s cubic-bezier(.2, 1.6, .4, 1), opacity .2s; animation: chx-pop .38s cubic-bezier(.2, 1.5, .4, 1) backwards; animation-delay: calc(var(--i) * 60ms); }
   .chx-tile:nth-child(2) { --tile: #7faaff; }
   .chx-tile:nth-child(3) { --tile: #ff7d8d; }
@@ -229,11 +236,11 @@
   .chx-tile:active:not(:disabled) { transform: scale(.97); }
   .chx-tile:disabled { opacity: 1 !important; color: var(--dark); cursor: default; animation: none; }
   .chx-tile > span { flex: 1; min-width: 0; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
-  .chx-let { flex: none; display: grid; place-items: center; width: clamp(44px, min(6.4vw, 10vh), 82px); height: clamp(44px, min(6.4vw, 10vh), 82px); border-radius: 50%; background: rgba(255, 255, 255, .5); font-size: clamp(22px, min(3.4vw, 5.4vh), 44px); font-weight: 700; line-height: 1; box-shadow: inset 0 -5px 0 rgba(30, 8, 60, .1); }
-  .chx-tiles:is(.is-s, .is-m, .is-fig) .chx-tile > span { padding-right: clamp(44px, min(6.4vw, 10vh), 82px); text-align: center; font-weight: 700; }
-  .chx-tiles.is-s .chx-tile > span { font-size: clamp(32px, min(6vw, 8.6vh), 76px); }
-  .chx-tiles:is(.is-m, .is-fig) .chx-tile > span { font-size: clamp(22px, min(4.2vw, 5.8vh), 50px); }
-  .chx-tiles.is-l .chx-tile > span { font-size: clamp(16px, min(2.35vw, 3.6vh), 29px); }
+  .chx-let { flex: none; display: grid; place-items: center; width: clamp(40px, min(4.4vw, 8.4vh), 66px); height: clamp(40px, min(4.4vw, 8.4vh), 66px); border-radius: 50%; background: rgba(255, 255, 255, .5); font-size: clamp(20px, min(2.4vw, 4.4vh), 34px); font-weight: 700; line-height: 1; box-shadow: inset 0 -5px 0 rgba(30, 8, 60, .1); }
+  .chx-tiles:is(.is-s, .is-m, .is-fig) .chx-tile > span { padding-right: clamp(40px, min(4.4vw, 8.4vh), 66px); text-align: center; font-weight: 700; }
+  .chx-tiles.is-s .chx-tile > span { font-size: clamp(28px, min(3.8vw, 7vh), 58px); }
+  .chx-tiles:is(.is-m, .is-fig) .chx-tile > span { font-size: clamp(20px, min(2.7vw, 4.8vh), 38px); }
+  .chx-tiles.is-l .chx-tile > span { font-size: clamp(16px, min(1.8vw, 3.3vh), 26px); }
   .chx-tiles.is-xl .chx-tile > span { font-size: clamp(15px, min(1.75vw, 2.75vh), 22px); }
   .chx-tile .gx-figchoice { display: inline-block; width: clamp(52px, 11vh, 96px); height: clamp(52px, 11vh, 96px); padding: 6px; border-radius: 16px; background: #fff7ea; color: var(--dark); }
   .chx-tile .gx-figchoice svg { width: 100%; height: 100%; }
@@ -272,13 +279,13 @@
   .chx-callbox { position: relative; z-index: 4; flex: none; height: clamp(92px, 15.5vh, 150px); pointer-events: none; }
   .chx-call { position: absolute; left: 50%; top: 50%; width: max-content; max-width: calc(100% - 24px); box-sizing: border-box; padding: 12px clamp(18px, 2.6vw, 38px) 16px; border-radius: 20px; background: #ffde7a; color: var(--ink); font-size: clamp(20px, min(3vw, 5.2vh), 44px); font-weight: 700; line-height: 1.1; text-align: center; text-wrap: balance; box-shadow: inset 0 -7px 0 rgba(120, 84, 40, .22), 0 18px 36px rgba(6, 4, 28, .5); transform: translate(-50%, -50%) rotate(-2deg); animation: chx-call .45s cubic-bezier(.2, 1.7, .4, 1) both; }
   .chx-call[hidden] { display: none; }
-  .chx-road { position: relative; z-index: 1; flex: 1 1 0; min-height: 150px; display: grid; grid-auto-rows: minmax(52px, 1fr); margin: 0 var(--pad); border-radius: 30px; background: #33304f; overflow: hidden auto; box-shadow: inset 0 -9px 0 rgba(8, 6, 30, .35), 0 18px 40px rgba(6, 4, 28, .4); }
+  .chx-road { --lane: clamp(58px, 9.6vh, 90px); --run: calc(var(--lane) * .86); position: relative; z-index: 1; flex: 0 1 auto; align-self: center; width: min(1400px, calc(100% - 2 * var(--pad))); min-height: 120px; display: grid; grid-auto-rows: var(--lane); margin: auto 0; border-radius: 30px; background: #33304f; overflow: hidden auto; box-shadow: inset 0 -9px 0 rgba(8, 6, 30, .35), 0 18px 40px rgba(6, 4, 28, .4); }
   .chx-lane { --x: 0; position: relative; display: flex; align-items: center; min-height: 0; }
   .chx-lane + .chx-lane::before { content: ""; position: absolute; left: 0; right: 0; top: -2px; border-top: 4px dashed rgba(255, 231, 180, .28); }
   .chx-rank { flex: none; width: clamp(44px, 5vw, 76px); font-size: clamp(18px, min(2.4vw, 4.4vh), 36px); font-weight: 700; text-align: center; color: #cfc3f5; }
   .chx-rank.is-lead { color: #ffc93c; }
   .chx-track { position: relative; flex: 1; height: 100%; margin-right: clamp(12px, 2vw, 30px); }
-  .chx-trail { position: absolute; left: 0; top: 11%; bottom: 11%; width: calc((100% - var(--run)) * var(--x) + var(--run) * .5); border-radius: 999px; background: var(--c); box-shadow: inset 0 -6px 0 rgba(20, 8, 50, .16); transition: width 1.5s cubic-bezier(.35, .05, .25, 1); }
+  .chx-trail { position: absolute; left: 0; top: 29%; bottom: 29%; width: calc((100% - var(--run)) * var(--x) + var(--run) * .5); border-radius: 999px; background: var(--c); box-shadow: inset 0 -6px 0 rgba(20, 8, 50, .16); transition: width 1.5s cubic-bezier(.35, .05, .25, 1); }
   .chx-run { position: absolute; left: calc((100% - var(--run)) * var(--x)); top: 50%; width: var(--run); height: min(var(--run), 100%); transform: translateY(-50%); transition: left 1.5s cubic-bezier(.35, .05, .25, 1); }
   .chx-run .chx-face { width: 100%; height: 100%; filter: drop-shadow(0 8px 6px rgba(6, 4, 28, .5)); }
   .chx-run.is-hop .chx-face { animation: chx-dash .3s ease-in-out infinite alternate; }
@@ -292,12 +299,12 @@
   .chx-tag.is-flip b { color: #fff7ea; }
   .chx-tag.is-flip i { color: #ffe6ae; }
   .chx-lane::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: clamp(16px, 1.6vw, 26px); background: repeating-conic-gradient(#fff1d0 0 25%, #231430 0 50%) 0 0 / clamp(16px, 1.6vw, 26px) clamp(16px, 1.6vw, 26px); }
-  .chx-board { position: relative; z-index: 2; flex: none; display: flex; align-items: center; gap: clamp(12px, 2vw, 30px); margin: 14px var(--pad) clamp(14px, 2.4vh, 24px); padding: clamp(12px, 1.9vh, 20px) clamp(14px, 2.2vw, 32px) clamp(18px, 2.6vh, 26px); border-radius: 28px; background: var(--paper); color: var(--ink); box-shadow: inset 0 -8px 0 rgba(120, 84, 40, .2), 0 14px 30px rgba(6, 4, 28, .4); }
+  .chx-board { position: relative; z-index: 2; flex: none; display: flex; align-items: center; gap: clamp(12px, 2vw, 30px); align-self: center; width: min(1400px, calc(100% - 2 * var(--pad))); box-sizing: border-box; margin: 14px 0 clamp(14px, 2.4vh, 24px); padding: clamp(12px, 1.9vh, 20px) clamp(14px, 2.2vw, 32px) clamp(18px, 2.6vh, 26px); border-radius: 28px; background: var(--paper); color: var(--ink); box-shadow: inset 0 -8px 0 rgba(120, 84, 40, .2), 0 14px 30px rgba(6, 4, 28, .4); }
   .chx-qbox { flex: 1 1 34%; min-width: 0; }
   .chx-qbox p { font-size: clamp(16px, min(1.7vw, 3vh), 24px); line-height: 1.22; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
   .chx-ans { display: inline-block; max-width: 100%; box-sizing: border-box; margin-top: 8px; padding: 2px 12px 4px; border-radius: 10px; background: #8febc6; font-size: clamp(15px, min(1.4vw, 2.5vh), 20px); font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
   .chx-ans svg { width: 34px; height: 34px; vertical-align: middle; }
-  .chx-picks { flex: 1 1 62%; display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: clamp(6px, 1vw, 16px); min-width: 0; max-height: 25vh; overflow-y: auto; }
+  .chx-picks { flex: 1 1 62%; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 148px)); justify-content: end; gap: clamp(6px, 1vw, 16px); min-width: 0; max-height: 25vh; overflow-y: auto; }
   .chx-pick { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; padding: 8px 6px 13px; border-radius: 20px; background: #dcc594; text-align: center; box-shadow: inset 0 -5px 0 rgba(90, 60, 20, .16); }
   .chx-pick .chx-face { width: clamp(34px, min(3.4vw, 5.6vh), 54px); height: clamp(34px, min(3.4vw, 5.6vh), 54px); }
   .chx-pick b { max-width: 100%; font-size: clamp(14px, 1.3vw, 18px); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -328,6 +335,7 @@
   .chx-after .chx-btn { min-height: 64px; }
 
   /* Figures drawn for the exam keep their own ink on a light tile. */
+  .gx-figure { color: var(--dark); }
   .gx-glyphs { font-size: 1.1em; }
 
   @media (max-width: 900px) {
@@ -335,14 +343,15 @@
     .chx-blocks b { font-size: clamp(25px, 5vw, 46px); }
     .chx-note { font-size: clamp(17px, 2.6vw, 22px); }
     .chx-card .gx-analogy { display: grid; grid-template-columns: auto auto auto; gap: 10px 12px; }
-    .chx-card .gx-analogy .gx-tile { font-size: clamp(19px, min(5vw, 6vh), 46px); overflow-wrap: anywhere; }
+    .chx-card .gx-analogy .gx-tile { font-size: clamp(19px, min(5vw, 6vh), 46px); overflow-wrap: anywhere; white-space: normal; }
+    .chx-card .gx-isto { white-space: normal; }
     .chx-fields { grid-template-columns: minmax(0, 1fr); }
     &:is(.is-race, .is-podium) .chx-title { display: none; }
     .chx-board { flex-direction: column; align-items: stretch; gap: 10px; }
     .chx-qbox { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; }
     .chx-qbox p { -webkit-line-clamp: 2; }
     .chx-ans { margin-top: 0; }
-    .chx-picks { flex: none; grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); }
+    .chx-picks { flex: none; grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); justify-content: stretch; }
     .chx-after .chx-row { flex: 1 1 100%; }
     .chx-after .chx-btn { flex: 1; padding: 0 10px 5px; }
   }
@@ -363,6 +372,9 @@
     .chx-btn.is-big { min-height: 62px; padding: 0 30px 6px; font-size: 22px; }
     &.is-play { min-height: 620px; }
     .chx-card { padding: 12px 14px 20px; gap: 10px; }
+    .chx-stage { flex: 1 1 0; margin-top: 0; }
+    .chx-card { min-height: 0; }
+    .chx-stage + .chx-tiles.chx-tiles { margin-bottom: 0; }
     .chx-verdict { flex-wrap: nowrap; justify-content: flex-start; width: 100%; gap: 12px; }
     .chx-blocks b { font-size: clamp(19px, 5.6vw, 26px); }
     .chx-mug { width: 60px; height: 60px; border-width: 4px; }
@@ -388,6 +400,10 @@
     .chx-win b { padding: 3px 8px 5px; }
     .chx-tag b { font-size: 15px; }
     .chx-tag i, .chx-tag em { font-size: 14px; }
+  }
+  /* Big screens (1920x1080 and up): the card pages and the top bar grow with the screen instead of floating small. */
+  @media (min-width: 1700px) and (min-height: 940px) {
+    .chx-top, .chx-main { zoom: 1.25; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
