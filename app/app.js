@@ -2877,6 +2877,8 @@
     const route = active === "results" || active === "review" ? "recent" : active;
     const routes = [
       ["dashboard", "Home", "dashboard"],
+      // The friends' game sits one tap from every screen until the home hub replaces this bar.
+      ["friends", "Play with friends", "ch-list"],
       ["setup", "Mock exams", "setup-page"],
       ["practice", "Practice", "practice-page"],
       ["recent", "Progress", "recent-page"]
@@ -2887,6 +2889,7 @@
     const tabIcons = {
       dashboard: `<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>`,
       setup: `<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>`,
+      friends: `<circle cx="8.5" cy="8" r="3.2"/><circle cx="16.5" cy="9" r="2.6"/><path d="M2.5 20c.5-3.6 3-5.6 6-5.6s5.5 2 6 5.6M14.5 14.6c3-.6 6 .9 7 4.9"/>`,
       practice: `<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>`,
       recent: `<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>`
     };
@@ -2907,7 +2910,7 @@
           </header>
           <main class="gx-pagebody">${content}</main>
           <nav class="gx-tabbar" aria-label="Main">
-            ${routes.map(([key, label, action]) => `<button class="${route === key ? "is-active" : ""}" data-action="${action}" type="button" ${route === key ? "aria-current=\"page\"" : ""}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${tabIcons[key]}</svg><span>${label === "Mock exams" ? "Exams" : label}</span></button>`).join("")}
+            ${routes.map(([key, label, action]) => `<button class="${route === key ? "is-active" : ""}" data-action="${action}" type="button" ${route === key ? "aria-current=\"page\"" : ""}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${tabIcons[key]}</svg><span>${{ "Mock exams": "Exams", "Play with friends": "Friends" }[label] || label}</span></button>`).join("")}
           </nav>
         </div>
         ${profileModal()}${passwordModal()}${confirmationModal()}${toast()}
@@ -3732,7 +3735,7 @@
   }
 
   function chTop(title, back = "ch-list", extra = "") {
-    return `${chIconButton(`data-action="${back}"`, back === "ch-home" ? "Back to practice" : "Back", back === "ch-home" ? CH_X : CH_BACK)}<strong class="chx-title">${escapeHtml(title)}</strong><span class="chx-grow"></span>${extra}${chSoundButton()}`;
+    return `${chIconButton(`data-action="${back}"`, back === "ch-home" ? "Back to home" : "Back", back === "ch-home" ? CH_X : CH_BACK)}<strong class="chx-title">${escapeHtml(title)}</strong><span class="chx-grow"></span>${extra}${chSoundButton()}`;
   }
 
   const CH_NOTE = `<p class="chx-legal">Independent practice tool. Not affiliated with or endorsed by the Civil Service Commission. <a href="privacy.html">Privacy</a></p>`;
@@ -4572,8 +4575,7 @@
       return true;
     }
     if (action === "ch-home") {
-      app.practiceReviewTab = "practice";
-      setView({ name: "practice" });
+      setView({ name: "dashboard" });
       return true;
     }
     return false;
