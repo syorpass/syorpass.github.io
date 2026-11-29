@@ -159,10 +159,13 @@ function measure() {
     for (let q = 0; q < 5; q += 1) {
       await page.locator(".chx-tile:not(:disabled)").first().waitFor();
       if (q < 2) await shot(`${tag}-q${q + 1}`);
-      const pen = () => page.locator(".chx-pen i").evaluate((e) => e.getBoundingClientRect().width);
+      // The fill the app sets each tick; the drawn width is a CSS transition that headless Edge can pause.
+      const pen = () => page.locator(".chx-pen").evaluate((e) => Number(getComputedStyle(e).getPropertyValue("--left")));
       const a = await pen();
       await page.waitForTimeout(600);
-      check(`${tag} pencil shrinks ${q + 1}`, (await pen()) < a);
+      const b = await pen();
+      const info = await page.evaluate(() => ({ left: getComputedStyle(document.querySelector(".chx-pen")).getPropertyValue("--left"), secs: document.querySelector("[data-chx-seconds]")?.textContent, keys: Object.keys(localStorage).filter((k) => k.startsWith("csc-ch-start")).length }));
+      check(`${tag} pencil shrinks ${q + 1}`, b < a, `${a.toFixed(4)} -> ${b.toFixed(4)} ${JSON.stringify(info)}`);
       if (q === 1) await page.keyboard.press("b");
       else {
         const ms = await page.locator(".chx-tile").nth(q % 4).evaluate((e) => new Promise((done) => { const t = performance.now(); new MutationObserver((_, o) => { if (document.querySelector(".chx-tile.is-right")) { o.disconnect(); done(performance.now() - t); } }).observe(document.body, { subtree: true, childList: true, attributes: true }); e.click(); }));

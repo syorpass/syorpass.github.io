@@ -86,6 +86,9 @@ screens are not live. The Google app is in Testing, so only
 listed test users can sign in: Google unlocks Publish app only after the Branding page
 is complete (home page and a public privacy policy, which does not exist yet). Remove
 the `http://localhost:4173` origin from the Google client after testing.
+Steps 4 and 5 are done (2026-11-29): anonymous sign-ins are on, the Turnstile widget "Syorpass" exists, its
+site key is the repository variable `TURNSTILE_SITE_KEY`, and the secret is saved in Supabase with CAPTCHA
+protection still off.
 
 New players use Google or join a challenge as a guest. Existing email accounts keep
 signing in. New email accounts still need an invite code. The order matters:
