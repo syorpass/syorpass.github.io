@@ -291,9 +291,11 @@
   .chx-run.is-hop .chx-face { animation: chx-dash .3s ease-in-out infinite alternate; }
   .chx-run.is-oops .chx-face { animation: chx-oops .5s both; }
   .chx-tag { position: absolute; right: calc(100% + 8px); top: 50%; transform: translateY(-50%); line-height: 1.02; text-align: right; white-space: nowrap; }
-  .chx-tag b { display: block; font-size: clamp(16px, min(2vw, 3.4vh), 28px); font-weight: 700; color: var(--dark); }
-  .chx-tag i { font-size: clamp(15px, min(1.6vw, 2.8vh), 23px); font-style: normal; color: var(--ink); font-variant-numeric: tabular-nums; }
-  .chx-tag em { display: inline-block; margin-left: 8px; padding: 0 10px 2px; border-radius: 999px; background: #fff7ea; color: #0c6b4c; font-size: clamp(14px, min(1.5vw, 2.6vh), 21px); font-style: normal; font-weight: 700; animation: chx-in .5s cubic-bezier(.2, 1.7, .4, 1) both; }
+  /* Name, score and gain sit on one line, sized from the lane, so they always fit inside the bar. */
+  .chx-tag { display: flex; align-items: center; gap: .4em; font-size: max(14px, calc(var(--lane) * .25)); line-height: 1; }
+  .chx-tag b { max-width: 8em; overflow: hidden; text-overflow: ellipsis; font-size: 1.08em; font-weight: 700; color: var(--dark); }
+  .chx-tag i { font-size: 1em; font-style: normal; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .chx-tag em { display: inline-block; padding: .12em .5em .18em; border-radius: 999px; background: #fff7ea; color: #0c6b4c; font-size: .92em; font-style: normal; font-weight: 700; animation: chx-in .5s cubic-bezier(.2, 1.7, .4, 1) both; }
   .chx-tag em[hidden] { display: none; }
   .chx-tag.is-flip { right: auto; left: calc(100% + 8px); text-align: left; }
   .chx-tag.is-flip b { color: #fff7ea; }
@@ -398,8 +400,7 @@
     .chx-award { flex: 1 1 100%; padding: 6px 14px 10px; }
     .chx-win { width: 16%; }
     .chx-win b { padding: 3px 8px 5px; }
-    .chx-tag b { font-size: 15px; }
-    .chx-tag i, .chx-tag em { font-size: 14px; }
+    .chx-tag { font-size: 14px; }
   }
   /* Big screens (1920x1080 and up): the card pages and the top bar grow with the screen instead of floating small. */
   @media (min-width: 1700px) and (min-height: 940px) {

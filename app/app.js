@@ -4293,7 +4293,6 @@
         const lane = $(`.chx-lane[data-p="${id}"]`);
         const part = (totals[id] / topScore) * 0.985;
         lane.style.setProperty("--x", part.toFixed(4));
-        lane.querySelector(".chx-tag").classList.toggle("is-flip", part < 0.3);
         lane.querySelector(".chx-run").className = `chx-run ${hop ? (round.gains[id] ? "is-hop" : "is-oops") : ""}`;
         const badge = lane.querySelector(".chx-rank");
         badge.textContent = scored ? chOrdinal(rank.indexOf(id)) : "";
@@ -4301,8 +4300,14 @@
         const gain = lane.querySelector("[data-gain]");
         gain.hidden = !hop;
         gain.textContent = `+${round.gains[id]}`;
-        const box = lane.querySelector("[data-score]");
-        if (!hop || !chMotion()) box.textContent = totals[id].toLocaleString();
+        // Measured with the final score and the gain badge in place (roll() counts up from the old score afterwards).
+        lane.querySelector("[data-score]").textContent = totals[id].toLocaleString();
+        // The name sits inside the bar when the bar can hold it, otherwise on the empty road after the runner.
+        const tag = lane.querySelector(".chx-tag");
+        const track = lane.querySelector(".chx-track").clientWidth;
+        const run = lane.querySelector(".chx-run").offsetWidth;
+        const behind = (track - run) * part;
+        tag.classList.toggle("is-flip", behind < tag.offsetWidth + 16 && track - behind - run > behind);
       }
       const loop = $("[data-chx-loop]");
       if (loop) loop.style.setProperty("--shift", String((round.index + (after ? 1 : 0)) / rounds.length));
