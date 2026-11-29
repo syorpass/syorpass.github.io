@@ -1046,6 +1046,9 @@
     if (app.view.name === "friends") return renderFriends();
     if (app.view.name === "challenge-play") return renderChallengePlay();
     if (app.view.name === "challenge") return renderChallenge();
+    if (app.view.name === "play-setup") return renderPlaySetup();
+    if (app.view.name === "solo") return renderSolo();
+    if (app.view.name === "solo-end") return renderSoloEnd();
     if (app.view.name === "recent") return renderRecentAttempts();
     if (app.view.name === "mistakes") return renderMistakePicker();
     if (app.view.name === "bookmarks") return renderBookmarks();
@@ -2964,109 +2967,6 @@
     return [...totals.values()].map((row) => ({ ...row, percent: row.total ? (row.correct / row.total) * 100 : null }));
   }
 
-  function renderDashboard() {
-    const attempts = app.attempts || [];
-    const active = attempts.find((attempt) => attempt.status === "in_progress" || attempt.status === "paused");
-    const completed = completedAttempts();
-    const firstName = String(displayName(app.profile) || "Reviewer").trim().split(/\s+/)[0] || "Reviewer";
-    const shelf = gxSealShelf();
-    const sections = gxSectionTotals();
-    const measured = sections.filter((row) => row.percent !== null);
-    const weakest = measured.slice().sort((a, b) => a.percent - b.percent)[0];
-    const mistakes = wrongAnswerCount(completed);
-    const flagged = attempts.reduce((sum, attempt) => sum + flaggedCount(attempt), 0);
-    const hour = new Date().getHours();
-    const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
-
-    let hero;
-    if (active) {
-      const version = examVersions.find((candidate) => candidate.id === active.exam_version_id);
-      const title = active.mode === "practice" ? escapeHtml(active.title || "Practice set") : `Mock Exam ${String(app.fixtureMode ? 7 : version?.number || 1).padStart(2, "0")}`;
-      const groups = gxSectionGroups(active);
-      const answered = answeredCount(active);
-      const current = Object.values(active.answers).find((answer) => answer.position === active.current_question_index);
-      const center = `<circle cx="80" cy="80" r="44" fill="var(--surface-2)"/><text x="80" y="80" text-anchor="middle" font-weight="900" font-size="30" fill="var(--text)">${answered}</text><text x="80" y="100" text-anchor="middle" font-weight="800" font-size="13" fill="var(--muted)">of ${active.total_questions}</text>`;
-      hero = `
-        <section class="gx-card gx-hero">
-          ${gxSealRing(groups.map((group) => ({ section: group.section, total: group.answers.length, done: group.answers.filter((answer) => answer.selected_choice).length })), 184, center)}
-          <div class="gx-hero-text">
-            <h1>Finish ${title}</h1>
-            <p>You stopped at question ${active.current_question_index + 1}${current ? ` in ${escapeHtml(current.section)}` : ""}${active.total_time_seconds ? ` with ${formatDuration(timeRemaining(active))} left on the clock` : ""}.${active.mode === "practice" ? "" : " Score 80% to earn this seal."}</p>
-            <div class="gx-row">
-              <button class="gx-btn is-primary" data-action="resume-exam" type="button">RESUME</button>
-              <button class="gx-btn" data-action="open-setup" type="button">New mock exam</button>
-            </div>
-          </div>
-        </section>`;
-    } else {
-      const center = `<circle cx="80" cy="80" r="44" fill="var(--primary)"/><text x="80" y="88" text-anchor="middle" font-weight="900" font-size="26" fill="var(--on-primary)">170</text>`;
-      hero = `
-        <section class="gx-card gx-hero">
-          ${gxSealRing(SECTION_GROUPS.map((group) => ({ section: group.section, total: group.end - group.start + 1, done: 0 })), 184, center)}
-          <div class="gx-hero-text">
-            <h1>${completed.length ? "Ready for your next mock?" : "Start your first mock exam"}</h1>
-            <p>170 questions in 3 hours 10 minutes, just like the Professional exam. Score 80% or more to earn the seal for that mock.</p>
-            <div class="gx-row">
-              <button class="gx-btn is-primary" data-action="open-setup" type="button">START MOCK EXAM</button>
-              <button class="gx-btn" data-action="practice-page" type="button">Quick practice</button>
-            </div>
-          </div>
-        </section>`;
-    }
-
-    const content = `
-      <div class="gx-home">
-        <h1 class="gx-greeting">${greeting}, ${escapeHtml(firstName)}</h1>
-        ${chHomeCard()}
-        <div class="gx-split">
-          ${hero}
-          <section class="gx-card gx-shelf" aria-label="Your seals">
-            <div class="gx-card-head"><h2>Your seals</h2><strong class="gx-accent">${shelf.earned.length} of ${shelf.versions.length}</strong></div>
-            <div class="gx-shelf-grid">
-              ${shelf.versions.map((version) => {
-                const label = String(version.number).padStart(2, "0");
-                const state = version.earned ? "is-earned" : version.active ? "is-active" : version.runs ? "is-tried" : "";
-                const title = version.earned ? `Mock ${label}: earned with ${Math.round(version.best)}%` : version.active ? `Mock ${label}: in progress` : version.runs ? `Mock ${label}: best ${Math.round(version.best)}%, not yet 80%` : `Mock ${label}: not taken`;
-                return `<a class="gx-seal-chip ${state}" href="${escapeAttr(routeHref("setup", { version: version.id }))}" title="${escapeAttr(title)}" aria-label="${escapeAttr(title)}"><span>${label}</span></a>`;
-              }).join("")}
-            </div>
-            <p class="gx-muted">${shelf.earned.length ? `Earned: ${shelf.versions.filter((version) => version.earned).map((version) => `${Math.round(version.best)}%`).join(", ")}.` : "Pass a mock with 80% or more to earn its seal."} Tap a seal to take that mock.</p>
-          </section>
-        </div>
-
-        <div class="gx-split">
-          <section class="gx-card">
-            <div class="gx-card-head"><h2>Your sections</h2><span class="gx-muted">Pass line 80%</span></div>
-            <div class="gx-meters">
-              ${sections.map((row) => {
-                const pct = row.percent === null ? null : Math.round(row.percent);
-                const isWeak = weakest && row.section === weakest.section && pct !== null && pct < PASSING_PERCENT;
-                return `<div class="gx-meter" style="${gxToneStyle(row.section)}">
-                  <span class="gx-meter-label">${escapeHtml(row.label)}</span>
-                  <div class="gx-meter-bar"><i style="width: ${pct ?? 0}%"></i><b style="left: ${PASSING_PERCENT}%"></b></div>
-                  <strong class="${pct !== null && pct < PASSING_PERCENT ? "is-warn" : ""}">${pct === null ? "–" : `${pct}%`}</strong>
-                  <button class="gx-btn ${isWeak ? "is-tone" : ""}" data-practice-category="${escapeAttr(row.section)}" type="button">Practice</button>
-                </div>`;
-              }).join("")}
-            </div>
-            <p class="gx-muted">${measured.length ? `From ${completed.length} completed run${completed.length === 1 ? "" : "s"}.${weakest && weakest.percent < PASSING_PERCENT ? ` ${escapeHtml(weakest.label)} needs the most work.` : ""}` : "Finish a mock or practice set to see your section scores."}</p>
-          </section>
-
-          <section class="gx-card gx-sidecard">
-            <div class="gx-card-head"><h2>Review mistakes</h2></div>
-            <p>${mistakes ? `<strong>${mistakes}</strong> wrong answer${mistakes === 1 ? "" : "s"} and <strong>${flagged}</strong> flagged question${flagged === 1 ? "" : "s"} to revisit.` : "No mistakes to review yet."}</p>
-            <button class="gx-btn" data-action="mistakes-page" type="button" ${mistakes || flagged ? "" : "disabled"}>Open review</button>
-            <hr />
-            <div class="gx-card-head"><h2>Take it on paper</h2></div>
-            <p>Print the answer sheet, shade it like exam day, then scan both pages. The app checks every answer.</p>
-            <button class="gx-btn" data-action="gx-paper-setup" type="button">Set up a paper exam</button>
-          </section>
-        </div>
-        <p class="gx-note">Independent practice tool. Not affiliated with or endorsed by the Civil Service Commission.</p>
-      </div>`;
-    root.innerHTML = gxShell(content, "dashboard");
-  }
-
   function gxSlowTypes(attempt) {
     const target = attempt.total_time_seconds ? attempt.total_time_seconds / Math.max(1, attempt.total_questions) : TOTAL_TIME_SECONDS / 170;
     const groups = new Map();
@@ -3497,14 +3397,17 @@
 
   // Leaving the challenge screens stops every timer, the music and the confetti.
   function chLeave(nextView) {
-    if (!["challenge", "challenge-play"].includes(nextView)) {
+    if (!["challenge", "challenge-play", "solo"].includes(nextView)) {
       chMusic(null);
       window.CSC_CHALLENGE_FX?.clear();
     }
-    if (nextView !== "challenge-play") {
+    if (nextView !== "challenge-play" && nextView !== "solo") {
       clearInterval(app.chTimer);
       clearTimeout(app.chWait);
-      if (app.ch) app.ch.play = null;
+      if (app.ch) {
+        app.ch.play = null;
+        app.ch.feedback = null;
+      }
     }
     app.chReplay?.stop();
   }
@@ -3550,12 +3453,17 @@
   }
 
   function chScore(challenge, userId) {
+    return chTally((index) => challenge.answers.find((row) => row.user_id === userId && row.question_index === index), challenge.question_ids.length);
+  }
+
+  // rowAt(index) is the answer to that question ({ correct, points }) or nothing yet.
+  function chTally(rowAt, count) {
     let streak = 0;
     let bestStreak = 0;
     let total = 0;
     let right = 0;
-    for (let index = 0; index < challenge.question_ids.length; index += 1) {
-      const answer = challenge.answers.find((row) => row.user_id === userId && row.question_index === index);
+    for (let index = 0; index < count; index += 1) {
+      const answer = rowAt(index);
       if (answer?.correct) {
         streak += 1;
         right += 1;
@@ -3872,22 +3780,11 @@
     const timer = challenge.question_timers[index];
     const start = chQuestionStart(challenge, index);
     const score = chScore(challenge, chUserId());
-    const sizes = chSizes(question);
     if (question && feedback) question.selected_choice = feedback.choice;
-    const fresh = chWorld(`play-${challenge.id}-${index}-${feedback ? "done" : "ask"}`, {
-      kind: "is-play",
-      top: `${chIconButton('data-action="ch-leave"', "Leave the challenge for now", CH_X)}
-        <span class="chx-chip-top"><span class="chx-sr">Question </span>${index + 1} of ${challenge.question_ids.length}</span>
-        <div class="chx-penbox"><div class="chx-num" role="timer" aria-label="Seconds left" data-chx-seconds></div><div class="chx-pen" data-chx-pen aria-hidden="true"><img src="assets/challenge/pen-end.webp" alt="" /><i></i><img src="assets/challenge/pen-tip.webp" alt="" /></div></div>
-        <span class="chx-chip-top is-score"><b data-chx-score>${(feedback ? feedback.before : score.total).toLocaleString()}</b><small>points</small></span>
-        <span class="chx-chip-top is-warn" data-chx-save role="status" hidden>Not saved yet, retrying</span>
-        ${chSoundButton()}`,
-      body: `<main class="chx-stage"><div class="chx-paper"><div class="chx-card ${sizes.q}"><div class="chx-fit">${feedback ? chVerdict(challenge, question, feedback) : `<p class="chx-topic">${escapeHtml(CH_SKILLS.find((skill) => skill[0] === question?.csc_skill)?.[1] || question?.csc_skill || "")}</p>${question ? gxQuestionBody(question).html : `<p class="chx-error">This question is missing from this copy of the app. Refresh the page to load the latest questions.</p>`}`}</div></div></div></main>
-        <div class="chx-tiles ${sizes.t}" role="group" aria-label="Answers">${(question?.choices || []).map((choice, position) => {
-          const mark = !feedback ? "" : choice.id === question.correct ? "is-right" : choice.id === feedback.choice ? "is-wrong" : "is-out";
-          return `<button class="chx-tile ${mark}" data-ch-choice="${choice.id}" style="--i: ${position}" type="button" ${feedback ? "disabled" : ""}><b class="chx-let" aria-hidden="true">${"ABCD"[position]}</b><span>${gxChoiceText(choice.text, question.stimulus)}</span>${mark === "is-right" ? `<i class="chx-mark"><svg width="60%" height="60%" viewBox="0 0 24 24" role="img" aria-label="Correct answer"><path d="M4 13l5 5L20 6" fill="none" stroke="#128a63" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></i>` : mark === "is-wrong" ? `<i class="chx-mark"><svg width="56%" height="56%" viewBox="0 0 24 24" role="img" aria-label="Your answer, wrong"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="#c22843" stroke-width="5" stroke-linecap="round"/></svg></i>` : ""}</button>`;
-        }).join("")}</div>`
-    });
+    const fresh = chWorld(`play-${challenge.id}-${index}-${feedback ? "done" : "ask"}`, chPlayScreen({
+      index, total: challenge.question_ids.length, question, feedback, timer, score: feedback ? feedback.before : score.total,
+      verdict: feedback && chVerdict(chFace(challenge, chUserId()), question, feedback, chNextIndex(challenge) < 0)
+    }));
     if (!fresh) return;
     chFit();
     if (feedback) {
@@ -3896,8 +3793,27 @@
       root.querySelector('[data-action="ch-next"]')?.focus({ preventScroll: true });
     } else {
       chMusic("think");
-      chTick(challenge, index, timer, start);
+      chTick(() => app.view.name === "challenge-play" && app.view.challengeId === challenge.id, () => chAnswer(challenge, index, null), timer, start);
     }
+  }
+
+  // The one game screen. timer 0 means no clock and no points (Study).
+  function chPlayScreen({ index, total, question, feedback, timer, score, verdict, leave = "ch-leave", leaveLabel = "Leave the challenge for now" }) {
+    const sizes = chSizes(question);
+    return {
+      kind: "is-play",
+      top: `${chIconButton(`data-action="${leave}"`, leaveLabel, CH_X)}
+        <span class="chx-chip-top"><span class="chx-sr">Question </span>${index + 1} of ${total}</span>
+        ${timer ? `<div class="chx-penbox"><div class="chx-num" role="timer" aria-label="Seconds left" data-chx-seconds></div><div class="chx-pen" data-chx-pen aria-hidden="true"><img src="assets/challenge/pen-end.webp" alt="" /><i></i><img src="assets/challenge/pen-tip.webp" alt="" /></div></div>
+        <span class="chx-chip-top is-score"><b data-chx-score>${score.toLocaleString()}</b><small>points</small></span>` : `<span class="chx-grow"></span>`}
+        <span class="chx-chip-top is-warn" data-chx-save role="status" hidden>Not saved yet, retrying</span>
+        ${chSoundButton()}`,
+      body: `<main class="chx-stage"><div class="chx-paper"><div class="chx-card ${sizes.q}"><div class="chx-fit">${feedback ? verdict : `<p class="chx-topic">${escapeHtml(CH_SKILLS.find((skill) => skill[0] === question?.csc_skill)?.[1] || question?.csc_skill || "")}</p>${question ? gxQuestionBody(question).html : `<p class="chx-error">This question is missing from this copy of the app. Refresh the page to load the latest questions.</p>`}`}</div></div></div></main>
+        <div class="chx-tiles ${sizes.t}" role="group" aria-label="Answers">${(question?.choices || []).map((choice, position) => {
+          const mark = !feedback ? "" : choice.id === question.correct ? "is-right" : choice.id === feedback.choice ? "is-wrong" : "is-out";
+          return `<button class="chx-tile ${mark}" data-ch-choice="${choice.id}" style="--i: ${position}" type="button" ${feedback ? "disabled" : ""}><b class="chx-let" aria-hidden="true">${"ABCD"[position]}</b><span>${gxChoiceText(choice.text, question.stimulus)}</span>${mark === "is-right" ? `<i class="chx-mark"><svg width="60%" height="60%" viewBox="0 0 24 24" role="img" aria-label="Correct answer"><path d="M4 13l5 5L20 6" fill="none" stroke="#128a63" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></i>` : mark === "is-wrong" ? `<i class="chx-mark"><svg width="56%" height="56%" viewBox="0 0 24 24" role="img" aria-label="Your answer, wrong"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="#c22843" stroke-width="5" stroke-linecap="round"/></svg></i>` : ""}</button>`;
+        }).join("")}</div>`
+    };
   }
 
   // Type follows the length, so a two-word question and a long one both fill the screen.
@@ -3926,22 +3842,26 @@
 
   function chStart() {
     const challenge = chFind(app.view.challengeId);
-    if (!challenge) return;
+    if (challenge) chCountIn(challenge.id, challenge.title, chAnswersOf(challenge, chUserId()).length > 0);
+  }
+
+  // 3, 2, 1 and go. Continuing a started run goes straight in: that question's clock is already running.
+  function chCountIn(id, title, continuing, back = "ch-list") {
     const state = chState();
+    const view = app.view.name;
     const band = chBand();
     band.wake();
     band.play("lobby");
     state.feedback = null;
     state.finishError = "";
-    state.play = { id: challenge.id, count: 0 };
-    // Continuing goes straight in: that question's clock is already running.
-    if (chAnswersOf(challenge, chUserId()).length) return render();
+    state.play = { id, count: 0 };
+    if (continuing) return render();
     state.play.count = 3;
     const show = () => {
-      chWorld(`play-count-${state.play.count}`, { top: chTop(challenge.title), body: `<main class="chx-main chx-countbox" role="status"><b class="chx-count">${state.play.count}</b></main>` });
+      chWorld(`play-count-${state.play.count}`, { top: chTop(title, back), body: `<main class="chx-main chx-countbox" role="status"><b class="chx-count">${state.play.count}</b></main>` });
       chFx("count");
       app.chWait = setTimeout(() => {
-        if (app.view.name !== "challenge-play" || state.play?.id !== challenge.id) return;
+        if (app.view.name !== view || state.play?.id !== id) return;
         state.play.count -= 1;
         if (state.play.count) return show();
         chFx("go");
@@ -3978,11 +3898,11 @@
     seconds.textContent = String(Math.max(0, Math.ceil(left / 1000)));
   }
 
-  function chTick(challenge, index, timer, start) {
+  function chTick(isHere, timeUp, timer, start) {
     clearInterval(app.chTimer);
     let lastSecond = 99;
     const update = () => {
-      if (app.view.name !== "challenge-play" || app.view.challengeId !== challenge.id) return clearInterval(app.chTimer);
+      if (!isHere()) return clearInterval(app.chTimer);
       const left = timer * 1000 - (Date.now() - start);
       const second = Math.ceil(left / 1000);
       chDrawTime(timer, left);
@@ -3995,7 +3915,7 @@
       }
       if (left <= 0) {
         clearInterval(app.chTimer);
-        chAnswer(challenge, index, null);
+        timeUp();
       }
     };
     app.chTimer = setInterval(update, 100);
@@ -4055,15 +3975,14 @@
     }).join("")}</span>`).join("")}</div>`;
   }
 
-  function chVerdict(challenge, question, feedback) {
+  function chVerdict(face, question, feedback, last, timed = true) {
     const say = feedback.correct ? (feedback.streak >= 3 ? "On fire!" : ["Tama!", "Syor na syor!", "Ayos!", "Galing!", "Panalo!"][feedback.index % 5]) : feedback.choice ? "Sayang!" : "Ubos oras!";
     const right = question?.choices.find((choice) => choice.id === question.correct);
     const why = question?.explanation || `The answer is ${right?.text || ""}.`;
-    const last = chNextIndex(challenge) < 0;
-    return `<div class="chx-verdict" role="status" aria-label="${escapeAttr(`${say} ${feedback.correct ? `${feedback.points + feedback.bonus} points.` : "0 points."}`)}">
-        <div class="chx-mug ${feedback.correct ? "is-hop" : "is-sad"}">${chFace(challenge, chUserId())}</div>
+    return `<div class="chx-verdict" role="status" aria-label="${escapeAttr(timed ? `${say} ${feedback.correct ? `${feedback.points + feedback.bonus} points.` : "0 points."}` : `${say} ${feedback.correct ? "Right." : "Wrong."}`)}">
+        <div class="chx-mug ${feedback.correct ? "is-hop" : "is-sad"}">${face}</div>
         <div class="chx-say">${chBlocks(say, feedback.correct)}
-          <div class="chx-gains"><span class="chx-gain ${feedback.correct ? "" : "is-none"}">+${feedback.points}</span>${feedback.correct ? `<span class="chx-fast">in ${(feedback.ms / 1000).toFixed(1)} s</span>` : ""}${feedback.bonus ? `<span class="chx-bonus">${feedback.streak} in a row, +100</span>` : ""}</div>
+          ${timed ? `<div class="chx-gains"><span class="chx-gain ${feedback.correct ? "" : "is-none"}">+${feedback.points}</span>${feedback.correct ? `<span class="chx-fast">in ${(feedback.ms / 1000).toFixed(1)} s</span>` : ""}${feedback.bonus ? `<span class="chx-bonus">${feedback.streak} in a row, +100</span>` : ""}</div>` : ""}
         </div>
       </div>
       <div class="chx-foot"><p class="chx-note"><b>Bakit?</b><span>${escapeHtml(why)}</span></p><button class="chx-btn is-violet is-big" data-action="ch-next" type="button">${last ? "FINISH" : "NEXT"}</button></div>`;
@@ -4431,29 +4350,430 @@
   }
 
   // Home card: a challenge waiting on you, or results you haven't watched.
-  function chHomeCard() {
-    if (app.fixtureMode && !app.ch) return "";
-    const state = chState();
-    if (!state.loaded) {
-      chLoad().then(() => app.view.name === "dashboard" && state.list.length && render());
-      return "";
+  // ---- Home hub and solo play (redesign step 2, 2026-11-30) ----
+  // Quick Play, Speed and Study run on the friends' game screen above and are saved as ordinary practice attempts
+  // (options.solo), so mistakes, progress and XP all read them from the same history.
+  const SO_TITLES = { quick: "Quick Play", speed: "Speed practice", study: "Study practice" };
+  // Section names on the paper, darkened for 4.5:1 against it.
+  const SO_INK = { "General Information": "#2f52a8", "Verbal Ability": "#6e35b8", "Numerical Ability": "#16665f", "Analytical Ability": "#a3342c" };
+  const HUB_TABS = [
+    ["dashboard", "Play", "dashboard", `<path d="M7 4l13 8-13 8z" fill="currentColor"/>`],
+    ["friends", "Friends", "ch-list", `<circle cx="8" cy="9" r="4" fill="currentColor"/><circle cx="17" cy="10" r="3" fill="currentColor"/><path d="M1 21c0-4 3-7 7-7s7 3 7 7zM14 21c0-2 0-4-1-6 4-1 9 1 10 6z" fill="currentColor"/>`],
+    ["recent", "Progress", "recent-page", `<path d="M3 20h18M6 17V11M11 17V6M16 17v-4M21 17V8" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/>`]
+  ];
+
+  function soRun(attempt) {
+    return attempt?.options?.solo || null;
+  }
+
+  function soAnswers(attempt) {
+    return Object.values(attempt?.answers || {}).sort(byPosition);
+  }
+
+  function soDone(answer) {
+    return Boolean(answer.selected_choice) || Boolean(answer.skipped);
+  }
+
+  function soMs(answer) {
+    return Number(toArray(answer.answer_history).filter((entry) => entry.ms != null).pop()?.ms || 0);
+  }
+
+  function soScore(attempt) {
+    const list = soAnswers(attempt);
+    const timers = soRun(attempt)?.timers;
+    return chTally((index) => {
+      const answer = list[index];
+      if (!answer || !soDone(answer)) return null;
+      const correct = answer.selected_choice === answer.correct_choice;
+      return { correct, points: timers ? chPoints(correct, soMs(answer), timers[index]) : 0 };
+    }, list.length);
+  }
+
+  function soQuestion(answer) {
+    return { id: answer.question_id, prompt: answer.prompt, explanation: answer.explanation || "", choices: answer.choices, correct: answer.correct_choice, section: answer.section, subtopic: answer.subtopic, csc_skill: answer.csc_skill, stimulus: answer.stimulus || null, selected_choice: null };
+  }
+
+  function soFace() {
+    return `<img class="chx-face" src="assets/challenge/${CH_CAST[0]}.webp" alt="" />`;
+  }
+
+  function soDraft() {
+    app.so ||= { skills: new Set(CH_DEFAULT_SKILLS), kind: "speed", count: 10, failed: "" };
+    return app.so;
+  }
+
+  // The weakest measured section, or none before the first finished run.
+  function soWeakest() {
+    return gxSectionTotals().filter((row) => row.percent !== null).sort((a, b) => a.percent - b.percent)[0] || null;
+  }
+
+  function soQuickSkills() {
+    const weak = soWeakest();
+    return weak ? CH_SKILLS.filter((skill) => skill[2] === weak.section).map((skill) => skill[0]) : CH_DEFAULT_SKILLS;
+  }
+
+  // XP is recomputed from saved history (app/progression.js). exceptId leaves one finished run out, to show its gain.
+  function gxXp(exceptId = "") {
+    const xp = window.CSC_XP;
+    const days = new Set();
+    let total = 0;
+    for (const attempt of completedAttempts()) {
+      if (attempt.id === exceptId) continue;
+      days.add(new Date(attempt.submitted_at || attempt.updated_at || attempt.started_at).toDateString());
+      if (attempt.mode === "full") total += xp.exam(answeredCount(attempt), resultPercent(attempt) >= PASSING_PERCENT);
+      else total += xp.practice(soAnswers(attempt).map((answer) => Boolean(answer.selected_choice) && answer.selected_choice === answer.correct_choice));
     }
-    const watched = (challenge) => {
-      try {
-        return localStorage.getItem(`csc-ch-watched-${challenge.id}`) === "1";
-      } catch {
-        return false;
+    for (const challenge of app.ch?.loaded ? app.ch.list : []) {
+      const mine = chMine(challenge);
+      if (!mine?.finished_at) continue;
+      days.add(new Date(mine.finished_at).toDateString());
+      const me = chScore(challenge, chUserId());
+      const best = Math.max(...challenge.players.map((player) => chScore(challenge, player.user_id).total));
+      total += xp.challenge(me.right, chRevealed(challenge) && me.total > 0 && me.total >= best);
+    }
+    return total + days.size * xp.DAY_BONUS;
+  }
+
+  function chWatched(challenge) {
+    try {
+      return localStorage.getItem(`csc-ch-watched-${challenge.id}`) === "1";
+    } catch {
+      return false;
+    }
+  }
+
+  function hubTop(active) {
+    const name = displayName(app.profile) || "Reviewer";
+    const streak = gxStudyStreak();
+    const turns = chState().loaded ? chState().list.filter((challenge) => chStatus(challenge).key === "play").length : 0;
+    return `<button class="chx-brand" data-action="dashboard" type="button" aria-label="Syorpass home"><img src="assets/challenge/logo.webp" alt="" /></button>
+      <nav class="chx-tabs" aria-label="Main">${HUB_TABS.map(([key, label, action, icon]) => `<button class="chx-tab" data-action="${action}" type="button" ${key === active ? `aria-current="page"` : ""}><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">${icon}</svg><span>${label}</span>${key === "friends" && turns ? `<b class="chx-tabbadge"><span class="chx-sr">, </span>${turns}<span class="chx-sr"> waiting on you</span></b>` : ""}</button>`).join("")}</nav>
+      <span class="chx-grow"></span>
+      ${streak ? `<span class="chx-chip-top is-streak"><img src="assets/challenge/flame.webp" alt="" />${streak}<span class="chx-unit"> ${streak === 1 ? "day" : "days"}</span><span class="chx-sr"> in a row</span></span>` : ""}
+      ${chSoundButton()}
+      <button class="chx-me" data-action="account-settings" type="button" aria-label="Me: account and settings for ${escapeAttr(name)}">${gxBadge(app.profile?.avatar_preset, name)}</button>`;
+  }
+
+  function hubWorld(key, top, body) {
+    const content = `${body}${profileModal()}${passwordModal()}${confirmationModal()}`;
+    // The hub has no running state, so it is rebuilt whenever its content changes (a modal, the challenges arriving).
+    return chWorld(`${key}-${hashCode(top + content)}`, { kind: "is-hub", top, body: content });
+  }
+
+  function renderDashboard() {
+    const state = chState();
+    if (!state.loaded && !app.fixtureMode) chLoad().then(() => app.view.name === "dashboard" && render());
+    const attempts = app.attempts || [];
+    const exam = attempts.find((attempt) => (attempt.status === "in_progress" || attempt.status === "paused") && attempt.mode === "full");
+    const solo = attempts.find((attempt) => attempt.status === "in_progress" && soRun(attempt));
+    const toFix = wrongAnswerCount(completedAttempts()) + attempts.reduce((sum, attempt) => sum + flaggedCount(attempt), 0);
+    const weak = soWeakest();
+    const level = window.CSC_XP.level(gxXp());
+    const name = firstName(displayName(app.profile)) || "Reviewer";
+    const turns = state.list.filter((challenge) => chStatus(challenge).key === "play").length;
+    const results = state.list.some((challenge) => chRevealed(challenge) && chMine(challenge) && !chWatched(challenge));
+    let examLine = "170 questions in 3 hours 10 minutes, on screen or on paper.";
+    if (exam) {
+      const version = examVersions.find((candidate) => candidate.id === exam.exam_version_id);
+      examLine = `Mock ${String(app.fixtureMode ? 7 : version?.number || 1).padStart(2, "0")} · ${answeredCount(exam)} of ${exam.total_questions}${exam.total_time_seconds ? ` · ${formatDuration(timeRemaining(exam))} left` : ""}`;
+    }
+    const soloDone = solo ? soAnswers(solo).filter(soDone).length : 0;
+    const modes = [
+      ["is-yellow", "topic", "Practice a topic", "Pick the question types. With a clock or without.", "START", `data-action="so-setup"`],
+      ["is-coral", "pencil", "Fix my mistakes", "Your wrong and flagged questions, back for a rematch.", toFix ? `${toFix} to fix` : "Nothing to fix yet", `data-action="mistakes-page"`],
+      ["is-blue", "friends", "Play with friends", "Send a code. Race the group chat.", turns ? `${turns} waiting on you` : results ? "Results are in" : "Start one", `data-action="ch-list"`],
+      ["is-mint", "exam", "Real Exam", examLine, exam ? "CONTINUE" : "START", `data-action="${exam ? "resume-exam" : "open-setup"}"`]
+    ];
+    const body = `<main class="chx-main chx-hub">
+        <div class="chx-hubtop">
+          <section class="chx-sheet chx-quick" aria-labelledby="hub-quick">
+            <img class="chx-quickart" src="assets/challenge/quick.webp" alt="" />
+            <div class="chx-quicktext">
+              <span class="chx-hubtag">${solo ? `${soloDone} of ${solo.total_questions} answered` : weak ? `Picked from your weak spot: ${escapeHtml(weak.label)}` : "A mix of fast question types"}</span>
+              <h1 id="hub-quick">${solo ? escapeHtml(solo.title) : "Quick Play"}</h1>
+              <p>${solo ? "Pick up where you left off." : "10 fast questions, a clock on each one."}</p>
+            </div>
+            <button class="chx-btn is-mint is-big" ${solo ? `data-action="so-continue" data-so-attempt="${escapeAttr(solo.id)}"` : `data-action="so-quick"`} type="button">${solo ? "CONTINUE" : "PLAY"}</button>
+          </section>
+          <section class="chx-levelcard" aria-label="Your level">
+            <div class="chx-levelhead"><span class="chx-me is-large" aria-hidden="true">${gxBadge(app.profile?.avatar_preset, displayName(app.profile))}</span><div><b>${escapeHtml(name)}</b><small>${escapeHtml(level.title)} · Level ${level.level}</small></div></div>
+            <div><div class="chx-xprow"><span>XP to level ${level.level + 1}</span><span>${level.into} / ${level.need}</span></div>
+            <div class="chx-xpbar" role="progressbar" aria-label="XP to level ${level.level + 1}" aria-valuemin="0" aria-valuemax="${level.need}" aria-valuenow="${level.into}"><i style="width: ${Math.round((level.into / level.need) * 100)}%"></i></div></div>
+          </section>
+        </div>
+        <div class="chx-modes">${modes.map(([tone, art, title, line, pill, attrs]) => `<button class="chx-mode ${tone}" ${attrs} type="button"><img src="assets/challenge/${art}.webp" alt="" /><b>${title}</b><small>${escapeHtml(line)}</small><span class="chx-pill">${escapeHtml(pill)}</span></button>`).join("")}</div>
+        ${CH_NOTE}
+      </main>`;
+    hubWorld("hub", hubTop("dashboard"), body);
+  }
+
+  function renderPlaySetup() {
+    const draft = soDraft();
+    const groups = SECTION_GROUPS.map((group) => [group, CH_SKILLS.filter((skill) => skill[2] === group.section)]).filter(([, skills]) => skills.length);
+    const kinds = [
+      ["speed", "is-yellow", `<circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 9v4l3 2M9 2h6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/>`, "Speed", "A clock on every question. Points and streaks."],
+      ["study", "is-blue", `<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 6v14" stroke="currentColor" stroke-width="2.2"/>`, "Study", "No clock. Read the explanation after each one."]
+    ];
+    hubWorld("play-setup", chTop("Practice a topic", "ch-home"), `<main class="chx-main"><section class="chx-sheet chx-setup" aria-label="Set up your practice">
+      <div class="chx-fields">
+        <div>
+          <h2>What do you want to practise?</h2>
+          ${groups.map(([group, skills]) => `<div class="chx-group" role="group" aria-label="${escapeAttr(group.label)}"><span style="color: ${SO_INK[group.section]}">${escapeHtml(group.label === "General" ? "General information" : group.label)}</span><div class="chx-chips">${skills.map(([key, label]) => `<button class="chx-chip" data-so-skill="${escapeAttr(key)}" aria-pressed="${draft.skills.has(key)}" type="button">${escapeHtml(label)}</button>`).join("")}</div></div>`).join("")}
+          <button class="chx-link is-left" data-action="practice-page" type="button">Reading passages, charts and full-section sets</button>
+        </div>
+        <div>
+          <h2>How?</h2>
+          ${kinds.map(([key, tone, icon, title, line]) => `<button class="chx-kind ${tone}" data-so-kind="${key}" aria-pressed="${draft.kind === key}" type="button"><svg width="52" height="52" viewBox="0 0 24 24" aria-hidden="true">${icon}</svg><span><b>${title}</b><small>${line}</small></span></button>`).join("")}
+          <h2>How many?</h2>
+          <div class="chx-seg" role="group" aria-label="Number of questions">${[5, 10, 20].map((count) => `<button data-so-count="${count}" aria-pressed="${draft.count === count}" type="button">${count}</button>`).join("")}</div>
+          <p class="chx-hint">Questions you haven't seen come first. No word repeats in one set.</p>
+          <button class="chx-btn is-mint is-big chx-go" data-action="so-start" type="button">START</button>
+        </div>
+      </div>
+    </section></main>`);
+  }
+
+  async function soStart(kind, skills, count) {
+    if (!skills.length) return showToast("Pick at least one question type.");
+    const draw = chDraw(skills, count);
+    if (draw.ids.length < count) return showToast("Not enough questions in those types. Add another type.");
+    const questions = draw.ids.map((id, index) => ({ question: questionsById.get(id), displayNumber: index + 1 }));
+    const tally = new Map();
+    questions.forEach(({ question }) => tally.set(question.section, (tally.get(question.section) || 0) + 1));
+    const attempt = await createAttempt({
+      mode: "practice",
+      title: SO_TITLES[kind],
+      examVersionId: `solo-${kind}-${Date.now()}`,
+      practiceCategory: [...tally].sort((a, b) => b[1] - a[1])[0][0],
+      totalTimeSeconds: null,
+      questions,
+      options: { solo: { kind, skills, timers: kind === "study" ? null : draw.timers }, showTimer: false, enablePause: false, shuffleQuestions: false, shuffleAnswers: true, count }
+    });
+    chState().feedback = null;
+    setView({ name: "solo", attemptId: attempt.id });
+    chCountIn(attempt.id, attempt.title, kind === "study", "ch-home");
+  }
+
+  function renderSolo() {
+    const attempt = getAttempt(app.view.attemptId);
+    if (!attempt || !soRun(attempt)) return setView({ name: "dashboard" });
+    if (attempt.status !== "in_progress") return setView({ name: "solo-end", attemptId: attempt.id });
+    const state = chState();
+    const list = soAnswers(attempt);
+    const index = state.feedback?.index ?? list.findIndex((answer) => !soDone(answer));
+    if (index < 0) return soFinish(attempt);
+    if (state.play?.id !== attempt.id) return soReady(attempt, index);
+    if (state.play.count) return;
+    const answer = list[index];
+    const question = soQuestion(answer);
+    const feedback = state.feedback?.index === index ? state.feedback : null;
+    const timer = soRun(attempt).timers?.[index] || 0;
+    const start = chQuestionStart({ id: attempt.id }, index);
+    if (feedback) question.selected_choice = feedback.choice;
+    const fresh = chWorld(`solo-${attempt.id}-${index}-${feedback ? "done" : "ask"}`, chPlayScreen({
+      index, total: list.length, question, feedback, timer, score: feedback ? feedback.before : soScore(attempt).total,
+      verdict: feedback && chVerdict(soFace(), question, feedback, list.every(soDone), Boolean(timer)),
+      leave: "ch-home", leaveLabel: "Leave for now. Your answers are kept."
+    }));
+    if (!fresh) return;
+    chFit();
+    if (feedback) {
+      if (timer) {
+        chDrawTime(timer, Math.max(0, timer * 1000 - feedback.ms));
+        chRollScore(feedback.before, soScore(attempt).total);
       }
-    };
-    const results = state.list.find((challenge) => chRevealed(challenge) && !watched(challenge));
-    const turn = state.list.find((challenge) => chStatus(challenge).key === "play");
-    const pick = results || turn;
-    if (!pick) return "";
-    return `<section class="gx-card gx-ch-home">
-      <div class="gx-ch-home-faces">${pick.players.slice(0, 5).map((player) => chFace(pick, player.user_id)).join("")}</div>
-      <div><h2>${results ? "Challenge results are in" : "Your turn in a challenge"}</h2><p>"${escapeHtml(pick.title)}" · ${chCount(pick.players.length, "player")}${results ? "" : ` · closes in ${chTimeLeft(pick)}`}</p></div>
-      <button class="gx-btn is-primary" data-ch-open="${pick.id}" type="button">${results ? "WATCH THE RACE" : "PLAY"}</button>
-    </section>`;
+      root.querySelector('[data-action="ch-next"]')?.focus({ preventScroll: true });
+    } else if (timer) {
+      chMusic("think");
+      chTick(() => app.view.name === "solo" && app.view.attemptId === attempt.id, () => soAnswer(attempt, index, null), timer, start);
+    }
+  }
+
+  // Coming back to a run that was left part-way.
+  function soReady(attempt, index) {
+    const done = soAnswers(attempt).filter(soDone).length;
+    const running = soRun(attempt).timers && chQuestionStart({ id: attempt.id }, index, true) > 0;
+    chWorld(`solo-ready-${attempt.id}`, {
+      top: chTop(attempt.title, "ch-home"),
+      body: `<main class="chx-main"><section class="chx-sheet is-small chx-center">
+        <div class="chx-crew"><img src="assets/challenge/${CH_CAST[0]}.webp" alt="" /></div>
+        <h1>${escapeHtml(attempt.title)}</h1>
+        <p>${done} of ${attempt.total_questions} answered.${running ? ` Heads up: the clock on question ${index + 1} is still running.` : ""}</p>
+        <button class="chx-btn is-mint is-big" data-action="so-continue" data-so-attempt="${escapeAttr(attempt.id)}" type="button">CONTINUE</button>
+      </section></main>`
+    });
+  }
+
+  function soAnswer(attempt, index, choice) {
+    const state = chState();
+    if (state.feedback || attempt.status !== "in_progress") return;
+    clearInterval(app.chTimer);
+    const answer = soAnswers(attempt)[index];
+    if (!answer || soDone(answer)) return;
+    const timer = soRun(attempt).timers?.[index] || 0;
+    const started = chQuestionStart({ id: attempt.id }, index);
+    const ms = Math.round(Math.max(0, timer ? Math.min(timer * 1000, Date.now() - started) : Date.now() - started));
+    const before = soScore(attempt).total;
+    const now = nowIso();
+    answer.selected_choice = choice || null;
+    answer.skipped = !choice;
+    answer.time_spent_seconds = ms / 1000;
+    answer.visit_count = Math.max(1, Number(answer.visit_count) || 0);
+    answer.first_seen_at ||= new Date(started).toISOString();
+    answer.last_seen_at = now;
+    answer.first_answered_at ||= now;
+    answer.last_answered_at = now;
+    answer.answer_history = [...toArray(answer.answer_history), { action: choice ? "select" : "timeout", choice: choice || null, at: now, ms }];
+    attempt.current_question_index = Math.min(index + 1, attempt.total_questions - 1);
+    touchAnswer(attempt, answer.question_id);
+    touchAttempt(attempt);
+    const correct = Boolean(choice) && choice === answer.correct_choice;
+    const score = soScore(attempt);
+    const points = timer ? chPoints(correct, ms, timer) : 0;
+    state.feedback = { index, choice, correct, points, ms, before, streak: score.streak, bonus: timer && correct && score.streak >= 3 ? 100 : 0 };
+    chMusic(null);
+    chFx("tap");
+    chFx(correct ? "right" : "wrong");
+    if (state.feedback.bonus) chFx("streak");
+    render();
+    if (correct) chConfetti(root.querySelector(".chx-tile.is-right"), state.feedback.bonus > 0);
+    else window.CSC_CHALLENGE_FX.clear();
+    // Save each answer now, like a challenge answer; a failure stays queued and retries.
+    flushDirty({ immediate: true });
+  }
+
+  // Same finish as a practice set: submitted, scored, saved. The end screen says when the save has not landed yet.
+  function soFinish(attempt) {
+    const list = soAnswers(attempt);
+    attempt.elapsed_seconds = list.reduce((sum, answer) => sum + Number(answer.time_spent_seconds || 0), 0);
+    attempt.status = "submitted";
+    attempt.submitted_at = nowIso();
+    attempt.score = scoreAttempt(attempt);
+    attempt.percent = resultPercent(attempt);
+    touchAttempt(attempt);
+    list.forEach((answer) => touchAnswer(attempt, answer.question_id));
+    chState().feedback = null;
+    chFx("done");
+    setView({ name: "solo-end", attemptId: attempt.id });
+    soSave(attempt);
+  }
+
+  async function soSave(attempt) {
+    const draft = soDraft();
+    draft.failed = "";
+    try {
+      await flushDirty({ immediate: true, throwOnError: true });
+    } catch (error) {
+      draft.failed = readableError(error);
+    }
+    if (app.view.name === "solo-end" && app.view.attemptId === attempt.id) render();
+  }
+
+  function soUnsaved(attempt) {
+    return app.dirtyAttempts.has(attempt.id) || [...app.dirtyAnswers].some((key) => key.startsWith(`${attempt.id}|`));
+  }
+
+  function renderSoloEnd() {
+    const attempt = getAttempt(app.view.attemptId);
+    if (!attempt || !soRun(attempt)) return setView({ name: "dashboard" });
+    const list = soAnswers(attempt);
+    const right = scoreAttempt(attempt);
+    const timed = Boolean(soRun(attempt).timers);
+    const score = soScore(attempt);
+    const beforeXp = gxXp(attempt.id);
+    const afterXp = gxXp();
+    const before = window.CSC_XP.level(beforeXp);
+    const after = window.CSC_XP.level(afterXp);
+    const up = after.level > before.level;
+    const unsaved = !app.fixtureMode && soUnsaved(attempt);
+    const failed = soDraft().failed;
+    const missed = list.length - right;
+    const choiceText = (answer, id) => answer.choices.find((choice) => choice.id === id)?.text || "";
+    const stats = [timed && [score.total.toLocaleString(), "points"], [`+${afterXp - beforeXp}`, "XP", "is-good"], [formatDuration(attempt.elapsed_seconds), "time"]].filter(Boolean);
+    const fresh = hubWorld(`solo-end-${attempt.id}-${unsaved}-${failed}`, chTop(attempt.title, "ch-home"), `<main class="chx-main chx-end">
+      <section class="chx-sheet chx-endsheet" aria-labelledby="so-end">
+        <div class="chx-endhead"><span class="chx-endface"><img src="assets/challenge/${CH_CAST[0]}.webp" alt="" /></span><div><h1 id="so-end">${right} of ${list.length}${right === list.length ? ", perfect!" : right >= list.length / 2 ? "!" : ""}</h1><p>${score.bestStreak > 1 ? `Best streak ${score.bestStreak}.` : "Every set makes the next one easier."}</p></div></div>
+        <div class="chx-stats">${stats.map(([value, label, tone = ""]) => `<div class="chx-stat"><b class="${tone}">${value}</b><small>${label}</small></div>`).join("")}</div>
+        <div>
+          <div class="chx-xprow"><span>${up ? `Level ${before.level} → ${after.level}` : `Level ${after.level}`}</span><span>${after.into} / ${after.need} XP</span></div>
+          <div class="chx-xpbar is-paper" role="progressbar" aria-label="XP to level ${after.level + 1}" aria-valuemin="0" aria-valuemax="${after.need}" aria-valuenow="${after.into}"><i style="width: ${Math.round((after.into / after.need) * 100)}%"></i></div>
+          ${up ? `<p class="chx-levelup" role="status">Level ${after.level} reached.${after.title !== before.title ? ` You're now a <b>${escapeHtml(after.title)}</b>.` : ""}</p>` : ""}
+        </div>
+        ${unsaved || failed ? `<p class="chx-saveline" role="status">${failed ? `Not saved online yet. ${escapeHtml(failed)} It's kept on this device.` : "Saving…"}</p>${failed ? `<button class="chx-link" data-action="so-retry" type="button">Try saving again</button>` : ""}` : ""}
+        <div class="chx-row">
+          <button class="chx-btn is-mint is-big" data-action="so-again" data-so-attempt="${escapeAttr(attempt.id)}" type="button">PLAY AGAIN</button>
+          <button class="chx-btn is-plain is-big" data-action="ch-home" type="button">HOME</button>
+        </div>
+      </section>
+      <section class="chx-sheet chx-answers" aria-labelledby="so-answers">
+        <h2 id="so-answers">Your answers</h2>
+        <ol>${list.map((answer, index) => {
+          const good = answer.selected_choice === answer.correct_choice;
+          return `<li><details class="chx-qa ${good ? "is-right" : "is-wrong"}"><summary><i>${index + 1}</i><span>${escapeHtml(answer.prompt)}</span><b>${good ? "Right" : answer.selected_choice ? "Wrong" : "Time up"}</b></summary>
+            <div>${good ? "" : `<p>${answer.selected_choice ? `You picked: ${escapeHtml(choiceText(answer, answer.selected_choice))}. ` : ""}Answer: <b>${escapeHtml(choiceText(answer, answer.correct_choice))}</b></p>`}<p>${escapeHtml(answer.explanation || "")}</p></div></details></li>`;
+        }).join("")}</ol>
+        <p class="chx-hint">${missed ? `Open any one for its explanation. The ${missed === 1 ? "one" : missed} you missed ${missed === 1 ? "goes" : "go"} to Fix my mistakes.` : "Open any one for its explanation."}</p>
+      </section>
+    </main>`);
+    if (fresh && up && app.soCelebrated !== attempt.id) {
+      app.soCelebrated = attempt.id;
+      chConfetti(root.querySelector(".chx-levelup"), true);
+    }
+  }
+
+  async function soHandleClick(target, action) {
+    const draft = soDraft();
+    if (target.dataset.soSkill) {
+      const key = target.dataset.soSkill;
+      if (draft.skills.has(key)) draft.skills.delete(key);
+      else draft.skills.add(key);
+      target.setAttribute("aria-pressed", String(draft.skills.has(key)));
+      return true;
+    }
+    if (target.dataset.soKind || target.dataset.soCount) {
+      if (target.dataset.soKind) draft.kind = target.dataset.soKind;
+      else draft.count = Number(target.dataset.soCount);
+      target.parentElement.querySelectorAll(target.dataset.soKind ? "[data-so-kind]" : "[data-so-count]").forEach((button) => button.setAttribute("aria-pressed", String(button === target)));
+      return true;
+    }
+    if (target.dataset.chChoice && app.view.name === "solo") {
+      const attempt = getAttempt(app.view.attemptId);
+      const index = soAnswers(attempt).findIndex((answer) => !soDone(answer));
+      if (attempt && index >= 0) soAnswer(attempt, index, target.dataset.chChoice);
+      return true;
+    }
+    if (!["so-setup", "so-quick", "so-start", "so-again", "so-continue", "so-retry"].includes(action)) return false;
+    if (action === "so-setup") return setView({ name: "play-setup" }) || true;
+    if (action === "so-retry") {
+      soSave(getAttempt(app.view.attemptId));
+      return true;
+    }
+    if (action === "so-continue") {
+      const attempt = getAttempt(target.dataset.soAttempt);
+      if (!attempt) return true;
+      chBand().wake();
+      if (app.view.name !== "solo") setView({ name: "solo", attemptId: attempt.id });
+      chCountIn(attempt.id, attempt.title, true, "ch-home");
+      return true;
+    }
+    // Wake the sound inside the tap; the countdown starts after the save.
+    chBand().wake();
+    const previous = getAttempt(target.dataset.soAttempt);
+    const run = soRun(previous);
+    const label = target.textContent;
+    target.disabled = true;
+    target.textContent = "GETTING READY…";
+    try {
+      if (action === "so-quick" || run?.kind === "quick") await soStart("quick", soQuickSkills(), 10);
+      else if (run) await soStart(run.kind, run.skills, previous.total_questions);
+      else await soStart(draft.kind, [...draft.skills], draft.count);
+    } finally {
+      if (target.isConnected) {
+        target.disabled = false;
+        target.textContent = label;
+      }
+    }
+    return true;
   }
 
   // Click handling for every challenge control. Returns true when it handled the click.
@@ -4491,7 +4811,7 @@
       setView({ name: "challenge-play", challengeId: target.dataset.chPlay });
       return true;
     }
-    if (target.dataset.chChoice) {
+    if (target.dataset.chChoice && app.view.name === "challenge-play") {
       const challenge = chFind(app.view.challengeId);
       const index = challenge ? chNextIndex(challenge) : -1;
       if (index >= 0) chAnswer(challenge, index, target.dataset.chChoice);
@@ -5928,6 +6248,7 @@
     if (target.tagName === "A") event.preventDefault();
     const action = target.dataset.action;
     try {
+      if (await soHandleClick(target, action)) return;
       if (await chHandleClick(target, action)) return;
       if (await auHandleClick(target, action)) return;
       if (app.fixtureMode && handleFixtureClick(target, action)) return;
@@ -6159,7 +6480,7 @@
 
   function handleKeydown(event) {
     if (event.key === "Tab") root.dataset.inputMode = "keyboard";
-    if (app.view.name === "challenge-play" && !event.altKey && !event.ctrlKey && !event.metaKey && !(event.target instanceof HTMLInputElement)) {
+    if ((app.view.name === "challenge-play" || app.view.name === "solo") && !event.altKey && !event.ctrlKey && !event.metaKey && !(event.target instanceof HTMLInputElement)) {
       const position = "abcd".indexOf(event.key.toLowerCase()) >= 0 ? "abcd".indexOf(event.key.toLowerCase()) : "1234".indexOf(event.key);
       const tile = position >= 0 ? root.querySelectorAll("[data-ch-choice]")[position] : null;
       if (tile && !tile.disabled) {
@@ -6483,11 +6804,16 @@
     answerRows[0].first_seen_at = now;
     answerRows[0].last_seen_at = now;
 
-    const { data, error } = await app.client.from("attempts").insert(attemptRow).select("*").single();
-    if (error) throw error;
-    const answersResult = await app.client.from("attempt_answers").insert(answerRows).select("*");
-    if (answersResult.error) throw answersResult.error;
-    const attempt = normalizeAttempt({ ...data, attempt_answers: answersResult.data || [] });
+    let attempt;
+    if (app.fixtureMode) {
+      attempt = normalizeAttempt({ ...attemptRow, attempt_answers: answerRows });
+    } else {
+      const { data, error } = await app.client.from("attempts").insert(attemptRow).select("*").single();
+      if (error) throw error;
+      const answersResult = await app.client.from("attempt_answers").insert(answerRows).select("*");
+      if (answersResult.error) throw answersResult.error;
+      attempt = normalizeAttempt({ ...data, attempt_answers: answersResult.data || [] });
+    }
     app.attempts.unshift(attempt);
     return attempt;
   }
@@ -7180,7 +7506,8 @@
   }
 
   function resumeActiveAttempt() {
-    const attempt = app.attempts.find((candidate) => candidate.status === "in_progress" || candidate.status === "paused");
+    const open = app.attempts.filter((candidate) => (candidate.status === "in_progress" || candidate.status === "paused") && !soRun(candidate));
+    const attempt = open.find((candidate) => candidate.mode === "full") || open[0];
     if (!attempt) return;
     setView({ name: "exam", attemptId: attempt.id });
   }
@@ -7189,7 +7516,7 @@
     const attempt = getAttempt(attemptId);
     if (!attempt) return;
     if (attempt.status === "submitted" || attempt.status === "timed_out") setView({ name: "results", attemptId });
-    else setView({ name: "exam", attemptId });
+    else setView({ name: soRun(attempt) ? "solo" : "exam", attemptId });
   }
 
   function jumpToFirst(predicate) {
@@ -7278,6 +7605,13 @@
       app.dirtyAttempts.clear();
       app.dirtyAnswers.clear();
 
+      // Answers first: the attempt's updated_at is what makes this device's recovery copy count as older, so it may
+      // only move forward once the answers it covers are saved (a page closed in between used to lose them).
+      if (answersToSync.length) {
+        const { error } = await app.client.from("attempt_answers").upsert(answersToSync.map(dbAnswerPayload), { onConflict: "attempt_id,question_id" });
+        if (error) throw error;
+      }
+
       for (const attempt of attemptsToSync) {
         const payload = {
           status: attempt.status,
@@ -7292,11 +7626,6 @@
           updated_at: nowIso()
         };
         const { error } = await app.client.from("attempts").update(payload).eq("id", attempt.id).eq("user_id", app.session.user.id);
-        if (error) throw error;
-      }
-
-      if (answersToSync.length) {
-        const { error } = await app.client.from("attempt_answers").upsert(answersToSync.map(dbAnswerPayload), { onConflict: "attempt_id,question_id" });
         if (error) throw error;
       }
       syncSucceeded = true;
