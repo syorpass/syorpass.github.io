@@ -325,6 +325,11 @@ html body #app .gx .exam-time-value, html body #app .gx .exam-answered-value { d
 .gx-mark { width: 34px; height: 34px; }
 .gx-mark.is-large { width: 96px; height: 96px; }
 .gx-navlinks { display: flex; gap: 4px; }
+/* The friends' game stands out in the bar: it is the one thing in the app you play with other people. */
+.gx-navlinks [data-action="ch-list"] { background: #ffc93c; color: #22143f; border-color: transparent; }
+.gx-navlinks [data-action="ch-list"]:hover { background: #ffd666; color: #22143f; }
+.gx-tabbar [data-action="ch-list"] { color: #c98f00; }
+.gx[data-theme="dark"] .gx-tabbar [data-action="ch-list"] { color: #ffc93c; }
 .gx-navlinks button { min-height: 44px; padding: 0 16px; border: 2px solid transparent; border-radius: 12px; background: transparent; color: var(--muted); font-weight: 800; }
 .gx-navlinks button:hover { color: var(--text); }
 .gx-navlinks button.is-active { border-color: var(--line); background: var(--surface); color: var(--text); font-weight: 900; }
@@ -421,7 +426,7 @@ a.gx-btn { text-decoration: none; }
   .gx-navlinks, .gx-appbar-end .header-audio-control { display: none; }
   .gx-brand span:not(.gx-logo) { display: none; }
   .gx[data-theme] .gx-logo { width: 38px; height: 38px; background-image: url("assets/icon.png"); }
-  .gx-tabbar { position: sticky; bottom: 0; z-index: 4; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid var(--surface-2); background: var(--bg); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
+  .gx-tabbar { position: sticky; bottom: 0; z-index: 4; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 2px solid var(--surface-2); background: var(--bg); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
   .gx-tabbar button { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 54px; border: 0; border-radius: 12px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 800; }
   .gx-tabbar button.is-active { color: var(--primary); background: var(--surface); }
   .gx[data-theme="light"] .gx-tabbar button.is-active { color: #9a6a00; }
