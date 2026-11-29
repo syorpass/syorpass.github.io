@@ -138,7 +138,7 @@ function measure() {
     await page.locator('.chx[data-key^="play"], .chx[data-key^="wait"], .chx[data-key^="ready"], .chx[data-key^="challenge"], .chx.is-ready').first().waitFor({ timeout: 6000 }).catch(() => {});
   };
 
-  if (!only || only === "screens") for (const [tag, w, h] of [["d", 1536, 736], ["t", 748, 838], ["m", 390, 844], ["s", 360, 640]]) {
+  if (!only || only === "screens") for (const [tag, w, h] of [["d", 1536, 736], ["w", 1920, 1080], ["t", 748, 838], ["m", 390, 844], ["s", 360, 640]]) {
     await page.setViewportSize({ width: w, height: h });
     for (const state of ["create", "signup", "guest-name", "google-name", "select", "forgot-password", "forgot-error", "forgot-success", "save-progress", "guest-friends"]) {
       await page.goto(`${BASE}?fixture=${state}`);

@@ -3956,7 +3956,7 @@
     const shrink = () => {
       let zoom = 1;
       inner.style.zoom = "";
-      while (card.scrollHeight > card.clientHeight + 1 && zoom > 0.62) {
+      while ((card.scrollHeight > card.clientHeight + 1 || inner.scrollWidth > inner.clientWidth + 1) && zoom > 0.62) {
         zoom -= 0.04;
         inner.style.zoom = zoom.toFixed(2);
       }

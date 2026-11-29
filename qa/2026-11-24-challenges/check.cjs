@@ -17,6 +17,8 @@ const server = http.createServer((req, res) => {
 }).listen(0);
 const BASE = `http://127.0.0.1:${server.address().port}/index.html`;
 const only = process.argv[2];
+const AUDIT = process.env.AUDIT === "1"; // PC audit: 1536x736 and 1920x1080 only, screenshot every question
+const SIZES = AUDIT ? [["d", 1536, 736], ["w", 1920, 1080]] : [["d", 1536, 736], ["t", 748, 838], ["m", 390, 844]];
 
 // ---- Fake Supabase: the rules of supabase/challenges.sql, kept in Node so they survive a page reload.
 const db = { challenges: [], challenge_players: [], challenge_answers: [], down: false, calls: [] };
@@ -80,6 +82,10 @@ function measure() {
   const lum = (c) => { const v = c.match(/[\d.]+/g).slice(0, 3).map((x) => { x /= 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return v[0] * .2126 + v[1] * .7152 + v[2] * .0722; };
   const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
   document.querySelectorAll(".chx input:not([type=checkbox])").forEach((e) => { const c = getComputedStyle(e), h = getComputedStyle(e, "::placeholder"); for (const [what, color] of [["typed", c.webkitTextFillColor], ["placeholder", h.webkitTextFillColor], ["caret", c.caretColor]]) if (ratio(color, c.backgroundColor) < 4.5) bad.push(`${what} text unreadable in ${e.id || e.name || e.placeholder}: ${color}`); });
+  document.querySelectorAll(".chx .gx-figure").forEach((e) => { const [r, g, b] = getComputedStyle(e).color.match(/\d+/g).map(Number); if (r + g + b > 300) bad.push("figure drawn in a light colour"); });
+  const row = document.querySelector(".chx-card .gx-analogy");
+  if (row && innerWidth > 900 && row.scrollWidth > row.clientWidth + 1) bad.push("analogy overflows");
+  if (row && innerWidth > 900) { const tops = [...row.children].map((e) => Math.round(R(e).top + R(e).height / 2)); if (Math.max(...tops) - Math.min(...tops) > 12) bad.push("analogy wraps"); }
   if (gx && gx.scrollWidth > gx.clientWidth + 1) bad.push("sideways");
   if (gx?.matches(".is-play,.is-race,.is-podium") && innerWidth > 720 && gx.scrollHeight > gx.clientHeight + 1) bad.push(`tall +${gx.scrollHeight - gx.clientHeight}`);
   const sample = gx?.querySelector("h1,h2,.chx-tile,.chx-title");
@@ -125,7 +131,7 @@ function measure() {
   };
   const fixture = (state) => page.goto(`${BASE}?fixture=${state}`);
 
-  for (const [tag, w, h] of [["d", 1536, 736], ["t", 748, 838], ["m", 390, 844]]) {
+  for (const [tag, w, h] of SIZES) {
     if (only && only !== tag) continue;
     await page.setViewportSize({ width: w, height: h });
     await fixture("challenges");
@@ -282,7 +288,7 @@ function measure() {
     check("reduced motion: nothing animates", (await page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running").length)) === 0);
   }
   // A full room: 20 players, long names, one who never finished.
-  if (!only || only === "room") for (const [tag, w, h] of [["d", 1536, 736], ["m", 390, 844]]) {
+  if (!only || only === "room") for (const [tag, w, h] of AUDIT ? SIZES : [["d", 1536, 736], ["m", 390, 844]]) {
     await page.emulateMedia({ reducedMotion: null });
     await page.setViewportSize({ width: w, height: h });
     seed();
@@ -322,7 +328,7 @@ function measure() {
       top(list.filter((q) => q.stimulus?.kind === "figures"), (q) => q.stimulus.cells?.length || 0, 2); top(list.filter((q) => /Row 1:|\[/.test(q.prompt)), (q) => q.prompt.length);
     }
     console.log(`fit sweep: ${ids.size} questions`);
-    for (const [tag, w, h] of [["d", 1536, 736], ["t", 748, 838], ["m", 390, 844]]) {
+    for (const [tag, w, h] of SIZES) {
       await page.setViewportSize({ width: w, height: h });
       seed(); db.challenges[0].question_ids = [...ids]; db.challenges[0].question_timers = [...ids].map(() => 180);
       await page.goto(`${BASE}?fixture=challenges`); await page.evaluate(() => localStorage.clear());
@@ -331,9 +337,9 @@ function measure() {
       for (let i = 0; i < list.length; i += 1) {
         const tile = page.locator(".chx-tile:not(:disabled)").first();
         await tile.waitFor({ timeout: 8000 }); await page.waitForTimeout(640);
-        let bad = await page.evaluate(measure); check(`${tag} fit ${list[i]}`, !bad.length, bad.join(" | ")); if (bad.length) await page.screenshot({ path: path.join(SHOTS, `fit-${tag}-${list[i]}.png`) });
+        let bad = await page.evaluate(measure); check(`${tag} fit ${list[i]}`, !bad.length, bad.join(" | ")); if (bad.length || AUDIT) await page.screenshot({ path: path.join(SHOTS, `fit-${tag}-${list[i]}.png`) });
         await tile.click(); await page.locator(".chx-verdict").waitFor(); await page.waitForTimeout(560);
-        bad = await page.evaluate(measure); check(`${tag} fit answer ${list[i]}`, !bad.length, bad.join(" | ")); if (bad.length) await page.screenshot({ path: path.join(SHOTS, `fit-${tag}-${list[i]}-a.png`) });
+        bad = await page.evaluate(measure); check(`${tag} fit answer ${list[i]}`, !bad.length, bad.join(" | ")); if (bad.length || AUDIT) await page.screenshot({ path: path.join(SHOTS, `fit-${tag}-${list[i]}-a.png`) });
         if (i < list.length - 1) await page.locator('[data-action="ch-next"]').click();
       }
     }
