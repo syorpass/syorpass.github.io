@@ -1049,6 +1049,7 @@
     if (app.view.name === "play-setup") return renderPlaySetup();
     if (app.view.name === "solo") return renderSolo();
     if (app.view.name === "solo-end") return renderSoloEnd();
+    if (app.view.name === "fix") return renderFix();
     if (app.view.name === "recent") return renderRecentAttempts();
     if (app.view.name === "mistakes") return renderMistakePicker();
     if (app.view.name === "bookmarks") return renderBookmarks();
@@ -3798,21 +3799,26 @@
   }
 
   // The one game screen. timer 0 means no clock and no points (Study).
-  function chPlayScreen({ index, total, question, feedback, timer, score, verdict, leave = "ch-leave", leaveLabel = "Leave the challenge for now" }) {
-    const sizes = chSizes(question);
-    return {
-      kind: "is-play",
-      top: `${chIconButton(`data-action="${leave}"`, leaveLabel, CH_X)}
-        <span class="chx-chip-top"><span class="chx-sr">Question </span>${index + 1} of ${total}</span>
-        ${timer ? `<div class="chx-penbox"><div class="chx-num" role="timer" aria-label="Seconds left" data-chx-seconds></div><div class="chx-pen" data-chx-pen aria-hidden="true"><img src="assets/challenge/pen-end.webp" alt="" /><i></i><img src="assets/challenge/pen-tip.webp" alt="" /></div></div>
-        <span class="chx-chip-top is-score"><b data-chx-score>${score.toLocaleString()}</b><small>points</small></span>` : `<span class="chx-grow"></span>`}
-        <span class="chx-chip-top is-warn" data-chx-save role="status" hidden>Not saved yet, retrying</span>
-        ${chSoundButton()}`,
-      body: `<main class="chx-stage"><div class="chx-paper"><div class="chx-card ${sizes.q}"><div class="chx-fit">${feedback ? verdict : `<p class="chx-topic">${escapeHtml(CH_SKILLS.find((skill) => skill[0] === question?.csc_skill)?.[1] || question?.csc_skill || "")}</p>${question ? gxQuestionBody(question).html : `<p class="chx-error">This question is missing from this copy of the app. Refresh the page to load the latest questions.</p>`}`}</div></div></div></main>
-        <div class="chx-tiles ${sizes.t}" role="group" aria-label="Answers">${(question?.choices || []).map((choice, position) => {
+  function chPlayScreen({ index, total, question, feedback, timer, score, verdict, leave = "ch-leave", leaveLabel = "Leave the challenge for now", label = "", extra = "", topic = "", stimulus = "" }) {
+    const sizes = stimulus ? { q: "is-l", t: "is-xl" } : chSizes(question);
+    const card = `<div class="chx-paper"><div class="chx-card ${sizes.q}"><div class="chx-fit">${feedback ? verdict : `<p class="chx-topic">${escapeHtml(topic || CH_SKILLS.find((skill) => skill[0] === question?.csc_skill)?.[1] || question?.csc_skill || "")}</p>${question ? gxQuestionBody(question).html : `<p class="chx-error">This question is missing from this copy of the app. Refresh the page to load the latest questions.</p>`}`}</div></div></div>`;
+    const tiles = `<div class="chx-tiles ${sizes.t}" role="group" aria-label="Answers">${(question?.choices || []).map((choice, position) => {
           const mark = !feedback ? "" : choice.id === question.correct ? "is-right" : choice.id === feedback.choice ? "is-wrong" : "is-out";
           return `<button class="chx-tile ${mark}" data-ch-choice="${choice.id}" style="--i: ${position}" type="button" ${feedback ? "disabled" : ""}><b class="chx-let" aria-hidden="true">${"ABCD"[position]}</b><span>${gxChoiceText(choice.text, question.stimulus)}</span>${mark === "is-right" ? `<i class="chx-mark"><svg width="60%" height="60%" viewBox="0 0 24 24" role="img" aria-label="Correct answer"><path d="M4 13l5 5L20 6" fill="none" stroke="#128a63" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></i>` : mark === "is-wrong" ? `<i class="chx-mark"><svg width="56%" height="56%" viewBox="0 0 24 24" role="img" aria-label="Your answer, wrong"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="#c22843" stroke-width="5" stroke-linecap="round"/></svg></i>` : ""}</button>`;
-        }).join("")}</div>`
+        }).join("")}</div>`;
+    return {
+      kind: stimulus ? "is-play is-split" : "is-play",
+      top: `${chIconButton(`data-action="${leave}"`, leaveLabel, CH_X)}
+        <span class="chx-chip-top">${label || `<span class="chx-sr">Question </span>${index + 1} of ${total}`}</span>
+        ${timer ? `<div class="chx-penbox"><div class="chx-num" role="timer" aria-label="Seconds left" data-chx-seconds></div><div class="chx-pen" data-chx-pen aria-hidden="true"><img src="assets/challenge/pen-end.webp" alt="" /><i></i><img src="assets/challenge/pen-tip.webp" alt="" /></div></div>
+        <span class="chx-chip-top is-score"><b data-chx-score>${score.toLocaleString()}</b><small>points</small></span>` : `<span class="chx-grow"></span>`}
+        ${extra}
+        <span class="chx-chip-top is-warn" data-chx-save role="status" hidden>Not saved yet, retrying</span>
+        ${chSoundButton()}`,
+      body: stimulus
+        ? `<div class="chx-split"><section class="chx-stimbox" tabindex="0" aria-label="${escapeAttr(question.stimulus.title || "Passage")}">${stimulus}</section><div class="chx-ask"><main class="chx-stage">${card}</main>${tiles}</div></div>`
+        : `<main class="chx-stage">${card}</main>
+        ${tiles}`
     };
   }
 
@@ -4353,7 +4359,7 @@
   // ---- Home hub and solo play (redesign step 2, 2026-11-30) ----
   // Quick Play, Speed and Study run on the friends' game screen above and are saved as ordinary practice attempts
   // (options.solo), so mistakes, progress and XP all read them from the same history.
-  const SO_TITLES = { quick: "Quick Play", speed: "Speed practice", study: "Study practice" };
+  const SO_TITLES = { quick: "Quick Play", speed: "Speed practice", study: "Study practice", fix: "Fix my mistakes" };
   // Section names on the paper, darkened for 4.5:1 against it.
   const SO_INK = { "General Information": "#2f52a8", "Verbal Ability": "#6e35b8", "Numerical Ability": "#16665f", "Analytical Ability": "#a3342c" };
   const HUB_TABS = [
@@ -4421,6 +4427,7 @@
       if (attempt.id === exceptId) continue;
       days.add(new Date(attempt.submitted_at || attempt.updated_at || attempt.started_at).toDateString());
       if (attempt.mode === "full") total += xp.exam(answeredCount(attempt), resultPercent(attempt) >= PASSING_PERCENT);
+      else if (soRun(attempt)?.kind === "fix") total += xp.fix(scoreAttempt(attempt));
       else total += xp.practice(soAnswers(attempt).map((answer) => Boolean(answer.selected_choice) && answer.selected_choice === answer.correct_choice));
     }
     for (const challenge of app.ch?.loaded ? app.ch.list : []) {
@@ -4466,7 +4473,7 @@
     const attempts = app.attempts || [];
     const exam = attempts.find((attempt) => (attempt.status === "in_progress" || attempt.status === "paused") && attempt.mode === "full");
     const solo = attempts.find((attempt) => attempt.status === "in_progress" && soRun(attempt));
-    const toFix = wrongAnswerCount(completedAttempts()) + attempts.reduce((sum, attempt) => sum + flaggedCount(attempt), 0);
+    const toFix = fxPile().length;
     const weak = soWeakest();
     const level = window.CSC_XP.level(gxXp());
     const name = firstName(displayName(app.profile)) || "Reviewer";
@@ -4480,7 +4487,7 @@
     const soloDone = solo ? soAnswers(solo).filter(soDone).length : 0;
     const modes = [
       ["is-yellow", "topic", "Practice a topic", "Pick the question types. With a clock or without.", "START", `data-action="so-setup"`],
-      ["is-coral", "pencil", "Fix my mistakes", "Your wrong and flagged questions, back for a rematch.", toFix ? `${toFix} to fix` : "Nothing to fix yet", `data-action="mistakes-page"`],
+      ["is-coral", "pencil", "Fix my mistakes", "Your wrong and flagged questions, back for a rematch.", toFix ? `${toFix} to fix` : "Nothing to fix yet", `data-action="fx-open"`],
       ["is-blue", "friends", "Play with friends", "Send a code. Race the group chat.", turns ? `${turns} waiting on you` : results ? "Results are in" : "Start one", `data-action="ch-list"`],
       ["is-mint", "exam", "Real Exam", examLine, exam ? "CONTINUE" : "START", `data-action="${exam ? "resume-exam" : "open-setup"}"`]
     ];
@@ -4537,9 +4544,14 @@
     if (!skills.length) return showToast("Pick at least one question type.");
     const draw = chDraw(skills, count);
     if (draw.ids.length < count) return showToast("Not enough questions in those types. Add another type.");
-    const questions = draw.ids.map((id, index) => ({ question: questionsById.get(id), displayNumber: index + 1 }));
+    await soCreate(kind, draw.ids.map((id) => questionsById.get(id)), { skills, timers: kind === "study" ? null : draw.timers });
+  }
+
+  // A solo run is a practice attempt; solo holds what the game screen needs (timers null: no clock, no points).
+  async function soCreate(kind, list, solo) {
+    const questions = list.map((question, index) => ({ question, displayNumber: index + 1 }));
     const tally = new Map();
-    questions.forEach(({ question }) => tally.set(question.section, (tally.get(question.section) || 0) + 1));
+    list.forEach((question) => tally.set(question.section, (tally.get(question.section) || 0) + 1));
     const attempt = await createAttempt({
       mode: "practice",
       title: SO_TITLES[kind],
@@ -4547,11 +4559,11 @@
       practiceCategory: [...tally].sort((a, b) => b[1] - a[1])[0][0],
       totalTimeSeconds: null,
       questions,
-      options: { solo: { kind, skills, timers: kind === "study" ? null : draw.timers }, showTimer: false, enablePause: false, shuffleQuestions: false, shuffleAnswers: true, count }
+      options: { solo: { kind, skills: [], timers: null, ...solo }, showTimer: false, enablePause: false, shuffleQuestions: false, shuffleAnswers: true, count: list.length }
     });
     chState().feedback = null;
     setView({ name: "solo", attemptId: attempt.id });
-    chCountIn(attempt.id, attempt.title, kind === "study", "ch-home");
+    chCountIn(attempt.id, attempt.title, !soRun(attempt).timers, "ch-home");
   }
 
   function renderSolo() {
@@ -4570,10 +4582,18 @@
     const timer = soRun(attempt).timers?.[index] || 0;
     const start = chQuestionStart({ id: attempt.id }, index);
     if (feedback) question.selected_choice = feedback.choice;
-    const fresh = chWorld(`solo-${attempt.id}-${index}-${feedback ? "done" : "ask"}`, chPlayScreen({
+    const run = soRun(attempt);
+    const fix = run.kind === "fix";
+    const long = question.stimulus && question.stimulus.kind !== "figures";
+    const fixedNow = fix ? list.filter((row) => soDone(row) && row.selected_choice === row.correct_choice).length : 0;
+    const fresh = chWorld(`solo-${attempt.id}-${index}-${feedback ? "done" : "ask"}-${long ? hashCode(JSON.stringify(app.gxSeries || {})) : ""}`, chPlayScreen({
       index, total: list.length, question, feedback, timer, score: feedback ? feedback.before : soScore(attempt).total,
       verdict: feedback && chVerdict(soFace(), question, feedback, list.every(soDone), Boolean(timer)),
-      leave: "ch-home", leaveLabel: "Leave for now. Your answers are kept."
+      leave: "ch-home", leaveLabel: "Leave for now. Your answers are kept.",
+      label: fix ? `Fix ${index + 1} of ${list.length}` : "",
+      extra: fix ? `<span class="chx-chip-top is-fixed"><img src="assets/challenge/pencil.webp" alt="" />${fixedNow}<span class="chx-unit"> fixed</span></span>` : "",
+      topic: fix ? `${CH_SKILLS.find((skill) => skill[0] === question.csc_skill)?.[1] || question.csc_skill || ""} · ${run.from?.[answer.question_id] || "From your mistakes"}` : "",
+      stimulus: long ? gxStimulus({ current_question_index: -1 }, question, { label: question.stimulus.label || "Passage", items: [] }) : ""
     }));
     if (!fresh) return;
     chFit();
@@ -4689,10 +4709,17 @@
     const failed = soDraft().failed;
     const missed = list.length - right;
     const choiceText = (answer, id) => answer.choices.find((choice) => choice.id === id)?.text || "";
-    const stats = [timed && [score.total.toLocaleString(), "points"], [`+${afterXp - beforeXp}`, "XP", "is-good"], [formatDuration(attempt.elapsed_seconds), "time"]].filter(Boolean);
+    const fix = soRun(attempt).kind === "fix";
+    const pileBefore = fix ? fxPile(attempt.id).length : 0;
+    const pileAfter = fix ? fxPile().length : 0;
+    const stats = fix
+      ? [[`${right} of ${list.length}`, "fixed"], [`+${afterXp - beforeXp}`, "XP", "is-good"], [String(pileAfter), "left to fix"]]
+      : [timed && [score.total.toLocaleString(), "points"], [`+${afterXp - beforeXp}`, "XP", "is-good"], [formatDuration(attempt.elapsed_seconds), "time"]].filter(Boolean);
+    const headline = fix ? (right ? `${right} fixed!` : "Not this time") : `${right} of ${list.length}${right === list.length ? ", perfect!" : right >= list.length / 2 ? "!" : ""}`;
+    const subline = fix ? (pileBefore === pileAfter ? "They stay in the pile and come back later." : `The pile went from ${pileBefore} to ${pileAfter}.`) : score.bestStreak > 1 ? `Best streak ${score.bestStreak}.` : "Every set makes the next one easier.";
     const fresh = hubWorld(`solo-end-${attempt.id}-${unsaved}-${failed}`, chTop(attempt.title, "ch-home"), `<main class="chx-main chx-end">
       <section class="chx-sheet chx-endsheet" aria-labelledby="so-end">
-        <div class="chx-endhead"><span class="chx-endface"><img src="assets/challenge/${CH_CAST[0]}.webp" alt="" /></span><div><h1 id="so-end">${right} of ${list.length}${right === list.length ? ", perfect!" : right >= list.length / 2 ? "!" : ""}</h1><p>${score.bestStreak > 1 ? `Best streak ${score.bestStreak}.` : "Every set makes the next one easier."}</p></div></div>
+        <div class="chx-endhead"><span class="chx-endface"><img src="assets/challenge/${fix ? "pencil" : CH_CAST[0]}.webp" alt="" /></span><div><h1 id="so-end">${headline}</h1><p>${subline}</p></div></div>
         <div class="chx-stats">${stats.map(([value, label, tone = ""]) => `<div class="chx-stat"><b class="${tone}">${value}</b><small>${label}</small></div>`).join("")}</div>
         <div>
           <div class="chx-xprow"><span>${up ? `Level ${before.level} → ${after.level}` : `Level ${after.level}`}</span><span>${after.into} / ${after.need} XP</span></div>
@@ -4701,24 +4728,103 @@
         </div>
         ${unsaved || failed ? `<p class="chx-saveline" role="status">${failed ? `Not saved online yet. ${escapeHtml(failed)} It's kept on this device.` : "Saving…"}</p>${failed ? `<button class="chx-link" data-action="so-retry" type="button">Try saving again</button>` : ""}` : ""}
         <div class="chx-row">
-          <button class="chx-btn is-mint is-big" data-action="so-again" data-so-attempt="${escapeAttr(attempt.id)}" type="button">PLAY AGAIN</button>
+          ${fix && !pileAfter ? "" : `<button class="chx-btn ${fix ? "is-coral" : "is-mint"} is-big" data-action="so-again" data-so-attempt="${escapeAttr(attempt.id)}" type="button">${fix ? `FIX ${Math.min(10, pileAfter)} MORE` : "PLAY AGAIN"}</button>`}
           <button class="chx-btn is-plain is-big" data-action="ch-home" type="button">HOME</button>
         </div>
       </section>
       <section class="chx-sheet chx-answers" aria-labelledby="so-answers">
-        <h2 id="so-answers">Your answers</h2>
+        <h2 id="so-answers">${fix ? "This round" : "Your answers"}</h2>
         <ol>${list.map((answer, index) => {
           const good = answer.selected_choice === answer.correct_choice;
-          return `<li><details class="chx-qa ${good ? "is-right" : "is-wrong"}"><summary><i>${index + 1}</i><span>${escapeHtml(answer.prompt)}</span><b>${good ? "Right" : answer.selected_choice ? "Wrong" : "Time up"}</b></summary>
+          return `<li><details class="chx-qa ${good ? "is-right" : "is-wrong"}"><summary><i>${index + 1}</i><span>${escapeHtml(answer.prompt)}</span><b>${fix ? (good ? "Fixed" : "Not yet") : good ? "Right" : answer.selected_choice ? "Wrong" : "Time up"}</b></summary>
             <div>${good ? "" : `<p>${answer.selected_choice ? `You picked: ${escapeHtml(choiceText(answer, answer.selected_choice))}. ` : ""}Answer: <b>${escapeHtml(choiceText(answer, answer.correct_choice))}</b></p>`}<p>${escapeHtml(answer.explanation || "")}</p></div></details></li>`;
         }).join("")}</ol>
-        <p class="chx-hint">${missed ? `Open any one for its explanation. The ${missed === 1 ? "one" : missed} you missed ${missed === 1 ? "goes" : "go"} to Fix my mistakes.` : "Open any one for its explanation."}</p>
+        <p class="chx-hint">${!missed ? "Open any one for its explanation." : fix ? `Open any one for its explanation. The ${missed === 1 ? "one" : missed} you missed ${missed === 1 ? "stays" : "stay"} in the pile and ${missed === 1 ? "comes" : "come"} back later.` : `Open any one for its explanation. The ${missed === 1 ? "one" : missed} you missed ${missed === 1 ? "goes" : "go"} to Fix my mistakes.`}</p>
       </section>
     </main>`);
     if (fresh && up && app.soCelebrated !== attempt.id) {
       app.soCelebrated = attempt.id;
       chConfetti(root.querySelector(".chx-levelup"), true);
     }
+  }
+
+  // ---- Fix my mistakes (redesign step 3, 2026-11-30) ----
+  // The pile: every question whose latest finished try was wrong (unanswered counts), plus questions flagged in a run
+  // and not answered right in a later one. One entry per question, oldest first. Nothing is stored: a right answer in
+  // any later run takes it off. The rematch uses the question as it is in the bank today.
+  const FX_BAR = { "General Information": "#7faaff", "Verbal Ability": "#a77bff", "Numerical Ability": "#3ee0a8", "Analytical Ability": "#ff7d8d" };
+
+  function fxState() {
+    app.fx ||= { section: "" };
+    return app.fx;
+  }
+
+  function fxFrom(attempt) {
+    if (attempt.mode !== "full") return attempt.title || "Practice";
+    const version = examVersions.find((candidate) => candidate.id === attempt.exam_version_id);
+    return `Mock ${String(app.fixtureMode ? 7 : version?.number || 1).padStart(2, "0")}`;
+  }
+
+  function fxPile(exceptId = "") {
+    const rows = new Map();
+    for (const attempt of completedAttempts()) {
+      if (attempt.id === exceptId) continue;
+      const at = Date.parse(attempt.submitted_at || attempt.updated_at || attempt.started_at) || 0;
+      for (const answer of Object.values(attempt.answers)) {
+        const row = rows.get(answer.question_id) || { last: -1, right: false, flagAt: -1 };
+        if (at >= row.last) Object.assign(row, { last: at, right: answer.selected_choice === answer.correct_choice, answer, attempt });
+        if (answer.flagged) row.flagAt = Math.max(row.flagAt, at);
+        rows.set(answer.question_id, row);
+      }
+    }
+    return [...rows].filter(([id, row]) => questionsById.has(id) && (!row.right || row.last <= row.flagAt))
+      .map(([id, row]) => ({ id, flagged: row.right, at: row.last, section: questionsById.get(id).section, prompt: row.answer.prompt, from: fxFrom(row.attempt) }))
+      .sort((a, b) => a.at - b.at);
+  }
+
+  function fxShown(pile) {
+    const section = fxState().section;
+    return section ? pile.filter((item) => item.section === section) : pile;
+  }
+
+  function renderFix() {
+    const pile = fxPile();
+    const shown = fxShown(pile);
+    const fixed = completedAttempts().filter((attempt) => soRun(attempt)?.kind === "fix").reduce((sum, attempt) => sum + scoreAttempt(attempt), 0);
+    const top = chTop("Fix my mistakes", "ch-home");
+    if (!pile.length) {
+      hubWorld("fix-empty", top, `<main class="chx-main"><section class="chx-sheet is-small chx-center">
+        <img class="chx-fixart" src="assets/challenge/pencil.webp" alt="" />
+        <h1>Nothing to fix</h1>
+        <p>${fixed ? `You fixed ${fixed}. ` : ""}Every question you get wrong or flag lands here for a rematch.</p>
+        <div class="chx-row"><button class="chx-btn is-mint is-big" data-action="so-quick" type="button">QUICK PLAY</button><button class="chx-btn is-plain is-big" data-action="ch-home" type="button">HOME</button></div>
+      </section></main>`);
+      return;
+    }
+    const wrong = pile.filter((item) => !item.flagged).length;
+    const sections = SECTION_GROUPS.map((group) => ({ group, count: pile.filter((item) => item.section === group.section).length })).filter((row) => row.count);
+    const size = Math.min(10, shown.length);
+    hubWorld("fix", top, `<main class="chx-main chx-fix">
+      <section class="chx-sheet chx-fixsheet" aria-labelledby="fx-h">
+        <div class="chx-fixhead"><img class="chx-fixart" src="assets/challenge/pencil.webp" alt="" /><div><h1 id="fx-h">${pile.length} to fix</h1>
+          <p>${[wrong && `${wrong} you got wrong`, pile.length - wrong && `${pile.length - wrong} you flagged`].filter(Boolean).join(", ")}.${fixed ? ` ${fixed} fixed so far.` : ""}</p></div></div>
+        <div class="chx-fixrows">${sections.map(({ group, count }) => `<div class="chx-fixrow"><span style="color: ${SO_INK[group.section]}">${escapeHtml(group.label === "General" ? "General information" : group.label)}</span><div class="chx-xpbar is-paper" aria-hidden="true"><i style="width: ${Math.round((count / pile.length) * 100)}%; background: ${FX_BAR[group.section]}"></i></div><b>${count}</b></div>`).join("")}</div>
+        ${sections.length > 1 ? `<div class="chx-group" role="group" aria-label="Fix from"><span>Fix from</span><div class="chx-chips">${[["", "All"], ...sections.map(({ group }) => [group.section, group.label])].map(([key, label]) => `<button class="chx-chip" data-fx-section="${escapeAttr(key)}" aria-pressed="${fxState().section === key}" type="button">${escapeHtml(label)}</button>`).join("")}</div></div>` : ""}
+        <div class="chx-fixgo"><button class="chx-btn is-coral is-big" data-action="fx-start" type="button">FIX ${size}</button><p class="chx-hint">No clock. Get it right and it leaves the pile, +15 XP each. Miss it again and it comes back later.</p></div>
+      </section>
+      <section class="chx-sheet chx-fixnext" aria-labelledby="fx-next">
+        <h2 id="fx-next">Up next</h2>
+        <ol>${shown.slice(0, 5).map((item) => `<li><span class="chx-fixtag ${item.flagged ? "is-flag" : ""}">${item.flagged ? "Flagged" : "Wrong"}</span><span class="chx-fixtext">${escapeHtml(item.prompt)}</span><small>${escapeHtml(item.from)}</small></li>`).join("")}</ol>
+        <p class="chx-hint">Oldest mistakes first. Reading passages and charts come with their passage.</p>
+        <button class="chx-link is-left" data-action="mistakes-page" type="button">See every mistake by exam</button>
+      </section>
+    </main>`);
+  }
+
+  async function fxStart() {
+    const items = fxShown(fxPile()).slice(0, 10);
+    if (!items.length) return render();
+    await soCreate("fix", items.map((item) => questionsById.get(item.id)), { from: Object.fromEntries(items.map((item) => [item.id, item.from === SO_TITLES.fix ? "Missed again" : `${item.flagged ? "Flagged" : "Missed"} in ${item.from}`])) });
   }
 
   async function soHandleClick(target, action) {
@@ -4742,7 +4848,13 @@
       if (attempt && index >= 0) soAnswer(attempt, index, target.dataset.chChoice);
       return true;
     }
-    if (!["so-setup", "so-quick", "so-start", "so-again", "so-continue", "so-retry"].includes(action)) return false;
+    if (target.dataset.fxSection != null) {
+      fxState().section = target.dataset.fxSection;
+      render();
+      return true;
+    }
+    if (action === "fx-open") return setView({ name: "fix" }) || true;
+    if (!["so-setup", "so-quick", "so-start", "so-again", "so-continue", "so-retry", "fx-start"].includes(action)) return false;
     if (action === "so-setup") return setView({ name: "play-setup" }) || true;
     if (action === "so-retry") {
       soSave(getAttempt(app.view.attemptId));
@@ -4764,7 +4876,8 @@
     target.disabled = true;
     target.textContent = "GETTING READY…";
     try {
-      if (action === "so-quick" || run?.kind === "quick") await soStart("quick", soQuickSkills(), 10);
+      if (action === "fx-start" || run?.kind === "fix") await fxStart();
+      else if (action === "so-quick" || run?.kind === "quick") await soStart("quick", soQuickSkills(), 10);
       else if (run) await soStart(run.kind, run.skills, previous.total_questions);
       else await soStart(draft.kind, [...draft.skills], draft.count);
     } finally {
