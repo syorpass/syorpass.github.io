@@ -19,6 +19,11 @@
     return xp;
   }
 
+  // Fix my mistakes: 15 for each earlier mistake now answered right.
+  function fix(right) {
+    return 15 * right;
+  }
+
   // Real Exam: 2 per answered item, +300 for finishing, +500 for passing.
   function exam(answered, passed) {
     return 2 * answered + 300 + (passed ? 500 : 0);
@@ -44,5 +49,5 @@
     return { level: current, title: TITLES[Math.min(TITLES.length - 1, Math.floor(current / 5))], into: xp - floor, need: cost(current) };
   }
 
-  scope.CSC_XP = { practice, exam, challenge, cost, level, DAY_BONUS, TITLES };
+  scope.CSC_XP = { practice, fix, exam, challenge, cost, level, DAY_BONUS, TITLES };
 })(typeof window !== "undefined" ? window : globalThis);

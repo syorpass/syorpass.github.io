@@ -17,11 +17,13 @@ const BASE = `http://127.0.0.1:${server.address().port}/index.html`;
 // Every check is declared up front; a missing or unexpected name fails the run.
 const EXPECTED = [
   "hub d: fits without scrolling", "hub d: nothing sideways or clipped", "hub d: four modes and Quick Play", "hub d: level from history",
+  "fix: home card counts the pile", "fix: wrong and flagged counted once each", "fix: oldest first with where it was missed", "fix: passage beside the question",
+  "fix: passage and answers fit without scrolling", "fix: end screen shows the pile shrinking", "fix: XP is 15 per fix", "fix: the missed one stays in the pile",
   "quick: countdown then question 1", "quick: clock and points shown", "quick: answer saved to the database", "quick: reload resumes at question 3",
   "quick: finish saves a submitted attempt", "end: score, XP and level shown", "end: answers list reachable by wheel", "end: explanation opens",
   "end: XP gain matches the rule", "hub: XP went up by the gain", "setup: fits without scrolling", "study: no clock, no points",
   "study: explanation after each answer", "offline finish: says not saved, keeps trying", "offline finish: saved after retry",
-  "hub m: tab bar at the bottom", "hub m: nothing sideways", "no page errors"
+  "hub m: tab bar at the bottom", "hub m: nothing sideways", "fix m: passage scrolls in its own panel", "fix m: answers reachable by wheel", "no page errors"
 ];
 const results = new Map();
 const check = (name, ok, detail = "") => { if (results.has(name)) throw new Error(`duplicate check ${name}`); results.set(name, Boolean(ok)); if (!ok) console.log("FAIL", name, detail); };
@@ -29,6 +31,24 @@ const check = (name, ok, detail = "") => { if (results.has(name)) throw new Erro
 // ---- Fake Supabase: one signed-in member, attempts and answers kept in Node.
 const ME = "bbbbbbbb-0000-4000-8000-000000000001";
 const db = { attempts: [], answers: [], down: false, log: [] };
+
+// A finished mock from an earlier day: the four reading items wrong, one right but flagged, one right.
+{
+  const vm = require("vm");
+  const bank = path.join(APP, "question-bank");
+  const w = { CSC_EXAM_VERSIONS: [] }; w.window = w; vm.createContext(w);
+  for (const file of ["manifest.js", "version-17.js"]) vm.runInContext(fs.readFileSync(path.join(bank, file), "utf8"), w);
+  const byId = new Map(w.CSC_EXAM_VERSIONS.flatMap((version) => version.questions).map((question) => [question.id, question]));
+  const id = "aaaaaaaa-1111-4111-8111-000000000017", at = "2026-11-01T09:00:00.000Z";
+  const plan = [["v17-q077", false, false], ["v17-q078", false, false], ["v17-q079", false, false], ["v17-q080", false, false], ["v17-q001", true, true], ["v17-q002", true, false]];
+  db.attempts.push({ id, user_id: ME, mode: "full", title: "Mock 17", exam_version_id: w.CSC_EXAM_VERSIONS[0].id, status: "submitted", started_at: at, submitted_at: at, updated_at: at, elapsed_seconds: 600, current_question_index: 5, total_questions: plan.length, total_time_seconds: 11400, score: 2, percent: 33, options: {}, question_order: plan.map((row) => row[0]) });
+  plan.forEach(([qid, right, flagged], position) => {
+    const q = byId.get(qid);
+    const wrong = q.choices.find((choice) => choice.id !== q.correctChoice).id;
+    db.answers.push({ attempt_id: id, user_id: ME, question_id: qid, position, display_number: position + 1, section: q.section, subtopic: q.subtopic, csc_skill: q.cscSkill, prompt: q.prompt, choices: q.choices, correct_choice: q.correctChoice, explanation: q.explanation, stimulus: q.stimulus || null, selected_choice: right ? q.correctChoice : wrong, skipped: false, flagged, time_spent_seconds: 40, answer_history: [] });
+  });
+}
+const BASE_XP = 2 * 6 + 300 + 50;
 const b64 = (value) => Buffer.from(JSON.stringify(value)).toString("base64url");
 const user = { id: ME, aud: "authenticated", email: "chi@example.test", is_anonymous: false, app_metadata: { provider: "email", providers: ["email"] }, user_metadata: { nickname: "Chi" } };
 const session = () => ({ access_token: `${b64({ alg: "HS256" })}.${b64({ sub: ME, role: "authenticated", exp: Math.floor(Date.now() / 1000) + 3600 })}.${b64("x")}`, token_type: "bearer", expires_in: 3600, expires_at: Math.floor(Date.now() / 1000) + 3600, refresh_token: "r", user });
@@ -103,7 +123,42 @@ function fits() {
     const bad = await page.evaluate(fits);
     check("hub d: nothing sideways or clipped", !bad.length, bad.join("; "));
     check("hub d: four modes and Quick Play", (await page.locator(".chx-mode").count()) === 4 && (await button("PLAY").isVisible()));
-    check("hub d: level from history", /Level 1\b/.test(await level()) && /0 \/ 150/.test(await level()), await level());
+    const base = window_level(BASE_XP);
+    check("hub d: level from history", (await level()).includes(`${base.into} / ${base.need}`), await level());
+
+    // Fix my mistakes: the seeded mock left 4 wrong and 1 flagged.
+    check("fix: home card counts the pile", /5 to fix/.test(await page.getByRole("button", { name: /Fix my mistakes/ }).innerText()));
+    await page.getByRole("button", { name: /Fix my mistakes/ }).click();
+    await page.locator(".chx-fixsheet").waitFor();
+    const fixText = await page.locator(".chx-fixsheet").innerText();
+    check("fix: wrong and flagged counted once each", /5 to fix/.test(fixText) && /4 you got wrong, 1 you flagged/.test(fixText), fixText);
+    check("fix: oldest first with where it was missed", /Mock 17/.test(await page.locator(".chx-fixnext li").first().innerText()));
+    await shot("fix-d");
+    await button("FIX 5").click();
+    await page.locator("[data-ch-choice]").first().waitFor({ timeout: 8000 });
+    const fixRun = db.attempts.find((a) => a.options?.solo?.kind === "fix");
+    const correctAt = (i) => "ABCD".indexOf(db.answers.find((x) => x.attempt_id === fixRun.id && x.position === i).correct_choice);
+    const stim = await page.locator(".chx-stimbox").boundingBox();
+    check("fix: passage beside the question", stim && /The Last Trip/.test(await page.locator(".chx-stimbox").innerText()) && stim.x + stim.width < (await page.locator(".chx-card").boundingBox()).x, JSON.stringify(stim));
+    const lastTile = await page.locator(".chx-tile").last().boundingBox();
+    check("fix: passage and answers fit without scrolling", (await fitsNow()) && lastTile.y + lastTile.height <= 736, JSON.stringify(lastTile));
+    await shot("fix-play-d");
+    for (let i = 0; i < 5; i += 1) {
+      if (i) await page.locator("[data-ch-choice]:not([disabled])").first().waitFor();
+      await answerTile(i === 3 ? (correctAt(i) + 1) % 4 : correctAt(i));
+      if (i === 0) { await page.waitForTimeout(1500); await shot("fix-verdict-d"); }
+      await button(i === 4 ? "FINISH" : "NEXT").click();
+    }
+    await page.locator(".chx-endsheet").waitFor();
+    await page.waitForTimeout(600);
+    const fixEnd = await page.locator(".chx-endsheet").innerText();
+    check("fix: end screen shows the pile shrinking", /4 fixed!/.test(fixEnd) && /from 5 to 1/.test(fixEnd), fixEnd);
+    const fixGain = Number((await page.locator(".chx-stat b.is-good").innerText()).replace(/\D/g, ""));
+    check("fix: XP is 15 per fix", fixGain === 4 * 15 + 50, String(fixGain));
+    await shot("fix-end-d");
+    await button("HOME").click();
+    await page.locator(".chx-hub").waitFor();
+    check("fix: the missed one stays in the pile", /1 to fix/.test(await page.getByRole("button", { name: /Fix my mistakes/ }).innerText()));
 
     // Quick Play, through the real save path.
     await button("PLAY").click();
@@ -117,7 +172,7 @@ function fits() {
     await button("NEXT").click();
     await answerTile(1);
     await page.waitForTimeout(2600);
-    const attempt = db.attempts[0];
+    const attempt = db.attempts.find((a) => a.options?.solo?.kind === "quick");
     check("quick: answer saved to the database", attempt && attempt.options?.solo?.kind === "quick" && db.answers.filter((x) => x.attempt_id === attempt.id && (x.selected_choice || x.skipped)).length === 2);
     await open();
     await button("CONTINUE").click();
@@ -130,7 +185,7 @@ function fits() {
     }
     await page.locator(".chx-endsheet").waitFor();
     await page.waitForTimeout(800);
-    check("quick: finish saves a submitted attempt", db.attempts[0].status === "submitted" && db.answers.filter((x) => x.attempt_id === attempt.id && (x.selected_choice || x.skipped)).length === 10);
+    check("quick: finish saves a submitted attempt", attempt.status === "submitted" && db.answers.filter((x) => x.attempt_id === attempt.id && (x.selected_choice || x.skipped)).length === 10);
     const endText = await page.locator(".chx-endsheet").innerText();
     check("end: score, XP and level shown", / of 10/.test(endText) && /XP/.test(endText) && /Level/.test(endText), endText);
     await shot("end-d");
@@ -144,13 +199,13 @@ function fits() {
     check("end: explanation opens", await page.locator(".chx-qa[open] > div").last().isVisible());
     await shot("end-d-lower");
     const right = db.answers.filter((x) => x.attempt_id === attempt.id).sort((a, b) => a.position - b.position).map((x) => x.selected_choice === x.correct_choice);
-    let expected = 50, streak = 0;
+    let expected = 0, streak = 0;
     for (const ok of right) { streak = ok ? streak + 1 : 0; if (ok) expected += 10 + (streak >= 5 ? 5 : 0); }
     const gain = Number((await page.locator(".chx-stat b.is-good").innerText()).replace(/\D/g, ""));
     check("end: XP gain matches the rule", gain === expected, `${gain} vs ${expected}`);
     await button("HOME").click();
     await page.locator(".chx-hub").waitFor();
-    const lv = window_level(expected);
+    const lv = window_level(BASE_XP + fixGain + expected);
     check("hub: XP went up by the gain", (await level()).includes(`${lv.into} / ${lv.need}`), await level());
 
     // Practice a topic: Study, 5 questions.
@@ -188,6 +243,17 @@ function fits() {
     const badM = await page.evaluate(fits);
     check("hub m: nothing sideways", !badM.length, badM.join("; "));
     await shot("hub-m");
+    await page.getByRole("button", { name: /Fix my mistakes/ }).click();
+    await page.getByRole("button", { name: /^FIX \d+$/ }).click();
+    await page.locator(".chx-stimbox").waitFor({ timeout: 8000 });
+    await page.waitForTimeout(800);
+    await shot("fix-play-m");
+    check("fix m: passage scrolls in its own panel", await page.locator(".chx-stimbox").evaluate((e) => e.scrollHeight > e.clientHeight && getComputedStyle(e).overflowY === "auto" && e.getBoundingClientRect().height >= 180));
+    await page.mouse.move(195, 700);
+    for (let i = 0; i < 8; i += 1) { await page.mouse.wheel(0, 240); await page.waitForTimeout(80); }
+    const tileM = await page.locator(".chx-tile").last().boundingBox();
+    check("fix m: answers reachable by wheel", tileM && tileM.y + tileM.height <= 844 && tileM.x >= 0 && tileM.x + tileM.width <= 390, JSON.stringify(tileM));
+    await shot("fix-play-m-lower");
   } catch (error) {
     console.log("ERROR", error.message);
     await shot("error").catch(() => {});

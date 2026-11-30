@@ -557,6 +557,70 @@
     .chx-qa > div { padding-left: 14px; }
   }
 }
+
+/* Fix my mistakes (redesign step 3, 2026-11-30): the pile, and the play screen with a passage or chart beside the
+   question. */
+#app .chx {
+  .chx-fix { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; gap: 22px; max-width: 1180px; }
+  .chx-fixsheet, .chx-fixnext { display: flex; flex-direction: column; gap: 18px; }
+  .chx-fixhead { display: flex; align-items: center; gap: 18px; }
+  .chx-fixart { flex: none; width: 96px; height: 96px; filter: drop-shadow(0 8px 8px rgba(70, 40, 10, .3)); }
+  .chx-fixhead h1 { font-size: clamp(38px, 6vh, 54px); }
+  .chx-fixhead p { margin-top: 6px; font-size: 18px; }
+  .chx-fixrows { display: flex; flex-direction: column; gap: 12px; }
+  .chx-fixrow { display: grid; grid-template-columns: 150px minmax(0, 1fr) 44px; align-items: center; gap: 14px; font-size: 17px; font-weight: 600; }
+  .chx-fixrow b { text-align: right; font-variant-numeric: tabular-nums; }
+  .chx-fixgo { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
+  .chx-fixgo p { flex: 1 1 220px; }
+  .chx-fixnext ol { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .chx-fixnext li { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 10px 14px 12px; border-radius: 18px; background: #e2cd9f; font-size: 16px; font-weight: 500; }
+  .chx-fixtag { flex: none; padding: 2px 10px 4px; border-radius: 999px; background: #a77bff; color: var(--dark); font-size: 13px; font-weight: 700; }
+  .chx-fixtag.is-flag { background: #ffc93c; }
+  .chx-fixtext { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chx-fixnext li small { flex: none; color: #4f3d70; font-size: 14px; }
+  .chx-fixnext .chx-link { margin-top: auto; }
+  .chx-fixart + h1 { margin-top: -8px; }
+  .chx-chip-top.is-fixed { gap: 6px; padding-left: 10px; }
+  .chx-chip-top.is-fixed img { width: 32px; height: 32px; }
+
+  /* A passage or chart beside the question: the stimulus scrolls in its own paper, the question keeps its place. */
+  &.is-split .chx-split { position: relative; z-index: 1; flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; width: 100%; max-width: 1240px; margin: 0 auto; padding: 12px var(--pad) 24px; box-sizing: border-box; }
+  .chx-stimbox { --text: #3a2468; --text-2: #3a2468; --muted: #4f3d70; --surface: transparent; --surface-2: #e2cd9f; --line: #d2bb88; --line-strong: #b9a06b; min-height: 0; overflow-y: auto; padding: 22px 26px 26px; border-radius: 30px; background: var(--paper); color: var(--ink); box-shadow: inset 0 -9px 0 rgba(120, 84, 40, .2), 0 18px 40px rgba(6, 4, 28, .45); }
+  .chx-stimbox .gx-stim { position: static; max-height: none; flex: none; gap: 12px; padding: 0; border: 0; background: none; }
+  .chx-stimbox .gx-stim-head { display: none; }
+  .chx-stimbox .gx-stim h2 { font-size: 26px; font-weight: 700; color: var(--ink); }
+  .chx-stimbox .gx-passage p { max-width: none; font: 400 17px/1.6 Literata, Georgia, serif; color: var(--ink); }
+  .chx-stimbox .gx-table th, .chx-stimbox .gx-table td { white-space: normal; }
+  .chx-ask { min-height: 0; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; }
+  &.is-split .chx-stage { flex: none; margin: 0; padding: 0; }
+  &.is-split .chx-card { min-height: 0; }
+  &.is-split .chx-card .gx-prompt { font-size: clamp(20px, min(1.9vw, 3.8vh), 30px); }
+  &.is-split .chx-tiles { flex: none; height: auto; margin: 0; padding: 0; grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: 12px; }
+  &.is-split .chx-tile { min-height: 64px; padding-top: 8px; padding-bottom: 14px; }
+  /* After an answer only the right answer and your pick stay, so both are in view under the explanation. */
+  &.is-split .chx-tile.is-out { display: none; }
+  &.is-split .chx-tile > span { font-size: clamp(16px, min(1.4vw, 2.6vh), 20px); text-align: left; }
+
+  @media (max-width: 900px) {
+    .chx-fix { grid-template-columns: minmax(0, 1fr); }
+    &.is-split .chx-split { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(200px, 1fr) auto; gap: 10px; padding: 6px 16px 16px; }
+    .chx-ask { overflow: visible; }
+  }
+  @media (max-width: 720px) {
+    .chx-fixart { width: 64px; height: 64px; }
+    .chx-fixrow { grid-template-columns: 110px minmax(0, 1fr) 32px; font-size: 15px; }
+    .chx-fixnext li small { display: none; }
+    .chx-chip-top.is-fixed .chx-unit { display: none; }
+    &.is-split { min-height: 0; }
+    .chx-stimbox { padding: 14px 16px 18px; border-radius: 22px; }
+    .chx-stimbox .gx-stim h2 { font-size: 19px; }
+    .chx-stimbox .gx-passage p { font-size: 15px; line-height: 1.55; }
+    &.is-split .chx-card { padding: 12px 16px 16px; }
+    &.is-split .chx-card .gx-prompt { font-size: 19px; }
+    &.is-split .chx-tile { min-height: 54px; border-radius: 18px; }
+    &.is-split .chx-tile > span { font-size: 15.5px; }
+  }
+}
 @media (prefers-reduced-motion: reduce) { .chx-fx { display: none; } }
 
 @keyframes chx-rise { from { opacity: 0; transform: translateY(16px) scale(.97); } }

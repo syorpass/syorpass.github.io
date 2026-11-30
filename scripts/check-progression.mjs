@@ -5,13 +5,15 @@ import vm from "node:vm";
 
 const context = vm.createContext({});
 vm.runInContext(fs.readFileSync(new URL("../app/progression.js", import.meta.url), "utf8"), context);
-const { practice, exam, challenge, cost, level } = context.CSC_XP;
+const { practice, fix, exam, challenge, cost, level } = context.CSC_XP;
 
 assert.equal(practice([]), 0);
 assert.equal(practice([true, false, true]), 20);
 // The 5th right in a row and every one after it earn +5.
 assert.equal(practice([true, true, true, true, true, true]), 60 + 10);
 assert.equal(practice([true, true, true, true, false, true, true, true, true, true]), 90 + 5);
+assert.equal(fix(7), 105);
+assert.equal(fix(0), 0);
 assert.equal(exam(170, true), 340 + 300 + 500);
 assert.equal(exam(100, false), 200 + 300);
 assert.equal(challenge(8, true), 80 + 50 + 100);

@@ -22,8 +22,11 @@ Visual direction: the Design canvas boards (Main = home hub and locker; Auth, Pl
 - Done early (2026-11-29): Play with friends is in the top bar and the phone tab bar.
 - Step 2 built (2026-11-30, branch `challenges`): home hub, Quick Play, Practice a topic (Speed or Study), solo end
   screen with XP and levels. Not built yet: the locker (no OPEN LOCKER button until it exists), Fix my mistakes as a
-  game mode (the card opens the old mistakes tab), the redesigned Progress, Real Exam setup and Me pages (they still
+  game mode (built in step 3, below), the redesigned Progress, Real Exam setup and Me pages (they still
   use the earlier game shell).
+- Step 3 built (2026-11-30, branch `challenges`): Fix my mistakes. The pile is every question whose latest finished try
+  was wrong, plus flagged ones not answered right later, once each, oldest first. Rounds of up to 10, no clock,
+  passages and charts beside the question, +15 XP per fix. Next: Progress and results.
 
 ## Progression (approved)
 
