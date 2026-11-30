@@ -422,7 +422,7 @@
   .chx-tab:hover { background: #3f2f86; color: #fff7ea; }
   .chx-tab[aria-current="page"] { background: #ffc93c; color: var(--dark); box-shadow: inset 0 -4px 0 rgba(30, 8, 60, .2); }
   .chx-tabbadge { min-width: 22px; padding: 0 7px 1px; border-radius: 999px; background: #ff7d8d; color: var(--dark); font-size: 14px; font-weight: 700; text-align: center; }
-  &.is-hub .chx-top > .chx-grow { display: none; }
+  &:is(.is-hub, .is-shell) .chx-top > .chx-grow { display: none; }
   .chx-chip-top.is-streak { gap: 4px; padding-left: 8px; }
   .chx-chip-top.is-streak img { width: 34px; height: 34px; }
   .chx-me { flex: none; display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
@@ -632,7 +632,7 @@
   z-index: auto;
 
   .chx-town { opacity: .4; }
-  .chx-moon { opacity: .8; }
+  .chx-moon { display: none; }
   .gx-pagebody { position: relative; z-index: 1; flex: 1 0 auto; }
   .gx-home { padding-top: 18px; }
   :is(.gx-card, .gx-stats > div) { border: 0; background: var(--surface); box-shadow: inset 0 -8px 0 rgba(20, 6, 50, .25), 0 14px 30px rgba(6, 4, 28, .4); }
