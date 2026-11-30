@@ -2991,7 +2991,7 @@
               <div><strong>${score}<small>/${attempt.total_questions}</small></strong><span>correct</span></div>
               <div><strong>${formatDuration(attempt.elapsed_seconds || 0)}</strong><span>${spare !== null ? `${Math.round(spare / 60)} min to spare` : "time used"}</span></div>
               ${delta !== null ? `<div><strong class="${delta >= 0 ? "is-good" : "is-warn"}">${delta >= 0 ? "+" : ""}${delta}%</strong><span>vs. your last ${isPractice ? "set" : "mock"}</span></div>` : ""}
-              ${isPractice ? "" : `<div><strong class="gx-accent">${gxPassTick()}${shelf.earned.length} of ${shelf.versions.length}</strong><span>mocks passed</span></div>`}
+              ${isPractice ? "" : `<div><strong class="gx-accent">${shelf.earned.length ? gxPassTick() : ""}${shelf.earned.length} of ${shelf.versions.length}</strong><span>mocks passed</span></div>`}
             </div>
             ${gxLevelBlock(gxXp(), gxXp(attempt.id))}
             ${gxUnlockLine(attempt.id)}
@@ -5171,7 +5171,7 @@
           <div><strong>${completed.length}</strong><span>finished runs</span></div>
           <div><strong>${average == null ? "–" : `${Math.round(average)}%`}</strong><span>average score</span></div>
           <div><strong>${completed.length ? `${Math.round(highest)}%` : "–"}</strong><span>best score</span></div>
-          <div><strong class="gx-accent">${gxPassTick()}${gxSealShelf().earned.length} of ${examVersions.length}</strong><span>mocks passed</span></div>
+          <div><strong class="gx-accent">${gxSealShelf().earned.length ? gxPassTick() : ""}${gxSealShelf().earned.length} of ${examVersions.length}</strong><span>mocks passed</span></div>
         </div>
         <section class="gx-card">
           <div class="gx-card-head"><h2>Your level</h2></div>
