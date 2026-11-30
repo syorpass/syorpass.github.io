@@ -1050,6 +1050,7 @@
     if (app.view.name === "solo") return renderSolo();
     if (app.view.name === "solo-end") return renderSoloEnd();
     if (app.view.name === "fix") return renderFix();
+    if (app.view.name === "me") return renderMe();
     if (app.view.name === "recent") return renderRecentAttempts();
     if (app.view.name === "mistakes") return renderMistakePicker();
     if (app.view.name === "bookmarks") return renderBookmarks();
@@ -1418,7 +1419,7 @@
         <div class="gx-page">
           <header class="gx-appbar">
             ${gxBrand()}
-            <div class="gx-appbar-end"><button class="gx-icon-btn" data-action="toggle-theme" type="button" aria-label="Switch to ${theme === "light" ? "dark" : "light"} theme">${gxIcon(theme === "light" ? "moon" : "sun")}</button></div>
+            <div class="gx-appbar-end"></div>
           </header>
           <main class="gx-pagebody ${bare ? "gx-center" : ""}">${content}</main>
           <p class="gx-note gx-public-note">Independent practice tool. Not affiliated with or endorsed by the Civil Service Commission.</p>
@@ -1435,16 +1436,16 @@
     const content = `
       <form class="gx-home" data-form="setup">
         <div class="gx-review-head">
-          <div><h1>Mock exam setup</h1><p class="gx-muted">170 questions · 3 hours 10 minutes · pause and resume anytime</p></div>
+          <div><h1>Real Exam</h1><p class="gx-muted">20 full mocks, each 170 questions in 3 hours 10 minutes. Pause and resume anytime. A pass needs 80%.</p></div>
         </div>
         <div class="gx-split">
           <fieldset class="gx-card gx-fieldset">
-            <legend class="gx-card-head"><h2>Pick a mock</h2></legend>
+            <legend class="gx-card-head"><h2>Pick a mock <span class="gx-muted">${shelf.earned.length} of ${shelf.versions.length} passed</span></h2></legend>
             <div class="gx-version-grid">
               ${shelf.versions.map((version) => {
                 const label = String(version.number).padStart(2, "0");
-                const note = version.earned ? `Seal earned · ${Math.round(version.best)}%` : version.active ? "In progress" : version.runs ? `Best ${Math.round(version.best)}%` : "Not taken";
-                return `<label class="gx-version ${version.earned ? "is-earned" : ""}"><input type="radio" name="versionId" value="${escapeAttr(version.id)}" ${version.id === savedVersionId ? "checked" : ""} /><strong>Mock ${label}</strong><small>${note}</small></label>`;
+                const note = version.earned ? `Passed · best ${Math.round(version.best)}%` : version.active ? "In progress" : version.runs ? `Best ${Math.round(version.best)}%` : "Not taken";
+                return `<label class="gx-version ${version.earned ? "is-earned" : ""}"><input type="radio" name="versionId" value="${escapeAttr(version.id)}" ${version.id === savedVersionId ? "checked" : ""} /><strong>${version.earned ? gxPassTick() : ""}Mock ${label}</strong><small>${note}</small></label>`;
               }).join("")}
             </div>
           </fieldset>
@@ -1517,25 +1518,11 @@
   }
 
   // ---- Game-style exam screen (game.css). Reuses the existing data-action / data-choice / data-goto wiring. ----
-  const GX_THEME_KEY = "csc-reviewer-theme";
   const GX_TONES = { "General Information": "general", "Verbal Ability": "verbal", "Numerical Ability": "numerical", "Analytical Ability": "analytical" };
 
+  // One night look for the whole app (redesign plan, 2026-11-29); the light theme was retired.
   function gxTheme() {
-    try {
-      return localStorage.getItem(GX_THEME_KEY) === "light" ? "light" : "dark";
-    } catch {
-      return "dark";
-    }
-  }
-
-  function gxToggleTheme() {
-    const next = gxTheme() === "light" ? "dark" : "light";
-    try {
-      localStorage.setItem(GX_THEME_KEY, next);
-    } catch {
-      // Storage can be blocked; the toggle then lasts until reload.
-    }
-    root.querySelectorAll(".gx").forEach((node) => node.setAttribute("data-theme", next));
+    return "dark";
   }
 
   function gxTone(section) {
@@ -1621,10 +1608,10 @@
   function gxRail(attempt, current, groups) {
     const openSection = app.gxOpenSection && groups.some((group) => group.section === app.gxOpenSection) ? app.gxOpenSection : current.section;
     const open = groups.find((group) => group.section === openSection) || groups[0];
-    const sealLabel = attempt.mode === "practice" ? "Practice set" : "Your seal";
-    const sealNote = attempt.mode === "practice" ? "Fills as you answer." : "Fills as you answer. Earned when you score 80% or more.";
+    const sealLabel = attempt.mode === "practice" ? "Practice set" : "This mock";
+    const sealNote = attempt.mode === "practice" ? "Fills as you answer." : "Fills as you answer. A pass needs 80% or more.";
     return `
-      <aside class="gx-rail ${app.examNavOpen ? "is-open" : ""}" aria-label="Seal and question map"><div class="gx-rail-in">
+      <aside class="gx-rail ${app.examNavOpen ? "is-open" : ""}" aria-label="Progress and question map"><div class="gx-rail-in">
         <div class="gx-seal">${gxSealSvg(groups, attempt.total_questions)}<p><strong>${sealLabel}</strong>${sealNote}</p></div>
         ${groups.length > 1 ? `<div class="gx-secs">${groups.map((group) => `
           <button class="gx-sec ${group.section === open.section ? "is-open" : ""}" style="${gxToneStyle(group.section)}" data-action="gx-open-section" data-section="${escapeAttr(group.section)}" type="button" aria-pressed="${group.section === open.section}">
@@ -1640,7 +1627,6 @@
         </div>
         <div class="gx-key-legend"><span><i style="background: var(--${gxTone(open.section)})"></i>Answered</span><span><i style="border: 2px solid var(--line-strong)"></i>Skipped</span><span><i style="background: var(--flag); border-radius: 50%"></i>Flagged</span></div>
         <button class="gx-btn gx-rail-theme" data-action="${isPaperAttempt(attempt) ? "open-paper-finish" : "open-submit"}" type="button">${isPaperAttempt(attempt) ? "Finish answering" : attempt.mode === "practice" ? "Finish practice" : "Submit exam"}</button>
-        <button class="gx-btn gx-rail-theme" data-action="toggle-theme" type="button">${gxIcon(gxTheme() === "light" ? "moon" : "sun", 18)}${gxTheme() === "light" ? "Dark theme" : "Light theme"}</button>
         <details class="gx-rail-sound"><summary class="gx-btn">${gxIcon(app.audio.sfx ? "sound" : "mute", 18)}Sound and effects</summary><div class="gx-audio">${gxSoundControls()}</div></details>
         <p class="gx-note">Independent practice tool. Not affiliated with the Civil Service Commission.</p>
       </div></aside>`;
@@ -1935,7 +1921,6 @@
             </div>
             <div class="gx-timer ${gxFxTntActive(attempt, remaining) ? "is-bomb" : ""}">${gxIcon(gxFxTntActive(attempt, remaining) ? "bomb" : "clock", 24)}<div><strong class="exam-time-value">${escapeHtml(timerValue)}</strong>${pace ? `<small class="${pace.tone}">${pace.text}</small>` : `<small>${isPaused ? "Paused" : attempt.mode === "practice" ? "Practice" : "Time left"}</small>`}</div></div>
             <button class="gx-icon-btn gx-nav-toggle" data-action="toggle-exam-nav" type="button" aria-label="Open question map" aria-expanded="${app.examNavOpen ? "true" : "false"}">${gxIcon("menu")}</button>
-            <button class="gx-icon-btn gx-top-theme" data-action="toggle-theme" type="button" aria-label="Switch to ${theme === "light" ? "dark" : "light"} theme">${gxIcon(theme === "light" ? "moon" : "sun")}</button>
             <div class="exam-audio-control"><button class="gx-icon-btn header-audio-button" data-action="toggle-audio-menu" type="button" aria-label="Sound and effects" aria-expanded="${app.audioMenuOpen ? "true" : "false"}">${gxIcon(app.audio.sfx ? "sound" : "mute")}</button>${audioPopover()}</div>
             <button class="gx-btn" data-action="pause-exam" type="button" aria-label="Pause" ${attempt.options?.enablePause === false || isPaused ? "disabled" : ""}>${gxIcon("pause", 18)}<span class="gx-label">Pause</span></button>
             <button class="gx-btn is-quiet gx-top-submit" data-action="${paperMode ? "open-paper-finish" : "open-submit"}" type="button">${paperMode ? "Finish" : attempt.mode === "practice" ? "Finish" : "Submit"}</button>
@@ -2843,7 +2828,7 @@
     });
   }
 
-  // A passed mock earns its seal: stamp the ring, burst confetti once, play the fanfare.
+  // A passed mock gets its tick: stamp the ring, burst confetti once, play the fanfare.
   function gxCelebrate(scope) {
     const hero = scope.querySelector(".gx-result-hero.is-passed");
     if (!hero) return;
@@ -2877,48 +2862,19 @@
     return streak;
   }
 
+  // Every remaining page (Progress, Results, Review, mock setup, practice) sits in the hub's world and top bar.
   function gxShell(content, active = "dashboard") {
-    const route = active === "results" || active === "review" ? "recent" : active;
-    const routes = [
-      ["dashboard", "Home", "dashboard"],
-      // The friends' game sits one tap from every screen until the home hub replaces this bar.
-      ["friends", "Play with friends", "ch-list"],
-      ["setup", "Mock exams", "setup-page"],
-      ["practice", "Practice", "practice-page"],
-      ["recent", "Progress", "recent-page"]
-    ];
-    const theme = gxTheme();
-    const streak = gxStudyStreak();
-    const name = displayName(app.profile) || "Reviewer";
-    const tabIcons = {
-      dashboard: `<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>`,
-      setup: `<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>`,
-      friends: `<circle cx="8.5" cy="8" r="3.2"/><circle cx="16.5" cy="9" r="2.6"/><path d="M2.5 20c.5-3.6 3-5.6 6-5.6s5.5 2 6 5.6M14.5 14.6c3-.6 6 .9 7 4.9"/>`,
-      practice: `<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>`,
-      recent: `<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>`
-    };
     return `
-      <div class="gx" data-theme="${theme}">
-        <div class="gx-page">
-          <header class="gx-appbar">
-            ${gxBrand()}
-            <nav class="gx-navlinks" aria-label="Main">
-              ${routes.map(([key, label, action]) => `<button class="${route === key ? "is-active" : ""}" data-action="${action}" type="button" ${route === key ? "aria-current=\"page\"" : ""}>${label}</button>`).join("")}
-            </nav>
-            <div class="gx-appbar-end">
-              ${streak > 0 ? `<span class="gx-streak" title="Days in a row with practice"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2.5 1.2-4 2.5-5 .2 2 1 3 2 3.5C11 9 11 5.5 12 2z"/></svg>${streak}-day streak</span>` : ""}
-              <button class="gx-icon-btn" data-action="toggle-theme" type="button" aria-label="Switch to ${theme === "light" ? "dark" : "light"} theme">${gxIcon(theme === "light" ? "moon" : "sun")}</button>
-              <div class="header-audio-control"><button class="gx-icon-btn header-audio-button" data-action="toggle-audio-menu" type="button" aria-label="Sound and effects" aria-expanded="${app.audioMenuOpen ? "true" : "false"}">${gxIcon(app.audio.sfx ? "sound" : "mute")}</button>${audioPopover()}</div>
-              <button class="gx-avatar" data-action="account-settings" type="button" aria-label="Account settings for ${escapeAttr(name)}, ${gxSealShelf().earned.length} of ${examVersions.length || 20} seals">${gxBadge(app.profile?.avatar_preset, name)}</button>
-            </div>
-          </header>
-          <main class="gx-pagebody">${content}</main>
-          <nav class="gx-tabbar" aria-label="Main">
-            ${routes.map(([key, label, action]) => `<button class="${route === key ? "is-active" : ""}" data-action="${action}" type="button" ${route === key ? "aria-current=\"page\"" : ""}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${tabIcons[key]}</svg><span>${{ "Mock exams": "Exams", "Play with friends": "Friends" }[label] || label}</span></button>`).join("")}
-          </nav>
-        </div>
+      <div class="gx chx is-shell" data-theme="dark">
+        <div class="chx-world" aria-hidden="true"><img class="chx-moon" src="assets/challenge/moon.webp" alt="" /><img class="chx-town" src="assets/challenge/town.webp" alt="" /></div>
+        <header class="chx-top">${hubTop(["results", "review", "recent"].includes(active) ? "recent" : "dashboard")}</header>
+        <main class="gx-pagebody">${content}</main>
         ${profileModal()}${passwordModal()}${confirmationModal()}${toast()}
       </div>`;
+  }
+
+  function gxPassTick() {
+    return `<svg class="gx-tick" width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Passed"><circle cx="12" cy="12" r="11" fill="#3ee0a8"/><path d="M6.5 12.5l3.6 3.6 7.4-8" fill="none" stroke="#22143f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   }
 
   function gxSealRing(segments, size, center) {
@@ -3007,19 +2963,19 @@
     const center = passed && !isPractice
       ? `<circle cx="80" cy="80" r="44" fill="var(--primary)"/><path d="M62 81l12 12 24-26" fill="none" stroke="var(--on-primary)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`
       : `<circle cx="80" cy="80" r="44" fill="var(--surface-2)"/><text x="80" y="90" text-anchor="middle" font-weight="900" font-size="30" fill="var(--text)">${Math.round(pct)}%</text>`;
-    // The message follows the actual score: "so close" only when it really is close to the 80% seal.
+    // The message follows the actual score: "so close" only when it really is close to the 80% pass mark.
     const needed = Math.max(1, Math.ceil(attempt.total_questions * PASSING_PERCENT / 100) - score);
     const weakLabel = escapeHtml(sectionLabel(weakestSection));
     const tier = pct >= PASSING_PERCENT ? "passed" : pct >= 70 ? "close" : pct >= 50 ? "building" : "start";
     const title = isPractice ? "Practice complete"
-      : { passed: `Seal ${versionLabel} earned!`, close: "So close!", building: "Getting there", start: "Keep building" }[tier];
+      : { passed: `Mock ${versionLabel} passed!`, close: "So close!", building: "Getting there", start: "Keep building" }[tier];
     const subtitle = isPractice
       ? `${score} of ${attempt.total_questions} correct in ${escapeHtml(attempt.practice_category || attempt.title || "this set")}.`
       : {
         passed: `You passed Mock Exam ${versionLabel} with ${Math.round(pct)}%. The real exam needs 80%.`,
-        close: `You scored ${Math.round(pct)}% on Mock Exam ${versionLabel}. ${needed} more correct answer${needed === 1 ? "" : "s"} would have earned the seal.`,
-        building: `You scored ${Math.round(pct)}% on Mock Exam ${versionLabel}; the seal needs 80%. Your biggest gains are in ${weakLabel}.`,
-        start: `You scored ${Math.round(pct)}% on Mock Exam ${versionLabel}; the seal needs 80%. Start with short practice sets in ${weakLabel}, then try another mock.`
+        close: `You scored ${Math.round(pct)}% on Mock Exam ${versionLabel}. ${needed} more correct answer${needed === 1 ? "" : "s"} would have passed it.`,
+        building: `You scored ${Math.round(pct)}% on Mock Exam ${versionLabel}; a pass needs 80%. Your biggest gains are in ${weakLabel}.`,
+        start: `You scored ${Math.round(pct)}% on Mock Exam ${versionLabel}; a pass needs 80%. Start with short practice sets in ${weakLabel}, then try another mock.`
       }[tier];
     const reviewHref = routeHref("review", { attempt: attempt.id });
     const practiceHref = routeHref("practice", { category: weakestSection });
@@ -3035,8 +2991,10 @@
               <div><strong>${score}<small>/${attempt.total_questions}</small></strong><span>correct</span></div>
               <div><strong>${formatDuration(attempt.elapsed_seconds || 0)}</strong><span>${spare !== null ? `${Math.round(spare / 60)} min to spare` : "time used"}</span></div>
               ${delta !== null ? `<div><strong class="${delta >= 0 ? "is-good" : "is-warn"}">${delta >= 0 ? "+" : ""}${delta}%</strong><span>vs. your last ${isPractice ? "set" : "mock"}</span></div>` : ""}
-              ${isPractice ? "" : `<div><strong class="gx-accent">${shelf.earned.length} of ${shelf.versions.length}</strong><span>seals collected</span></div>`}
+              ${isPractice ? "" : `<div><strong class="gx-accent">${gxPassTick()}${shelf.earned.length} of ${shelf.versions.length}</strong><span>mocks passed</span></div>`}
             </div>
+            ${gxLevelBlock(gxXp(), gxXp(attempt.id))}
+            ${gxUnlockLine(attempt.id)}
           </div>
         </section>
         <div class="gx-row">
@@ -3142,29 +3100,6 @@
     return `<section class="gx-card gx-empty"><h2>${escapeHtml(title)}</h2><p>${escapeHtml(body)}</p><div class="gx-row"><button class="gx-btn is-primary" data-action="open-setup" type="button">START MOCK EXAM</button><button class="gx-btn" data-action="practice-page" type="button">Practice</button></div></section>`;
   }
 
-  // Seal badge (2026-11-23): initials on a chosen colour inside a 20-segment ring that lights one gold segment per
-  // seal earned. It replaces the animal avatars. The stored avatar_preset (1-20 from the old picker) now picks the
-  // colour, so no schema change was needed; 0 means the default gold.
-  const GX_BADGE_COLORS = [["Purple", "#b07cff"], ["Coral", "#ff7a6b"], ["Blue", "#4db8ff"], ["Green", "#7bd66b"], ["Gold", "#ffc93c"], ["Teal", "#2ad1c9"], ["Pink", "#ff8ac2"], ["Silver", "#c9cfdb"]];
-
-  function gxBadgeSlot(presetNumber) {
-    const preset = Number(presetNumber || 0);
-    return preset > 0 ? ((preset - 1) % GX_BADGE_COLORS.length) + 1 : 5;
-  }
-
-  function gxBadge(presetNumber, name, earned = gxSealShelf().earned.length, total = examVersions.length || 20) {
-    const color = GX_BADGE_COLORS[gxBadgeSlot(presetNumber) - 1][1];
-    const letters = escapeHtml(initials(name));
-    const radius = 21;
-    const step = (2 * Math.PI * radius) / Math.max(1, total);
-    const segments = Array.from({ length: total }, (_, index) => `<circle cx="24" cy="24" r="${radius}" stroke="${index < earned ? "#ffc93c" : "currentColor"}" stroke-opacity="${index < earned ? 1 : 0.28}" stroke-dasharray="${(step - 1.4).toFixed(2)} 200" stroke-dashoffset="${(-index * step).toFixed(2)}"/>`).join("");
-    return `<svg class="gx-badge" viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-90 24 24)" fill="none" stroke-width="3.4">${segments}</g><circle cx="24" cy="24" r="16.5" fill="${color}"/><text x="24" y="24" dy=".36em" text-anchor="middle" font-size="${letters.length > 1 ? 13 : 16}" font-weight="900" fill="#15110f" font-family="Nunito, system-ui, sans-serif">${letters}</text></svg>`;
-  }
-
-  function gxAvatarFace(presetNumber, name) {
-    return gxBadge(presetNumber, name);
-  }
-
   function gxScoreChart(completed) {
     const runs = completed.slice().sort((a, b) => new Date(a.submitted_at || a.started_at) - new Date(b.submitted_at || b.started_at)).slice(-12);
     if (!runs.length) return `<p class="gx-muted">Finish a run to start your score history.</p>`;
@@ -3231,7 +3166,6 @@
             <div class="gx-appbar-end gx-paper-bar">
               <button class="gx-btn is-quiet" data-action="print-paper-sheets" type="button">Print sheets</button>
               <button class="gx-btn" data-action="paper-save-exit" type="button">Save and exit</button>
-              <button class="gx-icon-btn" data-action="toggle-theme" type="button" aria-label="Switch to ${theme === "light" ? "dark" : "light"} theme">${gxIcon(theme === "light" ? "moon" : "sun")}</button>
             </div>
           </header>
           <main class="gx-pagebody"><div class="gx-home gx-paper" data-phase="${review ? "review" : "scan"}">
@@ -4400,7 +4334,7 @@
   }
 
   function soFace() {
-    return `<img class="chx-face" src="assets/challenge/${CH_CAST[0]}.webp" alt="" />`;
+    return `<img class="chx-face" src="assets/${window.CSC_LOCKER.item(gxLocker().wearing.avatar).art}.webp" alt="" />`;
   }
 
   function soDraft() {
@@ -4420,15 +4354,19 @@
 
   // XP is recomputed from saved history (app/progression.js). exceptId leaves one finished run out, to show its gain.
   function gxXp(exceptId = "") {
+    return Object.values(gxXpParts(exceptId)).reduce((sum, value) => sum + value, 0);
+  }
+
+  function gxXpParts(exceptId = "") {
     const xp = window.CSC_XP;
     const days = new Set();
-    let total = 0;
+    const parts = { practice: 0, fix: 0, exam: 0, friends: 0, days: 0 };
     for (const attempt of completedAttempts()) {
       if (attempt.id === exceptId) continue;
       days.add(new Date(attempt.submitted_at || attempt.updated_at || attempt.started_at).toDateString());
-      if (attempt.mode === "full") total += xp.exam(answeredCount(attempt), resultPercent(attempt) >= PASSING_PERCENT);
-      else if (soRun(attempt)?.kind === "fix") total += xp.fix(scoreAttempt(attempt));
-      else total += xp.practice(soAnswers(attempt).map((answer) => Boolean(answer.selected_choice) && answer.selected_choice === answer.correct_choice));
+      if (attempt.mode === "full") parts.exam += xp.exam(answeredCount(attempt), resultPercent(attempt) >= PASSING_PERCENT);
+      else if (soRun(attempt)?.kind === "fix") parts.fix += xp.fix(scoreAttempt(attempt));
+      else parts.practice += xp.practice(soAnswers(attempt).map((answer) => Boolean(answer.selected_choice) && answer.selected_choice === answer.correct_choice));
     }
     for (const challenge of app.ch?.loaded ? app.ch.list : []) {
       const mine = chMine(challenge);
@@ -4436,9 +4374,20 @@
       days.add(new Date(mine.finished_at).toDateString());
       const me = chScore(challenge, chUserId());
       const best = Math.max(...challenge.players.map((player) => chScore(challenge, player.user_id).total));
-      total += xp.challenge(me.right, chRevealed(challenge) && me.total > 0 && me.total >= best);
+      parts.friends += xp.challenge(me.right, chRevealed(challenge) && me.total > 0 && me.total >= best);
     }
-    return total + days.size * xp.DAY_BONUS;
+    parts.days = days.size * xp.DAY_BONUS;
+    return parts;
+  }
+
+  // The level bar shared by Progress and Results: before is the XP without this run, to show its gain.
+  function gxLevelBlock(total, before = total) {
+    const now = window.CSC_XP.level(total);
+    const was = window.CSC_XP.level(before);
+    return `<div class="gx-levelrow">
+      <div class="gx-levelhead"><b>${escapeHtml(now.title)} · Level ${now.level}</b>${total > before ? `<span class="gx-xpgain">+${total - before} XP${now.level > was.level ? `, level ${now.level} reached` : ""}</span>` : ""}<span class="gx-muted">${now.into} / ${now.need} XP</span></div>
+      <div class="gx-levelbar" role="progressbar" aria-label="XP to level ${now.level + 1}" aria-valuemin="0" aria-valuemax="${now.need}" aria-valuenow="${now.into}"><i style="width: ${Math.round((now.into / now.need) * 100)}%"></i></div>
+    </div>`;
   }
 
   function chWatched(challenge) {
@@ -4458,7 +4407,7 @@
       <span class="chx-grow"></span>
       ${streak ? `<span class="chx-chip-top is-streak"><img src="assets/challenge/flame.webp" alt="" />${streak}<span class="chx-unit"> ${streak === 1 ? "day" : "days"}</span><span class="chx-sr"> in a row</span></span>` : ""}
       ${chSoundButton()}
-      <button class="chx-me" data-action="account-settings" type="button" aria-label="Me: account and settings for ${escapeAttr(name)}">${gxBadge(app.profile?.avatar_preset, name)}</button>`;
+      <button class="chx-me" data-action="me-open" type="button" aria-label="Me: your locker and account, ${escapeAttr(name)}" ${active === "me" ? `aria-current="page"` : ""}>${gxAvatar("is-top")}</button>`;
   }
 
   function hubWorld(key, top, body) {
@@ -4503,9 +4452,10 @@
             <button class="chx-btn is-mint is-big" ${solo ? `data-action="so-continue" data-so-attempt="${escapeAttr(solo.id)}"` : `data-action="so-quick"`} type="button">${solo ? "CONTINUE" : "PLAY"}</button>
           </section>
           <section class="chx-levelcard" aria-label="Your level">
-            <div class="chx-levelhead"><span class="chx-me is-large" aria-hidden="true">${gxBadge(app.profile?.avatar_preset, displayName(app.profile))}</span><div><b>${escapeHtml(name)}</b><small>${escapeHtml(level.title)} · Level ${level.level}</small></div></div>
+            <div class="chx-levelhead"><span class="chx-me is-large" aria-hidden="true">${gxAvatar("is-lg")}</span><div><b>${escapeHtml(name)}</b><small>${escapeHtml(level.title)} · Level ${level.level}</small></div></div>
             <div><div class="chx-xprow"><span>XP to level ${level.level + 1}</span><span>${level.into} / ${level.need}</span></div>
             <div class="chx-xpbar" role="progressbar" aria-label="XP to level ${level.level + 1}" aria-valuemin="0" aria-valuemax="${level.need}" aria-valuenow="${level.into}"><i style="width: ${Math.round((level.into / level.need) * 100)}%"></i></div></div>
+            <button class="chx-btn is-violet" data-action="me-open" type="button">OPEN LOCKER</button>
           </section>
         </div>
         <div class="chx-modes">${modes.map(([tone, art, title, line, pill, attrs]) => `<button class="chx-mode ${tone}" ${attrs} type="button"><img src="assets/challenge/${art}.webp" alt="" /><b>${title}</b><small>${escapeHtml(line)}</small><span class="chx-pill">${escapeHtml(pill)}</span></button>`).join("")}</div>
@@ -4616,7 +4566,7 @@
     chWorld(`solo-ready-${attempt.id}`, {
       top: chTop(attempt.title, "ch-home"),
       body: `<main class="chx-main"><section class="chx-sheet is-small chx-center">
-        <div class="chx-crew"><img src="assets/challenge/${CH_CAST[0]}.webp" alt="" /></div>
+        <div class="chx-crew">${soFace()}</div>
         <h1>${escapeHtml(attempt.title)}</h1>
         <p>${done} of ${attempt.total_questions} answered.${running ? ` Heads up: the clock on question ${index + 1} is still running.` : ""}</p>
         <button class="chx-btn is-mint is-big" data-action="so-continue" data-so-attempt="${escapeAttr(attempt.id)}" type="button">CONTINUE</button>
@@ -4719,13 +4669,14 @@
     const subline = fix ? (pileBefore === pileAfter ? "They stay in the pile and come back later." : `The pile went from ${pileBefore} to ${pileAfter}.`) : score.bestStreak > 1 ? `Best streak ${score.bestStreak}.` : "Every set makes the next one easier.";
     const fresh = hubWorld(`solo-end-${attempt.id}-${unsaved}-${failed}`, chTop(attempt.title, "ch-home"), `<main class="chx-main chx-end">
       <section class="chx-sheet chx-endsheet" aria-labelledby="so-end">
-        <div class="chx-endhead"><span class="chx-endface"><img src="assets/challenge/${fix ? "pencil" : CH_CAST[0]}.webp" alt="" /></span><div><h1 id="so-end">${headline}</h1><p>${subline}</p></div></div>
+        <div class="chx-endhead"><span class="chx-endface">${fix ? `<img src="assets/challenge/pencil.webp" alt="" />` : gxAvatar("is-lg")}</span><div><h1 id="so-end">${headline}</h1><p>${subline}</p></div></div>
         <div class="chx-stats">${stats.map(([value, label, tone = ""]) => `<div class="chx-stat"><b class="${tone}">${value}</b><small>${label}</small></div>`).join("")}</div>
         <div>
           <div class="chx-xprow"><span>${up ? `Level ${before.level} → ${after.level}` : `Level ${after.level}`}</span><span>${after.into} / ${after.need} XP</span></div>
           <div class="chx-xpbar is-paper" role="progressbar" aria-label="XP to level ${after.level + 1}" aria-valuemin="0" aria-valuemax="${after.need}" aria-valuenow="${after.into}"><i style="width: ${Math.round((after.into / after.need) * 100)}%"></i></div>
           ${up ? `<p class="chx-levelup" role="status">Level ${after.level} reached.${after.title !== before.title ? ` You're now a <b>${escapeHtml(after.title)}</b>.` : ""}</p>` : ""}
         </div>
+        ${gxUnlockLine(attempt.id)}
         ${unsaved || failed ? `<p class="chx-saveline" role="status">${failed ? `Not saved online yet. ${escapeHtml(failed)} It's kept on this device.` : "Saving…"}</p>${failed ? `<button class="chx-link" data-action="so-retry" type="button">Try saving again</button>` : ""}` : ""}
         <div class="chx-row">
           ${fix && !pileAfter ? "" : `<button class="chx-btn ${fix ? "is-coral" : "is-mint"} is-big" data-action="so-again" data-so-attempt="${escapeAttr(attempt.id)}" type="button">${fix ? `FIX ${Math.min(10, pileAfter)} MORE` : "PLAY AGAIN"}</button>`}
@@ -4827,6 +4778,146 @@
     await soCreate("fix", items.map((item) => questionsById.get(item.id)), { from: Object.fromEntries(items.map((item) => [item.id, item.from === SO_TITLES.fix ? "Missed again" : `${item.flagged ? "Flagged" : "Missed"} in ${item.from}`])) });
   }
 
+  // ---- Me and the locker (redesign step 6, 2026-11-30) ----
+  // Unlocks come from saved history (app/locker.js); only what you wear is stored, in your account's user_metadata, so
+  // the database is unchanged. Avatars, borders and banners replace the seal badge.
+  function gxFeatStats(exceptId = "") {
+    const L = window.CSC_LOCKER;
+    const s = { quickDone: 0, perfectQuick: 0, practiceDone: 0, practice90of20: false, right: 0, answered: 0, bestRun: 0, fastRun: 0, mocksDone: 0, mocksPassed: 0, mockBest: 0, passSpare: 0, timeBender: false, rainbow: false, comeback: false, fixes: 0, challengesDone: 0, wins: 0, bigWins: 0 };
+    const failed = new Set();
+    const runs = completedAttempts().filter((attempt) => attempt.id !== exceptId)
+      .sort((a, b) => (Date.parse(a.submitted_at || a.started_at) || 0) - (Date.parse(b.submitted_at || b.started_at) || 0));
+    for (const attempt of runs) {
+      const list = soAnswers(attempt);
+      const rights = list.map((answer) => Boolean(answer.selected_choice) && answer.selected_choice === answer.correct_choice);
+      const right = rights.filter(Boolean).length;
+      const run = soRun(attempt);
+      s.right += right;
+      s.answered += list.filter((answer) => answer.selected_choice).length;
+      s.bestRun = Math.max(s.bestRun, L.longestRun(rights));
+      if (run?.timers) s.fastRun = Math.max(s.fastRun, L.longestRun(list.map((answer, index) => rights[index] && soMs(answer) > 0 && soMs(answer) < 3000)));
+      if (attempt.mode === "full") {
+        const pct = resultPercent(attempt);
+        const spare = attempt.total_time_seconds ? Math.max(0, attempt.total_time_seconds - (attempt.elapsed_seconds || 0)) : 0;
+        s.mocksDone += 1;
+        s.mockBest = Math.max(s.mockBest, pct);
+        if (pct >= PASSING_PERCENT) {
+          s.mocksPassed += 1;
+          s.passSpare = Math.max(s.passSpare, spare);
+          if (failed.has(attempt.exam_version_id)) s.comeback = true;
+        } else failed.add(attempt.exam_version_id);
+        if (spare >= 3600 && pct >= 70) s.timeBender = true;
+        const sections = sectionStats(attempt).filter((row) => row.total);
+        if (sections.length === 4 && sections.every((row) => row.correct / row.total >= 0.85)) s.rainbow = true;
+      } else if (run?.kind === "fix") {
+        s.fixes += right;
+      } else {
+        s.practiceDone += 1;
+        if (attempt.total_questions >= 20 && resultPercent(attempt) >= 90) s.practice90of20 = true;
+        if (run?.kind === "quick") {
+          s.quickDone += 1;
+          if (list.length >= 10 && right === list.length) s.perfectQuick += 1;
+        }
+      }
+    }
+    for (const challenge of app.ch?.loaded ? app.ch.list : []) {
+      if (!chMine(challenge)?.finished_at) continue;
+      s.challengesDone += 1;
+      const me = chScore(challenge, chUserId());
+      const best = Math.max(...challenge.players.map((player) => chScore(challenge, player.user_id).total));
+      if (chRevealed(challenge) && me.total > 0 && me.total >= best) {
+        s.wins += 1;
+        if (challenge.players.length >= 3) s.bigWins += 1;
+      }
+    }
+    return s;
+  }
+
+  function gxLocker(exceptId = "") {
+    const open = window.CSC_LOCKER.unlocked(gxFeatStats(exceptId));
+    return { open, wearing: window.CSC_LOCKER.wearing(app.session?.user?.user_metadata?.locker, open) };
+  }
+
+  // Your avatar in its border. look overrides one part, for previews in the locker.
+  function gxAvatar(size = "", look = {}) {
+    const L = window.CSC_LOCKER;
+    const wearing = { ...gxLocker().wearing, ...look };
+    const avatar = L.item(wearing.avatar);
+    const border = L.item(wearing.border);
+    return `<span class="lk-av lk-${border.id} ${size}"><i class="lk-in"><img src="assets/${avatar.art}.webp" alt="" /></i>${border.art ? `<img class="lk-deco" src="assets/${border.art}.webp" alt="" />` : ""}</span>`;
+  }
+
+  function gxNewUnlocks(exceptId) {
+    const before = gxLocker(exceptId).open;
+    const now = gxLocker().open;
+    return window.CSC_LOCKER.ITEMS.filter((item) => now.has(item.id) && !before.has(item.id));
+  }
+
+  function gxUnlockLine(exceptId) {
+    const fresh = gxNewUnlocks(exceptId);
+    return fresh.length ? `<p class="lk-new" role="status">New in your locker: <b>${fresh.map((item) => escapeHtml(item.name)).join(", ")}</b> <button class="chx-link" data-action="me-open" type="button">Open locker</button></p>` : "";
+  }
+
+  function renderMe() {
+    const L = window.CSC_LOCKER;
+    const { open, wearing } = gxLocker();
+    const tab = app.lockerTab || "avatar";
+    const level = window.CSC_XP.level(gxXp());
+    const name = displayName(app.profile) || "Reviewer";
+    const banner = L.item(wearing.banner);
+    const kinds = [["avatar", "Avatars"], ["border", "Borders"], ["banner", "Banners"]];
+    const items = L.ITEMS.filter((item) => item.kind === tab);
+    const preview = (item) => item.kind === "banner" ? `<img class="lk-bannerthumb" src="assets/${item.art}.webp" alt="" />` : gxAvatar("is-md", { [item.kind]: item.id });
+    hubWorld("me", hubTop("me"), `<main class="chx-main lk-page">
+      <section class="lk-card" aria-labelledby="me-h">
+        <img class="lk-banner" src="assets/${banner.art}.webp" alt="" />
+        <div class="lk-cardbody">
+          ${gxAvatar("is-xl")}
+          <h1 id="me-h">${escapeHtml(name)}</h1>
+          <p>${escapeHtml(level.title)} · Level ${level.level}</p>
+          <div class="chx-xprow"><span>XP to level ${level.level + 1}</span><span>${level.into} / ${level.need}</span></div>
+          <div class="chx-xpbar" role="progressbar" aria-label="XP to level ${level.level + 1}" aria-valuemin="0" aria-valuemax="${level.need}" aria-valuenow="${level.into}"><i style="width: ${Math.round((level.into / level.need) * 100)}%"></i></div>
+          <p class="lk-wearing">Wearing ${escapeHtml(L.item(wearing.avatar).name)}, ${escapeHtml(L.item(wearing.border).name)} and ${escapeHtml(banner.name)}.</p>
+          <button class="chx-btn is-plain" data-action="account-settings" type="button">Account and settings</button>
+        </div>
+      </section>
+      <section class="chx-sheet lk-locker" aria-labelledby="lk-h">
+        <div class="lk-head"><h2 id="lk-h">Your locker</h2>
+          <div class="chx-seg lk-tabs" role="group" aria-label="Locker shelf">${kinds.map(([key, label]) => `<button data-lk-tab="${key}" aria-pressed="${tab === key}" type="button">${label} <small>${L.ITEMS.filter((item) => item.kind === key && open.has(item.id)).length}/${L.ITEMS.filter((item) => item.kind === key).length}</small></button>`).join("")}</div>
+        </div>
+        <ul class="lk-grid ${tab === "banner" ? "is-banners" : ""}">${items.map((item) => {
+          const has = open.has(item.id);
+          const on = wearing[item.kind] === item.id;
+          return `<li class="lk-item ${has ? "" : "is-locked"} ${on ? "is-on" : ""}">
+            <div class="lk-preview">${preview(item)}${has ? "" : `<img class="lk-lock" src="assets/locker/lock.webp" alt="" />`}</div>
+            <b>${escapeHtml(item.name)}</b><small class="lk-tier is-${item.tier.toLowerCase()}">${escapeHtml(item.tier)}</small>
+            ${on ? `<span class="lk-state">Wearing</span>` : has ? `<button class="chx-btn is-mint lk-wear" data-lk-wear="${item.id}" type="button">WEAR<span class="chx-sr"> ${escapeHtml(item.name)}</span></button>` : `<span class="lk-rule"><span class="chx-sr">Locked. </span>${escapeHtml(item.rule)}</span>`}
+          </li>`;
+        }).join("")}</ul>
+        <p class="chx-hint">Unlocks come from what you do: answers, streaks, mocks and challenges. Nothing is bought.</p>
+      </section>
+    </main>`);
+  }
+
+  async function lkWear(id) {
+    const item = window.CSC_LOCKER.item(id);
+    const { open, wearing } = gxLocker();
+    if (!item || !open.has(id) || !app.session?.user) return;
+    const user = app.session.user;
+    const previous = user.user_metadata?.locker;
+    const next = { ...wearing, [item.kind]: id };
+    user.user_metadata = { ...(user.user_metadata || {}), locker: next };
+    render();
+    if (app.fixtureMode) return;
+    const { data, error } = await app.client.auth.updateUser({ data: { locker: next } });
+    if (error) {
+      user.user_metadata = { ...(user.user_metadata || {}), locker: previous };
+      render();
+      return showToast(`That didn't save, so you're still wearing what you had. ${readableError(error)}`);
+    }
+    if (data?.user && app.session) app.session.user = data.user;
+  }
+
   async function soHandleClick(target, action) {
     const draft = soDraft();
     if (target.dataset.soSkill) {
@@ -4854,6 +4945,16 @@
       return true;
     }
     if (action === "fx-open") return setView({ name: "fix" }) || true;
+    if (action === "me-open") return setView({ name: "me" }) || true;
+    if (target.dataset.lkTab) {
+      app.lockerTab = target.dataset.lkTab;
+      render();
+      return true;
+    }
+    if (target.dataset.lkWear) {
+      await lkWear(target.dataset.lkWear);
+      return true;
+    }
     if (!["so-setup", "so-quick", "so-start", "so-again", "so-continue", "so-retry", "fx-start"].includes(action)) return false;
     if (action === "so-setup") return setView({ name: "play-setup" }) || true;
     if (action === "so-retry") {
@@ -5070,8 +5171,13 @@
           <div><strong>${completed.length}</strong><span>finished runs</span></div>
           <div><strong>${average == null ? "–" : `${Math.round(average)}%`}</strong><span>average score</span></div>
           <div><strong>${completed.length ? `${Math.round(highest)}%` : "–"}</strong><span>best score</span></div>
-          <div><strong class="gx-accent">${gxSealShelf().earned.length} of ${examVersions.length}</strong><span>seals earned</span></div>
+          <div><strong class="gx-accent">${gxPassTick()}${gxSealShelf().earned.length} of ${examVersions.length}</strong><span>mocks passed</span></div>
         </div>
+        <section class="gx-card">
+          <div class="gx-card-head"><h2>Your level</h2></div>
+          ${gxLevelBlock(gxXp())}
+          <div class="gx-xpparts">${[["practice", "Quick Play and practice"], ["fix", "Fix my mistakes"], ["exam", "Real Exam"], ["friends", "Friends' challenges"], ["days", "Days you played"]].map(([key, label]) => `<div><strong>${gxXpParts()[key].toLocaleString()}</strong><span>${label}</span></div>`).join("")}</div>
+        </section>
         <div class="gx-split">
           <section class="gx-card">
             <div class="gx-card-head"><h2>Score history</h2><span class="gx-muted">Pass line 80%</span></div>
@@ -5082,7 +5188,7 @@
             <div class="gx-meters is-compact">
               ${sections.map(({ category, percent }) => `<div class="gx-meter" style="${gxToneStyle(category.section)}"><span class="gx-meter-label">${escapeHtml(category.label)}</span><div class="gx-meter-bar"><i style="width: ${percent ?? 0}%"></i><b style="left: ${PASSING_PERCENT}%"></b></div><strong class="${percent !== null && percent < PASSING_PERCENT ? "is-warn" : ""}">${percent === null ? "–" : `${percent}%`}</strong></div>`).join("")}
             </div>
-            <button class="gx-btn" data-action="practice-weakest" type="button" ${weakest ? "" : "disabled"}>Practice ${weakest ? escapeHtml(weakest.category.label) : "weakest section"}</button>
+            <button class="gx-btn is-primary" data-action="so-quick" type="button">Quick Play${weakest ? `: ${escapeHtml(weakest.category.label)}` : ""}</button>
           </section>
         </div>
         <section class="gx-card">
@@ -5093,7 +5199,7 @@
             </div>
           </div>
           ${rows.length ? `<div class="gx-list">${rows.map((attempt) => `<div class="gx-listrow">
-            <span><b>${escapeHtml(examTitle(attempt))}</b><small>${attempt.mode === "practice" ? "Practice" : "Mock exam"} · ${formatDate(attempt.started_at)} · ${answeredCount(attempt)}/${attempt.total_questions} answered</small></span>
+            <span><b>${escapeHtml(examTitle(attempt))}${done(attempt) && attempt.mode === "full" && resultPercent(attempt) >= PASSING_PERCENT ? ` ${gxPassTick()}` : ""}</b><small>${attempt.mode === "practice" ? "Practice" : "Mock exam"} · ${formatDate(attempt.started_at)} · ${answeredCount(attempt)}/${attempt.total_questions} answered</small></span>
             <strong class="${done(attempt) ? resultPercent(attempt) >= PASSING_PERCENT ? "is-good" : "is-warn" : ""}">${done(attempt) ? `${Math.round(resultPercent(attempt))}%` : escapeHtml(statusLabel(attempt.status))}</strong>
             <span class="gx-rowactions">
               <button class="gx-btn ${done(attempt) ? "" : "is-primary"}" data-attempt-open="${attempt.id}" type="button">${done(attempt) ? "Results" : "Continue"}</button>
@@ -5252,16 +5358,13 @@
   function profileModal() {
     if (app.modal !== "profile" && !(app.modal === "password" && app.modalReturn === "profile")) return "";
     const profile = app.profile;
-    const selectedAvatar = gxBadgeSlot(app.accountAvatarDraft ?? profile.avatar_preset);
-    const seals = gxSealShelf().earned.length;
     return `
       <div class="gx-backdrop is-drawer">
         <section class="gx-modal is-drawer" role="dialog" aria-modal="true" aria-labelledby="account-settings-title" tabindex="-1">
           <button class="gx-icon-btn is-bare gx-modal-close" data-action="close-modal" type="button" aria-label="Close">${gxIcon("x")}</button>
           <h2 id="account-settings-title">Account</h2>
           <form class="gx-form" data-form="profile">
-            <div class="gx-profile-head"><span class="gx-avatar is-large gx-profile-preview">${gxAvatarFace(selectedAvatar, displayName(profile))}</span><div><strong>${escapeHtml(displayName(profile))}</strong><small>${escapeHtml(profile.email)}</small></div></div>
-            <fieldset class="gx-fieldset"><legend>Badge colour</legend><div class="gx-avatar-grid">${GX_BADGE_COLORS.map(([label], index) => `<button class="gx-avatar-option ${selectedAvatar === index + 1 ? "selected" : ""}" data-avatar-preset="${index + 1}" type="button" aria-label="${escapeAttr(label)} badge" aria-pressed="${selectedAvatar === index + 1 ? "true" : "false"}">${gxBadge(index + 1, displayName(profile), seals)}</button>`).join("")}</div><small class="gx-muted">The ring lights one gold segment for each seal you earn (${seals} of ${examVersions.length || 20}). Saved when you press Save changes.</small></fieldset>
+            <div class="gx-profile-head"><span class="gx-profile-preview">${gxAvatar("is-md")}</span><div><strong>${escapeHtml(displayName(profile))}</strong><small>${escapeHtml(profile.email)}</small></div></div>
             <label class="gx-field">Nickname<input name="nickname" value="${escapeAttr(profile.nickname || firstName(profile.name))}" maxlength="24" placeholder="What should we call you?" /></label>
             <label class="gx-field">Full name<input name="name" value="${escapeAttr(profile.name)}" required /></label>
             <label class="gx-field">Email <small>(used to sign in)</small><input name="email" value="${escapeAttr(profile.email)}" disabled /></label>
@@ -6070,17 +6173,6 @@
     });
   }
 
-  function refreshAvatarUi() {
-    const selected = gxBadgeSlot(app.accountAvatarDraft);
-    root.querySelectorAll("[data-avatar-preset]").forEach((button) => {
-      const active = Number(button.dataset.avatarPreset) === selected;
-      button.classList.toggle("selected", active);
-      button.setAttribute("aria-pressed", active ? "true" : "false");
-    });
-    const preview = root.querySelector(".gx-profile-preview");
-    if (preview) preview.innerHTML = gxAvatarFace(selected, displayName(app.profile));
-  }
-
   function handlePointerDown(event) {
     root.dataset.inputMode = "pointer";
     const paperCanvas = event.target.closest?.("canvas[data-paper-canvas]");
@@ -6333,10 +6425,6 @@
       app.modalReturn = "profile";
       return render() || true;
     }
-    if (target.dataset.avatarPreset) {
-      app.accountAvatarDraft = Number(target.dataset.avatarPreset);
-      return render() || true;
-    }
     if (action === "signout") {
       app.fixtureState = "select";
       return setView({ name: "signin" }) || true;
@@ -6425,10 +6513,6 @@
       if (action === "results-history-page") return setView({ name: "recent" });
       if (action === "manage-profile" || action === "account-settings") return openModal("profile");
       if (action === "open-password") return openModal("password");
-      if (target.dataset.avatarPreset) {
-        app.accountAvatarDraft = Number(target.dataset.avatarPreset);
-        return refreshAvatarUi();
-      }
       if (action === "close-modal") return closeModal();
       if (action === "signout") return await signOut();
       if (action === "save-setup") return await saveSetupDraft();
@@ -6459,7 +6543,6 @@
         app.examNavOpen = !app.examNavOpen;
         return renderExam();
       }
-      if (action === "toggle-theme") return gxToggleTheme();
       if (action === "gx-check") return gxCheckAnswer();
       if (action === "gx-paper-setup") {
         app.draft = { ...(app.draft || {}), options: { ...DEFAULT_OPTIONS, ...(app.draft?.options || {}), paperMode: true, paperPhase: "answering" } };
@@ -7628,7 +7711,7 @@
   function openAttempt(attemptId) {
     const attempt = getAttempt(attemptId);
     if (!attempt) return;
-    if (attempt.status === "submitted" || attempt.status === "timed_out") setView({ name: "results", attemptId });
+    if (attempt.status === "submitted" || attempt.status === "timed_out") setView({ name: soRun(attempt) ? "solo-end" : "results", attemptId });
     else setView({ name: soRun(attempt) ? "solo" : "exam", attemptId });
   }
 
