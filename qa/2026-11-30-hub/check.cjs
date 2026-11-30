@@ -23,7 +23,7 @@ const EXPECTED = [
   "quick: finish saves a submitted attempt", "end: score, XP and level shown", "end: answers list reachable by wheel", "end: explanation opens",
   "end: XP gain matches the rule", "hub: XP went up by the gain", "setup: fits without scrolling", "study: no clock, no points",
   "study: explanation after each answer", "offline finish: says not saved, keeps trying", "offline finish: saved after retry",
-  "hub m: tab bar at the bottom", "hub m: nothing sideways", "fix m: passage scrolls in its own panel", "fix m: answers reachable by wheel", "no page errors"
+  "progress: level and XP by source", "me: locker opens from the top bar", "me: wear saves to the account", "me: top bar wears it after a reload", "hub m: tab bar at the bottom", "hub m: nothing sideways", "fix m: passage scrolls in its own panel", "fix m: answers reachable by wheel", "no page errors"
 ];
 const results = new Map();
 const check = (name, ok, detail = "") => { if (results.has(name)) throw new Error(`duplicate check ${name}`); results.set(name, Boolean(ok)); if (!ok) console.log("FAIL", name, detail); };
@@ -62,7 +62,10 @@ async function supabase(route) {
   const table = p.split("/").pop(), one = /vnd\.pgrst\.object/.test(request.headers().accept || "");
   db.log.push([method, table]);
   if (p.startsWith("/auth/v1/token")) return reply(200, session());
-  if (p.startsWith("/auth/v1/user")) return reply(200, user);
+  if (p.startsWith("/auth/v1/user")) {
+    if (method === "PUT" && body?.data) user.user_metadata = { ...user.user_metadata, ...body.data };
+    return reply(200, user);
+  }
   if (p.startsWith("/auth/")) return reply(200, {});
   if (db.down && method !== "GET") return route.abort();
   if (table === "attempts") {
@@ -107,7 +110,8 @@ function fits() {
   await page.route("**/supabase-config.js*", (r) => r.fulfill({ contentType: "text/javascript", body: 'window.CSC_SUPABASE_CONFIG={url:"https://fake.supabase.co",publishableKey:"fake"};' }));
   await page.route("https://fake.supabase.co/**", supabase);
   await page.route("https://challenges.cloudflare.com/**", (r) => r.abort());
-  await page.addInitScript((s) => localStorage.setItem("sb-fake-auth-token", JSON.stringify(s)), session());
+  // Signed in once; later loads keep what supabase-js saved (an updated user, for example).
+  await page.addInitScript((s) => localStorage.getItem("sb-fake-auth-token") || localStorage.setItem("sb-fake-auth-token", JSON.stringify(s)), session());
   const button = (name) => page.getByRole("button", { name, exact: true });
   const shot = (name) => page.screenshot({ path: path.join(SHOTS, `${name}.png`) });
   const open = async () => { await page.goto(BASE); await page.locator(".chx-hub").waitFor({ timeout: 20000 }); await page.waitForTimeout(300); };
@@ -233,9 +237,29 @@ function fits() {
     const saved = await page.locator(".chx-saveline").waitFor({ state: "detached", timeout: 6000 }).then(() => true, () => false);
     check("offline finish: saved after retry", saved && db.attempts.find((a) => a.options?.solo?.kind === "study")?.status === "submitted");
 
+    // Progress in the night shell, then the locker.
+    await button("HOME").click();
+    await page.locator(".chx-hub").waitFor();
+    await page.getByRole("button", { name: "Progress" }).first().click();
+    await page.locator(".gx-xpparts").waitFor();
+    check("progress: level and XP by source", /Level \d+/.test(await page.locator(".gx-levelrow").innerText()) && (await page.locator(".gx-xpparts > div").count()) === 5);
+    await shot("progress-d");
+    await page.getByRole("button", { name: /^Me: your locker/ }).click();
+    await page.locator(".lk-locker").waitFor();
+    check("me: locker opens from the top bar", (await page.locator(".lk-item").count()) === 12 && /Hatchling/.test(await page.locator(".lk-item.is-on").innerText()));
+    await shot("me-d");
+    const wear = page.locator("[data-lk-wear]").first();
+    const wearId = await wear.getAttribute("data-lk-wear");
+    await wear.click();
+    await page.waitForTimeout(800);
+    check("me: wear saves to the account", user.user_metadata.locker?.avatar === wearId, JSON.stringify(user.user_metadata));
+    await open();
+    const topSrc = await page.locator(".chx-top .chx-me .lk-in img").getAttribute("src");
+    check("me: top bar wears it after a reload", topSrc && !/chick/.test(topSrc), topSrc);
+
     // Phone.
     await page.setViewportSize({ width: 390, height: 844 });
-    await button("HOME").click();
+    await open();
     await page.locator(".chx-hub").waitFor();
     await page.waitForTimeout(300);
     const bar = await page.locator(".chx-tabs").boundingBox();

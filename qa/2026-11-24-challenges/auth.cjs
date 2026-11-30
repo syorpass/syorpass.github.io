@@ -207,6 +207,8 @@ function measure() {
     await page.reload();
     await page.locator('#app[data-view="dashboard"]').waitFor({ timeout: 6000 });
     check("the move happens once", calls("rpc/claim_guest").length === claims && claims === 1);
+    // Me (top bar) holds Account and settings since the locker (2026-11-30).
+    await page.locator('[data-action="me-open"]').first().click();
     await page.locator('[data-action="account-settings"]').first().click();
     await page.locator("#account-settings-title").waitFor();
     check("no password change for a Google account", (await page.locator('[data-action="open-password"]').count()) === 0);
@@ -327,6 +329,8 @@ function measure() {
     await button("LOG IN").click();
     await page.locator('#app[data-view="dashboard"]').waitFor({ timeout: 6000 }).catch(() => {});
     check("email log in works", (await page.locator("#app").getAttribute("data-view")) === "dashboard");
+    // Me (top bar) holds Account and settings since the locker (2026-11-30).
+    await page.locator('[data-action="me-open"]').first().click();
     await page.locator('[data-action="account-settings"]').first().click();
     await page.locator("#account-settings-title").waitFor();
     check("email members keep password change", (await page.locator('[data-action="open-password"]').count()) === 1);

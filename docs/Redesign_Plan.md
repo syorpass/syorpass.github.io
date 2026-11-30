@@ -26,7 +26,13 @@ Visual direction: the Design canvas boards (Main = home hub and locker; Auth, Pl
   use the earlier game shell).
 - Step 3 built (2026-11-30, branch `challenges`): Fix my mistakes. The pile is every question whose latest finished try
   was wrong, plus flagged ones not answered right later, once each, oldest first. Rounds of up to 10, no clock,
-  passages and charts beside the question, +15 XP per fix. Next: Progress and results.
+  passages and charts beside the question, +15 XP per fix.
+- Steps 4-6 built (2026-11-30, branch `challenges`, without separate mock-ups at the user's request; PC first):
+  Progress and results, Real Exam setup and the rest of the pages in the hub's world and top bar; the light theme is
+  gone; seals became pass ticks; Me and the locker (12 avatars, 9 borders, 6 banners unlocked by feats, wearing saved
+  on the account). Still open: phone layouts of the reworked pages, paper mode's own pages, friends seeing each
+  other's locker avatars in challenges (they still get animals by join order), and level-based locker unlocks
+  (the Main board lists none).
 
 ## Progression (approved)
 

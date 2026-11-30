@@ -5,11 +5,12 @@
   "description": "Digitized mock Career Service Examination Professional reviewer app for a small group of examinees.",
   "type": "module",
   "scripts": {
-    "check": "node --check app/app.js && node --check app/challenge-outbox.js && node --check app/challenge-fx.js && node --check app/captcha.js && node --check app/question-pick.js && node --check app/progression.js && node --check app/paper-mode.js && node --check app/admin.js",
+    "check": "node --check app/app.js && node --check app/challenge-outbox.js && node --check app/challenge-fx.js && node --check app/captcha.js && node --check app/question-pick.js && node --check app/progression.js && node --check app/locker.js && node --check app/paper-mode.js && node --check app/admin.js",
     "check:admin": "node scripts/check-admin-console.mjs",
     "check:challenges": "node scripts/check-challenges.mjs",
     "check:pick": "node scripts/check-question-pick.mjs",
     "check:xp": "node scripts/check-progression.mjs",
+    "check:locker": "node scripts/check-locker.mjs",
     "check:outbox": "node scripts/check-challenge-outbox.mjs",
     "check:resume": "node scripts/check-resume-persistence.mjs",
     "setup": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-local-deps.ps1",
