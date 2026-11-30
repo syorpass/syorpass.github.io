@@ -1547,6 +1547,7 @@
       bomb: `<circle cx="10" cy="14.5" r="6.5"/><path d="M6.8 13a3.3 3.3 0 0 1 2.5-2.7"/><path d="M13.6 9.6l1.9-1.9"/><path d="M15.5 7.7c.8-1.6 2.4-2.2 3.6-1.4"/><path d="M20.5 2.5v1.6M22.5 4.7h-1.6M21.9 3.1l-1 1"/>`,
       sound: `<path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path d="M16.5 9a4.5 4.5 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>`,
       mute: `<path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path d="M17 9.5l5 5M22 9.5l-5 5"/>`,
+      camera: `<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/>`,
       back: `<path d="M15 18l-6-6 6-6"/>`,
       refresh: `<path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/>`
     };
@@ -1610,12 +1611,16 @@
     const open = groups.find((group) => group.section === openSection) || groups[0];
     const sealLabel = attempt.mode === "practice" ? "Practice set" : "This mock";
     const sealNote = attempt.mode === "practice" ? "Fills as you answer." : "Fills as you answer. A pass needs 80% or more.";
+    // Paper: answers live on the printed sheet, so the map only moves you around; no answered counts.
+    const paper = isPaperAttempt(attempt);
+    const range = (group) => `${group.answers[0]?.display_number || 1}–${group.answers[group.answers.length - 1]?.display_number || attempt.total_questions}`;
+    const pace = paper ? gxPace(attempt, timeRemaining(attempt)) : null;
     return `
-      <aside class="gx-rail ${app.examNavOpen ? "is-open" : ""}" aria-label="Progress and question map"><div class="gx-rail-in">
-        <div class="gx-seal">${gxSealSvg(groups, attempt.total_questions)}<p><strong>${sealLabel}</strong>${sealNote}</p></div>
+      <aside class="gx-rail ${app.examNavOpen ? "is-open" : ""}" aria-label="${paper ? "Question map" : "Progress and question map"}"><div class="gx-rail-in">
+        ${paper ? `<div class="gx-jumphead"><h2>Jump to an item</h2><small>Page ${(current.display_number || current.position + 1) <= 85 ? 1 : 2}</small></div>` : `<div class="gx-seal">${gxSealSvg(groups, attempt.total_questions)}<p><strong>${sealLabel}</strong>${sealNote}</p></div>`}
         ${groups.length > 1 ? `<div class="gx-secs">${groups.map((group) => `
           <button class="gx-sec ${group.section === open.section ? "is-open" : ""}" style="${gxToneStyle(group.section)}" data-action="gx-open-section" data-section="${escapeAttr(group.section)}" type="button" aria-pressed="${group.section === open.section}">
-            <span>${escapeHtml(group.label || group.section)}</span><strong>${group.answers.filter((answer) => answer.selected_choice).length}<small>/${group.answers.length}</small></strong>
+            <span>${escapeHtml(group.label || group.section)}</span>${paper ? `<small class="gx-secrange">${range(group)}</small>` : `<strong>${group.answers.filter((answer) => answer.selected_choice).length}<small>/${group.answers.length}</small></strong>`}
           </button>`).join("")}</div>` : ""}
         <div class="gx-grid-head"><span>${escapeHtml(open.label || open.section)} · ${open.answers[0]?.display_number || 1}–${open.answers[open.answers.length - 1]?.display_number || attempt.total_questions}</span>${app.examNavOpen ? `<button class="gx-icon-btn is-bare" data-action="toggle-exam-nav" type="button" aria-label="Close question map">${gxIcon("x")}</button>` : ""}</div>
         <div class="gx-grid" style="${gxToneStyle(open.section)}">
@@ -1625,7 +1630,8 @@
             return `<button class="gx-cell ${states}" data-goto="${answer.position}" type="button" aria-label="${escapeAttr(label)}" ${answer.position === current.position ? "aria-current=\"step\"" : ""}>${answer.display_number}</button>`;
           }).join("")}
         </div>
-        <div class="gx-key-legend"><span><i style="background: var(--${gxTone(open.section)})"></i>Answered</span><span><i style="border: 2px solid var(--line-strong)"></i>Skipped</span><span><i style="background: var(--flag); border-radius: 50%"></i>Flagged</span></div>
+        ${paper ? `<p class="gx-papernote">Yellow = flagged. Answers live on your sheet, so this map only moves you around.</p>
+        <div class="gx-papertip"><img src="assets/challenge/pencil.webp" alt="" width="40" height="40" /><p>${pace ? `${escapeHtml(pace.text.replace(/^./, (c) => c.toUpperCase()))}. ` : ""}Use a black pen and fill each bubble fully.</p></div>` : `<div class="gx-key-legend"><span><i style="background: var(--${gxTone(open.section)})"></i>Answered</span><span><i style="border: 2px solid var(--line-strong)"></i>Skipped</span><span><i style="background: var(--flag); border-radius: 50%"></i>Flagged</span></div>`}
         <button class="gx-btn gx-rail-theme" data-action="${isPaperAttempt(attempt) ? "open-paper-finish" : "open-submit"}" type="button">${isPaperAttempt(attempt) ? "Finish answering" : attempt.mode === "practice" ? "Finish practice" : "Submit exam"}</button>
         <details class="gx-rail-sound"><summary class="gx-btn">${gxIcon(app.audio.sfx ? "sound" : "mute", 18)}Sound and effects</summary><div class="gx-audio">${gxSoundControls()}</div></details>
         <p class="gx-note">Independent practice tool. Not affiliated with the Civil Service Commission.</p>
@@ -1910,15 +1916,18 @@
         : isLast ? { action: "open-submit", label: practice ? "FINISH" : "REVIEW & SUBMIT" }
           : current.selected_choice ? { action: "next-question", label: "NEXT" } : { action: "skip-question", label: "SKIP" };
     const timerValue = attempt.mode === "practice" ? "Untimed" : attempt.options?.showTimer === false ? "Hidden" : formatDuration(remaining);
+    const itemNo = current.display_number || current.position + 1;
     return `
-      <div class="gx" data-theme="${theme}">
+      <div class="gx${paperMode ? " is-paper" : ""}" data-theme="${theme}">
+        ${paperMode ? `<div class="gx-paperworld" aria-hidden="true"><img src="assets/challenge/town.webp" alt="" /></div>` : ""}
         <section class="gx-exam ${isPaused ? "is-paused" : ""} ${current.stimulus && current.stimulus.kind !== "figures" ? "has-stim" : ""}">
           <header class="gx-top">
             <button class="gx-icon-btn is-bare" data-action="save-exit" type="button" aria-label="Save and exit">${gxIcon("x", 24)}</button>
-            <div class="gx-progress">
+            ${paperMode ? `<div class="gx-paperchips"><span class="gx-paperchip">${escapeHtml(runLabel.replace("Mock Exam", "Mock"))} · Paper</span><span class="gx-paperchip is-hint">Shade on your printed sheet</span></div>` : ""}
+            ${paperMode ? "" : `<div class="gx-progress">
               ${gxProgressBar(attempt, current, groups)}
               <div class="gx-progress-meta"><span class="gx-run"><span>${escapeHtml(runLabel)}</span>${gxFxComboChip(attempt)}</span><span>${paperMode ? "Paper answer sheet" : `<strong class="exam-answered-value">${answeredCount(attempt)}</strong> of ${attempt.total_questions} answered`}</span></div>
-            </div>
+            </div>`}
             <div class="gx-timer ${gxFxTntActive(attempt, remaining) ? "is-bomb" : ""}">${gxIcon(gxFxTntActive(attempt, remaining) ? "bomb" : "clock", 24)}<div><strong class="exam-time-value">${escapeHtml(timerValue)}</strong>${pace ? `<small class="${pace.tone}">${pace.text}</small>` : `<small>${isPaused ? "Paused" : attempt.mode === "practice" ? "Practice" : "Time left"}</small>`}</div></div>
             <button class="gx-icon-btn gx-nav-toggle" data-action="toggle-exam-nav" type="button" aria-label="Open question map" aria-expanded="${app.examNavOpen ? "true" : "false"}">${gxIcon("menu")}</button>
             <div class="exam-audio-control"><button class="gx-icon-btn header-audio-button" data-action="toggle-audio-menu" type="button" aria-label="Sound and effects" aria-expanded="${app.audioMenuOpen ? "true" : "false"}">${gxIcon(app.audio.sfx ? "sound" : "mute")}</button>${audioPopover()}</div>
@@ -1932,7 +1941,7 @@
               <div class="gx-qcol" data-motion-purpose="question-change"${app.fixtureMode ? ` data-question-id="${escapeAttr(current.question_id)}" data-question-seconds="${Number(current.time_spent_seconds || 0).toFixed(3)}"` : ""}>
                 <div class="gx-meta">
                   <span class="gx-pill" style="${gxToneStyle(current.section)}">${escapeHtml(current.section.replace(" Information", "").replace(" Ability", ""))} · ${escapeHtml(current.subtopic)}</span>
-                  <span class="gx-qnum">Question ${current.display_number || current.position + 1}</span>
+                  <span class="gx-qnum">${paperMode ? "Item" : "Question"} ${current.display_number || current.position + 1}</span>
                   <button class="gx-btn is-flag" data-action="toggle-flag" type="button" aria-pressed="${current.flagged ? "true" : "false"}">${gxIcon("flag", 16)}${current.flagged ? "Flagged" : "Flag"}</button>
                 </div>
                 ${body.html}
@@ -1952,7 +1961,7 @@
               <button class="gx-btn" data-action="previous-question" type="button" ${current.position === 0 ? "disabled" : ""}>${gxIcon("back", 18)}BACK</button>
               ${!paperMode && current.selected_choice ? `<button class="gx-btn is-quiet" data-action="clear-answer" type="button">CLEAR</button>` : ""}
             </div>
-            <span class="gx-hint">${paperMode ? "Mark your printed answer sheet" : `<kbd>A</kbd>–<kbd>D</kbd> answer · <kbd>Enter</kbd> next · <kbd>F</kbd> flag`}</span>
+            <span class="gx-hint">${paperMode ? `Shade item ${itemNo} on page ${itemNo <= 85 ? 1 : 2} of your sheet.` : `<kbd>A</kbd>–<kbd>D</kbd> answer · <kbd>Enter</kbd> next · <kbd>F</kbd> flag`}</span>
             <button class="gx-btn is-primary" data-action="${primary.action}" type="button">${primary.label}</button>
           </footer>`}
         </section>
@@ -3157,31 +3166,22 @@
     const versionLabel = `Mock ${String(version?.number || 1).padStart(2, "0")}`;
     // Corrections re-render the page; keep the reader at the item they just fixed.
     const keepScroll = root.querySelector(".gx-paper")?.dataset.phase === (review ? "review" : "scan") ? root.querySelector(".gx")?.scrollTop || 0 : 0;
-    const theme = gxTheme();
+    const steps = [["Scan sheets", !review, review], ["Confirm answers", review, false], ["Results", false, false]];
     root.innerHTML = `
-      <div class="gx" data-theme="${theme}">
-        <div class="gx-page">
-          <header class="gx-appbar">
-            <strong class="gx-brand"><img class="gx-mark" src="assets/icon.png" alt="" /><span>${escapeHtml(versionLabel)} · Paper</span></strong>
-            <div class="gx-appbar-end gx-paper-bar">
-              <button class="gx-btn is-quiet" data-action="print-paper-sheets" type="button">Print sheets</button>
-              <button class="gx-btn" data-action="paper-save-exit" type="button">Save and exit</button>
-            </div>
-          </header>
-          <main class="gx-pagebody"><div class="gx-home gx-paper" data-phase="${review ? "review" : "scan"}">
-            <ol class="gx-steps" aria-label="Paper grading steps">
-              <li class="${review ? "is-done" : "is-current"}"><b>1</b>Scan sheets</li>
-              <li class="${review ? "is-current" : ""}"><b>2</b>Confirm answers</li>
-              <li><b>3</b>Results</li>
-            </ol>
-            <div class="gx-review-head">
-              <div><h1>${review ? "Confirm the answers we read" : "Scan both answer sheets"}</h1>
-              <p class="gx-muted">${review ? "Fix anything marked yellow or red, confirm blanks, then grade." : `Timer stopped at ${formatDuration(attempt.elapsed_seconds)}. Use a phone photo, CamScanner JPG or PNG. Images stay on this device.`}</p></div>
-            </div>
-            ${app.paperSyncError ? `<div class="gx-error gx-paper-sync" role="alert"><span><strong>Not saved online yet.</strong> ${escapeHtml(app.paperSyncError)}</span><button class="gx-btn" data-action="retry-paper-sync" type="button">Retry</button></div>` : ""}
-            ${review ? renderPaperConfirmation(attempt, detections, summary) : renderPaperUploadStage(attempt)}
-          </div></main>
-        </div>
+      <div class="gx chx is-shell is-paperflow" data-theme="dark">
+        <div class="chx-world" aria-hidden="true"><img class="chx-town" src="assets/challenge/town.webp" alt="" /></div>
+        <header class="chx-top">
+          <button class="chx-icon" data-action="paper-save-exit" type="button" aria-label="Save and exit. Your sheets stay on this device.">${gxIcon("back", 24)}</button>
+          <strong class="chx-title">${escapeHtml(versionLabel)} · Paper</strong>
+          <ol class="gx-steps" aria-label="Paper grading steps">${steps.map(([label, current, done], index) => `<li class="${current ? "is-current" : done ? "is-done" : ""}"${current ? ' aria-current="step"' : ""}><b>${done ? "✓" : index + 1}</b><span>${label}</span></li>`).join("")}</ol>
+          <button class="chx-pill gx-paperprint" data-action="print-paper-sheets" type="button">Print sheets</button>
+        </header>
+        <main class="gx-pagebody"><div class="gx-home gx-paper" data-phase="${review ? "review" : "scan"}">
+          ${app.paperSyncError ? `<div class="gx-error gx-paper-sync" role="alert"><span><strong>Not saved online yet.</strong> ${escapeHtml(app.paperSyncError)}</span><button class="gx-btn" data-action="retry-paper-sync" type="button">Retry</button></div>` : ""}
+          ${review ? renderPaperConfirmation(attempt, detections, summary) : `
+          <div class="gx-paperhead"><img src="assets/challenge/pencil.webp" alt="" width="72" height="72" /><div><h1>Pens down! Scan both answer sheets.</h1><p>Timer stopped at ${formatDuration(attempt.elapsed_seconds)}. A phone photo or CamScanner JPG works. The photos stay on this device.</p></div></div>
+          ${renderPaperUploadStage(attempt)}`}
+        </div></main>
         ${toast()}
       </div>`;
     if (keepScroll) root.querySelector(".gx").scrollTop = keepScroll;
@@ -3200,9 +3200,9 @@
           return `<section class="gx-card gx-paper-page">
             <div class="gx-card-head"><h2>Page ${pageIndex + 1} <small class="gx-muted">${range}</small></h2><span class="gx-chip ${status[0]}">${status[1]}</span></div>
             <div class="gx-paper-canvas ${scan ? "" : "is-empty"}">
-              ${scan ? `<canvas data-paper-canvas="${pageIndex}" aria-label="Page ${pageIndex + 1} alignment preview"></canvas>` : `<p><strong>No photo yet</strong><span>Take a photo or choose an image of page ${pageIndex + 1}.</span></p>`}
+              ${scan ? `<canvas data-paper-canvas="${pageIndex}" aria-label="Page ${pageIndex + 1} alignment preview"></canvas>` : `<p>${gxIcon("camera", 56)}<strong>No photo yet</strong><span>Lay page ${pageIndex + 1} flat in bright light with all four corner squares showing.</span></p>`}
             </div>
-            ${scan ? `<p class="gx-muted">Drag each numbered dot onto its matching corner square.</p>` : ""}
+            <p class="gx-muted">${scan ? "Drag each numbered dot onto its matching corner square if it slipped." : "No scanner app needed. Your phone camera is enough."}</p>
             <div class="gx-row">
               <label class="gx-btn ${scan ? "" : "is-primary"} gx-file">${scan ? "Replace" : "Take photo"}<input data-paper-file="${pageIndex}" type="file" accept="image/jpeg,image/png" capture="environment"></label>
               <label class="gx-btn gx-file">Choose file<input data-paper-file="${pageIndex}" type="file" accept="image/jpeg,image/png"></label>
@@ -3211,8 +3211,7 @@
           </section>`;
         }).join("")}
       </div>
-      <section class="gx-note-box"><strong>For a clean read</strong><span>Lay the sheet flat in bright light, keep all four corner squares in the photo, and avoid shadows across the bubbles.</span></section>
-      <div class="gx-paper-actions"><span class="gx-muted">${ready ? "Both pages are in." : "Add both pages to continue."}</span><button class="gx-btn is-primary" data-action="analyze-paper-sheets" type="button" ${ready ? "" : "disabled"}>READ 170 ANSWERS</button></div>
+      <div class="gx-paper-actions"><span class="gx-papertipline">For a clean read: flat, bright light, no shadows across the bubbles.</span><span class="gx-paperstatus">${ready ? "Both pages are in." : `Add ${app.paperScans[0] ? "page 2" : app.paperScans[1] ? "page 1" : "both pages"} to continue.`}</span><button class="gx-btn is-primary" data-action="analyze-paper-sheets" type="button" ${ready ? "" : "disabled"}>READ 170 ANSWERS</button></div>
     `;
   }
 
@@ -3220,15 +3219,51 @@
     const unresolved = detections.filter((item) => (item.state === "multiple" || item.state === "low") && !item.reviewed).length;
     const blanks = detections.filter((item) => !item.choice).length;
     const stateLabel = { confident: "Read clearly", blank: "Blank", multiple: "Two marks", low: "Faint mark" };
+    const total = detections.length;
+    // An unclear mark with no letter is counted once, as unclear, not again as a blank.
+    const plainBlanks = detections.filter((item) => !item.choice && !((item.state === "multiple" || item.state === "low") && !item.reviewed)).length;
+    const left = unresolved + (plainBlanks && !app.paperBlankConfirmed ? plainBlanks : 0);
+    // Fixed items stay in the list (marked fixed) so rows never jump while you work through them.
+    const toCheck = detections.filter((item) => item.reviewed || item.state !== "confident");
+    const row = (item) => {
+      const open = (item.state === "multiple" || item.state === "low") && !item.reviewed;
+      const why = item.reviewed ? ["is-fixed", "✓ Fixed"] : open ? [item.state === "multiple" ? "is-two" : "is-faint", stateLabel[item.state]] : ["is-blank", "Blank"];
+      return `<div class="gx-paperfix ${why[0]}">
+        <span class="gx-paperfix-num">${item.number}</span><span class="gx-paperfix-why">${why[1]}</span>
+        <div role="group" aria-label="Item ${item.number} answer">${["A", "B", "C", "D"].map((choice) => `<button class="${item.choice === choice ? "is-selected" : ""}" data-paper-fix="${item.number}" data-paper-choice="${choice}" type="button" aria-pressed="${item.choice === choice ? "true" : "false"}" aria-label="Item ${item.number}: ${choice}">${choice}</button>`).join("")}<button class="is-dash ${!item.choice ? "is-selected" : ""}" data-paper-fix="${item.number}" data-paper-choice="" type="button" aria-pressed="${!item.choice ? "true" : "false"}" aria-label="Item ${item.number}: blank">–</button></div>
+      </div>`;
+    };
+    const map = (from, to) => `<div class="gx-papermap" role="img" aria-label="Items ${from}–${to}: ${detections.slice(from - 1, to).filter((item) => item.state === "confident" && !item.reviewed).length} read clearly">${detections.slice(from - 1, to).map((item) => `<i class="${item.reviewed ? "is-fixed" : item.state === "confident" ? "" : `is-${item.state}`}"></i>`).join("")}</div>`;
     return `
-      <div class="gx-stats is-row gx-paper-summary" aria-label="What we read">
-        <div class="is-good"><strong>${summary.confident}</strong><span>read clearly</span></div>
-        <div><strong>${summary.blank}</strong><span>blank</span></div>
-        <div class="is-bad"><strong>${summary.multiple}</strong><span>two marks</span></div>
-        <div class="is-warn"><strong>${summary.low}</strong><span>faint marks</span></div>
+      <div class="gx-paperconfirm">
+        <section class="gx-card gx-papercheck" aria-labelledby="paper-check-title">
+          <div><h1 id="paper-check-title">${left ? `We read ${total - left} of ${total}. Check ${left === 1 ? "this one" : `these ${left}`}.` : `We read all ${total}. Ready to grade.`}</h1>
+          <p class="gx-muted">${toCheck.length ? "Tap the letter you meant. Pick – if you really left it blank." : "Every mark was clear. Look over the full list below if you like, then grade."}</p></div>
+          ${toCheck.length ? `<div class="gx-paperfixes">${toCheck.map(row).join("")}</div>` : ""}
+        </section>
+        <div class="gx-paperside">
+          <section class="gx-card" aria-labelledby="paper-read-title">
+            <h2 id="paper-read-title">What we read</h2>
+            <div class="gx-paper-summary">
+              <div class="is-good"><strong>${summary.confident}</strong><span>read clearly</span></div>
+              <div><strong>${summary.blank}</strong><span>blank</span></div>
+              <div class="is-bad"><strong>${summary.multiple}</strong><span>two marks</span></div>
+              <div class="is-warn"><strong>${summary.low}</strong><span>faint marks</span></div>
+            </div>
+            <p class="gx-muted">Page 1 · items 1–85</p>${map(1, Math.min(85, total))}
+            ${total > 85 ? `<p class="gx-muted">Page 2 · items 86–${total}</p>${map(86, total)}` : ""}
+            <a class="gx-paperall" href="#paper-all">See all ${total} answers</a>
+          </section>
+          <section class="gx-card gx-papergrade">
+            <label class="gx-switch ${blanks ? "" : "is-disabled"}"><span>${blanks ? `${blanks} blank item${blanks === 1 ? " is" : "s are"} correct` : "No blank items"}<small class="gx-muted">Blank answers are graded as unanswered.</small></span><input data-paper-confirm-blanks type="checkbox" ${app.paperBlankConfirmed || !blanks ? "checked" : ""} ${blanks ? "" : "disabled"}><i aria-hidden="true"></i></label>
+            <p class="gx-muted">After grading, the answers are locked like any finished mock.</p>
+            <button class="gx-btn is-primary" data-action="confirm-paper-grade" type="button" ${unresolved || (blanks && !app.paperBlankConfirmed) ? "disabled" : ""}>GRADE MY SHEET${left ? ` · ${left} LEFT` : ""}</button>
+            <button class="gx-btn is-quiet" data-action="paper-back-upload" type="button">Back to photos</button>
+          </section>
+        </div>
       </div>
-      <section class="gx-card">
-        <div class="gx-card-head"><h2>All 170 answers</h2><span class="gx-muted">Tap a letter, or – for blank, to correct an item</span></div>
+      <section class="gx-card gx-paperallcard" id="paper-all">
+        <div class="gx-card-head"><h2>All ${total} answers</h2><span class="gx-muted">Tap a letter, or – for blank, to correct an item</span></div>
         <div class="gx-paper-grid">
           ${detections.map((item) => {
             const flagged = (item.state === "multiple" || item.state === "low") && !item.reviewed;
@@ -3239,8 +3274,6 @@
           }).join("")}
         </div>
       </section>
-      <label class="gx-switch gx-card ${blanks ? "" : "is-disabled"}"><span>${blanks ? `${blanks} blank item${blanks === 1 ? " is" : "s are"} correct` : "No blank items"}<small class="gx-muted">Blank answers are graded as unanswered.</small></span><input data-paper-confirm-blanks type="checkbox" ${app.paperBlankConfirmed || !blanks ? "checked" : ""} ${blanks ? "" : "disabled"}><i aria-hidden="true"></i></label>
-      <div class="gx-paper-actions"><button class="gx-btn is-quiet" data-action="paper-back-upload" type="button">Back to photos</button><span class="${unresolved ? "gx-warn-text" : "gx-good-text"}">${unresolved ? `${unresolved} item${unresolved === 1 ? "" : "s"} still need a look` : "Every unclear mark is checked"}</span><button class="gx-btn is-primary" data-action="confirm-paper-grade" type="button" ${unresolved || (blanks && !app.paperBlankConfirmed) ? "disabled" : ""}>GRADE MY SHEET</button></div>
     `;
   }
 
@@ -6579,7 +6612,7 @@
       }
 
       if (target.dataset.choice) return chooseAnswer(target.dataset.choice);
-      if (target.dataset.paperAnswer) return setPaperDetectedAnswer(Number(target.dataset.paperAnswer), target.dataset.paperChoice || null);
+      if (target.dataset.paperAnswer || target.dataset.paperFix) return setPaperDetectedAnswer(Number(target.dataset.paperAnswer || target.dataset.paperFix), target.dataset.paperChoice || null);
       if (target.dataset.goto !== undefined) return gotoQuestion(Number(target.dataset.goto));
       if (target.dataset.reviewFilter) return setReviewFilter(target.dataset.reviewFilter);
       if (target.dataset.reviewIndex !== undefined) return setView({ ...app.view, index: Number(target.dataset.reviewIndex) });

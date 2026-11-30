@@ -276,7 +276,7 @@ let browser;
   check("both uploaded pages enable recognition", await page.getByRole("button", { name: /Read 170 answers/i }).isEnabled());
   await shot("paper-upload-aligned");
   await page.getByRole("button", { name: /Read 170 answers/i }).click();
-  await page.getByRole("heading", { name: /Confirm the answers we read/i }).waitFor();
+  await page.getByRole("heading", { name: /^We read (\d+ of|all) \d+/i }).waitFor();
   check("recognition produces 170 editable items", await page.locator(".gx-paper-item").count() === 170);
   await shot("paper-review-grid");
   await page.locator("[data-paper-answer='1'][data-paper-choice='D']").click();
