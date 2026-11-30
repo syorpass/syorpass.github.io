@@ -23,7 +23,7 @@ const EXPECTED = [
   "quick: finish saves a submitted attempt", "end: score, XP and level shown", "end: answers list reachable by wheel", "end: explanation opens",
   "end: XP gain matches the rule", "hub: XP went up by the gain", "setup: fits without scrolling", "study: no clock, no points",
   "study: explanation after each answer", "offline finish: says not saved, keeps trying", "offline finish: saved after retry",
-  "progress: level and XP by source", "me: locker opens from the top bar", "me: wear saves to the account", "me: top bar wears it after a reload", "hub m: tab bar at the bottom", "hub m: nothing sideways", "fix m: passage scrolls in its own panel", "fix m: answers reachable by wheel", "no page errors"
+  "progress: level and XP by source", "me: locker opens from the top bar", "me: wear saves to the account", "me: top bar wears it after a reload", "hub m: tab bar at the bottom", "hub m: nothing sideways", "fix m: passage scrolls in its own panel", "fix m: answers reachable by wheel", "phone: every page fits sideways", "no page errors"
 ];
 const results = new Map();
 const check = (name, ok, detail = "") => { if (results.has(name)) throw new Error(`duplicate check ${name}`); results.set(name, Boolean(ok)); if (!ok) console.log("FAIL", name, detail); };
@@ -278,6 +278,55 @@ function fits() {
     const tileM = await page.locator(".chx-tile").last().boundingBox();
     check("fix m: answers reachable by wheel", tileM && tileM.y + tileM.height <= 844 && tileM.x >= 0 && tileM.x + tileM.width <= 390, JSON.stringify(tileM));
     await shot("fix-play-m-lower");
+
+    // Phone tour: full-height shots of every reworked page, nothing sideways or clipped.
+    const phoneBad = [];
+    const phonePage = async (name) => {
+      await page.waitForTimeout(500);
+      phoneBad.push(...(await page.evaluate(fits)).filter((b) => !b.startsWith("small")).map((b) => `${name}: ${b}`));
+      const small = (await page.evaluate(fits)).filter((b) => b.startsWith("small"));
+      if (small.length) console.log(`  ${name} small targets: ${small.join(", ")}`);
+      const h = await page.locator(".chx").evaluate((e) => e.scrollHeight);
+      await page.setViewportSize({ width: 390, height: Math.max(844, Math.min(h, 5000)) });
+      await page.waitForTimeout(300);
+      await shot(`${name}-m`);
+      await page.setViewportSize({ width: 390, height: 844 });
+    };
+    await answerTile(0);
+    await phonePage("fix-verdict");
+    while (!(await button("FINISH").isVisible())) { await button("NEXT").click(); await answerTile(0); }
+    await button("FINISH").click();
+    await page.locator(".chx-endsheet").waitFor();
+    await phonePage("fix-end");
+    await button("HOME").click();
+    await page.locator(".chx-hub").waitFor();
+    await page.getByRole("button", { name: /Fix my mistakes/ }).click();
+    await page.locator(".chx-fixsheet").waitFor();
+    await phonePage("fix");
+    await open();
+    await page.getByRole("button", { name: /Practice a topic/ }).click();
+    await page.locator(".chx-kind").first().waitFor();
+    await phonePage("setup");
+    await open();
+    await button("PLAY").click();
+    await page.locator("[data-ch-choice]").first().waitFor({ timeout: 8000 });
+    await phonePage("quick");
+    for (let i = 0; i < 10; i += 1) {
+      if (i) await page.locator("[data-ch-choice]").first().waitFor();
+      await answerTile(i % 4);
+      if (!i) await phonePage("quick-verdict");
+      await button(i === 9 ? "FINISH" : "NEXT").click();
+    }
+    await page.locator(".chx-endsheet").waitFor();
+    await phonePage("end");
+    await open();
+    await page.getByRole("button", { name: /^Me: your locker/ }).click();
+    await page.locator(".lk-locker").waitFor();
+    await phonePage("me");
+    await page.getByRole("button", { name: "Progress" }).first().click();
+    await page.locator(".gx-xpparts").waitFor();
+    await phonePage("progress");
+    check("phone: every page fits sideways", !phoneBad.length, phoneBad.join("; "));
   } catch (error) {
     console.log("ERROR", error.message);
     await shot("error").catch(() => {});

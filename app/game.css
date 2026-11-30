@@ -345,7 +345,8 @@ html body #app .gx .exam-time-value, html body #app .gx .exam-answered-value { d
 /* Form pages: a short settings card keeps its own height instead of stretching to its neighbour. */
 form.gx-split, form .gx-split { align-items: flex-start; }
 .gx-card { padding: 26px; border: 2px solid var(--line); border-radius: 28px; background: var(--surface); display: flex; flex-direction: column; gap: 16px; }
-.gx-card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.gx-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; }
+.gx-card-head > h2 { flex: 0 1 auto; }
 .gx-card h2 { font-size: 22px; font-weight: 900; }
 .gx-card p { color: var(--text-2); line-height: 1.5; }
 .gx-card p strong { color: var(--text); }
@@ -443,7 +444,11 @@ a.gx-btn { text-decoration: none; }
   .gx-meters { grid-template-columns: 82px minmax(0, 1fr) 52px; }
   .gx-meter .gx-btn, .gx-meter > span.gx-muted { display: none; }
   .gx-review-head h1 { font-size: 24px; }
-  .gx-filters { width: 100%; overflow-x: auto; }
+  .gx-filters { width: 100%; overflow-x: auto; gap: 2px; padding: 4px; font-size: 14px; }
+  /* Phone: tabs share the row so none hides off the edge. */
+  .gx-filters button { flex: 1 1 0; min-width: 0; padding: 0 6px; }
+  .gx-card-head > .gx-row { width: 100%; flex-wrap: nowrap; }
+  .gx-card-head > .gx-row > .gx-filters { width: auto; flex: 1; }
   .gx-review-nav .gx-btn.is-primary { flex: 1; }
   /* Empty states: stacked full-width buttons so labels never wrap inside a button. */
   .gx-empty { padding: 28px 18px; }

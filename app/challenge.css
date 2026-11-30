@@ -556,6 +556,12 @@
     .chx-endface img { width: 58px; height: 58px; }
     .chx-qa > div { padding-left: 14px; }
   }
+  @media (max-width: 480px) {
+    /* Long analogy words (THERMOMETER) stay whole on a phone. */
+    .chx-card .gx-analogy .gx-tile { padding-inline: 10px; font-size: clamp(13px, 3.8vw, 19px); overflow-wrap: break-word; }
+    .chx-stat { padding: 10px 12px 14px; }
+    .chx-stat b { font-size: 24px; white-space: nowrap; }
+  }
 }
 
 /* Fix my mistakes (redesign step 3, 2026-11-30): the pile, and the play screen with a passage or chart beside the
