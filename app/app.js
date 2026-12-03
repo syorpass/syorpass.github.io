@@ -4469,7 +4469,7 @@
     const soloDone = solo ? soAnswers(solo).filter(soDone).length : 0;
     const modes = [
       ["is-yellow", "topic", "Practice a topic", "Pick the question types. With a clock or without.", "START", `data-action="so-setup"`],
-      ["is-coral", "pencil", "Fix my mistakes", "Your wrong and flagged questions, back for a rematch.", toFix ? `${toFix} to fix` : "Nothing to fix yet", `data-action="fx-open"`],
+      [`is-coral${toFix ? "" : " is-quiet"}`, "pencil", "Fix my mistakes", "Your wrong and flagged questions, back for a rematch.", toFix ? `${toFix} to fix` : "Nothing to fix yet", `data-action="fx-open"`],
       ["is-blue", "friends", "Play with friends", "Send a code. Race the group chat.", turns ? `${turns} waiting on you` : results ? "Results are in" : "Start one", `data-action="ch-list"`],
       ["is-mint", "exam", "Real Exam", examLine, exam ? "CONTINUE" : "START", `data-action="${exam ? "resume-exam" : "open-setup"}"`]
     ];
@@ -4492,9 +4492,29 @@
           </section>
         </div>
         <div class="chx-modes">${modes.map(([tone, art, title, line, pill, attrs]) => `<button class="chx-mode ${tone}" ${attrs} type="button"><img src="assets/challenge/${art}.webp" alt="" /><b>${title}</b><small>${escapeHtml(line)}</small><span class="chx-pill">${escapeHtml(pill)}</span></button>`).join("")}</div>
+        ${hubToday(weak)}
         ${CH_NOTE}
-      </main>`;
+      </main>
+      <div class="chx-crowd is-hub" aria-hidden="true"><div>${["cat", "fox", "owl"].map((pet) => `<img src="assets/challenge/${pet}.webp" alt="" />`).join("")}</div><div>${["challenge/hamster", "locker/sloth", "locker/carabao"].map((pet) => `<img src="assets/${pet}.webp" alt="" />`).join("")}</div></div>`;
     hubWorld("hub", hubTop("dashboard"), body);
+  }
+
+  // The hub's Today strip: this week's answers, the weakest section and the last Real Exam, all from saved attempts.
+  function hubToday(weak) {
+    const since = Date.now() - 7 * 86400000;
+    const done = completedAttempts();
+    const stamp = (attempt) => new Date(attempt.submitted_at || attempt.updated_at || attempt.started_at).getTime() || 0;
+    const week = done.filter((attempt) => stamp(attempt) >= since);
+    const right = week.reduce((sum, attempt) => sum + scoreAttempt(attempt), 0);
+    const answered = week.reduce((sum, attempt) => sum + answeredCount(attempt), 0);
+    const percent = answered ? Math.round((right / answered) * 100) : 0;
+    const mock = done.filter((attempt) => attempt.mode === "full").sort((a, b) => stamp(b) - stamp(a))[0];
+    const mockPercent = mock ? Math.round(resultPercent(mock)) : 0;
+    return `<section class="chx-today" aria-label="Today">
+        <div><small>This week</small><b>${answered ? `${right} right of ${answered}` : "Nothing yet"}${answered ? `<span class="chx-todaybar" aria-hidden="true"><i style="width: ${percent}%"></i></span><span class="chx-todaypct">${percent}%</span>` : ""}</b></div>
+        <div><small>Needs work</small><b>${weak ? escapeHtml(weak.label) : "Play to find out"}</b></div>
+        <div><small>Last Real Exam</small><b>${mock ? `${mockPercent}% · ${mockPercent >= PASSING_PERCENT ? "Passed" : "Not yet"}` : "None yet"}</b></div>
+      </section>`;
   }
 
   function renderPlaySetup() {

@@ -16,7 +16,7 @@ const BASE = `http://127.0.0.1:${server.address().port}/index.html`;
 
 // Every check is declared up front; a missing or unexpected name fails the run.
 const EXPECTED = [
-  "hub d: fits without scrolling", "hub d: nothing sideways or clipped", "hub d: four modes and Quick Play", "hub d: level from history",
+  "hub d: fits without scrolling", "hub d: nothing sideways or clipped", "hub d: Today strip clear of cards and characters", "hub d: four modes and Quick Play", "hub d: level from history",
   "fix: home card counts the pile", "fix: wrong and flagged counted once each", "fix: oldest first with where it was missed", "fix: passage beside the question",
   "fix: passage and answers fit without scrolling", "fix: end screen shows the pile shrinking", "fix: XP is 15 per fix", "fix: the missed one stays in the pile",
   "quick: countdown then question 1", "quick: clock and points shown", "quick: answer saved to the database", "quick: reload resumes at question 3",
@@ -126,6 +126,14 @@ function fits() {
     check("hub d: fits without scrolling", await fitsNow());
     const bad = await page.evaluate(fits);
     check("hub d: nothing sideways or clipped", !bad.length, bad.join("; "));
+    const clash = await page.evaluate(() => {
+      const box = (e) => e.getBoundingClientRect();
+      const today = box(document.querySelector(".chx-today"));
+      const hit = (r) => r.left < today.right && r.right > today.left && r.top < today.bottom && r.bottom > today.top;
+      const others = [...document.querySelectorAll(".chx-mode, .chx-crowd.is-hub img")].map(box).filter((r) => r.width);
+      return { pets: document.querySelectorAll(".chx-crowd.is-hub img").length, hits: others.filter(hit).length, text: document.querySelector(".chx-today").innerText.replace(/\s+/g, " ") };
+    });
+    check("hub d: Today strip clear of cards and characters", clash.pets === 6 && !clash.hits && /This week/i.test(clash.text) && /Last Real Exam/i.test(clash.text), JSON.stringify(clash));
     check("hub d: four modes and Quick Play", (await page.locator(".chx-mode").count()) === 4 && (await button("PLAY").isVisible()));
     const base = window_level(BASE_XP);
     check("hub d: level from history", (await level()).includes(`${base.into} / ${base.need}`), await level());
@@ -304,6 +312,7 @@ function fits() {
     await page.locator(".chx-fixsheet").waitFor();
     await phonePage("fix");
     await open();
+    await phonePage("hub");
     await page.getByRole("button", { name: /Practice a topic/ }).click();
     await page.locator(".chx-kind").first().waitFor();
     await phonePage("setup");
