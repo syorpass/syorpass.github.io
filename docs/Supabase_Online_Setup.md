@@ -134,6 +134,13 @@ After GitHub Pages is live, add:
 
 Site URL: `https://syorpass.github.io/`
 
+## Auth Email (SMTP)
+
+Authentication > Emails > SMTP Settings: custom SMTP on, host `smtp.gmail.com`, port `587`,
+user and sender `syorpass@gmail.com`, sender name `Syorpass`. The password is a Google App
+password created on that Gmail account (2-Step Verification must stay on). Error `535 5.7.8`
+in Logs > Auth means Gmail rejected that password: create a new App password.
+
 ## GitHub Actions Secrets
 
 Repository secrets required by `.github/workflows/pages.yml`:
