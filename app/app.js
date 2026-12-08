@@ -4932,6 +4932,7 @@
           <div class="chx-xpbar" role="progressbar" aria-label="XP to level ${level.level + 1}" aria-valuemin="0" aria-valuemax="${level.need}" aria-valuenow="${level.into}"><i style="width: ${Math.round((level.into / level.need) * 100)}%"></i></div>
           <p class="lk-wearing">Wearing ${escapeHtml(L.item(wearing.avatar).name)}, ${escapeHtml(L.item(wearing.border).name)} and ${escapeHtml(banner.name)}.</p>
           <button class="chx-btn is-plain" data-action="account-settings" type="button">Account and settings</button>
+          <button class="chx-link" data-action="signout" type="button">Log out</button>
         </div>
       </section>
       <section class="chx-sheet lk-locker" aria-labelledby="lk-h">
@@ -5425,7 +5426,7 @@
             <div class="gx-audio-settings">${audioSettingsBlock()}</div>
             <a class="gx-link" href="privacy.html">Privacy</a>
             <div class="gx-modal-actions">
-              <button class="gx-btn is-quiet" data-action="signout" type="button">Sign out</button>
+              <button class="gx-btn is-quiet" data-action="signout" type="button">Log out</button>
               <button class="gx-btn is-primary" data-action="profile-submit" type="button" ${app.busyAction === "profile" ? "disabled" : ""}>${app.busyAction === "profile" ? "SAVING…" : "SAVE CHANGES"}</button>
             </div>
             <button class="gx-btn is-danger-link" data-action="delete-profile" type="button">Delete account</button>
