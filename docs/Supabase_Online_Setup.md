@@ -110,7 +110,7 @@ signing in. New email accounts still need an invite code. The order matters:
    Google ON. Scopes: email and profile only.
 4. Authentication > Sign In / Providers > **Allow anonymous sign-ins: ON**. The default
    limit is 30 guests per hour per network (Rate Limits page).
-5. Cloudflare Turnstile: create a widget for `zenon-dev98.github.io`. Save the site key
+5. Cloudflare Turnstile: create a widget for `syorpass.github.io` (and `zenon-dev98.github.io` while the old address still serves the app). Save the site key
    as the GitHub repository *variable* `TURNSTILE_SITE_KEY` (it is public) and the secret
    key only in Supabase (Authentication > Attack Protection).
 6. Merge and deploy the new screens, then check that log in works.
@@ -129,7 +129,10 @@ Add these during local development:
 
 After GitHub Pages is live, add:
 
-- `https://zenon-dev98.github.io/csc-practice-reviewer/`
+- `https://syorpass.github.io/**`
+- Keep `https://zenon-dev98.github.io/csc-practice-reviewer/**` until links in already-sent emails have expired.
+
+Site URL: `https://syorpass.github.io/`
 
 ## GitHub Actions Secrets
 
