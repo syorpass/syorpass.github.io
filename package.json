@@ -5,7 +5,7 @@
   "description": "Digitized mock Career Service Examination Professional reviewer app for a small group of examinees.",
   "type": "module",
   "scripts": {
-    "check": "node --check app/app.js && node --check app/challenge-outbox.js && node --check app/challenge-fx.js && node --check app/captcha.js && node --check app/question-pick.js && node --check app/progression.js && node --check app/locker.js && node --check app/paper-mode.js && node --check app/admin.js",
+    "check": "node --check app/app.js && node --check app/challenge-outbox.js && node --check app/challenge-fx.js && node --check app/captcha.js && node --check app/question-pick.js && node --check app/progression.js && node --check app/locker.js && node --check app/paper-mode.js && node --check app/admin.js && node scripts/check-css-flat.mjs",
     "check:admin": "node scripts/check-admin-console.mjs",
     "check:challenges": "node scripts/check-challenges.mjs",
     "check:pick": "node scripts/check-question-pick.mjs",
