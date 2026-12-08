@@ -9,7 +9,7 @@
 - Backend: Supabase Free
 - Database: Supabase Postgres using `supabase/schema.sql`
 - Auth/profile v1: Supabase email/password with shared invite-code signup gate
-- Hosting: GitHub Pages at `https://zenon-dev98.github.io/csc-practice-reviewer/`
+- Hosting: GitHub Pages at `https://syorpass.github.io/` (until 2026-12 it was `https://zenon-dev98.github.io/csc-practice-reviewer/`)
 
 ## Initial App Views
 
