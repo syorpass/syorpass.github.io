@@ -3519,14 +3519,18 @@
     return data;
   }
 
-  // Questions are drawn at random from the chosen fast types, skipping ones the host has answered before when the
-  // pool allows. Items with a long shared stimulus (reading passages, tables, charts) never qualify.
+  // Questions are drawn at random from the chosen fast types. Ones the host has met before (in mocks, practice, or
+  // any challenge they are in) go last, so they repeat only once the fresh ones run out. Items with a long shared
+  // stimulus (reading passages, tables, charts) never qualify.
   function chDraw(skills, count) {
-    const seen = new Set((app.attempts || []).flatMap((attempt) => Object.values(attempt.answers || {}).map((answer) => answer.question_id)));
+    const seen = new Set([
+      ...(app.attempts || []).flatMap((attempt) => Object.values(attempt.answers || {}).map((answer) => answer.question_id)),
+      ...chState().list.flatMap((challenge) => toArray(challenge.question_ids))
+    ]);
     const pool = questionBank.filter((question) => skills.includes(question.cscSkill) && (!question.stimulus || question.stimulus.kind === "figures") && toArray(question.choices).length >= 4);
-    const fresh = pool.filter((question) => !seen.has(question.id));
-    const source = fresh.length >= count ? fresh : pool;
-    const picked = window.CSC_PICK.distinct(seededShuffle(source, Math.floor(Math.random() * 2147483647)), count);
+    const seed = Math.floor(Math.random() * 2147483647);
+    const source = [...seededShuffle(pool.filter((question) => !seen.has(question.id)), seed), ...seededShuffle(pool.filter((question) => seen.has(question.id)), seed + 1)];
+    const picked = window.CSC_PICK.distinct(source, count);
     return { ids: picked.map((question) => question.id), timers: picked.map((question) => Math.max(10, Math.min(180, Math.round(Number(question.expectedSeconds) || 60)))) };
   }
 
@@ -3534,6 +3538,7 @@
     const state = chState();
     const skills = [...state.draft.skills];
     if (!skills.length) return showToast("Pick at least one question type.");
+    await chLoad();
     const draw = chDraw(skills, state.draft.count);
     if (draw.ids.length < state.draft.count) return showToast("Not enough questions in those types. Add another type.");
     const title = String(state.draft.title || "").trim() || "Speed round";
@@ -4547,6 +4552,7 @@
 
   async function soStart(kind, skills, count) {
     if (!skills.length) return showToast("Pick at least one question type.");
+    await chLoad();
     const draw = chDraw(skills, count);
     if (draw.ids.length < count) return showToast("Not enough questions in those types. Add another type.");
     await soCreate(kind, draw.ids.map((id) => questionsById.get(id)), { skills, timers: kind === "study" ? null : draw.timers });
