@@ -4470,10 +4470,10 @@
     }
     const soloDone = solo ? soAnswers(solo).filter(soDone).length : 0;
     const modes = [
-      ["is-yellow", "topic", "Practice a topic", "Pick the question types. With a clock or without.", "START", `data-action="so-setup"`],
-      [`is-coral${toFix ? "" : " is-quiet"}`, "pencil", "Fix my mistakes", "Your wrong and flagged questions, back for a rematch.", toFix ? `${toFix} to fix` : "Nothing to fix yet", `data-action="fx-open"`],
-      ["is-blue", "friends", "Play with friends", "Send a code. Race the group chat.", turns ? `${turns} waiting on you` : results ? "Results are in" : "Start one", `data-action="ch-list"`],
-      ["is-mint", "exam", "Real Exam", examLine, exam ? "CONTINUE" : "START", `data-action="${exam ? "resume-exam" : "open-setup"}"`]
+      ["is-yellow", "mode-topic", "Practice a topic", "Pick the question types. With a clock or without.", "START", `data-action="so-setup"`],
+      [`is-coral${toFix ? "" : " is-quiet"}`, "mode-fix", "Fix my mistakes", "Your wrong and flagged questions, back for a rematch.", toFix ? `${toFix} to fix` : "Nothing to fix yet", `data-action="fx-open"`],
+      ["is-blue", "mode-friends", "Play with friends", "Send a code. Race the group chat.", turns ? `${turns} waiting on you` : results ? "Results are in" : "Start one", `data-action="ch-list"`],
+      ["is-mint", "mode-exam", "Real Exam", examLine, exam ? "CONTINUE" : "START", `data-action="${exam ? "resume-exam" : "open-setup"}"`]
     ];
     const body = `<main class="chx-main chx-hub">
         <div class="chx-hubtop">
