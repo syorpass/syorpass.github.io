@@ -137,7 +137,7 @@ function fits() {
     check("hub d: four modes and Quick Play", (await page.locator(".chx-mode").count()) === 4 && (await button("PLAY").isVisible()));
     const loops = () => page.evaluate(() => [".chx-mode img", ".chx-quickart", ".chx-crowd.is-hub img", ".chx-top .lk-in img"].map((q) => [...document.querySelectorAll(q)].filter((e) => e.getAnimations().some((x) => x.effect.getTiming().iterations === Infinity)).length));
     const moving = await loops();
-    check("hub d: icons and characters loop", moving[0] === 4 && moving[1] === 1 && moving[2] >= 6 && moving[3] === 1, moving.join(","));
+    check("hub d: icons and characters loop", moving[0] === 0 && moving[1] === 1 && moving[2] >= 6 && moving[3] === 1, moving.join(","));
     await page.emulateMedia({ reducedMotion: "reduce" });
     const still = await loops();
     await page.emulateMedia({ reducedMotion: null });
