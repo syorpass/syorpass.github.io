@@ -38,6 +38,7 @@ function rpc(name, a) {
     if (!db.challenge_answers.some((row) => row.user_id === ME && row.question_index === a.p_question_index)) db.challenge_answers.push({ challenge_id: c.id, user_id: ME, question_index: a.p_question_index, choice: a.p_choice, answer_ms: a.p_answer_ms, correct: points > 0, points });
     return { data: { question_index: a.p_question_index, points }, error: null };
   }
+  if (name === "create_challenge") { db.created = a; return { data: { id: "c-new", code: "ABCDEF" }, error: null }; }
   if (name === "finish_challenge") {
     player.finished_at = new Date().toISOString();
     if (db.challenge_players.every((row) => row.finished_at)) c.ended_at = new Date().toISOString();
@@ -347,6 +348,25 @@ function measure() {
         if (i < list.length - 1) await page.locator('[data-action="ch-next"]').click();
       }
     }
+  }
+  if (!only || only === "draw") {
+    // A new challenge skips every question the host was dealt in earlier challenges, and still fills up once all are seen.
+    const vm = require("vm"), ctx = { window: {} }, bankDir = path.join(APP, "question-bank");
+    vm.createContext(ctx);
+    for (const f of ["manifest.js", ...fs.readdirSync(bankDir).filter((f) => /^version-\d+\.js$/.test(f)).sort()]) vm.runInContext(fs.readFileSync(path.join(bankDir, f), "utf8"), ctx);
+    const eligible = ctx.window.CSC_EXAM_VERSIONS.flatMap((v) => v.questions).filter((q) => ["Word meaning", "Word analogy", "Number sequence"].includes(q.cscSkill) && (!q.stimulus || q.stimulus.kind === "figures") && q.choices.length >= 4).map((q) => q.id);
+    const create = async (seenIds) => {
+      seed(); db.created = null; db.challenges[0].question_ids = seenIds;
+      await page.goto(`${BASE}?view=join`); await page.locator("#chx-code").waitFor({ timeout: 15000 }); await button("Back").click(); await page.locator(".chx-item").waitFor();
+      await page.locator('[data-action="ch-new"]').first().click(); await button("CREATE CHALLENGE").click();
+      for (let i = 0; i < 40 && !db.created; i += 1) await page.waitForTimeout(100);
+      return db.created?.p_question_ids || [];
+    };
+    await page.setViewportSize({ width: 1536, height: 736 });
+    const kept = eligible.slice(-10), drawn = await create(eligible.slice(0, -10));
+    check("draw skips questions from earlier challenges", drawn.length === 10 && drawn.every((id) => kept.includes(id)), drawn.join());
+    const again = await create(eligible);
+    check("draw still fills when every question was seen", again.length === 10 && new Set(again).size === 10, again.join());
   }
   check("no page errors", !errors.length, [...new Set(errors)].slice(0, 4).join(" | "));
   check("no missing files", !missing.size, [...missing].join(" "));
