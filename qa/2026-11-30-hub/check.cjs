@@ -16,7 +16,7 @@ const BASE = `http://127.0.0.1:${server.address().port}/index.html`;
 
 // Every check is declared up front; a missing or unexpected name fails the run.
 const EXPECTED = [
-  "hub d: fits without scrolling", "hub d: nothing sideways or clipped", "hub d: Today strip clear of cards and characters", "hub d: four modes and Quick Play", "hub d: level from history",
+  "hub d: fits without scrolling", "hub d: nothing sideways or clipped", "hub d: Today strip clear of cards and characters", "hub d: four modes and Quick Play", "hub d: icons and characters loop", "hub d: reduced motion keeps them still", "hub d: level from history",
   "fix: home card counts the pile", "fix: wrong and flagged counted once each", "fix: oldest first with where it was missed", "fix: passage beside the question",
   "fix: passage and answers fit without scrolling", "fix: end screen shows the pile shrinking", "fix: XP is 15 per fix", "fix: the missed one stays in the pile",
   "quick: countdown then question 1", "quick: clock and points shown", "quick: answer saved to the database", "quick: reload resumes at question 3",
@@ -135,6 +135,13 @@ function fits() {
     });
     check("hub d: Today strip clear of cards and characters", clash.pets === 6 && !clash.hits && /This week/i.test(clash.text) && /Last Real Exam/i.test(clash.text), JSON.stringify(clash));
     check("hub d: four modes and Quick Play", (await page.locator(".chx-mode").count()) === 4 && (await button("PLAY").isVisible()));
+    const loops = () => page.evaluate(() => [".chx-mode img", ".chx-quickart", ".chx-crowd.is-hub img", ".chx-top .lk-in img"].map((q) => [...document.querySelectorAll(q)].filter((e) => e.getAnimations().some((x) => x.effect.getTiming().iterations === Infinity)).length));
+    const moving = await loops();
+    check("hub d: icons and characters loop", moving[0] === 4 && moving[1] === 1 && moving[2] >= 6 && moving[3] === 1, moving.join(","));
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const still = await loops();
+    await page.emulateMedia({ reducedMotion: null });
+    check("hub d: reduced motion keeps them still", still.every((n) => n === 0), still.join(","));
     const base = window_level(BASE_XP);
     check("hub d: level from history", (await level()).includes(`${base.into} / ${base.need}`), await level());
 
