@@ -1,0 +1,18 @@
+After fix (app.js?v=20261209-02). Same setup: fixture=dashboard, 1536x736, Quick Play PLAY, .chx-cloud sampled every 100 ms.
+Columns: ms since click | count shown | cloud element id | chx-bob animation currentTime (ms)
+102 3 1 21
+306 3 1 221
+510 3 1 429
+714 3 1 629
+903 2 1 812
+1104 2 1 1012
+1307 2 1 1212
+1509 2 1 1425
+1713 2 1 1625
+1902 1 1 1808
+2104 1 1 2008
+2307 1 1 2225
+2511 1 1 2429
+Result: one cloud element through 3-2-1; the bob clock runs on without resetting. The number still re-slams each tick
+(only .chx-count is replaced), and the first question loads after GO. Reduced motion / Calm: CSS untouched, the
+existing prefers-reduced-motion and .is-calm rules still stop every .chx animation (not re-tested in an emulated browser).
