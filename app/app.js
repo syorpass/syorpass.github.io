@@ -3831,7 +3831,9 @@
     if (continuing) return render();
     state.play.count = 3;
     const show = () => {
-      chWorld(`play-count-${state.play.count}`, { top: chTop(title, back), body: `<main class="chx-main chx-countbox" role="status"><b class="chx-count">${state.play.count}</b></main>` });
+      const count = `<b class="chx-count">${state.play.count}</b>`;
+      // Build the world once and swap only the number, so the drifting cloud and stars never restart mid-count.
+      if (!chWorld(`play-count-${id}`, { top: chTop(title, back), body: `<main class="chx-main chx-countbox" role="status">${count}</main>` })) root.querySelector(".chx-countbox").innerHTML = count;
       chFx("count");
       app.chWait = setTimeout(() => {
         if (app.view.name !== view || state.play?.id !== id) return;
