@@ -534,7 +534,7 @@
   #app .chx .chx-xpbar { height: 10px; }
   #app .chx .chx-modes { gap: 12px; }
   #app .chx .chx-mode { gap: 2px; padding: 12px 14px 16px; border-radius: 24px; }
-  #app .chx .chx-mode img { width: 48px; height: 48px; }
+  #app .chx .chx-mode img { width: 56px; height: 56px; }
   #app .chx .chx-mode b { font-size: 19px; }
   #app .chx .chx-mode small { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 14px; }
   #app .chx .chx-pill { font-size: 13px; }
