@@ -339,7 +339,7 @@ Rules:
 Motion may communicate hierarchy, interaction, navigation, progress, loading,
 saving, or content transition, and may celebrate real exam progress (a pick, a
 section clear, a milestone, all items answered). Motion with no real trigger is
-decorative noise and stays out. The approved direction (2026-11-22) is bouncy and
+decorative noise and stays out, except the gentle character and icon loops below. The approved direction (2026-11-22) is bouncy and
 expressive; its live proposal is the "Exam Game Feel" artifact.
 
 - Prefer `transform` and `opacity`.
@@ -350,8 +350,10 @@ expressive; its live proposal is the "Exam Game Feel" artifact.
   (`.gx-main`, `.gx-qcol`), never the whole exam screen: that repaints
   everything each frame and delays taps.
 - At most one screen flash per moment, never more than three in any one second.
-- Looping motion runs only while its state holds (for example a combo), never as
-  an idle pulse, and settles after a few seconds.
+- Effect loops (for example a combo) run only while their state holds and settle
+  after a few seconds. Characters, avatars and illustrated icons may bob or sway
+  gently on an endless loop by default (approved 2026-12-09); exam screens stay
+  still apart from their effects.
 - Celebrations never block input, never pause or cost exam time, and never reveal
   correctness during a mock exam.
 - Every exam effect follows the user's Exam effects level (Auto = Full
