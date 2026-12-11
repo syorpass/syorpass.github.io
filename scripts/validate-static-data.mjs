@@ -152,7 +152,7 @@ function validateVersion(version, allIds, allPrompts) {
       const stimulus = question.stimulus;
       if (!compact(stimulus.id) || !compact(stimulus.label) || !compact(stimulus.title)) problems.push(`${question.id} stimulus is missing identity or labels.`);
       if (!compact(stimulus.alt || stimulus.altText || stimulus.description)) problems.push(`${question.id} stimulus lacks an accessible text alternative.`);
-      if (!["passage", "table", "bar-table", "line-table", "logic-grid", "figures"].includes(stimulus.kind)) problems.push(`${question.id} stimulus kind is invalid: ${stimulus.kind}.`);
+      if (!["passage", "table", "bar-table", "line-table", "pie-table", "logic-grid", "figures"].includes(stimulus.kind)) problems.push(`${question.id} stimulus kind is invalid: ${stimulus.kind}.`);
       if (stimulus.kind === "figures") {
         // A figure series belongs to one question: 3-6 drawn cells, and a drawing for every choice text.
         const cells = Array.isArray(stimulus.cells) ? stimulus.cells : [];
