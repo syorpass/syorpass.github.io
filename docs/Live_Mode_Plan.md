@@ -1,8 +1,8 @@
 # Live Mode plan (2026-12-11)
 
-**Status, 2026-12-11: built and tested locally, not live.** The user chose to build Live mode and the custom count together, with the recommended answers to the open questions below.
+**Status, 2026-12-11: live.** The user chose to build Live mode and the custom count together, with the recommended answers to the open questions below.
 
-- **Database:** `supabase/live_challenges.sql` holds the change, and `supabase/live_challenges_rls_check.sql` is its check, which rolls back. Neither has been run on the live project; that needs the owner's approval.
+- **Database:** `supabase/live_challenges.sql` holds the change, and `supabase/live_challenges_rls_check.sql` is its check, which rolls back. With the owner's approval, `live_challenges.sql` was applied to the live project on 2026-12-11 in the dashboard SQL editor ("Success. No rows returned"). On the live database, `live_challenges_rls_check.sql` then passed 30/30 and `challenges_rls_check.sql` still passed 23/23. Both checks roll back.
 - **Local SQL test:** `qa/2026-12-11-live/sql.cjs` runs both files and both RLS checks in PGlite, with a stand-in for Supabase auth. It passes 23/23 for the old challenges and 30/30 for live. When two rules were broken on purpose, it caught both.
 - **App:** `node qa/2026-12-11-live/live.cjs shots` renders the new screens at desktop and phone size and passes 19/0. `live.cjs flow` passes 20/0. It plays a whole game with four browser profiles against a fake server that follows the SQL, including:
   - a late joiner being refused
