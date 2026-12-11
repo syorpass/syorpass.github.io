@@ -23,7 +23,7 @@ const EXPECTED = [
   "quick: finish saves a submitted attempt", "end: score, XP and level shown", "end: answers list reachable by wheel", "end: explanation opens",
   "end: XP gain matches the rule", "hub: XP went up by the gain", "setup: fits without scrolling", "study: no clock, no points",
   "study: explanation after each answer", "offline finish: says not saved, keeps trying", "offline finish: saved after retry",
-  "progress: level and XP by source", "me: locker opens from the top bar", "me: wear saves to the account", "me: top bar wears it after a reload", "hub m: tab bar at the bottom", "hub m: nothing sideways", "fix m: passage scrolls in its own panel", "fix m: answers reachable by wheel", "phone: every page fits sideways", "no page errors"
+  "progress: level and XP by source", "me: locker opens from the top bar", "me: back arrow to the page it came from", "me: borders preview without your avatar", "me: wear saves to the account", "me: top bar wears it after a reload", "hub m: tab bar at the bottom", "hub m: nothing sideways", "fix m: passage scrolls in its own panel", "fix m: answers reachable by wheel", "phone: every page fits sideways", "no page errors"
 ];
 const results = new Map();
 const check = (name, ok, detail = "") => { if (results.has(name)) throw new Error(`duplicate check ${name}`); results.set(name, Boolean(ok)); if (!ok) console.log("FAIL", name, detail); };
@@ -263,6 +263,12 @@ function fits() {
     await page.locator(".lk-locker").waitFor();
     check("me: locker opens from the top bar", (await page.locator(".lk-item").count()) === 12 && /Hatchling/.test(await page.locator(".lk-item.is-on").innerText()));
     await shot("me-d");
+    check("me: back arrow to the page it came from", (await page.locator('.chx-backrow [data-action="recent-page"]').count()) === 1);
+    await page.locator('[data-lk-tab="border"]').click();
+    await page.locator(".lk-av.is-plate").first().waitFor();
+    check("me: borders preview without your avatar", (await page.locator(".lk-av.is-plate img:not(.lk-deco)").count()) === 0 && (await page.locator(".lk-av.is-plate").count()) === 9);
+    await shot("me-borders-d");
+    await page.locator('[data-lk-tab="avatar"]').click();
     const wear = page.locator("[data-lk-wear]").first();
     const wearId = await wear.getAttribute("data-lk-wear");
     await wear.click();

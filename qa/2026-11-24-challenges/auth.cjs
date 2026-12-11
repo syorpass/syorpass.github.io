@@ -219,7 +219,7 @@ function measure() {
     await page.getByText("Save my progress").click();
     db.googleFails = "error=access_denied&error_description=EVIL+TEXT";
     await button("CONTINUE WITH GOOGLE").click();
-    check("cancelling Google keeps the guest signed in", await says("Hi, Bibo Kid"));
+    check("cancelling Google keeps the guest signed in", await says("Hi, Bibo Kid"), (await page.locator("body").innerText().catch(() => "")).slice(0, 300).replace(/\s+/g, " "));
     check("and says nothing changed", await says(/didn't finish/));
     check("and drops the move token", (await page.evaluate(() => sessionStorage.getItem("csc-guest-claim"))) === null);
     check("and cleans the address, showing none of its text", !/error/.test(page.url()) && !(await says("EVIL", 300)));
