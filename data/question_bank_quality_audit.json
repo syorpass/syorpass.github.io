@@ -1,23 +1,39 @@
 {
-  "generatedAt": "2026-12-11T00:47:39.090Z",
+  "generatedAt": "2026-12-11T01:04:33.176Z",
   "source": "app/question-bank",
-  "versionCount": 21,
-  "totalQuestions": 3570,
+  "versionCount": 23,
+  "totalQuestions": 3910,
   "difficultyTotals": {
-    "easy": 1050,
-    "medium": 1890,
-    "hard": 630
+    "easy": 1150,
+    "medium": 2070,
+    "hard": 690
   },
   "findingTotals": {},
   "findings": [],
   "blockers": [],
   "exactDuplicatePromptGroupCount": 0,
-  "templateDuplicatePromptGroupCount": 2,
+  "templateDuplicatePromptGroupCount": 3,
   "shuffledDuplicateGroupCount": 0,
   "repeatedExplanationGroupCount": 0,
   "ambiguousLogicGroups": [],
   "exactDuplicates": [],
   "templateDuplicates": [
+    {
+      "key": "solve for x: #(x - #) = #x + #.",
+      "count": 2,
+      "questions": [
+        {
+          "id": "v21-q088",
+          "version": 21,
+          "itemNumber": 88
+        },
+        {
+          "id": "v23-q088",
+          "version": 23,
+          "itemNumber": 88
+        }
+      ]
+    },
     {
       "key": "solve for x: #x - # = #.",
       "count": 2,
@@ -3448,6 +3464,254 @@
         {
           "id": "v21-data-d",
           "kind": "line-table",
+          "items": [
+            167,
+            168,
+            169,
+            170
+          ],
+          "logicSolutionCount": null
+        }
+      ]
+    },
+    {
+      "id": "professional-v22",
+      "totalQuestions": 170,
+      "difficulties": {
+        "easy": 50,
+        "medium": 90,
+        "hard": 30,
+        "invalid": 0
+      },
+      "sections": {
+        "General Information": 20,
+        "Verbal Ability": 60,
+        "Numerical Ability": 40,
+        "Analytical Ability": 50
+      },
+      "skills": {
+        "Philippine Constitution": 6,
+        "RA 6713 / Code of Conduct": 6,
+        "Peace and human rights": 4,
+        "Environment management and protection": 4,
+        "Word meaning": 10,
+        "Sentence completion": 10,
+        "Error recognition": 10,
+        "Sentence structure": 10,
+        "Paragraph organization": 8,
+        "Reading comprehension": 12,
+        "Basic operations": 10,
+        "Number sequence": 8,
+        "Word problems": 22,
+        "Word analogy": 10,
+        "Symbolic logic / abstract reasoning": 10,
+        "Identifying assumptions and drawing conclusions": 14,
+        "Data interpretation": 16
+      },
+      "answerPositions": {
+        "A": 43,
+        "B": 42,
+        "C": 42,
+        "D": 43
+      },
+      "longestAnswerRun": 1,
+      "uniqueItemNumbers": 170,
+      "exactDuplicatePromptGroups": [],
+      "templateDuplicatePromptGroups": [],
+      "stimulusGroups": [
+        {
+          "id": "v22-read-a",
+          "kind": "passage",
+          "items": [
+            69,
+            70,
+            71,
+            72
+          ],
+          "logicSolutionCount": null
+        },
+        {
+          "id": "v22-read-b",
+          "kind": "passage",
+          "items": [
+            73,
+            74,
+            75,
+            76
+          ],
+          "logicSolutionCount": null
+        },
+        {
+          "id": "v22-read-c",
+          "kind": "passage",
+          "items": [
+            77,
+            78,
+            79,
+            80
+          ],
+          "logicSolutionCount": null
+        },
+        {
+          "id": "v22-data-a",
+          "kind": "table",
+          "items": [
+            155,
+            156,
+            157,
+            158
+          ],
+          "logicSolutionCount": null
+        },
+        {
+          "id": "v22-data-b",
+          "kind": "pie-table",
+          "items": [
+            159,
+            160,
+            161,
+            162
+          ],
+          "logicSolutionCount": null
+        },
+        {
+          "id": "v22-data-c",
+          "kind": "table",
+          "items": [
+            163,
+            164,
+            165,
+            166
+          ],
+          "logicSolutionCount": null
+        },
+        {
+          "id": "v22-data-d",
+          "kind": "line-table",
+          "items": [
+            167,
+            168,
+            169,
+            170
+          ],
+          "logicSolutionCount": null
+        }
+      ]
+    },
+    {
+      "id": "professional-v23",
+      "totalQuestions": 170,
+      "difficulties": {
+        "easy": 50,
+        "medium": 90,
+        "hard": 30,
+        "invalid": 0
+      },
+      "sections": {
+        "General Information": 20,
+        "Verbal Ability": 60,
+        "Numerical Ability": 40,
+        "Analytical Ability": 50
+      },
+      "skills": {
+        "Philippine Constitution": 6,
+        "RA 6713 / Code of Conduct": 6,
+        "Peace and human rights": 4,
+        "Environment management and protection": 4,
+        "Word meaning": 10,
+        "Sentence completion": 10,
+        "Error recognition": 10,
+        "Sentence structure": 10,
+        "Paragraph organization": 8,
+        "Reading comprehension": 12,
+        "Basic operations": 10,
+        "Number sequence": 8,
+        "Word problems": 22,
+        "Word analogy": 10,
+        "Symbolic logic / abstract reasoning": 10,
+        "Identifying assumptions and drawing conclusions": 14,
+        "Data interpretation": 16
+      },
+      "answerPositions": {
+        "A": 42,
+        "B": 43,
+        "C": 42,
+        "D": 43
+      },
+      "longestAnswerRun": 1,
+      "uniqueItemNumbers": 170,
+      "exactDuplicatePromptGroups": [],
+      "templateDuplicatePromptGroups": [],
+      "stimulusGroups": [
+        {
+          "id": "v23-read-a",
+          "kind": "passage",
+          "items": [
+            69,
+            70,
+            71,
+            72
+          ],
+          "logicSolutionCount": null
+        },
+        {
+          "id": "v23-read-b",
+          "kind": "passage",
+          "items": [
+            73,
+            74,
+            75,
+            76
+          ],
+          "logicSolutionCount": null
+        },
+        {
+          "id": "v23-read-c",
+          "kind": "passage",
+          "items": [
+            77,
+            78,
+            79,
+            80
+          ],
+          "logicSolutionCount": null
+        },
+        {
+          "id": "v23-data-a",
+          "kind": "table",
+          "items": [
+            155,
+            156,
+            157,
+            158
+          ],
+          "logicSolutionCount": null
+        },
+        {
+          "id": "v23-data-b",
+          "kind": "pie-table",
+          "items": [
+            159,
+            160,
+            161,
+            162
+          ],
+          "logicSolutionCount": null
+        },
+        {
+          "id": "v23-data-c",
+          "kind": "table",
+          "items": [
+            163,
+            164,
+            165,
+            166
+          ],
+          "logicSolutionCount": null
+        },
+        {
+          "id": "v23-data-d",
+          "kind": "bar-table",
           "items": [
             167,
             168,

@@ -14,6 +14,7 @@ were re-checked by hand. Counts are approximate. Per-range maps:
 ## Status
 
 - 2026-12-11: Mock 21 (`app/question-bank/version-21.js`) adds at least one original item for every P1 and P2 gap below, except pie and histogram stimulus kinds (stand-ins: a percent-share table and a score-range bar chart).
+- 2026-12-11: a `pie-table` stimulus kind now draws pie charts; Mocks 22 and 23 repeat every gap format with new content and use it for one data set each.
 
 ## Verdict
 
