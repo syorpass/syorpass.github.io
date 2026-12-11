@@ -1820,6 +1820,20 @@
     let visual = "";
     if (presentation.visual === "passage") {
       visual = `<div class="gx-passage">${description.split(/\n{2,}/).map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}</div>`;
+    } else if (presentation.visual === "pie") {
+      // A donut from the first value column: each slice is a stroked circle of circumference 100, so its dash is its percent.
+      const rows = toArray(stimulus.rows).map((row) => [row[0], Math.max(0, Number(row[1]) || 0)]);
+      const total = rows.reduce((sum, [, value]) => sum + value, 0) || 1;
+      const colors = [...palette, "#ffb35c", "#7fd8ea"];
+      let start = 0;
+      const slices = rows.map(([, value], index) => {
+        const share = (value / total) * 100;
+        const slice = `<circle r="15.915" cx="21" cy="21" fill="none" stroke="${colors[index % colors.length]}" stroke-width="7" stroke-dasharray="${share.toFixed(3)} ${(100 - share).toFixed(3)}" stroke-dashoffset="${(25 - start).toFixed(3)}"></circle>`;
+        start += share;
+        return slice;
+      }).join("");
+      visual = `<figure class="gx-pie"><svg viewBox="0 0 42 42" role="img" aria-label="${escapeAttr(stimulus.alt || stimulus.title || "Pie chart")}">${slices}</svg>
+        <figcaption class="gx-legend">${rows.map(([label, value], index) => `<span><i style="background: ${colors[index % colors.length]}"></i>${escapeHtml(label)} · ${escapeHtml(String(value))}</span>`).join("")}</figcaption></figure>`;
     } else if (["bars", "grouped-bars", "line"].includes(presentation.visual)) {
       const series = stimulusSeries(stimulus).map((entry, index) => ({ ...entry, color: palette[index % palette.length] }));
       const rows = toArray(stimulus.rows);
@@ -5945,6 +5959,7 @@
     if (chartType === "line" || kind === "line-table") return { visual: "line", noun: "graph", openLabel: "Open Graph", className: "line-stimulus" };
     if (chartType === "grouped-bars" || chartType === "bar") return { visual: "grouped-bars", noun: "chart", openLabel: "Open Chart", className: "grouped-stimulus" };
     if (kind === "bar-table") return { visual: "bars", noun: "chart", openLabel: "Open Chart", className: "bar-stimulus" };
+    if (kind === "pie-table") return { visual: "pie", noun: "chart", openLabel: "Open Chart", className: "pie-stimulus" };
     if (toArray(stimulus?.headers).length && toArray(stimulus?.rows).length) return { visual: "table", noun: "table", openLabel: "Open Table", className: "table-stimulus" };
     return { visual: "reference", noun: "reference", openLabel: "Open Reference", className: "reference-stimulus" };
   }
