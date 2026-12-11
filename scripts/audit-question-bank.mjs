@@ -221,8 +221,8 @@ const ambiguousLogicGroups = versionReports.flatMap((version) => version.stimulu
   .map((group) => ({ version: version.id, ...group })));
 
 const blockers = [];
-if (versions.length !== 20) blockers.push(`Expected 20 authored versions, found ${versions.length}.`);
-if (allQuestions.length !== 3400) blockers.push(`Expected 3,400 authored questions, found ${allQuestions.length}.`);
+if (versions.length !== 21) blockers.push(`Expected 21 authored versions, found ${versions.length}.`);
+if (allQuestions.length !== 21 * 170) blockers.push(`Expected ${21 * 170} authored questions, found ${allQuestions.length}.`);
 if (findingTotals.prompt_pollution) blockers.push(`${findingTotals.prompt_pollution} prompts contain generator-only set/item suffixes.`);
 if (exactDuplicates.length) blockers.push(`${exactDuplicates.length} exact normalized prompt groups repeat.`);
 if (shuffledDuplicates.length) blockers.push(`${shuffledDuplicates.length} question groups differ only by choice order or identifiers.`);

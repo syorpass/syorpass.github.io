@@ -13,7 +13,7 @@ vm.runInContext(fs.readFileSync(new URL("../app/question-pick.js", import.meta.u
 const { distinct, similar, word } = window.CSC_PICK;
 const all = window.CSC_EXAM_VERSIONS.flatMap((version) => version.questions);
 const byId = new Map(all.map((question) => [question.id, question]));
-assert.equal(all.length, 3400);
+assert.equal(all.length, window.CSC_EXAM_VERSIONS.length * 170);
 
 const shuffle = (list) => list.map((item) => [Math.random(), item]).sort((a, b) => a[0] - b[0]).map((pair) => pair[1]);
 const repeats = (list) => list.reduce((total, question, index) => total + list.slice(index + 1).filter((other) => similar(question, other)).length, 0);

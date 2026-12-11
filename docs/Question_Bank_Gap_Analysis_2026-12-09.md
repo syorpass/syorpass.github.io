@@ -11,6 +11,10 @@ each topic was counted in our bank with keyword searches, then the largest gaps
 were re-checked by hand. Counts are approximate. Per-range maps:
 `qa/2026-12-09-bank-gap/map-01..04.md`.
 
+## Status
+
+- 2026-12-11: Mock 21 (`app/question-bank/version-21.js`) adds at least one original item for every P1 and P2 gap below, except pie and histogram stimulus kinds (stand-ins: a percent-share table and a score-range bar chart).
+
 ## Verdict
 
 - **Breadth is fine.** Every official 2026 Professional skill is covered with
