@@ -98,7 +98,7 @@ function measure() {
 (async () => {
   const port = 9700 + Math.floor(Math.random() * 200);
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), "csc-ch-"));
-  const edge = cp.spawn("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", ["--headless=new", `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, "--no-first-run", "--hide-scrollbars", "--autoplay-policy=document-user-activation-required", "about:blank"], { stdio: "ignore" });
+  const edge = cp.spawn("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", ["--headless=new", "--mute-audio", `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, "--no-first-run", "--hide-scrollbars", "--autoplay-policy=document-user-activation-required", "about:blank"], { stdio: "ignore" });
   let browser;
   for (let i = 0; i < 60 && !browser; i += 1) { try { browser = await chromium.connectOverCDP(`http://127.0.0.1:${port}`); } catch { await new Promise((r) => setTimeout(r, 250)); } }
   const page = browser.contexts()[0].pages()[0], errors = [];
