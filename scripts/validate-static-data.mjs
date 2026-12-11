@@ -8,7 +8,7 @@ const sourceImagesDir = path.join(root, "app", "images");
 const sourceIndexPath = path.join(root, "data", "source_question_index.csv");
 const answerKeyPath = path.join(root, "data", "answer_key_set_h_v3_2026.json");
 const problems = [];
-const VERSION_COUNT = 21;
+const VERSION_COUNT = 23;
 
 const expectedSections = {
   "General Information": 20,

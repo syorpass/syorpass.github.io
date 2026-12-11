@@ -1,4 +1,4 @@
-// Version 21 render check in headless Edge at 1536x736: the four data sets, a passage, an error item with
+// Mock render check (default: version 21 samples; pass question ids to check others) in headless Edge at 1536x736: the four data sets, a passage, an error item with
 // "No error", an antonym, and the mock list now holding 21 cards. Screenshots: qa/2026-12-11-v21/shots (not committed).
 const path = require("path"), fs = require("fs"), http = require("http"), os = require("os"), cp = require("child_process");
 const { chromium } = require(path.join(process.env.LOCALAPPDATA, "csc-reviewer/qa-deps/node_modules/playwright"));
@@ -22,7 +22,8 @@ const check = (name, ok, detail = "") => { (ok ? passed : failed).push(name); if
   const page = browser.contexts()[0].pages()[0], errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.setViewportSize({ width: 1536, height: 736 });
-  for (const id of ["v21-q021", "v21-q044", "v21-q069", "v21-q155", "v21-q159", "v21-q163", "v21-q167", "v21-q138"]) {
+  const ids = process.argv.slice(2).length ? process.argv.slice(2) : ["v21-q021", "v21-q044", "v21-q069", "v21-q155", "v21-q159", "v21-q163", "v21-q167", "v21-q138"];
+  for (const id of ids) {
     await page.goto(`${BASE}?fixture=exam&question=${id}`);
     await page.locator(".gx-main").waitFor({ timeout: 15000 });
     await page.waitForTimeout(1200);
@@ -34,8 +35,8 @@ const check = (name, ok, detail = "") => { (ok ? passed : failed).push(name); if
   }
   await page.goto(`${BASE}?fixture=setup`);
   await page.waitForTimeout(1500);
-  const cards = await page.evaluate(() => document.body.innerText.match(/\b21\b/g)?.length || 0);
-  check("setup lists mock 21", cards > 0);
+  const cards = await page.evaluate(() => document.body.innerText.match(new RegExp(`Mock ${window.CSC_EXAM_VERSIONS.length}\\b`, "g"))?.length || 0);
+  check("setup lists the newest mock", cards > 0);
   await page.screenshot({ path: path.join(SHOTS, "setup.png"), fullPage: true });
   check("no page errors", !errors.length, errors.slice(0, 3).join(" | "));
   console.log(`passed ${passed.length}, failed ${failed.length}`);
