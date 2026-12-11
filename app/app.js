@@ -1436,7 +1436,7 @@
     const content = `
       <form class="gx-home" data-form="setup">
         <div class="gx-review-head">
-          <div><h1>Real Exam</h1><p class="gx-muted">20 full mocks, each 170 questions in 3 hours 10 minutes. Pause and resume anytime. A pass needs 80%.</p></div>
+          <div><h1>Real Exam</h1><p class="gx-muted">${examVersions.length} full mocks, each 170 questions in 3 hours 10 minutes. Pause and resume anytime. A pass needs 80%.</p></div>
         </div>
         <div class="gx-split">
           <fieldset class="gx-card gx-fieldset">

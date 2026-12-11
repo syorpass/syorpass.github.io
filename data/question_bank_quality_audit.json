@@ -1,23 +1,56 @@
 {
-  "generatedAt": "2026-11-29T04:39:55.786Z",
+  "generatedAt": "2026-12-11T00:47:39.090Z",
   "source": "app/question-bank",
-  "versionCount": 20,
-  "totalQuestions": 3400,
+  "versionCount": 21,
+  "totalQuestions": 3570,
   "difficultyTotals": {
-    "easy": 1000,
-    "medium": 1800,
-    "hard": 600
+    "easy": 1050,
+    "medium": 1890,
+    "hard": 630
   },
   "findingTotals": {},
   "findings": [],
   "blockers": [],
   "exactDuplicatePromptGroupCount": 0,
-  "templateDuplicatePromptGroupCount": 0,
+  "templateDuplicatePromptGroupCount": 2,
   "shuffledDuplicateGroupCount": 0,
   "repeatedExplanationGroupCount": 0,
   "ambiguousLogicGroups": [],
   "exactDuplicates": [],
-  "templateDuplicates": [],
+  "templateDuplicates": [
+    {
+      "key": "solve for x: #x - # = #.",
+      "count": 2,
+      "questions": [
+        {
+          "id": "v01-q085",
+          "version": 1,
+          "itemNumber": 85
+        },
+        {
+          "id": "v21-q085",
+          "version": 21,
+          "itemNumber": 85
+        }
+      ]
+    },
+    {
+      "key": "what is the greatest common factor of # and #?",
+      "count": 2,
+      "questions": [
+        {
+          "id": "v01-q084",
+          "version": 1,
+          "itemNumber": 84
+        },
+        {
+          "id": "v21-q082",
+          "version": 21,
+          "itemNumber": 82
+        }
+      ]
+    }
+  ],
   "shuffledDuplicates": [],
   "repeatedExplanations": [],
   "versionReports": [
@@ -3291,6 +3324,130 @@
         {
           "id": "v20-data-d",
           "kind": "table",
+          "items": [
+            167,
+            168,
+            169,
+            170
+          ],
+          "logicSolutionCount": null
+        }
+      ]
+    },
+    {
+      "id": "professional-v21",
+      "totalQuestions": 170,
+      "difficulties": {
+        "easy": 50,
+        "medium": 90,
+        "hard": 30,
+        "invalid": 0
+      },
+      "sections": {
+        "General Information": 20,
+        "Verbal Ability": 60,
+        "Numerical Ability": 40,
+        "Analytical Ability": 50
+      },
+      "skills": {
+        "Philippine Constitution": 6,
+        "RA 6713 / Code of Conduct": 6,
+        "Peace and human rights": 4,
+        "Environment management and protection": 4,
+        "Word meaning": 10,
+        "Sentence completion": 10,
+        "Error recognition": 10,
+        "Sentence structure": 10,
+        "Paragraph organization": 8,
+        "Reading comprehension": 12,
+        "Basic operations": 10,
+        "Number sequence": 8,
+        "Word problems": 22,
+        "Word analogy": 10,
+        "Symbolic logic / abstract reasoning": 10,
+        "Identifying assumptions and drawing conclusions": 14,
+        "Data interpretation": 16
+      },
+      "answerPositions": {
+        "A": 42,
+        "B": 42,
+        "C": 43,
+        "D": 43
+      },
+      "longestAnswerRun": 1,
+      "uniqueItemNumbers": 170,
+      "exactDuplicatePromptGroups": [],
+      "templateDuplicatePromptGroups": [],
+      "stimulusGroups": [
+        {
+          "id": "v21-read-a",
+          "kind": "passage",
+          "items": [
+            69,
+            70,
+            71,
+            72
+          ],
+          "logicSolutionCount": null
+        },
+        {
+          "id": "v21-read-b",
+          "kind": "passage",
+          "items": [
+            73,
+            74,
+            75,
+            76
+          ],
+          "logicSolutionCount": null
+        },
+        {
+          "id": "v21-read-c",
+          "kind": "passage",
+          "items": [
+            77,
+            78,
+            79,
+            80
+          ],
+          "logicSolutionCount": null
+        },
+        {
+          "id": "v21-data-a",
+          "kind": "table",
+          "items": [
+            155,
+            156,
+            157,
+            158
+          ],
+          "logicSolutionCount": null
+        },
+        {
+          "id": "v21-data-b",
+          "kind": "table",
+          "items": [
+            159,
+            160,
+            161,
+            162
+          ],
+          "logicSolutionCount": null
+        },
+        {
+          "id": "v21-data-c",
+          "kind": "bar-table",
+          "items": [
+            163,
+            164,
+            165,
+            166
+          ],
+          "logicSolutionCount": null
+        },
+        {
+          "id": "v21-data-d",
+          "kind": "line-table",
           "items": [
             167,
             168,

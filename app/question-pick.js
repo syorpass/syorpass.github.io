@@ -1,4 +1,4 @@
-// The 20 mocks reuse some ideas (six word-meaning items test "obsolete"). Within one challenge or practice set, a question
+// The mocks reuse some ideas (six word-meaning items test "obsolete"). Within one challenge or practice set, a question
 // that repeats another is used only when nothing else is left.
 (function () {
   const clean = (text) => String(text || "").toLowerCase().replace(/[^\p{L}\p{N} ]+/gu, " ").replace(/\s+/g, " ").trim();
@@ -11,7 +11,8 @@
   // The word being asked about, cut to its first six letters so "rectify" and "rectified" match.
   function word(question) {
     if (question.cscSkill !== "Word meaning") return "";
-    const text = String(question.prompt || "").replace(/[“”"']/g, "");
+    // Antonym prompts capitalize the instruction word too ("OPPOSITE", "KASALUNGAT"); skip it to find the tested word.
+    const text = String(question.prompt || "").replace(/[“”"']/g, "").replace(/\b(?:OPPOSITE|KASALUNGAT)\b/gu, "");
     const match = text.match(/\bwhat does (?:the word )?([\p{L}-]+)/iu)
       || text.match(/([\p{L}-]+)\s+(?:most nearly |most closely |nearly )?means?\b/iu)
       || text.match(/(?:ibig sabihin|kahulugan) ng (?:salitang )?([\p{L}-]+)/iu)
@@ -20,8 +21,11 @@
     return match ? match[1].toLowerCase().slice(0, 6) : "";
   }
 
+  // Instruction wording shared by a whole item type; left in, it makes short prompts of that type look like copies.
+  const boilerplate = /which pair shows the same relationship|choose the word opposite in meaning to the capitalized word|alin ang kasalungat ng salitang nakasulat sa malaking titik/g;
+
   function tokens(question) {
-    return new Set(`${clean(question.prompt)} ${answer(question)}`.split(" ").filter((part) => part.length > 3 || /\d/.test(part)));
+    return new Set(`${clean(question.prompt).replace(boilerplate, " ")} ${answer(question)}`.split(" ").filter((part) => part.length > 3 || /\d/.test(part)));
   }
 
   function similar(a, b) {

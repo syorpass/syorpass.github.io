@@ -8,6 +8,7 @@ const sourceImagesDir = path.join(root, "app", "images");
 const sourceIndexPath = path.join(root, "data", "source_question_index.csv");
 const answerKeyPath = path.join(root, "data", "answer_key_set_h_v3_2026.json");
 const problems = [];
+const VERSION_COUNT = 21;
 
 const expectedSections = {
   "General Information": 20,
@@ -51,7 +52,7 @@ function loadAuthoredBank() {
     return a.localeCompare(b);
   });
   if (!files.includes("manifest.js")) problems.push("Missing question-bank manifest.js.");
-  const expectedFiles = Array.from({ length: 20 }, (_, index) => `version-${String(index + 1).padStart(2, "0")}.js`);
+  const expectedFiles = Array.from({ length: VERSION_COUNT }, (_, index) => `version-${String(index + 1).padStart(2, "0")}.js`);
   for (const file of expectedFiles) if (!files.includes(file)) problems.push(`Missing authored bank file ${file}.`);
   const context = { window: {} };
   vm.createContext(context);
@@ -184,7 +185,7 @@ function validateVersion(version, allIds, allPrompts) {
 
 validateSourceFallback();
 const versions = loadAuthoredBank();
-if (versions.length !== 20) problems.push(`Expected 20 authored versions, found ${versions.length}.`);
+if (versions.length !== VERSION_COUNT) problems.push(`Expected ${VERSION_COUNT} authored versions, found ${versions.length}.`);
 const versionIds = new Set();
 const allIds = new Set();
 const allPrompts = new Set();
@@ -193,10 +194,10 @@ for (const version of versions) {
   versionIds.add(version.id);
   validateVersion(version, allIds, allPrompts);
 }
-if (allIds.size !== 3400) problems.push(`Expected 3,400 unique authored IDs, found ${allIds.size}.`);
+if (allIds.size !== VERSION_COUNT * 170) problems.push(`Expected ${VERSION_COUNT * 170} unique authored IDs, found ${allIds.size}.`);
 
 if (problems.length) {
   console.error(problems.join("\n"));
   process.exit(1);
 }
-console.log("Static data validation passed for 20 authored versions and 3,400 questions.");
+console.log(`Static data validation passed for ${VERSION_COUNT} authored versions and ${VERSION_COUNT * 170} questions.`);
