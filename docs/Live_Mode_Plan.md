@@ -55,6 +55,20 @@ Same as today: `1000 x (1 - time / timer / 2)` for a right answer, 0 for a wrong
   - others' answers are hidden while a question is open and readable after it closes
   - outsiders and anon can't subscribe to the channel
 
+## Custom question count (both modes)
+
+Today a host can pick only 5, 10 or 15 questions. The user asked for a custom number, because there are now plenty of questions for each type. Every challenge type has 92 to 506 questions that can be used in a challenge, and all 12 types together have 2,254.
+
+- **Range:** 5 to 30. Thirty questions at about a minute each is roughly a half-hour game. Longer than that is better done as a mock exam.
+- **App:** the 5/10/15 buttons ([app.js:3674](../app/app.js)) become a − / number / + stepper, with quick picks for 5, 10, 20 and 30. `chDraw` already handles any count.
+  - If the chosen types have fewer unseen questions than the count, the draw tops up with ones the player has seen, as it does now.
+  - If they have fewer questions in total, the stepper stops at that number.
+- **Database:** this changes the existing tables, still only by loosening rules:
+  - `cardinality(question_ids) in (5, 10, 15)` becomes `between 5 and 30`, both in the table check and in `create_challenge`
+  - `question_index between 0 and 14` becomes `between 0 and 29`
+  - Rolling back means restoring the old checks, which works as long as no challenge longer than 15 exists.
+- This is independent of Live mode. It can ship first, on its own, as a small change.
+
 ## App work
 
 - Add a mode picker to the create screen.
@@ -90,4 +104,4 @@ About three working sessions:
 1. **One screen or two?** In this plan, everyone reads the question on their own phone. Kahoot puts the question on a shared big screen and phones only show the A–D buttons. I recommend own phone only, since friends usually play remotely.
 2. **Late joiners:** lobby only (recommended), or allow joining mid-game with 0 points for the questions already played?
 3. **Guests:** signed-in members only, like now (recommended), or let guests join by code?
-4. **Question count:** keep 5/10/15, or add 20 for longer live games?
+4. ~~Question count~~ Decided 2026-12-11 (the user's idea): any number from 5 to 30, for both modes. See "Custom question count".
