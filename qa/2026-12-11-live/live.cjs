@@ -123,7 +123,7 @@ const fake = (uid, name) => `window.supabase = { createClient() {
   const overflow = (page) => page.evaluate(() => {
     const bad = [], gx = document.querySelector(".chx");
     if (gx && gx.scrollWidth > gx.clientWidth + 1) bad.push("sideways");
-    document.querySelectorAll(".chx-btn,.chx-lb,.chx-code,.chx-title,.chx-chip-top,.chx-stepper,.chx-votes").forEach((e) => { const r = e.getBoundingClientRect(); if (r.width && (r.left < -1 || r.right > innerWidth + 1)) bad.push("off " + e.className); });
+    document.querySelectorAll(".chx-btn,.chx-lb,.chx-code,.chx-title,.chx-chip-top,.chx-sections,.chx-seg,.chx-votes").forEach((e) => { const r = e.getBoundingClientRect(); if (r.width && (r.left < -1 || r.right > innerWidth + 1)) bad.push("off " + e.className); });
     const sample = gx?.querySelector("h1,h2,.chx-tile,.chx-title");
     if (sample && !/Fredoka/.test(getComputedStyle(sample).fontFamily)) bad.push("font");
     return bad;
@@ -139,26 +139,20 @@ const fake = (uid, name) => `window.supabase = { createClient() {
         await page.locator(".chx").first().waitFor({ timeout: 15000 });
         if (step === "challenge-new") {
           await page.getByRole("button", { name: "Live", exact: true }).click();
-          await page.getByRole("button", { name: "More questions" }).click();
+          await page.locator('[data-ch-count="30"]').click();
         }
         await page.waitForTimeout(step === "challenge-live-verdict" ? 1500 : 900);
         await page.screenshot({ path: path.join(SHOTS, `${tag}-${step}.png`) });
         const bad = await overflow(page);
         check(`${tag} ${step} fits`, !bad.length, bad.join(" | "));
       }
-      // The stepper stays between 5 and 30.
+      // The count is one row: 5, 10, 20, 30, one picked at a time.
       await page.goto(`${BASE}?fixture=challenge-new`);
-      await page.locator("[data-ch-count-out]").waitFor();
-      for (let i = 0; i < 30; i += 1) await page.getByRole("button", { name: "More questions" }).click();
-      const high = await page.locator("[data-ch-count-out]").textContent();
-      for (let i = 0; i < 30; i += 1) await page.getByRole("button", { name: "Fewer questions" }).click();
-      const low = await page.locator("[data-ch-count-out]").textContent();
-      await page.getByRole("button", { name: "20", exact: true }).click();
-      const quick = await page.locator("[data-ch-count-out]").textContent();
-      check(`${tag} stepper 30 max, 5 min, quick pick 20`, high === "30" && low === "5" && quick === "20", `${high} ${low} ${quick}`);
-      // A 30-question async challenge in the fixture: 30 different questions.
-      for (let i = 0; i < 2; i += 1) await page.getByRole("button", { name: "More questions" }).click();
-      await page.getByRole("button", { name: "30", exact: true }).click();
+      await page.locator("[data-ch-count]").first().waitFor();
+      const counts = await page.locator("[data-ch-count]").evaluateAll((els) => els.map((e) => e.dataset.chCount).join(","));
+      await page.locator('[data-ch-count="30"]').click();
+      const picked = await page.locator('[data-ch-count][aria-pressed="true"]').evaluateAll((els) => els.map((e) => e.dataset.chCount).join(","));
+      check(`${tag} count row 5-30, one picked`, counts === "5,10,20,30" && picked === "30", `${counts} ${picked}`);
       await page.getByRole("button", { name: "CREATE CHALLENGE" }).click();
       await page.waitForTimeout(600);
       const made = await page.evaluate(() => window.__chList?.() || null);

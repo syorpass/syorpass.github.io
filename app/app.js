@@ -1022,6 +1022,9 @@
     if (isGuest() && !AU_GUEST_VIEWS.includes(view.name)) view = { name: "friends" };
     if (isGuest() && view.step === "new") view = { name: "create", step: "save" };
     chLeave(view.name);
+    if (view.name !== previousView) app.cameFrom = previousView;
+    // Results keep the tab they were opened from, so coming back from Review still returns there.
+    if (view.name === "results" && previousView !== "review") app.cameFromResults = previousView === "recent" ? ["recent-page", "Progress"] : ["dashboard", "Home"];
     if ((view.name === "create" || view.name === "signin") && app.view.name !== view.name) app.toast = "";
     app.view = view;
     app.audioMenuOpen = false;
@@ -1478,7 +1481,7 @@
         </section>
         <p class="gx-note">These mock exams are independently created and are not affiliated with or endorsed by the Civil Service Commission.</p>
       </form>`;
-    root.innerHTML = gxShell(content, "setup");
+    root.innerHTML = gxShell(content, "setup", ["dashboard", "Home"]);
   }
 
   function renderExam() {
@@ -1978,7 +1981,7 @@
 
           ${checked ? gxFeedback(attempt, current, isLast) : `<footer class="gx-foot">
             <div class="gx-foot-left">
-              <button class="gx-btn" data-action="previous-question" type="button" ${current.position === 0 ? "disabled" : ""}>${gxIcon("back", 18)}BACK</button>
+              <button class="gx-btn" data-action="previous-question" type="button" ${current.position === 0 ? "disabled" : ""}>${gxIcon("back", 18)}PREV</button>
               ${!paperMode && current.selected_choice ? `<button class="gx-btn is-quiet" data-action="clear-answer" type="button">CLEAR</button>` : ""}
             </div>
             <span class="gx-hint">${paperMode ? `Shade item ${itemNo} on page ${itemNo <= 85 ? 1 : 2} of your sheet.` : `<kbd>A</kbd>–<kbd>D</kbd> answer · <kbd>Enter</kbd> next · <kbd>F</kbd> flag`}</span>
@@ -2892,12 +2895,22 @@
   }
 
   // Every remaining page (Progress, Results, Review, mock setup, practice) sits in the hub's world and top bar.
-  function gxShell(content, active = "dashboard") {
+  // A page under a tab: a back arrow to its parent and the page name, the same on every page (see chTop for the rule).
+  function pageBack([action, label], extra = "") {
+    return `<nav class="chx-backrow" aria-label="Back">${chIconButton(`data-action="${action}"`, `Back to ${label}`, CH_BACK)}<span>${escapeHtml(label)}</span>${extra}</nav>`;
+  }
+
+  // Where a page reached from more than one tab goes back to.
+  function backToTab() {
+    return { recent: ["recent-page", "Progress"], friends: ["ch-list", "Friends"] }[app.cameFrom] || ["dashboard", "Home"];
+  }
+
+  function gxShell(content, active = "dashboard", back = null) {
     return `
       <div class="gx chx is-shell" data-theme="dark">
         <div class="chx-world" aria-hidden="true"><img class="chx-moon" src="assets/challenge/moon.webp" alt="" /><img class="chx-town" src="assets/challenge/town.webp" alt="" /></div>
         <header class="chx-top">${hubTop(["results", "review", "recent"].includes(active) ? "recent" : "dashboard")}</header>
-        <main class="gx-pagebody">${content}</main>
+        <main class="gx-pagebody">${back ? pageBack(back) : ""}${content}</main>
         ${profileModal()}${passwordModal()}${confirmationModal()}${toast()}
       </div>`;
   }
@@ -3031,7 +3044,6 @@
           ${isPractice
             ? `<button class="gx-btn" data-action="repeat-practice" type="button">Repeat this set</button><button class="gx-btn" data-action="change-practice" type="button">Change practice</button>`
             : `<a class="gx-btn" data-action="practice-weakest" href="${escapeAttr(practiceHref)}">Practice ${escapeHtml(weakestSection.replace(" Information", "").replace(" Ability", ""))}</a><a class="gx-btn" data-action="retake-same-version" href="${escapeAttr(retakeHref)}">Retake this mock</a>`}
-          <button class="gx-btn is-quiet" data-action="dashboard" type="button">Back to home</button>
         </div>
 
         <div class="gx-split">
@@ -3058,7 +3070,7 @@
         </div>
 
       </div>`;
-    root.innerHTML = gxShell(content, "results");
+    root.innerHTML = gxShell(content, "results", app.cameFromResults || ["dashboard", "Home"]);
   }
 
   function renderReview() {
@@ -3116,12 +3128,12 @@
         </div>
         ${question}
         <div class="gx-row gx-review-nav">
-          <button class="gx-btn" data-action="review-prev" type="button" ${index <= 0 ? "disabled" : ""}>${gxIcon("back", 18)}BACK</button>
+          <button class="gx-btn" data-action="review-prev" type="button" ${index <= 0 ? "disabled" : ""}>${gxIcon("back", 18)}PREV</button>
           <button class="gx-btn is-quiet" data-action="back-results" type="button">Results</button>
           <button class="gx-btn is-primary" data-action="review-next" type="button" ${index >= filtered.length - 1 ? "disabled" : ""}>NEXT</button>
         </div>
       </div>`;
-    root.innerHTML = gxShell(content, "review");
+    root.innerHTML = gxShell(content, "review", ["back-results", "Results"]);
     requestAnimationFrame(() => root.querySelector(".gx-review-strip .is-current")?.scrollIntoView({ block: "nearest", inline: "center" }));
   }
 
@@ -3129,27 +3141,78 @@
     return `<section class="gx-card gx-empty"><h2>${escapeHtml(title)}</h2><p>${escapeHtml(body)}</p><div class="gx-row"><button class="gx-btn is-primary" data-action="open-setup" type="button">START MOCK EXAM</button><button class="gx-btn" data-action="practice-page" type="button">Practice</button></div></section>`;
   }
 
-  function gxScoreChart(completed) {
-    const runs = completed.slice().sort((a, b) => new Date(a.submitted_at || a.started_at) - new Date(b.submitted_at || b.started_at)).slice(-12);
-    if (!runs.length) return `<p class="gx-muted">Finish a run to start your score history.</p>`;
+  // Progress charts appear only once they can show a trend; until then an unlock card says what is missing.
+  const PROGRESS_MIN = { mocks: 3, mockDays: 2, practiceDays: 5, dayAnswers: 20, sectionAnswers: 20 };
+  const dayKey = (value) => new Date(value).toLocaleDateString("en-CA");
+
+  function gxUnlock(title, body, done, need) {
+    return `<div class="gx-unlock"><b>${escapeHtml(title)}</b><p class="gx-muted">${escapeHtml(body)}</p><div class="gx-unlockdots" role="img" aria-label="${done} of ${need}">${Array.from({ length: need }, (_, index) => `<i class="${index < done ? "is-on" : ""}"></i>`).join("")}</div></div>`;
+  }
+
+  function gxLineChart(values, label, mark = null) {
     const width = 640;
     const height = 240;
     // Labels render at 22px on phones (viewBox scaled ~0.5), so the padding leaves room for "100%" and top values.
     const pad = { left: 70, right: 18, top: 36, bottom: 20 };
     const inset = 36;
-    const scores = runs.map((attempt) => resultPercent(attempt));
     // Axis floor sits 10+ points under the lowest score (and the pass line), so close scores do not flatten into one line.
-    const floor = Math.max(0, Math.floor((Math.min(...scores, PASSING_PERCENT) - 10) / 10) * 10);
-    const x = (index) => runs.length === 1 ? width / 2 : pad.left + inset + (index * (width - pad.left - pad.right - inset * 2)) / (runs.length - 1);
+    const floor = Math.max(0, Math.floor((Math.min(...values, PASSING_PERCENT) - 10) / 10) * 10);
+    const x = (index) => pad.left + inset + (index * (width - pad.left - pad.right - inset * 2)) / Math.max(1, values.length - 1);
     const y = (value) => pad.top + ((100 - value) / (100 - floor)) * (height - pad.top - pad.bottom);
-    const points = runs.map((attempt, index) => ({ x: x(index), y: y(scores[index]), value: Math.round(scores[index]), practice: attempt.mode === "practice" }));
-    return `<svg class="gx-line" viewBox="0 0 ${width} ${height}" role="img" aria-label="Scores for your last ${runs.length} runs: ${points.map((point) => `${point.value}%`).join(", ")}">
+    const points = values.map((value, index) => ({ x: x(index), y: y(value), value: Math.round(value) }));
+    return `<svg class="gx-line" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeAttr(label)}: ${points.map((point) => `${point.value}%`).join(", ")}">
       ${[floor, Math.round((floor + 100) / 20) * 10, 100].map((tick) => `<line class="gx-line-grid" x1="${pad.left}" x2="${width - pad.right}" y1="${y(tick)}" y2="${y(tick)}"/><text x="${pad.left - 8}" y="${y(tick) + 4}" text-anchor="end">${tick}%</text>`).join("")}
-      <line x1="${pad.left}" x2="${width - pad.right}" y1="${y(PASSING_PERCENT)}" y2="${y(PASSING_PERCENT)}" stroke="var(--primary)" stroke-width="2" stroke-dasharray="6 6"/>
+      ${mark === null ? "" : `<line x1="${pad.left}" x2="${width - pad.right}" y1="${y(mark)}" y2="${y(mark)}" stroke="var(--primary)" stroke-width="2" stroke-dasharray="6 6"/>`}
       <polyline class="gx-draw" pathLength="1" fill="none" stroke="var(--select)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" points="${points.map((point) => `${point.x},${point.y}`).join(" ")}"/>
-      ${points.map((point) => `<circle cx="${point.x}" cy="${point.y}" r="6" fill="${point.practice ? "var(--surface)" : "var(--select)"}" stroke="var(--select)" stroke-width="3"/><text class="gx-line-value" x="${point.x}" y="${point.y - 12}" text-anchor="middle">${point.value}</text>`).join("")}
-    </svg>
-    <p class="gx-muted">Filled dots are mock exams, hollow dots are practice sets. Last ${runs.length} runs.</p>`;
+      ${points.map((point) => `<circle cx="${point.x}" cy="${point.y}" r="6" fill="var(--select)"/><text class="gx-line-value" x="${point.x}" y="${point.y - 12}" text-anchor="middle">${point.value}</text>`).join("")}
+    </svg>`;
+  }
+
+  // Full mocks only: a 5-question set moves 20 points per answer and would drown the mock trend.
+  function gxScoreChart(completed) {
+    const mocks = completed.filter((attempt) => attempt.mode === "full").sort((a, b) => new Date(a.submitted_at || a.started_at) - new Date(b.submitted_at || b.started_at));
+    const days = new Set(mocks.map((attempt) => dayKey(attempt.submitted_at || attempt.started_at))).size;
+    if (mocks.length < PROGRESS_MIN.mocks || days < PROGRESS_MIN.mockDays) {
+      const left = Math.max(PROGRESS_MIN.mocks - mocks.length, 0);
+      const body = left ? `Finish ${left} more ${left === 1 ? "mock" : "mocks"} to see your score line.` : "Take your next mock on another day to see your score line.";
+      return `${mocks.length ? `<div class="gx-bigscores">${mocks.map((attempt) => `<span><b class="${resultPercent(attempt) >= PASSING_PERCENT ? "is-good" : ""}">${Math.round(resultPercent(attempt))}%</b><small>${escapeHtml(examTitle(attempt))}</small></span>`).join("")}</div>` : ""}${gxUnlock("Score line locked", body, Math.min(mocks.length, PROGRESS_MIN.mocks), PROGRESS_MIN.mocks)}`;
+    }
+    const runs = mocks.slice(-12);
+    return `${gxLineChart(runs.map(resultPercent), `Scores for your last ${runs.length} mocks`, PASSING_PERCENT)}<p class="gx-muted">Your last ${runs.length} mock exams. The dashed line is the 80% pass mark.</p>`;
+  }
+
+  // Practice accuracy per day (Quick Play, practice sets, Fix), counted only on days with enough answers to mean something.
+  function gxDailyAccuracy(completed) {
+    const byDay = new Map();
+    for (const attempt of completed.filter((run) => run.mode !== "full")) {
+      for (const answer of Object.values(attempt.answers || {})) {
+        if (!answer.selected_choice) continue;
+        const key = dayKey(attempt.submitted_at || attempt.started_at);
+        const day = byDay.get(key) || { key, answered: 0, right: 0 };
+        day.answered += 1;
+        if (answer.selected_choice === answer.correct_choice) day.right += 1;
+        byDay.set(key, day);
+      }
+    }
+    const days = [...byDay.values()].filter((day) => day.answered >= PROGRESS_MIN.dayAnswers).sort((a, b) => a.key.localeCompare(b.key));
+    if (days.length < PROGRESS_MIN.practiceDays) {
+      return gxUnlock("Daily accuracy locked", `Answer ${PROGRESS_MIN.dayAnswers}+ practice questions on ${PROGRESS_MIN.practiceDays - days.length} more ${PROGRESS_MIN.practiceDays - days.length === 1 ? "day" : "days"} to see it.`, days.length, PROGRESS_MIN.practiceDays);
+    }
+    const shown = days.slice(-14);
+    return `${gxLineChart(shown.map((day) => (day.right / day.answered) * 100), `Practice accuracy on your last ${shown.length} play days`)}<p class="gx-muted">Right answers in practice, per day. Last ${shown.length} days you played.</p>`;
+  }
+
+  // One sentence that answers "am I ready?".
+  function gxReadiness(completed, sections) {
+    const mocks = completed.filter((attempt) => attempt.mode === "full").sort((a, b) => new Date(b.submitted_at || b.started_at) - new Date(a.submitted_at || a.started_at)).slice(0, 3);
+    const weakest = sections.filter((row) => row.percent !== null).sort((a, b) => a.percent - b.percent)[0];
+    const drag = weakest && weakest.percent < PASSING_PERCENT && sections.filter((row) => row.percent !== null).length >= 2 ? ` ${weakest.category.label} is pulling you down most.` : "";
+    if (!completed.length) return "Nothing to measure yet. Play a Quick Play round and your progress starts here.";
+    if (mocks.length < PROGRESS_MIN.mocks) return `Take ${PROGRESS_MIN.mocks - mocks.length} more ${PROGRESS_MIN.mocks - mocks.length === 1 ? "mock" : "mocks"} to see if you're ready.${drag}`;
+    const average = Math.round(mocks.reduce((sum, attempt) => sum + resultPercent(attempt), 0) / mocks.length);
+    return average >= PASSING_PERCENT
+      ? `Your last 3 mocks average ${average}%. That's a pass. Keep it there.${drag}`
+      : `Your last 3 mocks average ${average}%, ${PASSING_PERCENT - average} points from passing.${drag}`;
   }
 
   function isPaperAttempt(attempt) {
@@ -3317,6 +3380,9 @@
     ["Peace and human rights", "Peace and human rights", "General Information"]
   ];
   const CH_DEFAULT_SKILLS = ["Word meaning", "Word analogy", "Number sequence"];
+  const CH_SECTIONS = [["General Information", "General"], ["Verbal Ability", "Verbal"], ["Numerical Ability", "Numerical"], ["Analytical Ability", "Analytical"]];
+  // One colour per section across the app: gold, coral, teal, sky blue (no purple, no red).
+  const CH_SECTION_TONE = { "General Information": "#ffc93c", "Verbal Ability": "#ff9a7a", "Numerical Ability": "#2bbfa4", "Analytical Ability": "#7fc4ff" };
   // Each player gets an animal by join order, the same one for everybody watching.
   const CH_CAST = ["chick", "cat", "fox", "owl", "hamster", "panda", "frog", "penguin", "koala"];
   const CH_COLORS = ["#ffc93c", "#5eddb0", "#ff8a78", "#8fb2ff", "#c9a2ff", "#ffb35c", "#8fe07a", "#7fd8ea", "#d9c7b0"];
@@ -3551,13 +3617,19 @@
 
   // Questions are drawn at random from the chosen fast types. Ones the host has met before (in mocks, practice, or
   // any challenge they are in) go last, so they repeat only once the fresh ones run out. Items with a long shared
-  // stimulus (reading passages, tables, charts) never qualify.
+  // stimulus (reading passages, tables, charts) never qualify, and neither do long ones: a friends' round should read
+  // in a glance, so question plus choices stay within CH_MAX_TEXT characters (about 1,600 of the bank qualify).
+  const CH_MAX_TEXT = 240;
+  function chShort(question) {
+    return String(question.prompt || "").length + toArray(question.choices).reduce((sum, choice) => sum + String(choice.text || "").length, 0) <= CH_MAX_TEXT;
+  }
+
   function chDraw(skills, count) {
     const seen = new Set([
       ...(app.attempts || []).flatMap((attempt) => Object.values(attempt.answers || {}).map((answer) => answer.question_id)),
       ...chState().list.flatMap((challenge) => toArray(challenge.question_ids))
     ]);
-    const pool = questionBank.filter((question) => skills.includes(question.cscSkill) && (!question.stimulus || question.stimulus.kind === "figures") && toArray(question.choices).length >= 4);
+    const pool = questionBank.filter((question) => skills.includes(question.cscSkill) && (!question.stimulus || question.stimulus.kind === "figures") && toArray(question.choices).length >= 4 && chShort(question));
     const seed = Math.floor(Math.random() * 2147483647);
     const source = [...seededShuffle(pool.filter((question) => !seen.has(question.id)), seed), ...seededShuffle(pool.filter((question) => seen.has(question.id)), seed + 1)];
     const picked = window.CSC_PICK.distinct(source, count);
@@ -3654,8 +3726,11 @@
     return chIconButton('data-action="ch-sound" data-chx-sound', app.audio.sfx ? "Turn sound off" : "Turn sound on", chSoundIcon());
   }
 
-  function chTop(title, back = "ch-list", extra = "") {
-    return `${chIconButton(`data-action="${back}"`, back === "ch-home" ? "Back to home" : "Back", back === "ch-home" ? CH_X : CH_BACK)}<strong class="chx-title">${escapeHtml(title)}</strong><span class="chx-grow"></span>${extra}${chSoundButton()}`;
+  // One rule for the top-left control: a page gets a back arrow to where it came from; a screen inside a running game
+  // (exit = true) gets an X. Tabs (Play, Friends, Progress) use hubTop and have neither.
+  function chTop(title, back = "ch-list", extra = "", exit = false) {
+    const label = exit ? "Leave the game" : back === "ch-home" ? "Back to home" : "Back to challenges";
+    return `${chIconButton(`data-action="${back}"`, label, exit ? CH_X : CH_BACK)}<strong class="chx-title">${escapeHtml(title)}</strong><span class="chx-grow"></span>${extra}${chSoundButton()}`;
   }
 
   const CH_NOTE = `<p class="chx-legal">Independent practice tool. Not affiliated with or endorsed by the Civil Service Commission. <a href="privacy.html">Privacy</a></p>`;
@@ -3665,7 +3740,7 @@
     const state = chState();
     const step = app.view.step || "list";
     if (!state.loaded) {
-      chWorld("friends-loading", { top: chTop("Challenges", "ch-home"), body: `<main class="chx-main"><section class="chx-sheet is-small"><p>Loading your challenges…</p></section></main>` });
+      chWorld("friends-loading", { kind: isGuest() ? "" : "is-hub", top: isGuest() ? "" : hubTop("friends"), body: `<main class="chx-main"><section class="chx-sheet is-small"><p>Loading your challenges…</p></section></main>` });
       chLoad().then(() => app.view.name === "friends" && render());
       return;
     }
@@ -3693,23 +3768,27 @@
           <div class="chx-fields">
             <div>
               <h2>Which questions?</h2>
-              ${["Verbal Ability", "Analytical Ability", "Numerical Ability", "General Information"].map((group) => `<div class="chx-chips" role="group" aria-label="${escapeAttr(group)}">${CH_SKILLS.filter((skill) => skill[2] === group).map(([key, label]) => `<button class="chx-chip" data-ch-skill="${escapeAttr(key)}" aria-pressed="${draft.skills.has(key)}" type="button">${escapeHtml(label)}</button>`).join("")}</div>`).join("")}
+              <div class="chx-sections" role="group" aria-label="Sections">${CH_SECTIONS.map(([group, label]) => {
+                const keys = CH_SKILLS.filter((skill) => skill[2] === group).map((skill) => skill[0]);
+                const on = keys.filter((key) => draft.skills.has(key)).length;
+                return `<button class="chx-section" data-ch-section="${escapeAttr(group)}" aria-pressed="${on > 0}" style="--tone: ${CH_SECTION_TONE[group]}" type="button"><b>${label}</b><small>${on === keys.length ? "All types" : on ? `${on} of ${keys.length} types` : "Off"}</small></button>`;
+              }).join("")}</div>
+              <details class="chx-exact"${(app.chExactOpen ?? matchMedia("(min-width: 900px)").matches) ? " open" : ""}><summary>Pick exact types</summary>
+                ${CH_SECTIONS.map(([group, label]) => `<div class="chx-chips" role="group" aria-label="${escapeAttr(label)}"><span class="chx-chiplabel">${label}</span>${CH_SKILLS.filter((skill) => skill[2] === group).map(([key, name]) => `<button class="chx-chip" data-ch-skill="${escapeAttr(key)}" aria-pressed="${draft.skills.has(key)}" type="button">${escapeHtml(name)}</button>`).join("")}</div>`).join("")}
+              </details>
             </div>
             <div class="chx-side">
               <h2>How to play</h2>
               <div class="chx-seg" role="group" aria-label="How to play">${[["async", "Anytime"], ["live", "Live"]].map(([mode, label]) => `<button data-ch-mode="${mode}" aria-pressed="${draft.mode === mode}" type="button">${label}</button>`).join("")}</div>
               <p class="chx-hint">${live ? "Everyone plays together, right now. You start the game when your friends are in." : "Everyone plays when they like. Results unlock when all finish."}</p>
               <h2 id="chx-count-label">How many questions?</h2>
-              <div class="chx-stepper" role="group" aria-labelledby="chx-count-label">
-                <button class="chx-icon" data-ch-step="-1" type="button" aria-label="Fewer questions">−</button><output data-ch-count-out aria-live="polite">${draft.count}</output><button class="chx-icon" data-ch-step="1" type="button" aria-label="More questions">+</button>
-                <div class="chx-seg" role="group" aria-label="Quick picks">${CH_COUNTS.map((count) => `<button data-ch-count="${count}" aria-pressed="${draft.count === count}" type="button">${count}</button>`).join("")}</div>
-              </div>
+              <div class="chx-seg" role="group" aria-labelledby="chx-count-label">${CH_COUNTS.map((count) => `<button data-ch-count="${count}" aria-pressed="${draft.count === count}" type="button">${count}</button>`).join("")}</div>
               ${live ? "" : `<h2>Results unlock in</h2>
               <div class="chx-seg" role="group" aria-label="Deadline">${[[6, "6 h"], [24, "24 h"], [48, "2 days"], [72, "3 days"]].map(([hours, label]) => `<button data-ch-hours="${hours}" aria-pressed="${draft.hours === hours}" type="button">${label}</button>`).join("")}</div>`}
               <label class="chx-label">Name it<input class="chx-input" data-ch-title maxlength="60" placeholder="Speed round" value="${escapeAttr(draft.title)}" /></label>
             </div>
           </div>
-          <button class="chx-btn is-mint is-big" data-action="ch-create" type="button">CREATE CHALLENGE</button>
+          <div class="chx-go"><button class="chx-btn is-mint is-big" data-action="ch-create" type="button">CREATE CHALLENGE</button></div>
         </section></main>`
       });
       return;
@@ -3729,7 +3808,8 @@
     chWorld(`friends-${state.error}-${state.list.map((challenge) => `${challenge.id}${chStatus(challenge).label}${challenge.players.length}`).join()}`, {
       top: isGuest()
         ? `<strong class="chx-title">Hi, ${escapeHtml(displayName(app.profile))}</strong><span class="chx-grow"></span>${chIconButton('data-action="ch-refresh"', "Refresh challenges", gxIcon("refresh", 24))}${chSoundButton()}`
-        : chTop("Challenges", "ch-home", chIconButton('data-action="ch-refresh"', "Refresh challenges", gxIcon("refresh", 24))),
+        : hubTop("friends"),
+      kind: isGuest() ? "" : "is-hub",
       body: `<main class="chx-main">
         <div class="chx-two">
           ${isGuest()
@@ -3738,7 +3818,7 @@
           <button class="chx-door is-yellow" data-action="ch-join-open" type="button"><img src="assets/challenge/fox.webp" alt="" /><span><b>Join with a code</b><small>A friend dared you? Go.</small></span></button>
         </div>
         <section class="chx-sheet" aria-labelledby="chx-yours">
-          <h2 id="chx-yours">Your challenges</h2>
+          <div class="chx-sheethead"><h2 id="chx-yours">Your challenges</h2>${isGuest() ? "" : chIconButton('data-action="ch-refresh"', "Refresh challenges", gxIcon("refresh", 22))}</div>
           ${state.error ? `<p class="chx-error" role="alert">Couldn't load your challenges: ${escapeHtml(state.error)} <button class="chx-link" data-action="ch-refresh" type="button">Try again</button></p>` : ""}
           ${state.list.length ? `<div class="chx-list">${state.list.map((challenge) => {
             const status = chStatus(challenge);
@@ -3885,7 +3965,7 @@
     const show = () => {
       const count = `<b class="chx-count">${state.play.count}</b>`;
       // Build the world once and swap only the number, so the drifting cloud and stars never restart mid-count.
-      if (!chWorld(`play-count-${id}`, { top: chTop(title, back), body: `<main class="chx-main chx-countbox" role="status">${count}</main>` })) root.querySelector(".chx-countbox").innerHTML = count;
+      if (!chWorld(`play-count-${id}`, { top: chTop(title, back, "", true), body: `<main class="chx-main chx-countbox" role="status">${count}</main>` })) root.querySelector(".chx-countbox").innerHTML = count;
       chFx("count");
       app.chWait = setTimeout(() => {
         if (app.view.name !== view || state.play?.id !== id) return;
@@ -4292,7 +4372,7 @@
 
     if (screen.startsWith("count")) {
       const left = Math.max(1, Math.min(3, Math.ceil((chLiveAt(challenge) - chServerNow()) / 1000)));
-      if (chWorld(`live-count-${challenge.id}-${index}`, { top: chTop(`Question ${index + 1} of ${total}`, "ch-list"), body: `<main class="chx-main chx-countbox" role="status"><b class="chx-count" data-chx-live-count>${left}</b></main>` })) {
+      if (chWorld(`live-count-${challenge.id}-${index}`, { top: chTop(`Question ${index + 1} of ${total}`, "ch-list", "", true), body: `<main class="chx-main chx-countbox" role="status"><b class="chx-count" data-chx-live-count>${left}</b></main>` })) {
         chMusic(null);
         chFx("count");
       }
@@ -4364,7 +4444,7 @@
       return `<li class="chx-lb ${id === me ? "is-me" : ""}"><span class="chx-lb-rank">${chOrdinal(position)}</span>${chFace(challenge, id)}<span class="chx-what"><b>${escapeHtml(chName(challenge, id))}${id === me ? " (you)" : ""}</b><small>+${round.gains[id].toLocaleString()}${climbed > 0 ? ` · up ${climbed}` : ""}</small></span><em>${round.totals[id].toLocaleString()}</em></li>`;
     };
     if (chWorld(`live-board-${challenge.id}-${index}-${confirm}-${challenge.answers.length}`, {
-      top: chTop(`After question ${index + 1} of ${total}`, "ch-list"),
+      top: chTop(`After question ${index + 1} of ${total}`, "ch-list", "", true),
       body: `<main class="chx-main"><section class="chx-sheet is-small">
         <h1 class="chx-center">${escapeHtml(chCall(challenge, round, last))}</h1>
         <ol class="chx-lbs">${round.rank.slice(0, 5).map(row).join("")}${at >= 5 ? row(me) : ""}</ol>
@@ -4710,7 +4790,7 @@
   // (options.solo), so mistakes, progress and XP all read them from the same history.
   const SO_TITLES = { quick: "Quick Play", speed: "Speed practice", study: "Study practice", fix: "Fix my mistakes" };
   // Section names on the paper, darkened for 4.5:1 against it.
-  const SO_INK = { "General Information": "#2f52a8", "Verbal Ability": "#6e35b8", "Numerical Ability": "#16665f", "Analytical Ability": "#a3342c" };
+  const SO_INK = { "General Information": "#7a5600", "Verbal Ability": "#a8432a", "Numerical Ability": "#16665f", "Analytical Ability": "#1f5fa8" };
   const HUB_TABS = [
     ["dashboard", "Play", "dashboard", `<path d="M7 4l13 8-13 8z" fill="currentColor"/>`],
     ["friends", "Friends", "ch-list", `<circle cx="8" cy="9" r="4" fill="currentColor"/><circle cx="17" cy="10" r="3" fill="currentColor"/><path d="M1 21c0-4 3-7 7-7s7 3 7 7zM14 21c0-2 0-4-1-6 4-1 9 1 10 6z" fill="currentColor"/>`],
@@ -5303,8 +5383,12 @@
     const banner = L.item(wearing.banner);
     const kinds = [["avatar", "Avatars"], ["border", "Borders"], ["banner", "Banners"]];
     const items = L.ITEMS.filter((item) => item.kind === tab);
-    const preview = (item) => item.kind === "banner" ? `<img class="lk-bannerthumb" src="assets/${item.art}.webp" alt="" />` : gxAvatar("is-md", { [item.kind]: item.id });
+    // A border is shown on its own, on an empty plate; with your avatar inside, every preview was mostly your face.
+    const preview = (item) => item.kind === "banner" ? `<img class="lk-bannerthumb" src="assets/${item.art}.webp" alt="" />`
+      : item.kind === "border" ? `<span class="lk-av lk-${item.id} is-md is-plate"><i class="lk-in"></i>${item.art ? `<img class="lk-deco" src="assets/${item.art}.webp" alt="" />` : ""}</span>`
+      : gxAvatar("is-md", { [item.kind]: item.id });
     hubWorld("me", hubTop("me"), `<main class="chx-main lk-page">
+      ${pageBack(app.cameFrom === "me" ? ["dashboard", "Home"] : backToTab())}
       <section class="lk-card" aria-labelledby="me-h">
         <img class="lk-banner" src="assets/${banner.art}.webp" alt="" />
         <div class="lk-cardbody">
@@ -5434,16 +5518,19 @@
       setView({ name: "friends" });
       return true;
     }
-    if (target.dataset.chSkill) {
-      const key = target.dataset.chSkill;
-      if (state.draft.skills.has(key)) state.draft.skills.delete(key);
-      else state.draft.skills.add(key);
-      target.setAttribute("aria-pressed", String(state.draft.skills.has(key)));
+    if (target.dataset.chSkill || target.dataset.chSection) {
+      const keys = target.dataset.chSection ? CH_SKILLS.filter((skill) => skill[2] === target.dataset.chSection).map((skill) => skill[0]) : [target.dataset.chSkill];
+      const allOn = keys.every((key) => state.draft.skills.has(key));
+      keys.forEach((key) => (allOn ? state.draft.skills.delete(key) : state.draft.skills.add(key)));
+      state.draft.title = root.querySelector("[data-ch-title]")?.value ?? state.draft.title;
+      app.chExactOpen = Boolean(root.querySelector(".chx-exact")?.open);
+      // Redraw so the section cards and the exact types stay in step.
+      root.querySelector(".chx").dataset.key = "";
+      render();
       return true;
     }
-    if (target.dataset.chCount || target.dataset.chStep) {
-      state.draft.count = Math.max(CH_MIN, Math.min(CH_MAX, target.dataset.chCount ? Number(target.dataset.chCount) : state.draft.count + Number(target.dataset.chStep)));
-      root.querySelector("[data-ch-count-out]").textContent = String(state.draft.count);
+    if (target.dataset.chCount) {
+      state.draft.count = Math.max(CH_MIN, Math.min(CH_MAX, Number(target.dataset.chCount)));
       root.querySelectorAll("[data-ch-count]").forEach((button) => button.setAttribute("aria-pressed", String(Number(button.dataset.chCount) === state.draft.count)));
       return true;
     }
@@ -5631,7 +5718,7 @@
         </div>
         ${tab === "mistakes" ? mistakesTabContent() : tab === "flagged" ? flaggedTabContent() : practiceTabContent()}
       </div>`;
-    root.innerHTML = gxShell(content, "practice");
+    root.innerHTML = gxShell(content, "practice", ["dashboard", "Home"]);
   }
 
   function renderRecentAttempts() {
@@ -5640,33 +5727,43 @@
     const average = averagePercent(completed);
     const highest = completed.reduce((best, attempt) => Math.max(best, resultPercent(attempt)), 0);
     const stats = categoryPerformance(completed);
-    const sections = practiceCategoriesForDisplay().map((category) => ({ category, percent: stats[category.section] ? categoryPercent(stats[category.section], category.section) : null }));
-    const weakest = sections.filter((row) => row.percent !== null).sort((a, b) => a.percent - b.percent)[0];
+    // A section counts as measured only after enough answers; before that its bar shows how many more it needs.
+    const sections = practiceCategoriesForDisplay().map((category) => {
+      const answered = stats[category.section]?.answered || 0;
+      return { category, answered, percent: answered >= PROGRESS_MIN.sectionAnswers ? categoryPercent(stats[category.section], category.section) : null };
+    });
+    const measured = sections.filter((row) => row.percent !== null);
+    const weakest = measured.length >= 2 ? measured.sort((a, b) => a.percent - b.percent)[0] : null;
     const rows = filteredAttemptsByTab(attempts, app.recentTab);
     const done = (attempt) => attempt.status === "submitted" || attempt.status === "timed_out";
     const content = `
       <div class="gx-home">
-        <div class="gx-review-head"><div><h1>Progress</h1><p class="gx-muted">How your mocks and practice sets are going.</p></div></div>
-        <div class="gx-stats is-row">
+        <div class="gx-review-head"><div><h1>Progress</h1><p class="gx-readiness">${escapeHtml(gxReadiness(completed, sections))}</p></div></div>
+        ${completed.length ? "" : `<button class="gx-btn is-primary gx-firststep" data-action="so-quick" type="button">QUICK PLAY</button>`}
+        ${completed.length ? `<div class="gx-stats is-row">
           <div><strong>${completed.length}</strong><span>finished runs</span></div>
           <div><strong>${average == null ? "–" : `${Math.round(average)}%`}</strong><span>average score</span></div>
           <div><strong>${completed.length ? `${Math.round(highest)}%` : "–"}</strong><span>best score</span></div>
           <div><strong class="gx-accent">${gxSealShelf().earned.length ? gxPassTick() : ""}${gxSealShelf().earned.length} of ${examVersions.length}</strong><span>mocks passed</span></div>
-        </div>
+        </div>` : ""}
         <section class="gx-card">
           <div class="gx-card-head"><h2>Your level</h2></div>
           ${gxLevelBlock(gxXp())}
-          <div class="gx-xpparts">${[["practice", "Quick Play and practice"], ["fix", "Fix my mistakes"], ["exam", "Real Exam"], ["friends", "Friends' challenges"], ["days", "Days you played"]].map(([key, label]) => `<div><strong>${gxXpParts()[key].toLocaleString()}</strong><span>${label}</span></div>`).join("")}</div>
+          <div class="gx-xpparts"${gxXp() ? "" : " hidden"}>${[["practice", "Quick Play and practice"], ["fix", "Fix my mistakes"], ["exam", "Real Exam"], ["friends", "Friends' challenges"], ["days", "Days you played"]].map(([key, label]) => `<div><strong>${gxXpParts()[key].toLocaleString()} XP</strong><span>from ${label.replace(/^Days/, "days")}</span></div>`).join("")}</div>
         </section>
         <div class="gx-split">
           <section class="gx-card">
-            <div class="gx-card-head"><h2>Score history</h2><span class="gx-muted">Pass line 80%</span></div>
+            <div class="gx-card-head"><h2>Mock scores</h2><span class="gx-muted">Pass line 80%</span></div>
             ${gxScoreChart(completed)}
+            <div class="gx-card-head is-sub"><h2>Daily practice</h2></div>
+            ${gxDailyAccuracy(completed)}
           </section>
           <section class="gx-card gx-sidecard">
             <div class="gx-card-head"><h2>By section</h2></div>
             <div class="gx-meters is-compact">
-              ${sections.map(({ category, percent }) => `<div class="gx-meter" style="${gxToneStyle(category.section)}"><span class="gx-meter-label">${escapeHtml(category.label)}</span><div class="gx-meter-bar"><i style="width: ${percent ?? 0}%"></i><b style="left: ${PASSING_PERCENT}%"></b></div><strong class="${percent !== null && percent < PASSING_PERCENT ? "is-warn" : ""}">${percent === null ? "–" : `${percent}%`}</strong></div>`).join("")}
+              ${sections.map(({ category, percent, answered }) => percent === null
+                ? `<div class="gx-meter is-pending" style="${gxToneStyle(category.section)}"><span class="gx-meter-label">${escapeHtml(category.label)}</span><div class="gx-meter-bar"><i style="width: ${Math.round((answered / PROGRESS_MIN.sectionAnswers) * 100)}%"></i></div><small>${answered}/${PROGRESS_MIN.sectionAnswers}<span class="chx-sr"> answers, measured at ${PROGRESS_MIN.sectionAnswers}</span></small></div>`
+                : `<div class="gx-meter" style="${gxToneStyle(category.section)}"><span class="gx-meter-label">${escapeHtml(category.label)}</span><div class="gx-meter-bar"><i style="width: ${percent}%"></i><b style="left: ${PASSING_PERCENT}%"></b></div><strong class="${percent < PASSING_PERCENT ? "is-warn" : ""}">${percent}%</strong></div>`).join("")}
             </div>
             <button class="gx-btn is-primary" data-action="so-quick" type="button">Quick Play${weakest ? `: ${escapeHtml(weakest.category.label)}` : ""}</button>
           </section>
@@ -8575,6 +8672,7 @@
       const lastAttempt = attempts.find((attempt) => Object.values(attempt.answers).some((answer) => answer.section === section));
       output[section] = {
         percent: (correct / related.length) * 100,
+        answered: related.filter((answer) => answer.selected_choice).length,
         last: lastAttempt?.submitted_at || lastAttempt?.started_at
       };
     }

@@ -5,25 +5,26 @@
 @font-face { font-family: "Literata"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("assets/fonts/literata-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 
 .gx {
-  --bg: #12151c; --surface: #1b1f2a; --surface-2: #252a38; --track: #2a3040; --line: #2f3546; --line-strong: #3a4154;
-  --text: #f2f4f8; --text-2: #c9cfdb; --muted: #a3abbd;
-  --primary: #ffc93c; --primary-edge: #d99b00; --on-primary: #1b1500;
-  --select: #4db8ff; --select-tint: rgba(77, 184, 255, .12); --on-select: #0b1220;
+  /* The town at midnight: warm plum night instead of the old graphite cockpit, calm enough for three hours. */
+  --bg: #1b1320; --surface: #2a1e2e; --surface-2: #35273a; --track: #3b2c40; --line: #46364b; --line-strong: #5a4760;
+  --text: #fff7ea; --text-2: #ecdfd2; --muted: #c9b8bf;
+  --primary: #ffc93c; --primary-edge: #d99b00; --on-primary: #22143f;
+  --select: #2bbfa4; --select-tint: rgba(43, 191, 164, .16); --on-select: #22143f;
   --good: #5be08a; --warn: #ffb25e; --flag: #ffb25e; --mark: rgba(255, 201, 60, .28);
-  --general: #b07cff; --verbal: #ff7a6b; --numerical: #4db8ff; --analytical: #7bd66b;
-  --general-ink: #c8a6ff; --verbal-ink: #ff9c90; --numerical-ink: #7ccbff; --analytical-ink: #9be68d;
+  --general: #ffc93c; --verbal: #ff9a7a; --numerical: #2bbfa4; --analytical: #7fc4ff;
+  --general-ink: #ffd866; --verbal-ink: #ffb49a; --numerical-ink: #5fdcc4; --analytical-ink: #a3d5ff;
   position: fixed; inset: 0; z-index: 5; overflow-y: auto; overflow-x: hidden;
   background: var(--bg); color: var(--text);
-  font: 700 16px/1.4 Nunito, system-ui, sans-serif; letter-spacing: 0;
+  font: 600 16px/1.4 "Fredoka Local", Nunito, system-ui, sans-serif; letter-spacing: 0;
   color-scheme: dark;
 }
 .gx[data-theme="light"] {
   --bg: #f4f5f8; --surface: #ffffff; --surface-2: #eef0f4; --track: #e2e5eb; --line: #dde1e8; --line-strong: #c8cdd6;
   --text: #171a21; --text-2: #3b4250; --muted: #5d6675;
-  --select: #1478d4; --select-tint: rgba(20, 120, 212, .10); --on-select: #ffffff;
+  --select: #138a76; --select-tint: rgba(19, 138, 118, .12); --on-select: #ffffff;
   --good: #1a8f4c; --warn: #b05a00; --flag: #b05a00; --mark: rgba(255, 190, 30, .38);
-  --general: #8e55f0; --verbal: #e5533f; --numerical: #1f8fe0; --analytical: #3f9e31;
-  --general-ink: #6f3fd0; --verbal-ink: #c2402e; --numerical-ink: #1468b5; --analytical-ink: #2f7a24;
+  --general: #c9930f; --verbal: #d2603f; --numerical: #138a76; --analytical: #2f7fd0;
+  --general-ink: #7a5600; --verbal-ink: #a8432a; --numerical-ink: #0f6b5c; --analytical-ink: #1f5fa8;
   color-scheme: light;
 }
 .gx *, .gx *::before, .gx *::after { box-sizing: border-box; }
