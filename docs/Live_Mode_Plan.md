@@ -1,6 +1,23 @@
-# Live Mode plan (draft, 2026-12-11)
+# Live Mode plan (2026-12-11)
 
-Not built yet. Needs the user's yes on the open questions and on the database change before any work starts.
+**Status, 2026-12-11: built and tested locally, not live.** The user chose to build Live mode and the custom count together, with the recommended answers to the open questions below.
+
+- **Database:** `supabase/live_challenges.sql` holds the change, and `supabase/live_challenges_rls_check.sql` is its check, which rolls back. Neither has been run on the live project; that needs the owner's approval.
+- **Local SQL test:** `qa/2026-12-11-live/sql.cjs` runs both files and both RLS checks in PGlite, with a stand-in for Supabase auth. It passes 23/23 for the old challenges and 30/30 for live. When two rules were broken on purpose, it caught both.
+- **App:** `node qa/2026-12-11-live/live.cjs shots` renders the new screens at desktop and phone size and passes 19/0. `live.cjs flow` passes 20/0. It plays a whole game with four browser profiles against a fake server that follows the SQL, including:
+  - a late joiner being refused
+  - one shared question and one shared leaderboard on every phone
+  - server-timed answers
+  - the host dropping out on an answer screen and the friends carrying on
+  - a timed-out blank answer
+  - the podium
+- **Order to ship:** run the SQL and its check first, then push the app. Until the SQL runs, the live database refuses Live games and challenges with more than 15 questions. Async challenges with 5, 10 or 15 questions keep working either way, because the app still sends them with the original five arguments.
+- **Not tested:** real Supabase Realtime, two real accounts on two real phones, and guests (anonymous accounts) in a live game. Guests can join challenges today, so they can join a live lobby too.
+- **Differences from the plan below:**
+  - The answer screen shows the verdict, then the leaderboard, for 10 seconds in all.
+  - There is no pause.
+  - The lobby needs only the host to start, so a host can play a live game alone.
+  - Live players' phones listen to the game and player rows over Realtime. The plan's private channel for an "answered" count was replaced by a `live_answered` column on the game row.
 
 ## What it is
 

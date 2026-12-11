@@ -97,6 +97,11 @@
     "challenge-play",
     "challenge-waiting",
     "challenge-replay",
+    "challenge-live",
+    "challenge-live-guest",
+    "challenge-live-ask",
+    "challenge-live-verdict",
+    "challenge-live-board",
     "review",
     "review-empty",
     "practice",
@@ -519,6 +524,7 @@
       if (fixtureState === "challenge-new") return setView({ name: "friends", step: "new" });
       if (fixtureState === "challenge-join") return setView({ name: "friends", step: "join" });
       if (fixtureState === "challenge-play") return setView({ name: "challenge-play", challengeId: "fx-play" });
+      if (fixtureState.startsWith("challenge-live")) return chLiveFixture(fixtureState.slice("challenge-live-".length));
       return setView({ name: "challenge", challengeId: fixtureState === "challenge-waiting" ? "fx-waiting" : "fx-revealed" });
     }
     if (fixtureState === "exam-final") {
@@ -3315,9 +3321,13 @@
   const CH_CAST = ["chick", "cat", "fox", "owl", "hamster", "panda", "frog", "penguin", "koala"];
   const CH_COLORS = ["#ffc93c", "#5eddb0", "#ff8a78", "#8fb2ff", "#c9a2ff", "#ffb35c", "#8fe07a", "#7fd8ea", "#d9c7b0"];
   const CH_PLACES = ["1st", "2nd", "3rd"];
+  // A challenge has 5 to 30 questions (supabase/live_challenges.sql); these are the quick picks.
+  const CH_COUNTS = [5, 10, 20, 30];
+  const CH_MIN = 5;
+  const CH_MAX = 30;
 
   function chState() {
-    app.ch ||= { list: [], loaded: false, loading: null, error: "", draft: { skills: new Set(CH_DEFAULT_SKILLS), count: 10, hours: 24, title: "" }, created: null, joinCode: "", confirmEnd: null, busy: "", feedback: null, play: null, finishError: "" };
+    app.ch ||= { list: [], loaded: false, loading: null, error: "", draft: { skills: new Set(CH_DEFAULT_SKILLS), count: 10, hours: 24, title: "", mode: "async" }, created: null, joinCode: "", confirmEnd: null, busy: "", feedback: null, play: null, finishError: "" };
     return app.ch;
   }
 
@@ -3383,6 +3393,7 @@
       chMusic(null);
       window.CSC_CHALLENGE_FX?.clear();
     }
+    if (nextView !== "challenge-play") chLiveStop();
     if (nextView !== "challenge-play" && nextView !== "solo") {
       clearInterval(app.chTimer);
       clearTimeout(app.chWait);
@@ -3473,9 +3484,14 @@
     return hours ? `${hours} h ${minutes} m` : `${minutes} m`;
   }
 
+  function chLive(challenge) {
+    return challenge?.mode === "live" && !chRevealed(challenge);
+  }
+
   function chStatus(challenge) {
     const mine = chMine(challenge);
     if (chRevealed(challenge)) return { key: "results", label: "Results are in" };
+    if (chLive(challenge)) return { key: "play", label: challenge.live_phase === "lobby" ? "In the lobby" : "Live now" };
     if (!mine?.finished_at) return { key: "play", label: chAnswersOf(challenge, chUserId()).length ? "Keep going" : "Your turn" };
     const waiting = challenge.players.filter((player) => !player.finished_at).length;
     return { key: "waiting", label: `Waiting for ${waiting}` };
@@ -3556,14 +3572,23 @@
     const draw = chDraw(skills, state.draft.count);
     if (draw.ids.length < state.draft.count) return showToast("Not enough questions in those types. Add another type.");
     const title = String(state.draft.title || "").trim() || "Speed round";
+    const live = state.draft.mode === "live";
+    // A live game has 3 hours to start and finish; an abandoned one then shows its results like any other.
+    const hours = live ? 3 : state.draft.hours;
     if (app.fixtureMode) {
       const id = `fixture-ch-${Date.now()}`;
-      state.list.unshift({ id, code: "K7QX2M", host_id: chUserId(), title, question_ids: draw.ids, question_timers: draw.timers, question_types: skills, choice_seed: 12345, created_at: nowIso(), deadline: new Date(Date.now() + state.draft.hours * 3600000).toISOString(), ended_at: null, players: [{ challenge_id: id, user_id: chUserId(), display_name: firstName(displayName(app.profile)), badge: Number(app.profile?.avatar_preset || 0), joined_at: nowIso(), finished_at: null }], answers: [] });
+      state.list.unshift({ id, code: "K7QX2M", host_id: chUserId(), title, question_ids: draw.ids, question_timers: draw.timers, question_types: skills, choice_seed: 12345, created_at: nowIso(), deadline: new Date(Date.now() + hours * 3600000).toISOString(), ended_at: null, mode: state.draft.mode, live_phase: live ? "lobby" : null, live_index: null, live_phase_at: null, live_answered: 0, players: [{ challenge_id: id, user_id: chUserId(), display_name: firstName(displayName(app.profile)), badge: Number(app.profile?.avatar_preset || 0), joined_at: nowIso(), finished_at: null }], answers: [] });
       state.created = { id, code: "K7QX2M" };
-      return;
+    } else {
+      // Async calls keep the original five arguments, so they also work against a database without live_challenges.sql.
+      state.created = await chRpc("create_challenge", { p_title: title, p_question_ids: draw.ids, p_question_timers: draw.timers, p_question_types: skills, p_hours: hours, ...(live ? { p_mode: "live" } : {}) });
+      await chLoad(true);
     }
-    state.created = await chRpc("create_challenge", { p_title: title, p_question_ids: draw.ids, p_question_timers: draw.timers, p_question_types: skills, p_hours: state.draft.hours });
-    await chLoad(true);
+    if (live) {
+      const id = state.created.id;
+      state.created = null;
+      setView({ name: "challenge-play", challengeId: id });
+    }
   }
 
   async function chJoin(code) {
@@ -3661,7 +3686,8 @@
       return;
     }
     if (step === "new") {
-      chWorld(`friends-new-${state.busy}`, {
+      const live = draft.mode === "live";
+      chWorld(`friends-new-${state.busy}-${draft.mode}`, {
         top: chTop("New challenge"),
         body: `<main class="chx-main"><section class="chx-sheet">
           <div class="chx-fields">
@@ -3670,10 +3696,16 @@
               ${["Verbal Ability", "Analytical Ability", "Numerical Ability", "General Information"].map((group) => `<div class="chx-chips" role="group" aria-label="${escapeAttr(group)}">${CH_SKILLS.filter((skill) => skill[2] === group).map(([key, label]) => `<button class="chx-chip" data-ch-skill="${escapeAttr(key)}" aria-pressed="${draft.skills.has(key)}" type="button">${escapeHtml(label)}</button>`).join("")}</div>`).join("")}
             </div>
             <div class="chx-side">
-              <h2>How many?</h2>
-              <div class="chx-seg" role="group" aria-label="Number of questions">${[5, 10, 15].map((count) => `<button data-ch-count="${count}" aria-pressed="${draft.count === count}" type="button">${count}</button>`).join("")}</div>
-              <h2>Results unlock in</h2>
-              <div class="chx-seg" role="group" aria-label="Deadline">${[[6, "6 h"], [24, "24 h"], [48, "2 days"], [72, "3 days"]].map(([hours, label]) => `<button data-ch-hours="${hours}" aria-pressed="${draft.hours === hours}" type="button">${label}</button>`).join("")}</div>
+              <h2>How to play</h2>
+              <div class="chx-seg" role="group" aria-label="How to play">${[["async", "Anytime"], ["live", "Live"]].map(([mode, label]) => `<button data-ch-mode="${mode}" aria-pressed="${draft.mode === mode}" type="button">${label}</button>`).join("")}</div>
+              <p class="chx-hint">${live ? "Everyone plays together, right now. You start the game when your friends are in." : "Everyone plays when they like. Results unlock when all finish."}</p>
+              <h2 id="chx-count-label">How many questions?</h2>
+              <div class="chx-stepper" role="group" aria-labelledby="chx-count-label">
+                <button class="chx-icon" data-ch-step="-1" type="button" aria-label="Fewer questions">−</button><output data-ch-count-out aria-live="polite">${draft.count}</output><button class="chx-icon" data-ch-step="1" type="button" aria-label="More questions">+</button>
+                <div class="chx-seg" role="group" aria-label="Quick picks">${CH_COUNTS.map((count) => `<button data-ch-count="${count}" aria-pressed="${draft.count === count}" type="button">${count}</button>`).join("")}</div>
+              </div>
+              ${live ? "" : `<h2>Results unlock in</h2>
+              <div class="chx-seg" role="group" aria-label="Deadline">${[[6, "6 h"], [24, "24 h"], [48, "2 days"], [72, "3 days"]].map(([hours, label]) => `<button data-ch-hours="${hours}" aria-pressed="${draft.hours === hours}" type="button">${label}</button>`).join("")}</div>`}
               <label class="chx-label">Name it<input class="chx-input" data-ch-title maxlength="60" placeholder="Speed round" value="${escapeAttr(draft.title)}" /></label>
             </div>
           </div>
@@ -3758,6 +3790,7 @@
     }
     const state = chState();
     if (chMine(challenge)?.finished_at || chRevealed(challenge)) return setView({ name: "challenge", challengeId: challenge.id });
+    if (chLive(challenge)) return chLivePage(challenge);
     const index = state.feedback?.index ?? chNextIndex(challenge);
     if (index < 0) return chSavingPage(challenge);
     if (state.play?.id !== challenge.id) return chReadyPage(challenge, index);
@@ -3969,7 +4002,7 @@
     }).join("")}</span>`).join("")}</div>`;
   }
 
-  function chVerdict(face, question, feedback, last, timed = true) {
+  function chVerdict(face, question, feedback, last, timed = true, button = `<button class="chx-btn is-violet is-big" data-action="ch-next" type="button">${last ? "FINISH" : "NEXT"}</button>`) {
     const say = feedback.correct ? (feedback.streak >= 3 ? "On fire!" : ["Tama!", "Syor na syor!", "Ayos!", "Galing!", "Panalo!"][feedback.index % 5]) : feedback.choice ? "Sayang!" : "Ubos oras!";
     const right = question?.choices.find((choice) => choice.id === question.correct);
     const why = question?.explanation || `The answer is ${right?.text || ""}.`;
@@ -3979,7 +4012,7 @@
           ${timed ? `<div class="chx-gains"><span class="chx-gain ${feedback.correct ? "" : "is-none"}">+${feedback.points}</span>${feedback.correct ? `<span class="chx-fast">in ${(feedback.ms / 1000).toFixed(1)} s</span>` : ""}${feedback.bonus ? `<span class="chx-bonus">${feedback.streak} in a row, +100</span>` : ""}</div>` : ""}
         </div>
       </div>
-      <div class="chx-foot"><p class="chx-note"><b>Bakit?</b><span>${escapeHtml(why)}</span></p><button class="chx-btn is-violet is-big" data-action="ch-next" type="button">${last ? "FINISH" : "NEXT"}</button></div>`;
+      <div class="chx-foot"><p class="chx-note"><b>Bakit?</b><span>${escapeHtml(why)}</span></p>${button}</div>`;
   }
 
   function chNext() {
@@ -4041,6 +4074,333 @@
     render();
   }
 
+  // ---- Live games (2026-12-11) ----
+  // Everyone sees the same step at the same moment. The database holds the step (supabase/live_challenges.sql): the
+  // lobby, then for each question a 3-2-1, the question, and the answer screen (verdict, then leaderboard), then done.
+  // Phones hear each change over Realtime and also check every 2 seconds. Any phone may move the game on once a step is
+  // due, so the game keeps going if the host's phone drops; the database moves it only once.
+  const CH_LIVE_VERDICT_MS = 5000;
+  // The host's phone leaves the answer screen after 10 s; the database lets the other phones do it after 12 s.
+  const CH_LIVE_ANSWER_MS = 10000;
+  const CH_LIVE_FALLBACK_MS = 12500;
+
+  function chServerNow() {
+    return Date.now() + (app.chLive?.offset || 0);
+  }
+
+  function chLiveAt(challenge) {
+    return new Date(challenge.live_phase_at || 0).getTime();
+  }
+
+  function chLiveStop() {
+    const sync = app.chLive;
+    if (!sync) return;
+    app.chLive = null;
+    clearInterval(sync.poll);
+    clearInterval(sync.tick);
+    if (sync.channel) app.client?.removeChannel?.(sync.channel);
+  }
+
+  // The server's clock, from a round trip: every phone counts down to the same moment.
+  function chLiveClock(sentAt, serverTime) {
+    if (app.chLive && serverTime) app.chLive.offset = new Date(serverTime).getTime() - (sentAt + Date.now()) / 2;
+  }
+
+  function chLiveStart(challenge) {
+    if (app.chLive?.id === challenge.id) return app.chLive;
+    chLiveStop();
+    const sync = app.chLive = { id: challenge.id, offset: 0, busy: false, pressed: "", pressedAt: 0, screen: "", picked: null };
+    if (!app.fixtureMode) {
+      const sentAt = Date.now();
+      chRpc("challenge_clock").then((now) => chLiveClock(sentAt, now)).catch(() => {});
+      const refresh = () => chLiveFetch(challenge.id);
+      sync.channel = app.client.channel?.(`live-${challenge.id}`)
+        .on("postgres_changes", { event: "UPDATE", schema: "public", table: "challenges", filter: `id=eq.${challenge.id}` }, refresh)
+        .on("postgres_changes", { event: "INSERT", schema: "public", table: "challenge_players", filter: `challenge_id=eq.${challenge.id}` }, refresh)
+        .subscribe();
+      sync.poll = setInterval(refresh, 2000);
+    }
+    sync.tick = setInterval(chLiveTick, 250);
+    return sync;
+  }
+
+  // One game's row, players and the answers this player may see.
+  async function chLiveFetch(id) {
+    const sync = app.chLive;
+    if (!sync || sync.id !== id || sync.busy) return;
+    sync.busy = true;
+    let fresh = null;
+    let players = [];
+    let answers = [];
+    try {
+      const [row, people, rows] = await Promise.all([
+        app.client.from("challenges").select("*").eq("id", id),
+        app.client.from("challenge_players").select("*").eq("challenge_id", id),
+        app.client.from("challenge_answers").select("*").eq("challenge_id", id)
+      ]);
+      if (row.error || people.error || rows.error) throw row.error || people.error || rows.error;
+      fresh = (row.data || []).find((item) => item.id === id);
+      players = (people.data || []).filter((player) => player.challenge_id === id).sort((a, b) => String(a.joined_at).localeCompare(String(b.joined_at)));
+      answers = (rows.data || []).filter((answer) => answer.challenge_id === id);
+    } catch {
+      // The next check tries again; the screen keeps the last step it knew.
+    } finally {
+      sync.busy = false;
+    }
+    const challenge = chFind(id);
+    if (!fresh || !challenge || app.chLive !== sync) return;
+    // An answer this phone just sent may not be in a read that started before it was saved.
+    const mine = challenge.answers.filter((answer) => answer.user_id === chUserId() && !answers.some((row) => row.user_id === answer.user_id && row.question_index === answer.question_index));
+    Object.assign(challenge, fresh, { players, answers: [...answers, ...mine] });
+    if (app.view.name === "challenge-play" && app.view.challengeId === id) render();
+  }
+
+  // What this phone should show now.
+  function chLiveScreen(challenge) {
+    const now = chServerNow();
+    const at = chLiveAt(challenge);
+    if (challenge.live_phase === "question") return `${now < at ? "count" : "ask"}-${challenge.live_index}`;
+    if (challenge.live_phase === "answer") return `${now < at + CH_LIVE_VERDICT_MS ? "verdict" : "board"}-${challenge.live_index}`;
+    return challenge.live_phase || "lobby";
+  }
+
+  function chLiveTick() {
+    const sync = app.chLive;
+    const challenge = sync && chFind(sync.id);
+    if (!challenge || app.view.name !== "challenge-play" || app.view.challengeId !== sync.id) return;
+    if (!chLive(challenge)) {
+      // Done: load everything for the race replay.
+      chLoad(true).then(() => app.view.name.startsWith("challenge") && render());
+      return render();
+    }
+    const now = chServerNow();
+    const at = chLiveAt(challenge);
+    const host = challenge.host_id === chUserId();
+    if (challenge.live_phase === "question") {
+      const timer = challenge.question_timers[challenge.live_index] * 1000;
+      const everyone = challenge.live_answered >= challenge.players.length;
+      // The host's phone closes the question; the others wait a moment longer in case it has dropped.
+      if (everyone ? now >= at : now >= at + timer + (host ? 1000 : 2500)) chLiveAdvance(challenge);
+    } else if (challenge.live_phase === "answer" && now >= at + (host ? CH_LIVE_ANSWER_MS : CH_LIVE_FALLBACK_MS)) {
+      chLiveAdvance(challenge);
+    }
+    if (chLiveScreen(challenge) !== sync.screen) render();
+    else chLiveUpdate(challenge);
+  }
+
+  // Asks the database to move from the step this phone sees. A step that already moved on is left alone there.
+  async function chLiveAdvance(challenge, pressed = false) {
+    const sync = app.chLive;
+    if (!sync) return;
+    const step = `${challenge.live_index}-${challenge.live_phase}`;
+    if (sync.pressed === step && Date.now() - sync.pressedAt < 1500) return;
+    sync.pressed = step;
+    sync.pressedAt = Date.now();
+    if (app.fixtureMode) {
+      chLiveLocal(challenge);
+      return render();
+    }
+    const sentAt = Date.now();
+    try {
+      const next = await chRpc("live_advance", { p_challenge: challenge.id, p_index: challenge.live_index, p_phase: challenge.live_phase });
+      chLiveClock(sentAt, next.server_now);
+      if (next.live_phase === challenge.live_phase && next.live_index === challenge.live_index) return;
+      Object.assign(challenge, { live_phase: next.live_phase, live_index: next.live_index, live_phase_at: next.live_phase_at, live_answered: next.live_answered, ended_at: next.ended_at });
+      render();
+      chLiveFetch(challenge.id);
+    } catch (error) {
+      if (pressed) showToast(readableError(error));
+    }
+  }
+
+  // QA fixtures only: the same steps as live_advance(), without a database.
+  function chLiveLocal(challenge) {
+    const soon = (seconds) => new Date(Date.now() + seconds * 1000).toISOString();
+    if (challenge.live_phase === "lobby") Object.assign(challenge, { live_phase: "question", live_index: 0, live_phase_at: soon(4), live_answered: 0 });
+    else if (challenge.live_phase === "question") Object.assign(challenge, { live_phase: "answer", live_phase_at: soon(0) });
+    else if (challenge.live_index >= challenge.question_ids.length - 1) Object.assign(challenge, { live_phase: "done", ended_at: nowIso() });
+    else Object.assign(challenge, { live_phase: "question", live_index: challenge.live_index + 1, live_phase_at: soon(3), live_answered: 0 });
+  }
+
+  async function chLiveAnswer(challenge, choice) {
+    const sync = app.chLive;
+    const index = challenge.live_index;
+    if (!sync || challenge.live_phase !== "question" || chServerNow() < chLiveAt(challenge) || sync.picked?.index === index) return;
+    clearInterval(app.chTimer);
+    const question = chQuestion(challenge, index);
+    const timer = challenge.question_timers[index];
+    const correct = Boolean(choice) && choice === question?.correct;
+    const ms = Math.max(0, Math.round(chServerNow() - chLiveAt(challenge)));
+    sync.picked = { index, choice, ms };
+    chFx("tap");
+    const keep = (points, answerMs) => {
+      if (!challenge.answers.some((answer) => answer.user_id === chUserId() && answer.question_index === index)) {
+        challenge.answers.push({ challenge_id: challenge.id, user_id: chUserId(), question_index: index, choice, answer_ms: answerMs, correct: correct && points > 0, points });
+      }
+    };
+    if (app.fixtureMode) {
+      keep(chPoints(correct, ms, timer), ms);
+      challenge.live_answered += 1;
+      return render();
+    }
+    render();
+    try {
+      // The database times the answer itself; its points are the ones that count.
+      const saved = await chRpc("submit_challenge_answer", { p_challenge: challenge.id, p_question_index: index, p_choice: choice, p_answer_ms: ms, p_correct: correct });
+      keep(saved.points, saved.answer_ms ?? ms);
+      chLiveFetch(challenge.id);
+    } catch (error) {
+      showToast(`That answer didn't count. ${readableError(error)}`);
+    }
+  }
+
+  function chLivePage(challenge) {
+    const sync = chLiveStart(challenge);
+    const state = chState();
+    const screen = chLiveScreen(challenge);
+    sync.screen = screen;
+    const host = challenge.host_id === chUserId();
+    const total = challenge.question_ids.length;
+    const index = challenge.live_index ?? 0;
+    const confirm = state.confirmEnd === challenge.id;
+    const endButton = host ? `<button class="chx-btn ${confirm ? "is-coral" : "is-plain"}" data-ch-end="${challenge.id}" type="button">${confirm ? "TAP AGAIN TO END" : "End the game"}</button>` : "";
+    chBand().wake();
+
+    if (screen === "lobby") {
+      chMusic("lobby");
+      chWorld(`live-lobby-${challenge.id}-${challenge.players.map((player) => player.user_id).join()}-${confirm}`, {
+        top: chTop(challenge.title),
+        body: `<main class="chx-main"><section class="chx-sheet">
+          <div class="chx-fields">
+            <div class="chx-center">
+              <h1>${host ? "Your friends are joining" : "You're in!"}</h1>
+              <p>${chCount(total, "question")}, played live.${host ? " Start when everyone is here." : ` Waiting for ${escapeHtml(chName(challenge, challenge.host_id))} to start.`}</p>
+              <div class="chx-room">${challenge.players.map((player) => `<div class="chx-mate is-done">${chFace(challenge, player.user_id)}<b>${escapeHtml(player.display_name)}${player.user_id === chUserId() ? " (you)" : ""}</b><small>${player.user_id === challenge.host_id ? "Host" : "Ready"}</small></div>`).join("")}</div>
+              ${host ? `<button class="chx-btn is-mint is-big" data-action="ch-live-next" type="button">START · ${chCount(challenge.players.length, "player")}</button>${endButton}` : ""}
+            </div>
+            <div class="chx-side chx-center">
+              <h2>Invite friends</h2>
+              ${chCodeBlocks(challenge.code)}
+              <div class="chx-row"><button class="chx-btn is-sky" data-ch-copy="${escapeAttr(challenge.code)}" type="button">Copy code</button><button class="chx-btn is-sky" data-ch-copy="${escapeAttr(chShareLink(challenge))}" type="button">Copy link</button></div>
+              <p>Up to 20 players. Joining closes when the game starts.</p>
+            </div>
+          </div>
+        </section>${CH_NOTE}</main>`
+      });
+      return;
+    }
+
+    if (screen.startsWith("count")) {
+      const left = Math.max(1, Math.min(3, Math.ceil((chLiveAt(challenge) - chServerNow()) / 1000)));
+      if (chWorld(`live-count-${challenge.id}-${index}`, { top: chTop(`Question ${index + 1} of ${total}`, "ch-list"), body: `<main class="chx-main chx-countbox" role="status"><b class="chx-count" data-chx-live-count>${left}</b></main>` })) {
+        chMusic(null);
+        chFx("count");
+      }
+      return;
+    }
+
+    const question = chQuestion(challenge, index);
+    const timer = challenge.question_timers[index];
+    const leave = { leave: "ch-list", leaveLabel: "Leave the game for now. It goes on without you." };
+
+    if (screen.startsWith("ask")) {
+      const picked = sync.picked?.index === index ? sync.picked : null;
+      const fresh = chWorld(`live-ask-${challenge.id}-${index}-${picked ? "locked" : "open"}`, chPlayScreen({
+        index, total, question, feedback: null, timer, score: chScore(challenge, chUserId()).total, ...leave,
+        extra: `<span class="chx-chip-top" data-chx-answered></span>`
+      }));
+      chLiveUpdate(challenge);
+      if (!fresh) return;
+      chFit();
+      if (picked) {
+        chMusic(null);
+        chDrawTime(timer, timer * 1000 - picked.ms);
+        root.querySelectorAll(".chx-tile").forEach((tile) => {
+          tile.disabled = true;
+          tile.classList.add(tile.dataset.chChoice === picked.choice ? "is-picked" : "is-out");
+        });
+      } else {
+        chMusic("think");
+        chTick(() => app.chLive === sync && sync.screen === screen && sync.picked?.index !== index, () => chLiveAnswer(challenge, null), timer, chLiveAt(challenge) - sync.offset);
+      }
+      return;
+    }
+
+    const last = index >= total - 1;
+    const mine = challenge.answers.find((answer) => answer.user_id === chUserId() && answer.question_index === index);
+    const before = chTally((n) => challenge.answers.find((answer) => answer.user_id === chUserId() && answer.question_index === n), index).total;
+    const score = chTally((n) => challenge.answers.find((answer) => answer.user_id === chUserId() && answer.question_index === n), index + 1);
+
+    if (screen.startsWith("verdict")) {
+      const feedback = { index, choice: mine?.choice ?? null, correct: Boolean(mine?.correct), points: mine?.points || 0, ms: mine?.answer_ms || 0, before, streak: score.streak, bonus: mine?.correct && score.streak >= 3 ? 100 : 0 };
+      if (question) question.selected_choice = feedback.choice;
+      const fresh = chWorld(`live-verdict-${challenge.id}-${index}`, chPlayScreen({
+        index, total, question, feedback, timer, score: before, ...leave,
+        verdict: chVerdict(chFace(challenge, chUserId()), question, feedback, last, true, `<p class="chx-hint" data-chx-next></p>`)
+      }));
+      if (fresh) {
+        chFit();
+        chMusic(null);
+        chDrawTime(timer, Math.max(0, timer * 1000 - feedback.ms));
+        chRollScore(before, score.total);
+        root.querySelector(".chx-tiles")?.classList.add("is-votes");
+        root.querySelectorAll(".chx-tile").forEach((tile) => tile.insertAdjacentHTML("beforeend", `<em class="chx-votes" data-chx-votes="${tile.dataset.chChoice}" hidden></em>`));
+        chFx(feedback.correct ? "right" : "wrong");
+        if (feedback.bonus) chFx("streak");
+        if (feedback.correct) chConfetti(root.querySelector(".chx-tile.is-right"), feedback.bonus > 0);
+      }
+      chLiveUpdate(challenge);
+      return;
+    }
+
+    // The leaderboard after this question.
+    const { rounds } = chRounds(challenge);
+    const round = rounds[index];
+    const me = chUserId();
+    const at = round.rank.indexOf(me);
+    const row = (id) => {
+      const position = round.rank.indexOf(id);
+      const climbed = round.was.indexOf(id) - position;
+      return `<li class="chx-lb ${id === me ? "is-me" : ""}"><span class="chx-lb-rank">${chOrdinal(position)}</span>${chFace(challenge, id)}<span class="chx-what"><b>${escapeHtml(chName(challenge, id))}${id === me ? " (you)" : ""}</b><small>+${round.gains[id].toLocaleString()}${climbed > 0 ? ` · up ${climbed}` : ""}</small></span><em>${round.totals[id].toLocaleString()}</em></li>`;
+    };
+    if (chWorld(`live-board-${challenge.id}-${index}-${confirm}-${challenge.answers.length}`, {
+      top: chTop(`After question ${index + 1} of ${total}`, "ch-list"),
+      body: `<main class="chx-main"><section class="chx-sheet is-small">
+        <h1 class="chx-center">${escapeHtml(chCall(challenge, round, last))}</h1>
+        <ol class="chx-lbs">${round.rank.slice(0, 5).map(row).join("")}${at >= 5 ? row(me) : ""}</ol>
+        <div class="chx-center">${host ? `<button class="chx-btn is-mint is-big" data-action="ch-live-next" type="button">${last ? "SHOW THE PODIUM" : "NEXT QUESTION"}</button>` : ""}<p class="chx-hint" data-chx-next></p>${endButton}</div>
+      </section></main>`
+    })) chMusic("lobby");
+    chLiveUpdate(challenge);
+  }
+
+  // Small changes inside the current screen, without rebuilding it.
+  function chLiveUpdate(challenge) {
+    const now = chServerNow();
+    const at = chLiveAt(challenge);
+    const count = root.querySelector("[data-chx-live-count]");
+    if (count) {
+      const left = String(Math.max(1, Math.min(3, Math.ceil((at - now) / 1000))));
+      if (count.textContent !== left) {
+        count.textContent = left;
+        chFx("count");
+      }
+    }
+    const answered = root.querySelector("[data-chx-answered]");
+    if (answered) answered.textContent = `${app.chLive?.picked?.index === challenge.live_index ? "Locked in · " : ""}${Math.min(challenge.live_answered, challenge.players.length)} of ${challenge.players.length} answered`;
+    root.querySelectorAll("[data-chx-votes]").forEach((box) => {
+      const votes = challenge.answers.filter((answer) => answer.question_index === challenge.live_index && answer.choice === box.dataset.chxVotes).length;
+      box.textContent = String(votes);
+      box.setAttribute("aria-label", `${chCount(votes, "player")} picked this`);
+      box.hidden = !votes;
+    });
+    const next = root.querySelector("[data-chx-next]");
+    if (next && challenge.live_phase === "answer") {
+      const seconds = Math.max(0, Math.ceil((at + CH_LIVE_ANSWER_MS - now) / 1000));
+      next.textContent = `${challenge.live_index >= challenge.question_ids.length - 1 ? "Final results" : "Next question"} in ${seconds} s`;
+    }
+  }
+
   // ---- Challenge page: before the reveal, the waiting room; after it, the race ----
   function renderChallenge() {
     const challenge = chFind(app.view.challengeId);
@@ -4050,6 +4410,7 @@
       return;
     }
     if (chRevealed(challenge)) chReplayPage(challenge);
+    else if (chLive(challenge)) setView({ name: "challenge-play", challengeId: challenge.id });
     else chWaitingPage(challenge);
   }
 
@@ -5080,10 +5441,21 @@
       target.setAttribute("aria-pressed", String(state.draft.skills.has(key)));
       return true;
     }
-    if (target.dataset.chCount || target.dataset.chHours) {
-      if (target.dataset.chCount) state.draft.count = Number(target.dataset.chCount);
-      else state.draft.hours = Number(target.dataset.chHours);
+    if (target.dataset.chCount || target.dataset.chStep) {
+      state.draft.count = Math.max(CH_MIN, Math.min(CH_MAX, target.dataset.chCount ? Number(target.dataset.chCount) : state.draft.count + Number(target.dataset.chStep)));
+      root.querySelector("[data-ch-count-out]").textContent = String(state.draft.count);
+      root.querySelectorAll("[data-ch-count]").forEach((button) => button.setAttribute("aria-pressed", String(Number(button.dataset.chCount) === state.draft.count)));
+      return true;
+    }
+    if (target.dataset.chHours) {
+      state.draft.hours = Number(target.dataset.chHours);
       target.closest("[role=group]").querySelectorAll("button").forEach((button) => button.setAttribute("aria-pressed", String(button === target)));
+      return true;
+    }
+    if (target.dataset.chMode) {
+      state.draft.title = root.querySelector("[data-ch-title]")?.value || state.draft.title;
+      state.draft.mode = target.dataset.chMode;
+      render();
       return true;
     }
     if (target.dataset.chCopy) {
@@ -5092,13 +5464,17 @@
     }
     if (target.dataset.chOpen) {
       const challenge = chFind(target.dataset.chOpen);
-      if (challenge && chStatus(challenge).key === "play") setView({ name: "challenge-play", challengeId: challenge.id });
+      if (challenge && (chLive(challenge) || chStatus(challenge).key === "play")) setView({ name: "challenge-play", challengeId: challenge.id });
       else setView({ name: "challenge", challengeId: target.dataset.chOpen });
       return true;
     }
     if (target.dataset.chPlay) {
       state.created = null;
       setView({ name: "challenge-play", challengeId: target.dataset.chPlay });
+      return true;
+    }
+    if (target.dataset.chChoice && app.view.name === "challenge-play" && chLive(chFind(app.view.challengeId))) {
+      chLiveAnswer(chFind(app.view.challengeId), target.dataset.chChoice);
       return true;
     }
     if (target.dataset.chChoice && app.view.name === "challenge-play") {
@@ -5128,6 +5504,12 @@
     }
     if (target.dataset.chJump) {
       app.chReplay?.control("jump", target.dataset.chJump);
+      return true;
+    }
+    if (action === "ch-live-next") {
+      chBand().wake();
+      const challenge = chFind(app.view.challengeId);
+      if (challenge) chLiveAdvance(challenge, true);
       return true;
     }
     if (action === "ch-watch") {
@@ -5213,8 +5595,30 @@
     const waiting = { ...base("fx-waiting", "Weeknight sprint", false), players: [{ challenge_id: "fx-waiting", user_id: me, display_name: "John", badge: 5, joined_at: nowIso(), finished_at: nowIso() }, { challenge_id: "fx-waiting", user_id: "fx-mara", display_name: "Mara", badge: 2, joined_at: nowIso(), finished_at: null }], answers: [] };
     ids.forEach((id, index) => waiting.answers.push({ challenge_id: "fx-waiting", user_id: me, question_index: index, choice: "A", answer_ms: 5000, correct: index % 3 !== 0, points: index % 3 !== 0 ? chPoints(true, 5000, timers[index]) : 0 }));
     const play = { ...base("fx-play", "Lunch break round", false), players: [{ challenge_id: "fx-play", user_id: "fx-ana", display_name: "Ana", badge: 4, joined_at: nowIso(), finished_at: nowIso() }, { challenge_id: "fx-play", user_id: me, display_name: "John", badge: 5, joined_at: nowIso(), finished_at: null }], answers: [], host_id: "fx-ana" };
-    state.list = [revealed, waiting, play];
+    // A live game: the lobby by default; ?fixture=challenge-live-<ask|verdict|board|guest> shows its other steps.
+    const live = { ...base("fx-live", "Friday night live", false), mode: "live", live_phase: "lobby", live_index: null, live_phase_at: null, live_answered: 0, players: people.map(([userId, name, badge]) => ({ challenge_id: "fx-live", user_id: userId, display_name: name, badge, joined_at: nowIso(), finished_at: null })), answers: [] };
+    state.list = [live, revealed, waiting, play];
     state.loaded = true;
+  }
+
+  function chLiveFixture(step) {
+    const live = chFind("fx-live");
+    const ago = (seconds) => new Date(Date.now() - seconds * 1000).toISOString();
+    if (step === "guest") live.host_id = "fx-mara";
+    if (step === "ask") Object.assign(live, { live_phase: "question", live_index: 2, live_phase_at: ago(6), live_answered: 2 });
+    if (step === "verdict" || step === "board") {
+      Object.assign(live, { live_phase: "answer", live_index: 2, live_phase_at: ago(step === "board" ? 6 : 0.5), live_answered: 4 });
+      // Three questions answered by everyone, the same way the race fixture does it.
+      for (const [userId, speed, misses] of [["fixture-user", 6, [1]], ["fx-mara", 4, []], ["fx-jun", 9, [0, 2]], ["fx-ana", 7, [2]]]) {
+        for (let index = 0; index <= 2; index += 1) {
+          const question = chQuestion(live, index);
+          const right = !misses.includes(index);
+          const ms = (speed + index) * 1000;
+          live.answers.push({ challenge_id: "fx-live", user_id: userId, question_index: index, choice: right ? question.correct : question.choices.find((choice) => choice.id !== question.correct).id, answer_ms: ms, correct: right, points: chPoints(right, ms, live.question_timers[index]) });
+        }
+      }
+    }
+    return setView({ name: "challenge-play", challengeId: "fx-live" });
   }
 
   function renderPractice() {
