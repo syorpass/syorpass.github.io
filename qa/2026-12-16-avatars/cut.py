@@ -45,8 +45,9 @@ def main(src, base):
         bb = f.getchannel("A").point(lambda v: 255 if v > 24 else 0).getbbox()
         box = bb if box is None else (min(box[0], bb[0]), min(box[1], bb[1]), max(box[2], bb[2]), max(box[3], bb[3]))
     side = int(max(box[2] - box[0], box[3] - box[1]) * 1.04)
-    cx, cy = (box[0] + box[2]) // 2, (box[1] + box[3]) // 2
-    crop = (cx - side // 2, cy - side // 2, cx - side // 2 + side, cy - side // 2 + side)
+    # Busts end in a flat cut; sit that cut on the bottom edge so the avatar circle can hide it.
+    cx = (box[0] + box[2]) // 2
+    crop = (cx - side // 2, box[3] - side, cx - side // 2 + side, box[3])
     sq = [f.crop(crop) for f in frames]
     # Keep at most MAX_FRAMES evenly spaced frames, each holding for the time of the frames it replaces.
     step = max(1, -(-len(sq) // MAX_FRAMES))
