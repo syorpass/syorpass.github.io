@@ -5360,7 +5360,9 @@
     const wearing = { ...gxLocker().wearing, ...look };
     const avatar = L.item(wearing.avatar);
     const border = L.item(wearing.border);
-    return `<span class="lk-av lk-${border.id} ${size}"><i class="lk-in"><img src="assets/${avatar.art}.webp" alt="" /></i>${border.art ? `<img class="lk-deco" src="assets/${border.art}.webp" alt="" />` : ""}</span>`;
+    // Each avatar has its own looping animation (-a.webp); the tiny top-bar face, reduced motion and Calm get the still.
+    const art = size !== "is-top" && chMotion() ? `${avatar.art}-a` : avatar.art;
+    return `<span class="lk-av lk-${border.id} ${size}"><i class="lk-in"><img src="assets/${art}.webp?v=20261216-av" alt="" decoding="async" /></i>${border.art ? `<img class="lk-deco" src="assets/${border.art}.webp" alt="" />` : ""}</span>`;
   }
 
   function gxNewUnlocks(exceptId) {
