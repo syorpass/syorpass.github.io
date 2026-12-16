@@ -697,8 +697,9 @@
    rings turn only while you point at or focus a locker card, never as an idle loop. */
 #app .gx .lk-av { --ring: #fff7ea; position: relative; flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; isolation: isolate; }
 #app .gx .lk-av::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: var(--ring); }
-#app .gx .lk-in { display: grid; place-items: center; width: 84%; height: 84%; border-radius: 50%; background: #3ee0a8; overflow: hidden; }
-#app .gx .lk-in img { width: 92%; height: 92%; margin-top: 14%; object-fit: contain; }
+#app .gx .lk-in { position: relative; display: grid; place-items: center; width: 84%; height: 84%; border-radius: 50%; background: #3ee0a8; overflow: hidden; }
+/* The art is a bust cut flat at the bottom: sit it past the circle's lower edge so the circle hides the cut. */
+#app .gx .lk-in img { position: absolute; left: -3%; bottom: -5%; width: 106%; height: 106%; object-fit: contain; }
 #app .gx .lk-deco { position: absolute; right: -8%; bottom: -6%; width: 42%; height: 42%; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(4, 8, 20, .4)); }
 #app .gx .lk-av.is-top { width: 52px; height: 52px; }
 #app .gx .lk-av.is-md { width: 84px; height: 84px; }
