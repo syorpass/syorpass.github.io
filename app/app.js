@@ -2916,7 +2916,7 @@
   }
 
   function gxPassTick() {
-    return `<svg class="gx-tick" width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Passed"><circle cx="12" cy="12" r="11" fill="#3ee0a8"/><path d="M6.5 12.5l3.6 3.6 7.4-8" fill="none" stroke="#22143f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    return `<svg class="gx-tick" width="20" height="20" viewBox="0 0 24 24" role="img" aria-label="Passed"><circle cx="12" cy="12" r="11" fill="#3ee0a8"/><path d="M6.5 12.5l3.6 3.6 7.4-8" fill="none" stroke="#1f2433" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   }
 
   function gxSealRing(segments, size, center) {
@@ -5219,7 +5219,7 @@
   // The pile: every question whose latest finished try was wrong (unanswered counts), plus questions flagged in a run
   // and not answered right in a later one. One entry per question, oldest first. Nothing is stored: a right answer in
   // any later run takes it off. The rematch uses the question as it is in the bank today.
-  const FX_BAR = { "General Information": "#7faaff", "Verbal Ability": "#a77bff", "Numerical Ability": "#3ee0a8", "Analytical Ability": "#ff7d8d" };
+  const FX_BAR = { "General Information": "#ffc93c", "Verbal Ability": "#ff9a7a", "Numerical Ability": "#2bbfa4", "Analytical Ability": "#7fc4ff" };
 
   function fxState() {
     app.fx ||= { section: "" };

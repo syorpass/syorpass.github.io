@@ -60,6 +60,8 @@
 
 - 2026-12-09: replace the remaining Microsoft Fluent Emoji art (Quick Play bolt `quick.webp`, `pencil.webp` on the paper and fix screens, the hub characters and the locker) with original icons in the approved mode-icon style (see `qa/2026-12-09-icon-concepts/` and the hub mode icons entry in `Repo_Current_State.md`).
 
+- 2026-12-16: `qa/2026-11-24-challenges/check.cjs` stops after 31 checks waiting for a "Back" button; it does the same on the commit before the navy palette (87b3335), so the suite or a screen it drives drifted earlier. Not yet investigated.
+
 ## Friends' challenge (built on branch `challenges`, not merged)
 
 - Asynchronous Kahoot-style challenge, approved by the user: a signed-in member hosts by picking question types, a count (5, 10 or 15; default 10) and a deadline (1-72 h; default 24 h); up to 20 signed-in members join with a 6-character code. Everyone plays the same questions, in the same order and choice order, each with its bank `expectedSeconds` as the timer. Correct = `1000 x (1 - time / timer / 2)`, wrong = 0, +100 per correct answer from the third in a row. Scores stay hidden until everyone finishes, the deadline passes or the host ends it; then a highlight replay plays (badges drop on the chosen choice with times, running leaderboard, callouts for fastest, only-one-right, nobody right, lead change, a climb of 2+ places and streaks of 3 and 5, then a podium and stats). Replay mock-up: the "Challenge Replay" artifact.
