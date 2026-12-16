@@ -9,7 +9,7 @@
     { id: "sly-fox", kind: "avatar", name: "Sly Fox", tier: "Rare", art: "challenge/fox", rule: "Win a friend challenge with 3+ players", test: (s) => s.bigWins >= 1 },
     { id: "cram-hamster", kind: "avatar", name: "Cram Hamster", tier: "Rare", art: "challenge/hamster", rule: "Get 300 answers right", test: (s) => s.right >= 300 },
     { id: "big-brain", kind: "avatar", name: "Big Brain", tier: "Epic", art: "locker/brain", rule: "Get 1,000 answers right", test: (s) => s.right >= 1000 },
-    { id: "puyat-ghost", kind: "avatar", name: "Puyat Ghost", tier: "Epic", art: "locker/ghost", rule: "Finish a full Real Exam mock", test: (s) => s.mocksDone >= 1 },
+    { id: "puyat-ghost", kind: "avatar", name: "Puyat", tier: "Epic", art: "locker/ghost", rule: "Finish a full Real Exam mock", test: (s) => s.mocksDone >= 1 },
     { id: "slow-pero-sure", kind: "avatar", name: "Slow Pero Sure", tier: "Epic", art: "locker/sloth", rule: "Get 30 right in a row", test: (s) => s.bestRun >= 30 },
     { id: "kalabaw-grind", kind: "avatar", name: "Kalabaw Grind", tier: "Epic", art: "locker/carabao", rule: "Answer 2,500 questions", test: (s) => s.answered >= 2500 },
     { id: "topnotcher", kind: "avatar", name: "The Topnotcher", tier: "Legend", art: "locker/topnotcher", rule: "Score 90% on a Real Exam mock", test: (s) => s.mockBest >= 90 },

@@ -23,7 +23,7 @@ const EXPECTED = [
   "quick: finish saves a submitted attempt", "end: score, XP and level shown", "end: answers list reachable by wheel", "end: explanation opens",
   "end: XP gain matches the rule", "hub: XP went up by the gain", "setup: fits without scrolling", "study: no clock, no points",
   "study: explanation after each answer", "offline finish: says not saved, keeps trying", "offline finish: saved after retry",
-  "progress: level and XP by source", "me: locker opens from the top bar", "me: back arrow to the page it came from", "me: borders preview without your avatar", "me: wear saves to the account", "me: top bar wears it after a reload", "hub m: tab bar at the bottom", "hub m: nothing sideways", "fix m: passage scrolls in its own panel", "fix m: answers reachable by wheel", "phone: every page fits sideways", "no page errors"
+  "progress: level and XP by source", "me: locker opens from the top bar", "me: avatars animate, top bar still", "me: back arrow to the page it came from", "me: borders preview without your avatar", "me: wear saves to the account", "me: top bar wears it after a reload", "hub m: tab bar at the bottom", "hub m: nothing sideways", "fix m: passage scrolls in its own panel", "fix m: answers reachable by wheel", "phone: every page fits sideways", "no page errors"
 ];
 const results = new Map();
 const check = (name, ok, detail = "") => { if (results.has(name)) throw new Error(`duplicate check ${name}`); results.set(name, Boolean(ok)); if (!ok) console.log("FAIL", name, detail); };
@@ -137,7 +137,7 @@ function fits() {
     check("hub d: four modes and Quick Play", (await page.locator(".chx-mode").count()) === 4 && (await button("PLAY").isVisible()));
     const loops = () => page.evaluate(() => [".chx-mode img", ".chx-quickart", ".chx-crowd.is-hub img", ".chx-top .lk-in img"].map((q) => [...document.querySelectorAll(q)].filter((e) => e.getAnimations().some((x) => x.effect.getTiming().iterations === Infinity)).length));
     const moving = await loops();
-    check("hub d: icons and characters loop", moving[0] === 0 && moving[1] === 1 && moving[2] >= 6 && moving[3] === 1, moving.join(","));
+    check("hub d: icons and characters loop", moving[0] === 0 && moving[1] === 1 && moving[2] >= 6 && moving[3] === 0, moving.join(",")); // top-bar avatar is the still; the big ones animate in the image itself
     await page.emulateMedia({ reducedMotion: "reduce" });
     const still = await loops();
     await page.emulateMedia({ reducedMotion: null });
@@ -269,6 +269,8 @@ function fits() {
     await page.locator(".lk-locker").waitFor();
     check("me: locker opens from the top bar", (await page.locator(".lk-item").count()) === 12 && /Hatchling/.test(await page.locator(".lk-item.is-on").innerText()));
     await shot("me-d");
+    const avSrc = await page.evaluate(() => ({ list: [...document.querySelectorAll(".lk-item .lk-in img")].filter((i) => /-a\.webp/.test(i.src)).length, top: document.querySelector(".chx-top .lk-in img").src }));
+    check("me: avatars animate, top bar still", avSrc.list === 12 && !/-a\.webp/.test(avSrc.top), JSON.stringify(avSrc));
     check("me: back arrow to the page it came from", (await page.locator('.chx-backrow [data-action="recent-page"]').count()) === 1);
     await page.locator('[data-lk-tab="border"]').click();
     await page.locator(".lk-av.is-plate").first().waitFor();
