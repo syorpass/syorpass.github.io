@@ -2905,9 +2905,9 @@
     return { recent: ["recent-page", "Progress"], friends: ["ch-list", "Friends"] }[app.cameFrom] || ["dashboard", "Home"];
   }
 
-  function gxShell(content, active = "dashboard", back = null) {
+  function gxShell(content, active = "dashboard", back = null, kind = "") {
     return `
-      <div class="gx chx is-shell" data-theme="dark">
+      <div class="gx chx is-shell ${kind}" data-theme="dark">
         <div class="chx-world" aria-hidden="true"><img class="chx-moon" src="assets/challenge/moon.webp" alt="" /><img class="chx-town" src="assets/challenge/town.webp" alt="" /></div>
         <header class="chx-top">${hubTop(["results", "review", "recent"].includes(active) ? "recent" : "dashboard")}</header>
         <main class="gx-pagebody">${back ? pageBack(back) : ""}${content}</main>
@@ -5736,48 +5736,57 @@
     const weakest = measured.length >= 2 ? measured.sort((a, b) => a.percent - b.percent)[0] : null;
     const rows = filteredAttemptsByTab(attempts, app.recentTab);
     const done = (attempt) => attempt.status === "submitted" || attempt.status === "timed_out";
+    const xp = gxXp();
+    const level = window.CSC_XP.level(xp);
+    const passed = gxSealShelf().earned.length;
+    const strongest = measured.length >= 2 ? [...measured].sort((a, b) => b.percent - a.percent)[0] : null;
+    const runArt = (attempt) => attempt.mode === "full" ? "mode-exam" : soRun(attempt)?.kind === "fix" ? "mode-fix" : "mode-topic";
+    const runTone = (attempt) => !done(attempt) ? "#7fc4ff" : resultPercent(attempt) >= PASSING_PERCENT ? "#2bbfa4" : resultPercent(attempt) >= 50 ? "#ffc93c" : "#ff9a7a";
     const content = `
-      <div class="gx-home">
+      <div class="gx-home pg">
         <div class="gx-review-head"><div><h1>Progress</h1><p class="gx-readiness">${escapeHtml(gxReadiness(completed, sections))}</p></div></div>
         ${completed.length ? "" : `<button class="gx-btn is-primary gx-firststep" data-action="so-quick" type="button">QUICK PLAY</button>`}
-        ${completed.length ? `<div class="gx-stats is-row">
-          <div><strong>${completed.length}</strong><span>finished runs</span></div>
-          <div><strong>${average == null ? "–" : `${Math.round(average)}%`}</strong><span>average score</span></div>
-          <div><strong>${completed.length ? `${Math.round(highest)}%` : "–"}</strong><span>best score</span></div>
-          <div><strong class="gx-accent">${gxSealShelf().earned.length ? gxPassTick() : ""}${gxSealShelf().earned.length} of ${examVersions.length}</strong><span>mocks passed</span></div>
-        </div>` : ""}
-        <section class="gx-card">
-          <div class="gx-card-head"><h2>Your level</h2></div>
-          ${gxLevelBlock(gxXp())}
-          <div class="gx-xpparts"${gxXp() ? "" : " hidden"}>${[["practice", "Quick Play and practice"], ["fix", "Fix my mistakes"], ["exam", "Real Exam"], ["friends", "Friends' challenges"], ["days", "Days you played"]].map(([key, label]) => `<div><strong>${gxXpParts()[key].toLocaleString()} XP</strong><span>from ${label.replace(/^Days/, "days")}</span></div>`).join("")}</div>
+        <section class="pg-hero">
+          <div class="pg-ring" style="--p: ${Math.round((level.into / level.need) * 100)}%">${gxAvatar("is-xl")}</div>
+          <div class="pg-who">
+            ${gxLevelBlock(xp)}
+            <div class="gx-xpparts"${xp ? "" : " hidden"}>${[["practice", "Quick Play and practice"], ["fix", "Fix my mistakes"], ["exam", "Real Exam"], ["friends", "Friends' challenges"], ["days", "Days you played"]].map(([key, label]) => `<div><strong>${gxXpParts()[key].toLocaleString()} XP</strong><span>from ${label.replace(/^Days/, "days")}</span></div>`).join("")}</div>
+          </div>
+          ${completed.length ? `<div class="pg-stats">
+            <div style="--c: #ffc93c"><strong>${completed.length}</strong><span>finished runs</span></div>
+            <div style="--c: #ff9a7a"><strong>${average == null ? "–" : `${Math.round(average)}%`}</strong><span>average score</span></div>
+            <div style="--c: #2bbfa4"><strong>${Math.round(highest)}%</strong><span>best score</span></div>
+            <div style="--c: #7fc4ff"><strong>${passed} of ${examVersions.length}</strong><span>mocks passed</span></div>
+          </div>` : ""}
         </section>
-        <div class="gx-split">
-          <section class="gx-card">
-            <div class="gx-card-head"><h2>Mock scores</h2><span class="gx-muted">Pass line 80%</span></div>
-            ${gxScoreChart(completed)}
-            <div class="gx-card-head is-sub"><h2>Daily practice</h2></div>
-            ${gxDailyAccuracy(completed)}
-          </section>
-          <section class="gx-card gx-sidecard">
-            <div class="gx-card-head"><h2>By section</h2></div>
-            <div class="gx-meters is-compact">
-              ${sections.map(({ category, percent, answered }) => percent === null
-                ? `<div class="gx-meter is-pending" style="${gxToneStyle(category.section)}"><span class="gx-meter-label">${escapeHtml(category.label)}</span><div class="gx-meter-bar"><i style="width: ${Math.round((answered / PROGRESS_MIN.sectionAnswers) * 100)}%"></i></div><small>${answered}/${PROGRESS_MIN.sectionAnswers}<span class="chx-sr"> answers, measured at ${PROGRESS_MIN.sectionAnswers}</span></small></div>`
-                : `<div class="gx-meter" style="${gxToneStyle(category.section)}"><span class="gx-meter-label">${escapeHtml(category.label)}</span><div class="gx-meter-bar"><i style="width: ${percent}%"></i><b style="left: ${PASSING_PERCENT}%"></b></div><strong class="${percent < PASSING_PERCENT ? "is-warn" : ""}">${percent}%</strong></div>`).join("")}
-            </div>
-            <button class="gx-btn is-primary" data-action="so-quick" type="button">Quick Play${weakest ? `: ${escapeHtml(weakest.category.label)}` : ""}</button>
-          </section>
+        <div class="pg-sechead"><h2>By section</h2><button class="gx-btn is-primary" data-action="so-quick" type="button">Quick Play${weakest ? `: ${escapeHtml(weakest.category.label)}` : ""}</button></div>
+        <div class="pg-secs">
+          ${sections.map(({ category, percent, answered }) => {
+            const tag = weakest && category.section === weakest.category.section ? "Work on this" : strongest && percent !== null && category.section === strongest.category.section ? "Strongest" : "";
+            return `<section class="pg-sec" style="${gxToneStyle(category.section)}">
+              ${tag ? `<span class="pg-tag">${tag}</span>` : ""}
+              <h3>${escapeHtml(category.label)}</h3>
+              ${percent === null
+                ? `<strong class="is-pending">${PROGRESS_MIN.sectionAnswers - answered} more</strong><div class="pg-track"><i style="width: ${Math.round((answered / PROGRESS_MIN.sectionAnswers) * 100)}%"></i></div><small>answers until we can score it</small>`
+                : `<strong>${percent}%</strong><div class="pg-track" role="img" aria-label="${percent}%, pass line ${PASSING_PERCENT}%"><i style="width: ${percent}%"></i><b style="left: ${PASSING_PERCENT}%"></b></div><small>${percent >= PASSING_PERCENT ? `Above the ${PASSING_PERCENT}% pass line` : `${PASSING_PERCENT - percent} points to the pass line`} · ${answered} answered</small>`}
+            </section>`;
+          }).join("")}
         </div>
-        <section class="gx-card">
+        <div class="pg-two">
+          <section class="gx-card pg-panel"><div class="gx-card-head"><h2>Mock scores</h2><span class="gx-muted">Pass line ${PASSING_PERCENT}%</span></div>${gxScoreChart(completed)}</section>
+          <section class="gx-card pg-panel"><div class="gx-card-head"><h2>Daily practice</h2></div>${gxDailyAccuracy(completed)}</section>
+        </div>
+        <section class="gx-card pg-panel">
           <div class="gx-card-head"><h2>All runs</h2>
             <div class="gx-row">
               <div class="gx-filters" role="group" aria-label="Filter runs">${[["all", "All"], ["full", "Mock exams"], ["practice", "Practice"]].map(([key, label]) => `<button aria-pressed="${app.recentTab === key}" class="${app.recentTab === key ? "is-active" : ""}" data-recent-tab="${key}" type="button">${label}</button>`).join("")}</div>
               <button class="gx-icon-btn" data-action="refresh-attempts" type="button" aria-label="Refresh runs">${gxIcon("refresh", 18)}</button>
             </div>
           </div>
-          ${rows.length ? `<div class="gx-list">${rows.map((attempt) => `<div class="gx-listrow">
+          ${rows.length ? `<div class="gx-list pg-runs">${rows.map((attempt) => `<div class="gx-listrow pg-run" style="--c: ${runTone(attempt)}">
+            <img src="assets/challenge/${runArt(attempt)}.webp?v=20261209-02" alt="" />
             <span><b>${escapeHtml(examTitle(attempt))}${done(attempt) && attempt.mode === "full" && resultPercent(attempt) >= PASSING_PERCENT ? ` ${gxPassTick()}` : ""}</b><small>${attempt.mode === "practice" ? "Practice" : "Mock exam"} · ${formatDate(attempt.started_at)} · ${answeredCount(attempt)}/${attempt.total_questions} answered</small></span>
-            <strong class="${done(attempt) ? resultPercent(attempt) >= PASSING_PERCENT ? "is-good" : "is-warn" : ""}">${done(attempt) ? `${Math.round(resultPercent(attempt))}%` : escapeHtml(statusLabel(attempt.status))}</strong>
+            <strong class="pg-score">${done(attempt) ? `${Math.round(resultPercent(attempt))}%` : escapeHtml(statusLabel(attempt.status))}</strong>
             <span class="gx-rowactions">
               <button class="gx-btn ${done(attempt) ? "" : "is-primary"}" data-attempt-open="${attempt.id}" type="button">${done(attempt) ? "Results" : "Continue"}</button>
               <button class="gx-icon-btn" data-overflow="${attempt.id}" type="button" aria-label="More actions for ${escapeAttr(examTitle(attempt))}" aria-expanded="${app.modal === `overflow:${attempt.id}`}"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
@@ -5786,7 +5795,7 @@
           </div>`).join("")}</div>` : gxEmpty("No runs yet", "Start a mock exam or a practice set to see it here.")}
         </section>
       </div>`;
-    root.innerHTML = gxShell(content, "recent");
+    root.innerHTML = gxShell(content, "recent", null, "is-ink");
   }
 
   function renderMistakePicker() {
