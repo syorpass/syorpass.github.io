@@ -258,7 +258,13 @@ function fits() {
     await page.getByRole("button", { name: "Progress" }).first().click();
     await page.locator(".gx-xpparts").waitFor();
     check("progress: level and XP by source", /Level \d+/.test(await page.locator(".gx-levelrow").innerText()) && (await page.locator(".gx-xpparts > div").count()) === 5);
+    await page.waitForTimeout(1800);
     await shot("progress-d");
+    const progressH = await page.locator(".chx").evaluate((e) => e.scrollHeight);
+    await page.setViewportSize({ width: 1536, height: Math.min(progressH, 5000) });
+    await page.waitForTimeout(300);
+    await shot("progress-d-full");
+    await page.setViewportSize({ width: 1536, height: 736 });
     await page.getByRole("button", { name: /^Me: your locker/ }).click();
     await page.locator(".lk-locker").waitFor();
     check("me: locker opens from the top bar", (await page.locator(".lk-item").count()) === 12 && /Hatchling/.test(await page.locator(".lk-item.is-on").innerText()));

@@ -1,0 +1,170 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Progress directions</title>
+<style>
+@font-face{font-family:F;src:url(../../app/assets/fonts/fredoka-latin.woff2) format("woff2");font-weight:300 700}
+*{box-sizing:border-box;margin:0}
+body{background:#100c22;font-family:F,sans-serif;font-weight:600;color:#fff7ea}
+.board{position:relative;width:1536px;overflow:hidden;background:radial-gradient(1200px 500px at 70% 0,#2c2163,#1c1638 70%);padding:0 0 60px}
+.town{position:absolute;left:0;right:0;bottom:-40px;width:100%;opacity:.55;pointer-events:none}
+.top{position:relative;display:flex;align-items:center;justify-content:space-between;padding:16px 36px}
+.logo{height:44px}.tabs{display:flex;gap:6px;padding:6px;border-radius:20px;background:#3a2c86}.tabs span{padding:10px 18px;border-radius:15px;font-size:18px}.tabs .on{background:#ffc93c;color:#22143f;box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)}
+.me{display:flex;gap:10px;align-items:center}.chip{display:flex;gap:6px;align-items:center;padding:10px 16px;border-radius:18px;background:#3a2c86;font-size:18px}.chip img{width:26px}
+.av{width:56px;height:56px;border-radius:50%;background:#3ee0a8;border:4px solid #fff7ea;display:grid;place-items:center}.av img{width:40px}
+.wrap{position:relative;width:1180px;margin:8px auto 0;display:flex;flex-direction:column;gap:24px}
+.label{position:absolute;left:24px;top:-6px;font-size:14px;color:#ffc93c}
+h1{font-size:40px;line-height:1}h2{font-size:24px}
+.muted{opacity:.75;font-weight:500}
+/* ---------- A: report card ---------- */
+.paper{background:#efddb8;color:#3a2468;border-radius:28px;box-shadow:inset 0 -9px 0 rgba(90,60,20,.16),0 22px 48px rgba(8,4,28,.5)}
+.A .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:24px}
+.A .card{padding:26px 30px}
+.A .rc-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px dashed rgba(58,36,104,.25);padding-bottom:16px;margin-bottom:14px}
+.A .rc-head small{display:block;font-size:16px;font-weight:500;opacity:.8;margin-top:6px}
+.A .stamp{transform:rotate(-8deg);border:4px solid #2bbfa4;color:#138a76;border-radius:14px;padding:6px 14px;font-size:20px;text-align:center;line-height:1.05}
+.A .row{display:grid;grid-template-columns:150px 1fr 70px 64px;align-items:center;gap:16px;padding:12px 0;border-bottom:2px solid rgba(58,36,104,.1);font-size:20px}
+.A .bar{position:relative;height:18px;border-radius:9px;background:rgba(58,36,104,.12)}.A .bar i{position:absolute;inset:0 auto 0 0;border-radius:9px}.A .bar b{position:absolute;left:80%;top:-5px;bottom:-5px;width:3px;background:#3a2468;border-radius:2px}
+.A .grade{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:26px;color:#22143f;transform:rotate(-6deg);box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)}
+.A .note{margin-top:16px;padding:14px 18px;border-radius:16px;background:#fff1cf;font-size:18px;display:flex;gap:12px;align-items:center}
+.A .note img{width:40px}
+.A .lvl{display:flex;gap:16px;align-items:center}.A .xp{height:20px;border-radius:10px;background:rgba(58,36,104,.14);margin:12px 0 6px}.A .xp i{display:block;height:100%;width:93%;border-radius:10px;background:#ffc93c;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
+.A .slips{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.A .slip{position:relative;padding:18px 20px 18px 22px;display:flex;gap:14px;align-items:center}
+.A .slip img{width:52px}.A .slip b{display:block;font-size:20px}.A .slip small{font-size:15px;font-weight:500;opacity:.8}
+.A .slip .sc{margin-left:auto;font-size:26px}
+.A .graph{background-image:linear-gradient(rgba(58,36,104,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(58,36,104,.08) 1px,transparent 1px);background-size:26px 26px;border-radius:16px;margin-top:12px}
+/* ---------- B: player stats ---------- */
+.B .hero{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;padding:26px 32px;border-radius:32px;background:#3f2f86;box-shadow:inset 0 -9px 0 rgba(20,6,50,.22),0 22px 48px rgba(8,4,28,.5)}
+.B .ring{width:132px;height:132px;border-radius:50%;background:conic-gradient(#ffc93c 0 93%,#2a1f5e 0);display:grid;place-items:center}.B .ring div{width:112px;height:112px;border-radius:50%;background:#3ee0a8;display:grid;place-items:center;border:5px solid #fff7ea}.B .ring img{width:76px}
+.B .lv{font-size:18px;color:#ffc93c}.B .xpbar{height:22px;border-radius:11px;background:#2a1f5e;margin-top:12px}.B .xpbar i{display:block;width:93%;height:100%;border-radius:11px;background:#ffc93c;box-shadow:inset 0 -5px 0 rgba(0,0,0,.14)}
+.B .stats{display:grid;grid-template-columns:repeat(4,140px);gap:12px}
+.B .st{padding:14px 16px 16px;border-radius:22px;color:#22143f;box-shadow:inset 0 -6px 0 rgba(30,8,60,.18)}.B .st strong{display:block;font-size:32px;line-height:1}.B .st span{font-size:15px}
+.B .secs{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.B .sec{position:relative;padding:22px 22px 24px;border-radius:28px;color:#22143f;box-shadow:inset 0 -9px 0 rgba(30,8,60,.2),0 14px 30px rgba(6,4,28,.35);min-height:210px;overflow:hidden}
+.B .sec h2{font-size:22px}.B .sec strong{display:block;font-size:64px;line-height:1;margin-top:10px}.B .sec small{font-size:16px;font-weight:500}
+.B .sec .track{position:relative;height:16px;border-radius:8px;background:rgba(34,20,63,.18);margin-top:14px}.B .sec .track i{position:absolute;inset:0 auto 0 0;border-radius:8px;background:#22143f}.B .sec .track b{position:absolute;left:80%;top:-6px;bottom:-6px;width:4px;border-radius:2px;background:#fff7ea}
+.B .sec .tag{position:absolute;right:16px;top:16px;padding:4px 12px;border-radius:12px;background:#22143f;color:#fff7ea;font-size:14px}
+.B .two{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}
+.B .panel{padding:22px 26px;border-radius:28px;background:#3f2f86;box-shadow:inset 0 -9px 0 rgba(20,6,50,.22)}
+.B .tix{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.B .tk{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:10px 16px 12px 12px;border-radius:18px;background:#2c2168;border-left:8px solid var(--c)}
+.B .tk img{width:44px}.B .tk b{font-size:18px}.B .tk small{display:block;font-size:14px;font-weight:500;opacity:.75}.B .tk .sc{font-size:22px;padding:4px 12px;border-radius:12px;background:var(--c);color:#22143f}
+/* ---------- C: road ---------- */
+.C .road{position:relative;height:300px;border-radius:32px;background:#2b2266;box-shadow:inset 0 -9px 0 rgba(20,6,50,.25);overflow:hidden}
+.C .road h1{position:absolute;left:32px;top:24px}.C .road p{position:absolute;left:32px;top:76px;font-size:18px}
+.C .stop{position:absolute;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:16px;transform:translate(-50%,-50%);box-shadow:inset 0 -5px 0 rgba(0,0,0,.18)}
+.C .gauges{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.C .g{padding:20px;border-radius:28px;background:#efddb8;color:#3a2468;text-align:center;box-shadow:inset 0 -9px 0 rgba(90,60,20,.16)}
+.C .g strong{font-size:40px;display:block;margin-top:-48px}.C .g span{font-size:18px}
+.C .row2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.C .tl{padding:22px 26px;border-radius:28px;background:#3f2f86}
+.C .ev{display:grid;grid-template-columns:20px 1fr auto;gap:14px;align-items:center;padding:10px 0}.C .ev i{width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:0 0 0 5px rgba(255,255,255,.08)}
+.C .ev b{font-size:18px}.C .ev small{display:block;font-size:14px;opacity:.75;font-weight:500}.C .ev strong{font-size:22px;color:var(--c)}
+
+/* palettes: override every purple surface */
+.P1{background:radial-gradient(1200px 500px at 70% 0,#1b4a55,#0f2630 70%)}
+.P1 .tabs,.P1 .chip,.P1 .hero,.P1 .panel{background:#1d4c56}.P1 .tk{background:#163d46}.P1 .xpbar,.P1 .ring{--trk:#123039}.P1 .xpbar{background:#123039}
+.P1 .town{filter:hue-rotate(-70deg) saturate(.8)}
+.P2{background:radial-gradient(1200px 500px at 70% 0,#5a3324,#2a1914 70%)}
+.P2 .tabs,.P2 .chip,.P2 .hero,.P2 .panel{background:#5b3628}.P2 .tk{background:#472a1f}.P2 .xpbar{background:#33201a}
+.P2 .town{filter:hue-rotate(-110deg) saturate(.7) brightness(.9)}
+.P3{background:radial-gradient(1200px 500px at 70% 0,#1d2a44,#111827 70%)}
+.P3 .tabs,.P3 .chip{background:#24324f}.P3 .hero,.P3 .panel{background:#efddb8;color:#2b2a3a}.P3 .panel .muted{color:#2b2a3a}.P3 .tk{background:#fff1cf}.P3 .xpbar{background:rgba(43,42,58,.15)}
+.P3 .panel svg text{fill:#2b2a3a}.P3 .lv{color:#c9930f}.P3 .ring div{border-color:#fff}
+.P3 .town{filter:hue-rotate(-40deg) saturate(.75)}
+.tagline{position:absolute;right:36px;bottom:18px;font-size:22px;color:#fff7ea;background:rgba(0,0,0,.35);padding:6px 14px;border-radius:12px}
+</style></head><body><section class="board B P1" id="P1">
+<img class="town" src="../../app/assets/challenge/town.webp">
+<div class="top"><img class="logo" src="../../app/assets/challenge/logo.webp"><div class="tabs"><span>Play</span><span>Friends</span><span class="on">Progress</span></div><div class="me"><span class="chip"><img src="../../app/assets/challenge/flame.webp">1 day</span><span class="av"><img src="../../app/assets/challenge/chick.webp"></span></div></div>
+<div class="wrap">
+ <div class="hero">
+  <div class="ring"><div><img src="../../app/assets/challenge/chick.webp"></div></div>
+  <div><span class="lv">LEVEL 3</span><h1>Rookie Reviewer</h1><div class="xpbar"><i></i></div><span class="muted" style="font-size:16px">232 / 250 XP · 18 to Level 4</span></div>
+  <div class="stats">
+   <div class="st" style="background:#ffc93c"><strong>6</strong><span>finished runs</span></div>
+   <div class="st" style="background:#ff9a7a"><strong>36%</strong><span>average</span></div>
+   <div class="st" style="background:#2bbfa4"><strong>80%</strong><span>best score</span></div>
+   <div class="st" style="background:#7fc4ff"><strong>0/20</strong><span>mocks passed</span></div>
+  </div>
+ </div>
+ <div class="secs">
+  <div class="sec" style="background:#ffc93c"><span class="tag">Strongest</span><h2>General</h2><strong>100%</strong><div class="track"><i style="width:100%"></i><b></b></div><small>40 answered · pass line 80%</small></div>
+  <div class="sec" style="background:#ff9a7a"><h2>Verbal</h2><strong>32%</strong><div class="track"><i style="width:32%"></i><b></b></div><small>48 to go to pass line</small></div>
+  <div class="sec" style="background:#2bbfa4"><span class="tag">Work on this</span><h2>Numerical</h2><strong>25%</strong><div class="track"><i style="width:25%"></i><b></b></div><small>55 to go to pass line</small></div>
+  <div class="sec" style="background:#7fc4ff"><h2>Analytical</h2><strong style="font-size:40px;margin:22px 0 8px">12 more</strong><div class="track"><i style="width:30%;opacity:.5"></i></div><small>answers until we can score it</small></div>
+ </div>
+ <div class="two">
+  <div class="panel"><div style="display:flex;justify-content:space-between"><h2>Mock scores</h2><span class="muted">Pass line 80%</span></div>
+   <svg width="100%" height="210" viewBox="0 0 520 210"><line x1="0" x2="520" y1="44" y2="44" stroke="#ffc93c" stroke-width="3" stroke-dasharray="8 6"/><g>
+   <rect x="20" y="130" width="56" height="70" rx="12" fill="#ff9a7a"/><rect x="104" y="44" width="56" height="156" rx="12" fill="#2bbfa4"/><rect x="188" y="76" width="56" height="124" rx="12" fill="#ffc93c"/><rect x="272" y="182" width="56" height="18" rx="9" fill="#ff9a7a"/><rect x="356" y="164" width="56" height="36" rx="12" fill="#ff9a7a"/><rect x="440" y="140" width="56" height="60" rx="12" fill="#ff9a7a"/></g>
+   <g font-size="18" fill="#fff7ea" text-anchor="middle"><text x="48" y="122">33</text><text x="132" y="36">80</text><text x="216" y="68">60</text><text x="300" y="174">0</text><text x="384" y="156">10</text><text x="468" y="132">30</text></g></svg>
+  </div>
+  <div class="panel"><h2>Latest runs</h2><div class="tix">
+   <div class="tk" style="--c:#ffc93c"><img src="../../app/assets/challenge/mode-exam.webp"><div><b>Mock Exam 17</b><small>Nov 1 · 6/6 answered</small></div><span class="sc">33%</span></div>
+   <div class="tk" style="--c:#2bbfa4"><img src="../../app/assets/challenge/mode-fix.webp"><div><b>Fix my mistakes</b><small>Dec 9 · 5/5</small></div><span class="sc">80%</span></div>
+   <div class="tk" style="--c:#ff9a7a"><img src="../../app/assets/challenge/mode-topic.webp"><div><b>Quick Play</b><small>Dec 9 · 10/10</small></div><span class="sc">60%</span></div>
+  </div></div>
+ </div>
+</div><span class="tagline">1 · Deep teal night</span></section><section class="board B P2" id="P2">
+<img class="town" src="../../app/assets/challenge/town.webp">
+<div class="top"><img class="logo" src="../../app/assets/challenge/logo.webp"><div class="tabs"><span>Play</span><span>Friends</span><span class="on">Progress</span></div><div class="me"><span class="chip"><img src="../../app/assets/challenge/flame.webp">1 day</span><span class="av"><img src="../../app/assets/challenge/chick.webp"></span></div></div>
+<div class="wrap">
+ <div class="hero">
+  <div class="ring"><div><img src="../../app/assets/challenge/chick.webp"></div></div>
+  <div><span class="lv">LEVEL 3</span><h1>Rookie Reviewer</h1><div class="xpbar"><i></i></div><span class="muted" style="font-size:16px">232 / 250 XP · 18 to Level 4</span></div>
+  <div class="stats">
+   <div class="st" style="background:#ffc93c"><strong>6</strong><span>finished runs</span></div>
+   <div class="st" style="background:#ff9a7a"><strong>36%</strong><span>average</span></div>
+   <div class="st" style="background:#2bbfa4"><strong>80%</strong><span>best score</span></div>
+   <div class="st" style="background:#7fc4ff"><strong>0/20</strong><span>mocks passed</span></div>
+  </div>
+ </div>
+ <div class="secs">
+  <div class="sec" style="background:#ffc93c"><span class="tag">Strongest</span><h2>General</h2><strong>100%</strong><div class="track"><i style="width:100%"></i><b></b></div><small>40 answered · pass line 80%</small></div>
+  <div class="sec" style="background:#ff9a7a"><h2>Verbal</h2><strong>32%</strong><div class="track"><i style="width:32%"></i><b></b></div><small>48 to go to pass line</small></div>
+  <div class="sec" style="background:#2bbfa4"><span class="tag">Work on this</span><h2>Numerical</h2><strong>25%</strong><div class="track"><i style="width:25%"></i><b></b></div><small>55 to go to pass line</small></div>
+  <div class="sec" style="background:#7fc4ff"><h2>Analytical</h2><strong style="font-size:40px;margin:22px 0 8px">12 more</strong><div class="track"><i style="width:30%;opacity:.5"></i></div><small>answers until we can score it</small></div>
+ </div>
+ <div class="two">
+  <div class="panel"><div style="display:flex;justify-content:space-between"><h2>Mock scores</h2><span class="muted">Pass line 80%</span></div>
+   <svg width="100%" height="210" viewBox="0 0 520 210"><line x1="0" x2="520" y1="44" y2="44" stroke="#ffc93c" stroke-width="3" stroke-dasharray="8 6"/><g>
+   <rect x="20" y="130" width="56" height="70" rx="12" fill="#ff9a7a"/><rect x="104" y="44" width="56" height="156" rx="12" fill="#2bbfa4"/><rect x="188" y="76" width="56" height="124" rx="12" fill="#ffc93c"/><rect x="272" y="182" width="56" height="18" rx="9" fill="#ff9a7a"/><rect x="356" y="164" width="56" height="36" rx="12" fill="#ff9a7a"/><rect x="440" y="140" width="56" height="60" rx="12" fill="#ff9a7a"/></g>
+   <g font-size="18" fill="#fff7ea" text-anchor="middle"><text x="48" y="122">33</text><text x="132" y="36">80</text><text x="216" y="68">60</text><text x="300" y="174">0</text><text x="384" y="156">10</text><text x="468" y="132">30</text></g></svg>
+  </div>
+  <div class="panel"><h2>Latest runs</h2><div class="tix">
+   <div class="tk" style="--c:#ffc93c"><img src="../../app/assets/challenge/mode-exam.webp"><div><b>Mock Exam 17</b><small>Nov 1 · 6/6 answered</small></div><span class="sc">33%</span></div>
+   <div class="tk" style="--c:#2bbfa4"><img src="../../app/assets/challenge/mode-fix.webp"><div><b>Fix my mistakes</b><small>Dec 9 · 5/5</small></div><span class="sc">80%</span></div>
+   <div class="tk" style="--c:#ff9a7a"><img src="../../app/assets/challenge/mode-topic.webp"><div><b>Quick Play</b><small>Dec 9 · 10/10</small></div><span class="sc">60%</span></div>
+  </div></div>
+ </div>
+</div><span class="tagline">2 · Cocoa dusk</span></section><section class="board B P3" id="P3">
+<img class="town" src="../../app/assets/challenge/town.webp">
+<div class="top"><img class="logo" src="../../app/assets/challenge/logo.webp"><div class="tabs"><span>Play</span><span>Friends</span><span class="on">Progress</span></div><div class="me"><span class="chip"><img src="../../app/assets/challenge/flame.webp">1 day</span><span class="av"><img src="../../app/assets/challenge/chick.webp"></span></div></div>
+<div class="wrap">
+ <div class="hero">
+  <div class="ring"><div><img src="../../app/assets/challenge/chick.webp"></div></div>
+  <div><span class="lv">LEVEL 3</span><h1>Rookie Reviewer</h1><div class="xpbar"><i></i></div><span class="muted" style="font-size:16px">232 / 250 XP · 18 to Level 4</span></div>
+  <div class="stats">
+   <div class="st" style="background:#ffc93c"><strong>6</strong><span>finished runs</span></div>
+   <div class="st" style="background:#ff9a7a"><strong>36%</strong><span>average</span></div>
+   <div class="st" style="background:#2bbfa4"><strong>80%</strong><span>best score</span></div>
+   <div class="st" style="background:#7fc4ff"><strong>0/20</strong><span>mocks passed</span></div>
+  </div>
+ </div>
+ <div class="secs">
+  <div class="sec" style="background:#ffc93c"><span class="tag">Strongest</span><h2>General</h2><strong>100%</strong><div class="track"><i style="width:100%"></i><b></b></div><small>40 answered · pass line 80%</small></div>
+  <div class="sec" style="background:#ff9a7a"><h2>Verbal</h2><strong>32%</strong><div class="track"><i style="width:32%"></i><b></b></div><small>48 to go to pass line</small></div>
+  <div class="sec" style="background:#2bbfa4"><span class="tag">Work on this</span><h2>Numerical</h2><strong>25%</strong><div class="track"><i style="width:25%"></i><b></b></div><small>55 to go to pass line</small></div>
+  <div class="sec" style="background:#7fc4ff"><h2>Analytical</h2><strong style="font-size:40px;margin:22px 0 8px">12 more</strong><div class="track"><i style="width:30%;opacity:.5"></i></div><small>answers until we can score it</small></div>
+ </div>
+ <div class="two">
+  <div class="panel"><div style="display:flex;justify-content:space-between"><h2>Mock scores</h2><span class="muted">Pass line 80%</span></div>
+   <svg width="100%" height="210" viewBox="0 0 520 210"><line x1="0" x2="520" y1="44" y2="44" stroke="#ffc93c" stroke-width="3" stroke-dasharray="8 6"/><g>
+   <rect x="20" y="130" width="56" height="70" rx="12" fill="#ff9a7a"/><rect x="104" y="44" width="56" height="156" rx="12" fill="#2bbfa4"/><rect x="188" y="76" width="56" height="124" rx="12" fill="#ffc93c"/><rect x="272" y="182" width="56" height="18" rx="9" fill="#ff9a7a"/><rect x="356" y="164" width="56" height="36" rx="12" fill="#ff9a7a"/><rect x="440" y="140" width="56" height="60" rx="12" fill="#ff9a7a"/></g>
+   <g font-size="18" fill="#fff7ea" text-anchor="middle"><text x="48" y="122">33</text><text x="132" y="36">80</text><text x="216" y="68">60</text><text x="300" y="174">0</text><text x="384" y="156">10</text><text x="468" y="132">30</text></g></svg>
+  </div>
+  <div class="panel"><h2>Latest runs</h2><div class="tix">
+   <div class="tk" style="--c:#ffc93c"><img src="../../app/assets/challenge/mode-exam.webp"><div><b>Mock Exam 17</b><small>Nov 1 · 6/6 answered</small></div><span class="sc">33%</span></div>
+   <div class="tk" style="--c:#2bbfa4"><img src="../../app/assets/challenge/mode-fix.webp"><div><b>Fix my mistakes</b><small>Dec 9 · 5/5</small></div><span class="sc">80%</span></div>
+   <div class="tk" style="--c:#ff9a7a"><img src="../../app/assets/challenge/mode-topic.webp"><div><b>Quick Play</b><small>Dec 9 · 10/10</small></div><span class="sc">60%</span></div>
+  </div></div>
+ </div>
+</div><span class="tagline">3 · Navy ink + parchment</span></section></body></html>
