@@ -3379,6 +3379,31 @@
     ["Environment management and protection", "Environment", "General Information"],
     ["Peace and human rights", "Peace and human rights", "General Information"]
   ];
+  // Friends' rounds are a speed game, not a mock (docs/Challenge_Question_Fit_Audit.md): per type, the most characters of
+  // question plus choices, the longest choice, an extra filter, and the game timer in seconds. Types not listed never play.
+  const chFigure = (question) => question.stimulus?.kind === "figures";
+  const CH_GAME_RULES = {
+    "Word analogy": { max: 160, secs: 20 },
+    "Sentence completion": { max: 160, secs: 20 },
+    "Number sequence": { max: 160, secs: 20 },
+    "Word meaning": { max: 200, choice: 30, secs: 20 },
+    "Error recognition": { max: 200, choice: 30, secs: 30 },
+    "Basic operations": { max: 140, secs: 30 },
+    "Symbolic logic / abstract reasoning": { max: 200, secs: (question) => chFigure(question) ? 45 : 30 },
+    "Philippine Constitution": { max: 240, choice: 40, secs: 30 },
+    "RA 6713 / Code of Conduct": { max: 240, choice: 40, secs: 30 },
+    "Environment management and protection": { max: 240, choice: 40, secs: 30 },
+    "Peace and human rights": { max: 240, choice: 40, secs: 30 },
+    "Word problems": { max: 140, secs: 45, ok: (question) => question.difficulty !== "hard" },
+    // Short syllogisms only; ordering puzzles take too long for a timed round.
+    "Identifying assumptions and drawing conclusions": { max: 200, secs: 45, ok: (question) => !/\bslots?\b|order|arrange|before|after/i.test(String(question.prompt || "")) }
+  };
+  // The friends' type picker: the fast types minus Sentence structure, plus Quick math and Logic.
+  const CH_GAME_SKILLS = [
+    ...CH_SKILLS.filter((skill) => CH_GAME_RULES[skill[0]]),
+    ["Word problems", "Quick math", "Numerical Ability"],
+    ["Identifying assumptions and drawing conclusions", "Logic", "Analytical Ability"]
+  ];
   const CH_DEFAULT_SKILLS = ["Word meaning", "Word analogy", "Number sequence"];
   // Solo topic practice adds the two types that come as a set around one passage, table or chart.
   const SO_SKILLS = [...CH_SKILLS, ["Reading comprehension", "Reading passages", "Verbal Ability"], ["Data interpretation", "Charts and tables", "Analytical Ability"]];
@@ -3620,10 +3645,19 @@
   // Questions are drawn at random from the chosen fast types. Ones the host has met before (in mocks, practice, or
   // any challenge they are in) go last, so they repeat only once the fresh ones run out. Items with a long shared
   // stimulus (reading passages, tables, charts) never qualify, and neither do long ones: a friends' round should read
-  // in a glance, so question plus choices stay within CH_MAX_TEXT characters (about 1,600 of the bank qualify).
-  const CH_MAX_TEXT = 240;
+  // in a glance. Each type has its own reading limit and game timer (CH_GAME_RULES, about 1,700 items qualify).
   function chShort(question) {
-    return String(question.prompt || "").length + toArray(question.choices).reduce((sum, choice) => sum + String(choice.text || "").length, 0) <= CH_MAX_TEXT;
+    const rule = CH_GAME_RULES[question.cscSkill];
+    if (!rule) return false;
+    const texts = toArray(question.choices).map((choice) => String(choice.text || ""));
+    return String(question.prompt || "").length + texts.reduce((sum, text) => sum + text.length, 0) <= rule.max
+      && (!rule.choice || Math.max(...texts.map((text) => text.length)) <= rule.choice)
+      && (!rule.ok || rule.ok(question));
+  }
+
+  function chGameSeconds(question) {
+    const secs = CH_GAME_RULES[question.cscSkill]?.secs;
+    return typeof secs === "function" ? secs(question) : secs || 30;
   }
 
   function chDraw(skills, count, short = true) {
@@ -3636,7 +3670,7 @@
     const seed = Math.floor(Math.random() * 2147483647);
     const source = [...seededShuffle(pool.filter((question) => !seen.has(question.id)), seed), ...seededShuffle(pool.filter((question) => seen.has(question.id)), seed + 1)];
     const picked = short ? window.CSC_PICK.distinct(source, count) : chDrawSets(source, pool, count);
-    return { ids: picked.map((question) => question.id), timers: picked.map((question) => Math.max(10, Math.min(180, Math.round(Number(question.expectedSeconds) || 60)))) };
+    return { ids: picked.map((question) => question.id), timers: picked.map((question) => short ? chGameSeconds(question) : Math.max(10, Math.min(180, Math.round(Number(question.expectedSeconds) || 60)))) };
   }
 
   // A passage, table or chart comes with all its questions, in bank order; the last set may be cut to fit the count.
@@ -3788,12 +3822,12 @@
             <div>
               <h2>Which questions?</h2>
               <div class="chx-sections" role="group" aria-label="Sections">${CH_SECTIONS.map(([group, label]) => {
-                const keys = CH_SKILLS.filter((skill) => skill[2] === group).map((skill) => skill[0]);
+                const keys = CH_GAME_SKILLS.filter((skill) => skill[2] === group).map((skill) => skill[0]);
                 const on = keys.filter((key) => draft.skills.has(key)).length;
                 return `<button class="chx-section" data-ch-section="${escapeAttr(group)}" aria-pressed="${on > 0}" style="--tone: ${CH_SECTION_TONE[group]}" type="button"><b>${label}</b><small>${on === keys.length ? "All types" : on ? `${on} of ${keys.length} types` : "Off"}</small></button>`;
               }).join("")}</div>
               <details class="chx-exact"${(app.chExactOpen ?? matchMedia("(min-width: 900px)").matches) ? " open" : ""}><summary>Pick exact types</summary>
-                ${CH_SECTIONS.map(([group, label]) => `<div class="chx-chips" role="group" aria-label="${escapeAttr(label)}"><span class="chx-chiplabel">${label}</span>${CH_SKILLS.filter((skill) => skill[2] === group).map(([key, name]) => `<button class="chx-chip" data-ch-skill="${escapeAttr(key)}" aria-pressed="${draft.skills.has(key)}" type="button">${escapeHtml(name)}</button>`).join("")}</div>`).join("")}
+                ${CH_SECTIONS.map(([group, label]) => `<div class="chx-chips" role="group" aria-label="${escapeAttr(label)}"><span class="chx-chiplabel">${label}</span>${CH_GAME_SKILLS.filter((skill) => skill[2] === group).map(([key, name]) => `<button class="chx-chip" data-ch-skill="${escapeAttr(key)}" aria-pressed="${draft.skills.has(key)}" type="button">${escapeHtml(name)}</button>`).join("")}</div>`).join("")}
               </details>
             </div>
             <div class="chx-side">
@@ -3919,7 +3953,7 @@
   // The one game screen. timer 0 means no clock and no points (Study).
   function chPlayScreen({ index, total, question, feedback, timer, score, verdict, leave = "ch-leave", leaveLabel = "Leave the challenge for now", label = "", extra = "", topic = "", stimulus = "" }) {
     const sizes = stimulus ? { q: "is-l", t: "is-xl" } : chSizes(question);
-    const card = `<div class="chx-paper"><div class="chx-card ${sizes.q}"><div class="chx-fit">${feedback ? verdict : `<p class="chx-topic">${escapeHtml(topic || SO_SKILLS.find((skill) => skill[0] === question?.csc_skill)?.[1] || question?.csc_skill || "")}</p>${question ? gxQuestionBody(question).html : `<p class="chx-error">This question is missing from this copy of the app. Refresh the page to load the latest questions.</p>`}`}</div></div></div>`;
+    const card = `<div class="chx-paper"><div class="chx-card ${sizes.q}"><div class="chx-fit">${feedback ? verdict : `<p class="chx-topic">${escapeHtml(topic || [...SO_SKILLS, ...CH_GAME_SKILLS].find((skill) => skill[0] === question?.csc_skill)?.[1] || question?.csc_skill || "")}</p>${question ? gxQuestionBody(question).html : `<p class="chx-error">This question is missing from this copy of the app. Refresh the page to load the latest questions.</p>`}`}</div></div></div>`;
     const tiles = `<div class="chx-tiles ${sizes.t}" role="group" aria-label="Answers">${(question?.choices || []).map((choice, position) => {
           const mark = !feedback ? "" : choice.id === question.correct ? "is-right" : choice.id === feedback.choice ? "is-wrong" : "is-out";
           return `<button class="chx-tile ${mark}" data-ch-choice="${choice.id}" style="--i: ${position}" type="button" ${feedback ? "disabled" : ""}><b class="chx-let" aria-hidden="true">${"ABCD"[position]}</b><span>${gxChoiceText(choice.text, question.stimulus)}</span>${mark === "is-right" ? `<i class="chx-mark"><svg width="60%" height="60%" viewBox="0 0 24 24" role="img" aria-label="Correct answer"><path d="M4 13l5 5L20 6" fill="none" stroke="#128a63" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></i>` : mark === "is-wrong" ? `<i class="chx-mark"><svg width="56%" height="56%" viewBox="0 0 24 24" role="img" aria-label="Your answer, wrong"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="#c22843" stroke-width="5" stroke-linecap="round"/></svg></i>` : ""}</button>`;
@@ -5539,7 +5573,7 @@
       return true;
     }
     if (target.dataset.chSkill || target.dataset.chSection) {
-      const keys = target.dataset.chSection ? CH_SKILLS.filter((skill) => skill[2] === target.dataset.chSection).map((skill) => skill[0]) : [target.dataset.chSkill];
+      const keys = target.dataset.chSection ? CH_GAME_SKILLS.filter((skill) => skill[2] === target.dataset.chSection).map((skill) => skill[0]) : [target.dataset.chSkill];
       const allOn = keys.every((key) => state.draft.skills.has(key));
       keys.forEach((key) => (allOn ? state.draft.skills.delete(key) : state.draft.skills.add(key)));
       state.draft.title = root.querySelector("[data-ch-title]")?.value ?? state.draft.title;
