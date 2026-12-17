@@ -293,7 +293,7 @@ function fits() {
     check("me: back arrow to the page it came from", (await page.locator('.chx-backrow [data-action="recent-page"]').count()) === 1);
     await page.locator('[data-lk-tab="border"]').click();
     await page.locator(".lk-av.is-plate").first().waitFor();
-    check("me: borders preview without your avatar", (await page.locator(".lk-av.is-plate img:not(.lk-deco)").count()) === 0 && (await page.locator(".lk-av.is-plate").count()) === 9);
+    check("me: borders preview without your avatar", (await page.locator(".lk-av.is-plate img:not(.lk-frame)").count()) === 0 && (await page.locator(".lk-av.is-plate").count()) === 9 && (await page.locator(".lk-av.is-plate .lk-frame").count()) === 9);
     await shot("me-borders-d");
     await page.locator('[data-lk-tab="avatar"]').click();
     const wear = page.locator("[data-lk-wear]").first();

@@ -15,17 +15,17 @@
     { id: "topnotcher", kind: "avatar", name: "The Topnotcher", tier: "Legend", art: "locker/topnotcher", rule: "Score 90% on a Real Exam mock", test: (s) => s.mockBest >= 90 },
     { id: "mind-blown", kind: "avatar", name: "Mind Blown", tier: "Legend", art: "locker/mindblown", rule: "Pass a Real Exam mock with 30+ min left", test: (s) => s.passSpare >= 1800 },
     { id: "comeback-phoenix", kind: "avatar", name: "Comeback Phoenix", tier: "Legend", art: "locker/phoenix", rule: "Pass a Real Exam mock you failed before", test: (s) => s.comeback },
-    // Borders (art is the decoration on the ring)
-    { id: "starter-ring", kind: "border", name: "Starter Ring", tier: "Starter", rule: "Yours from the start", test: () => true },
-    { id: "frost-ring", kind: "border", name: "Frost Ring", tier: "Rare", art: "locker/snowflake", rule: "Get 10 right in a row", test: (s) => s.bestRun >= 10 },
-    { id: "breezy", kind: "border", name: "Breezy", tier: "Rare", art: "locker/leaves", rule: "Finish 5 practice sets", test: (s) => s.practiceDone >= 5 },
-    { id: "spark-ring", kind: "border", name: "Spark Ring", tier: "Rare", rule: "5 right in a row, each under 3 s", test: (s) => s.fastRun >= 5 },
+    // Borders (art is the frame drawn around the avatar; -a is its loop)
+    { id: "starter-ring", kind: "border", name: "Starter Ring", art: "frames/starter-ring", tier: "Starter", rule: "Yours from the start", test: () => true },
+    { id: "frost-ring", kind: "border", name: "Frost Ring", art: "frames/frost-ring", tier: "Rare", rule: "Get 10 right in a row", test: (s) => s.bestRun >= 10 },
+    { id: "breezy", kind: "border", name: "Breezy", art: "frames/breezy", tier: "Rare", rule: "Finish 5 practice sets", test: (s) => s.practiceDone >= 5 },
+    { id: "spark-ring", kind: "border", name: "Spark Ring", art: "frames/spark-ring", tier: "Rare", rule: "5 right in a row, each under 3 s", test: (s) => s.fastRun >= 5 },
     // The exam's fire combo is not saved, so Inferno asks for the long streak it stands for.
-    { id: "inferno", kind: "border", name: "Inferno", tier: "Epic", art: "challenge/flame", rule: "Get 20 right in a row", test: (s) => s.bestRun >= 20 },
-    { id: "tidal", kind: "border", name: "Tidal", tier: "Epic", art: "locker/wave", rule: "Win 5 friend challenges", test: (s) => s.wins >= 5 },
-    { id: "time-bender", kind: "border", name: "Time Bender", tier: "Epic", art: "locker/hourglass", rule: "Finish a Real Exam mock with 60+ min left and 70%+", test: (s) => s.timeBender },
-    { id: "rainbow-road", kind: "border", name: "Rainbow Road", tier: "Legend", art: "locker/rainbow", rule: "Score 85% in all 4 sections of one Real Exam mock", test: (s) => s.rainbow },
-    { id: "perfect-100", kind: "border", name: "Perfect 100", tier: "Legend", art: "locker/hundred", rule: "Get a perfect 10/10 Quick Play 10 times", test: (s) => s.perfectQuick >= 10 },
+    { id: "inferno", kind: "border", name: "Inferno", art: "frames/inferno", tier: "Epic", rule: "Get 20 right in a row", test: (s) => s.bestRun >= 20 },
+    { id: "tidal", kind: "border", name: "Tidal", art: "frames/tidal", tier: "Epic", rule: "Win 5 friend challenges", test: (s) => s.wins >= 5 },
+    { id: "time-bender", kind: "border", name: "Time Bender", art: "frames/time-bender", tier: "Epic", rule: "Finish a Real Exam mock with 60+ min left and 70%+", test: (s) => s.timeBender },
+    { id: "rainbow-road", kind: "border", name: "Rainbow Road", art: "frames/rainbow-road", tier: "Legend", rule: "Score 85% in all 4 sections of one Real Exam mock", test: (s) => s.rainbow },
+    { id: "perfect-100", kind: "border", name: "Perfect 100", art: "frames/perfect-100", tier: "Legend", rule: "Get a perfect 10/10 Quick Play 10 times", test: (s) => s.perfectQuick >= 10 },
     // Banners
     { id: "study-notes", kind: "banner", name: "Study Notes", tier: "Starter", art: "locker/banner-notes", rule: "Yours from the start", test: () => true },
     { id: "kopi-break", kind: "banner", name: "Kopi Break", tier: "Rare", art: "locker/banner-kopi", rule: "Finish 25 Quick Plays", test: (s) => s.quickDone >= 25 },

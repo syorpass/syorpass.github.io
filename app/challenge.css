@@ -693,26 +693,25 @@
 @media (max-width: 720px) {
   #app .gx.chx.is-shell .gx-pagebody { padding-bottom: 96px; }
 }
-/* Me and the locker (redesign step 6, 2026-11-30). An avatar sits in a mint circle inside its border ring; animated
-   rings turn only while you point at or focus a locker card, never as an idle loop. */
+/* Me and the locker (redesign step 6, 2026-11-30). An avatar sits in a mint circle inside its border frame; the
+   plain cream ring below is only for the top-bar face, which has no frame. */
 #app .gx .lk-av { --ring: #fff7ea; position: relative; flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; isolation: isolate; }
 #app .gx .lk-av::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: var(--ring); }
 #app .gx .lk-in { position: relative; display: grid; place-items: center; width: 84%; height: 84%; border-radius: 50%; background: #3ee0a8; overflow: hidden; }
 /* The art is a bust cut flat at the bottom: sit it past the circle's lower edge so the circle hides the cut. */
 #app .gx .lk-in img { position: absolute; left: -3%; bottom: -5%; width: 106%; height: 106%; object-fit: contain; }
-#app .gx .lk-deco { position: absolute; right: -8%; bottom: -6%; width: 42%; height: 42%; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(4, 8, 20, .4)); }
+/* A border is a painted frame over the avatar. Its opening is 42% of the frame's width, so a frame 162% of the box
+   puts the rim just over the 70% avatar circle; the crest and wings spill past the box like a badge. */
+#app .gx .lk-av.is-framed::before { content: none; }
+#app .gx .lk-av.is-framed .lk-in { width: 70%; height: 70%; }
+/* The frame spills about 31% of the box past each edge; leave that room so the crest and plaque cover nothing. */
+#app .gx .lk-av.is-framed.is-xl { margin: 34px 0 30px; }
+#app .gx .lk-av.is-framed.is-md { margin: 20px 0 18px; }
+#app .gx .lk-frame { position: absolute; left: 50%; top: 50%; width: 162%; height: 162%; max-width: none; transform: translate(-50%, -50%); pointer-events: none; }
 #app .gx .lk-av.is-top { width: 52px; height: 52px; }
 #app .gx .lk-av.is-md { width: 84px; height: 84px; }
 #app .gx .lk-av.is-lg { width: 100%; height: 100%; }
 #app .gx .lk-av.is-xl { width: 132px; height: 132px; }
-#app .gx .lk-frost-ring { --ring: conic-gradient(#bfe7ff, #5aa8ff, #e8f7ff, #5aa8ff, #bfe7ff); }
-#app .gx .lk-breezy { --ring: conic-gradient(#9be68d, #3ee0a8, #e2ffd8, #3ee0a8, #9be68d); }
-#app .gx .lk-spark-ring { --ring: conic-gradient(#ffe066, #ff9f1c, #fff3b0, #ff9f1c, #ffe066); }
-#app .gx .lk-inferno { --ring: conic-gradient(#ff5f3c, #ffc93c, #ff2d55, #ffc93c, #ff5f3c); }
-#app .gx .lk-tidal { --ring: conic-gradient(#2f80ff, #7fd8ea, #1b4fd8, #7fd8ea, #2f80ff); }
-#app .gx .lk-time-bender { --ring: conic-gradient(#a77bff, #ffc93c, #6b4bd8, #ffc93c, #a77bff); }
-#app .gx .lk-rainbow-road { --ring: conic-gradient(#ff5a5a, #ffb03c, #ffe14d, #5fd26b, #4aa8ff, #a77bff, #ff5a5a); }
-#app .gx .lk-perfect-100 { --ring: conic-gradient(#ff2d55, #ffc93c, #ff7d8d, #ffc93c, #ff2d55); }
 #app .gx .chx-me .lk-av { width: 100%; height: 100%; }
 #app .gx .chx-me.is-large { padding: 0; }
 #app .gx .gx-profile-preview { display: block; }
@@ -750,13 +749,9 @@
 #app .gx .lk-new b { color: #fff7ea; }
 #app .gx .lk-new .chx-link { min-height: 0; padding: 0 4px; color: #fff7ea; font-size: 16px; }
 #app .gx .gx-result-hero .lk-new { align-self: flex-start; }
-@media (prefers-reduced-motion: no-preference) {
-  #app .gx .lk-item:not(.is-locked):is(:hover, :focus-within) .lk-av:not(.lk-starter-ring)::before { animation: lk-turn 3s linear 1; }
-}
 @media (max-width: 900px) {
   #app .gx .lk-page { grid-template-columns: minmax(0, 1fr); }
 }
-@keyframes lk-turn { to { transform: rotate(1turn); } }
 @media (prefers-reduced-motion: reduce) {
   .chx-fx { display: none; }
 }
@@ -940,8 +935,7 @@
 #app .gx.chx.is-shell .gx-meter.is-pending small { color: var(--text-2); font-size: 14px; font-weight: 600; white-space: nowrap; }
 /* Locker border previews: a thick ring around an empty plum plate, the decoration sitting on the rim. */
 #app .gx .lk-av.is-plate { width: 96px; height: 96px; }
-#app .gx .lk-av.is-plate .lk-in { width: 62%; height: 62%; background: #2a3148; box-shadow: inset 0 4px 0 rgba(0, 0, 0, .25); }
-#app .gx .lk-av.is-plate .lk-deco { right: -14%; bottom: -12%; width: 56%; height: 56%; }
+#app .gx .lk-av.is-plate .lk-in { width: 70%; height: 70%; background: #2a3148; box-shadow: inset 0 4px 0 rgba(0, 0, 0, .25); }
 /* On a border plate the decoration owns the bottom-right of the rim, so the lock moves to the empty middle. */
 #app .gx .lk-preview:has(.is-plate) .lk-lock { right: calc(50% - 17px); bottom: calc(50% - 17px); }
 

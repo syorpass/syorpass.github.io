@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>All loops</title>
+<style>
+  body { margin: 0; padding: 24px; background: #1e2a48; color: #f4ead5; font: 600 14px system-ui; }
+  h2 { margin: 18px 0 10px; font-size: 16px; }
+  .row { display: flex; flex-wrap: wrap; gap: 22px; }
+  .av { position: relative; width: 120px; height: 120px; margin: 40px 40px 36px; }
+  .av i { position: absolute; inset: 15%; border-radius: 50%; overflow: hidden; background: #2e8f86; }
+  .av i img { width: 100%; height: 100%; object-fit: cover; }
+  .av .fr { position: absolute; left: 50%; top: 50%; width: 162%; height: 162%; transform: translate(-50%, -50%); }
+  .bn { width: 405px; border-radius: 14px; }
+</style>
+<h2>Avatars in their borders</h2>
+<div class="row" id="av"></div>
+<h2>Banners</h2>
+<div class="row" id="bn"></div>
+<script>
+  const A = "../../app/assets/";
+  const avs = ["challenge/chick", "challenge/cat", "challenge/owl", "challenge/fox", "challenge/hamster", "locker/brain", "locker/ghost", "locker/sloth", "locker/carabao", "locker/topnotcher", "locker/mindblown", "locker/phoenix"];
+  const frs = ["starter-ring", "frost-ring", "breezy", "spark-ring", "inferno", "tidal", "time-bender", "rainbow-road", "perfect-100"];
+  document.getElementById("av").innerHTML = avs.map((a, i) => `<div class="av"><i><img src="${A}${a}-a.webp"></i><img class="fr" src="${A}frames/${frs[i % 9]}-a.webp"></div>`).join("");
+  document.getElementById("bn").innerHTML = ["notes", "kopi", "tricycle", "rain", "summer", "pasado"].map((b) => `<img class="bn" src="${A}locker/banner-${b}-a.webp">`).join("");
+</script>

@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>Border set</title>
+<style>body{margin:0;padding:20px;background:#efddb8;font-family:system-ui,sans-serif;color:#1d2a44;font-weight:700}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 10px;justify-items:center}
+.av{position:relative;width:110px;height:110px;margin:60px 0 50px}.av .in{position:absolute;inset:0;border-radius:50%;background:#3ee0a8;overflow:hidden}
+.av .in img{position:absolute;left:-3%;bottom:-5%;width:106%;height:106%}
+.av .f{position:absolute;left:50%;top:50%;width:230%;height:230%;transform:translate(-50%,-50%)}
+small{display:block;text-align:center;font-size:13px}</style>
+<div class="g" id="g"></div>
+<script>
+const F=["starter-ring","frost-ring","breezy","spark-ring","inferno","tidal","time-bender","rainbow-road","perfect-100"];
+const A=["challenge/chick","challenge/cat","challenge/owl","challenge/fox","challenge/hamster","locker/brain","locker/sloth","locker/carabao","locker/phoenix"];
+g.innerHTML=F.map((f,i)=>`<div><div class="av"><div class="in"><img src="../../../app/assets/${A[i]}.webp"></div><img class="f" src="${f}.webp"></div><small>${f}</small></div>`).join("");
+</script>
