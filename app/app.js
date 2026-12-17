@@ -3380,6 +3380,8 @@
     ["Peace and human rights", "Peace and human rights", "General Information"]
   ];
   const CH_DEFAULT_SKILLS = ["Word meaning", "Word analogy", "Number sequence"];
+  // Solo topic practice adds the two types that come as a set around one passage, table or chart.
+  const SO_SKILLS = [...CH_SKILLS, ["Reading comprehension", "Reading passages", "Verbal Ability"], ["Data interpretation", "Charts and tables", "Analytical Ability"]];
   const CH_SECTIONS = [["General Information", "General"], ["Verbal Ability", "Verbal"], ["Numerical Ability", "Numerical"], ["Analytical Ability", "Analytical"]];
   // One colour per section across the app: gold, coral, teal, sky blue (no purple, no red).
   const CH_SECTION_TONE = { "General Information": "#ffc93c", "Verbal Ability": "#ff9a7a", "Numerical Ability": "#2bbfa4", "Analytical Ability": "#7fc4ff" };
@@ -3624,16 +3626,33 @@
     return String(question.prompt || "").length + toArray(question.choices).reduce((sum, choice) => sum + String(choice.text || "").length, 0) <= CH_MAX_TEXT;
   }
 
-  function chDraw(skills, count) {
+  function chDraw(skills, count, short = true) {
     const seen = new Set([
       ...(app.attempts || []).flatMap((attempt) => Object.values(attempt.answers || {}).map((answer) => answer.question_id)),
       ...chState().list.flatMap((challenge) => toArray(challenge.question_ids))
     ]);
-    const pool = questionBank.filter((question) => skills.includes(question.cscSkill) && (!question.stimulus || question.stimulus.kind === "figures") && toArray(question.choices).length >= 4 && chShort(question));
+    const inSet = (question) => question.stimulus && question.stimulus.kind !== "figures";
+    const pool = questionBank.filter((question) => skills.includes(question.cscSkill) && (!short || !inSet(question)) && toArray(question.choices).length >= 4 && (!short || chShort(question)));
     const seed = Math.floor(Math.random() * 2147483647);
     const source = [...seededShuffle(pool.filter((question) => !seen.has(question.id)), seed), ...seededShuffle(pool.filter((question) => seen.has(question.id)), seed + 1)];
-    const picked = window.CSC_PICK.distinct(source, count);
+    const picked = short ? window.CSC_PICK.distinct(source, count) : chDrawSets(source, pool, count);
     return { ids: picked.map((question) => question.id), timers: picked.map((question) => Math.max(10, Math.min(180, Math.round(Number(question.expectedSeconds) || 60)))) };
+  }
+
+  // A passage, table or chart comes with all its questions, in bank order; the last set may be cut to fit the count.
+  function chDrawSets(source, pool, count) {
+    const setKey = (question) => question.stimulus && question.stimulus.kind !== "figures" ? `${question.version}|${question.stimulus.id}` : "";
+    const picked = [], used = new Set();
+    for (const question of source) {
+      if (picked.length >= count) break;
+      const key = setKey(question);
+      if (key) {
+        if (used.has(key)) continue;
+        used.add(key);
+        picked.push(...pool.filter((other) => setKey(other) === key));
+      } else if (!picked.some((other) => !setKey(other) && window.CSC_PICK.similar(other, question))) picked.push(question);
+    }
+    return picked.slice(0, count);
   }
 
   async function chCreate() {
@@ -3900,7 +3919,7 @@
   // The one game screen. timer 0 means no clock and no points (Study).
   function chPlayScreen({ index, total, question, feedback, timer, score, verdict, leave = "ch-leave", leaveLabel = "Leave the challenge for now", label = "", extra = "", topic = "", stimulus = "" }) {
     const sizes = stimulus ? { q: "is-l", t: "is-xl" } : chSizes(question);
-    const card = `<div class="chx-paper"><div class="chx-card ${sizes.q}"><div class="chx-fit">${feedback ? verdict : `<p class="chx-topic">${escapeHtml(topic || CH_SKILLS.find((skill) => skill[0] === question?.csc_skill)?.[1] || question?.csc_skill || "")}</p>${question ? gxQuestionBody(question).html : `<p class="chx-error">This question is missing from this copy of the app. Refresh the page to load the latest questions.</p>`}`}</div></div></div>`;
+    const card = `<div class="chx-paper"><div class="chx-card ${sizes.q}"><div class="chx-fit">${feedback ? verdict : `<p class="chx-topic">${escapeHtml(topic || SO_SKILLS.find((skill) => skill[0] === question?.csc_skill)?.[1] || question?.csc_skill || "")}</p>${question ? gxQuestionBody(question).html : `<p class="chx-error">This question is missing from this copy of the app. Refresh the page to load the latest questions.</p>`}`}</div></div></div>`;
     const tiles = `<div class="chx-tiles ${sizes.t}" role="group" aria-label="Answers">${(question?.choices || []).map((choice, position) => {
           const mark = !feedback ? "" : choice.id === question.correct ? "is-right" : choice.id === feedback.choice ? "is-wrong" : "is-out";
           return `<button class="chx-tile ${mark}" data-ch-choice="${choice.id}" style="--i: ${position}" type="button" ${feedback ? "disabled" : ""}><b class="chx-let" aria-hidden="true">${"ABCD"[position]}</b><span>${gxChoiceText(choice.text, question.stimulus)}</span>${mark === "is-right" ? `<i class="chx-mark"><svg width="60%" height="60%" viewBox="0 0 24 24" role="img" aria-label="Correct answer"><path d="M4 13l5 5L20 6" fill="none" stroke="#128a63" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></i>` : mark === "is-wrong" ? `<i class="chx-mark"><svg width="56%" height="56%" viewBox="0 0 24 24" role="img" aria-label="Your answer, wrong"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="#c22843" stroke-width="5" stroke-linecap="round"/></svg></i>` : ""}</button>`;
@@ -4981,7 +5000,7 @@
 
   function renderPlaySetup() {
     const draft = soDraft();
-    const groups = SECTION_GROUPS.map((group) => [group, CH_SKILLS.filter((skill) => skill[2] === group.section)]).filter(([, skills]) => skills.length);
+    const groups = SECTION_GROUPS.map((group) => [group, SO_SKILLS.filter((skill) => skill[2] === group.section)]).filter(([, skills]) => skills.length);
     const kinds = [
       ["speed", "is-yellow", `<circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 9v4l3 2M9 2h6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/>`, "Speed", "A clock on every question. Points and streaks."],
       ["study", "is-blue", `<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 6v14" stroke="currentColor" stroke-width="2.2"/>`, "Study", "No clock. Read the explanation after each one."]
@@ -4991,7 +5010,6 @@
         <div>
           <h2>What do you want to practise?</h2>
           ${groups.map(([group, skills]) => `<div class="chx-group" role="group" aria-label="${escapeAttr(group.label)}"><span style="color: ${SO_INK[group.section]}">${escapeHtml(group.label === "General" ? "General information" : group.label)}</span><div class="chx-chips">${skills.map(([key, label]) => `<button class="chx-chip" data-so-skill="${escapeAttr(key)}" aria-pressed="${draft.skills.has(key)}" type="button">${escapeHtml(label)}</button>`).join("")}</div></div>`).join("")}
-          <button class="chx-link is-left" data-action="practice-page" type="button">Reading passages, charts and full-section sets</button>
         </div>
         <div>
           <h2>How?</h2>
@@ -5008,7 +5026,7 @@
   async function soStart(kind, skills, count) {
     if (!skills.length) return showToast("Pick at least one question type.");
     await chLoad();
-    const draw = chDraw(skills, count);
+    const draw = chDraw(skills, count, false); // solo topic practice keeps long questions; only friends' rounds are short
     if (draw.ids.length < count) return showToast("Not enough questions in those types. Add another type.");
     await soCreate(kind, draw.ids.map((id) => questionsById.get(id)), { skills, timers: kind === "study" ? null : draw.timers });
   }
@@ -5058,7 +5076,7 @@
       leave: "ch-home", leaveLabel: "Leave for now. Your answers are kept.",
       label: fix ? `Fix ${index + 1} of ${list.length}` : "",
       extra: fix ? `<span class="chx-chip-top is-fixed"><img src="assets/challenge/pencil.webp" alt="" />${fixedNow}<span class="chx-unit"> fixed</span></span>` : "",
-      topic: fix ? `${CH_SKILLS.find((skill) => skill[0] === question.csc_skill)?.[1] || question.csc_skill || ""} · ${run.from?.[answer.question_id] || "From your mistakes"}` : "",
+      topic: fix ? `${SO_SKILLS.find((skill) => skill[0] === question.csc_skill)?.[1] || question.csc_skill || ""} · ${run.from?.[answer.question_id] || "From your mistakes"}` : "",
       stimulus: long ? gxStimulus({ current_question_index: -1 }, question, { label: question.stimulus.label || "Passage", items: [] }) : ""
     }));
     if (!fresh) return;

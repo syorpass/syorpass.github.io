@@ -23,7 +23,7 @@ const EXPECTED = [
   "quick: finish saves a submitted attempt", "end: score, XP and level shown", "end: answers list reachable by wheel", "end: explanation opens",
   "end: XP gain matches the rule", "hub: XP went up by the gain", "setup: fits without scrolling", "study: no clock, no points",
   "study: explanation after each answer", "offline finish: says not saved, keeps trying", "offline finish: saved after retry",
-  "progress: level and XP by source", "me: locker opens from the top bar", "me: avatars animate, top bar still", "me: back arrow to the page it came from", "me: borders preview without your avatar", "me: wear saves to the account", "me: top bar wears it after a reload", "hub m: tab bar at the bottom", "hub m: nothing sideways", "fix m: passage scrolls in its own panel", "fix m: answers reachable by wheel", "phone: every page fits sideways", "no page errors"
+  "progress: level and XP by source", "setup: passages and charts offered, old Practice link gone", "passages: a set comes whole and shows beside the question", "me: locker opens from the top bar", "me: avatars animate, top bar still", "me: back arrow to the page it came from", "me: borders preview without your avatar", "me: wear saves to the account", "me: top bar wears it after a reload", "hub m: tab bar at the bottom", "hub m: nothing sideways", "fix m: passage scrolls in its own panel", "fix m: answers reachable by wheel", "phone: every page fits sideways", "no page errors"
 ];
 const results = new Map();
 const check = (name, ok, detail = "") => { if (results.has(name)) throw new Error(`duplicate check ${name}`); results.set(name, Boolean(ok)); if (!ok) console.log("FAIL", name, detail); };
@@ -252,8 +252,27 @@ function fits() {
     const saved = await page.locator(".chx-saveline").waitFor({ state: "detached", timeout: 6000 }).then(() => true, () => false);
     check("offline finish: saved after retry", saved && db.attempts.find((a) => a.options?.solo?.kind === "study")?.status === "submitted");
 
-    // Progress in the night shell, then the locker.
+    // Reading passages in Practice a topic (2026-12-17): a passage comes with its questions and shows beside them.
     await button("HOME").click();
+    await page.getByRole("button", { name: /Practice a topic/ }).click();
+    await page.locator('[data-so-skill="Reading comprehension"]').waitFor();
+    check("setup: passages and charts offered, old Practice link gone", (await page.locator('[data-so-skill="Data interpretation"]').count()) === 1 && (await page.getByText("Reading passages, charts and full-section sets").count()) === 0);
+    while (await page.locator('[data-so-skill][aria-pressed="true"]').count()) await page.locator('[data-so-skill][aria-pressed="true"]').first().click();
+    await page.locator('[data-so-skill="Reading comprehension"]').click();
+    await page.locator('[data-so-kind="study"]').click();
+    await page.locator('[data-so-count="10"]').click();
+    await button("START").click();
+    await page.locator(".chx-stimbox").waitFor({ timeout: 8000 });
+    const passageRun = db.attempts.filter((x) => x.options?.solo?.kind === "study").at(-1);
+    const passageIds = db.answers.filter((x) => x.attempt_id === passageRun?.id).sort((x, y) => x.position - y.position).map((x) => x.question_id);
+    check("passages: a set comes whole and shows beside the question", passageIds.length === 10 && (await page.locator(".chx-stimbox").innerText()).trim().length > 80, `${passageIds.length}`);
+    await shot("passage-d");
+    for (let i = 0; i < 10; i += 1) { if (i) await button("NEXT").click(); await answerTile(i % 4); }
+    await button("FINISH").click();
+    await page.locator(".chx-saveline").waitFor({ state: "detached", timeout: 6000 }).catch(() => {});
+
+    // Progress in the night shell, then the locker.
+    await open();
     await page.locator(".chx-hub").waitFor();
     await page.getByRole("button", { name: "Progress" }).first().click();
     await page.locator(".gx-xpparts").waitFor();
