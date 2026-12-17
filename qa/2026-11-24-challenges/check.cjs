@@ -141,7 +141,7 @@ function measure() {
     await shot(`${tag}-friends`);
     await page.locator('[data-action="ch-new"]').click();
     await shot(`${tag}-new`);
-    await button("5").click();
+    await page.getByLabel(/^Custom, 5 to/).fill("5");
     await button("CREATE CHALLENGE").click();
     await page.locator(".chx-code").waitFor();
     await shot(`${tag}-ready`);
