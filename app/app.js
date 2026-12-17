@@ -100,6 +100,7 @@
     "challenge-live-ask",
     "challenge-live-verdict",
     "challenge-live-board",
+    "challenge-live-late",
     "review",
     "review-empty",
     "practice",
@@ -3412,10 +3413,37 @@
   const CH_CAST = ["chick", "cat", "fox", "owl", "hamster", "panda", "frog", "penguin", "koala"];
   const CH_COLORS = ["#ffc93c", "#5eddb0", "#ff8a78", "#8fb2ff", "#c9a2ff", "#ffb35c", "#8fe07a", "#7fd8ea", "#d9c7b0"];
   const CH_PLACES = ["1st", "2nd", "3rd"];
-  // A challenge has 5 to 30 questions (supabase/live_challenges.sql); these are the quick picks.
-  const CH_COUNTS = [5, 10, 20, 30];
+  // A challenge has 5 to 200 questions, a live one at most 100 (supabase/challenges_late_join_and_counts.sql);
+  // these are the quick picks, and the Custom field takes any count in range.
+  const CH_COUNTS = [10, 20, 50, 100];
   const CH_MIN = 5;
-  const CH_MAX = 30;
+  const CH_MAX = 200;
+  const CH_MAX_LIVE = 100;
+
+  // Marks the quick pick that matches the count, and says how long it takes.
+  function chCountShown(draft) {
+    root.querySelectorAll("[data-ch-count]").forEach((button) => button.setAttribute("aria-pressed", String(Number(button.dataset.chCount) === draft.count)));
+    root.querySelector("[data-ch-custom]")?.setAttribute("aria-invalid", String(!chCountOk(draft)));
+    const length = root.querySelector("[data-ch-length]");
+    if (length) length.textContent = chLength(draft);
+  }
+
+  function chMaxCount(draft) {
+    return draft.mode === "live" ? CH_MAX_LIVE : CH_MAX;
+  }
+
+  function chCountOk(draft) {
+    return Number.isInteger(draft.count) && draft.count >= CH_MIN && draft.count <= chMaxCount(draft);
+  }
+
+  // About 60 s a question on your own; about 75 s live, with the 3-2-1, answer and board screens.
+  function chLength(draft) {
+    if (!chCountOk(draft)) return `Type a number from ${CH_MIN} to ${chMaxCount(draft)}.`;
+    const live = draft.mode === "live";
+    const minutes = Math.max(1, Math.round((draft.count * (live ? 75 : 60)) / 60));
+    const time = minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)} h${minutes % 60 ? ` ${minutes % 60} min` : ""}`;
+    return `About ${time} ${live ? "for the whole game" : "to play"}.`;
+  }
 
   function chState() {
     app.ch ||= { list: [], loaded: false, loading: null, error: "", draft: { skills: new Set(CH_DEFAULT_SKILLS), count: 10, hours: 24, title: "", mode: "async" }, created: null, joinCode: "", confirmEnd: null, busy: "", feedback: null, play: null, finishError: "" };
@@ -3691,6 +3719,7 @@
     const state = chState();
     const skills = [...state.draft.skills];
     if (!skills.length) return showToast("Pick at least one question type.");
+    if (!chCountOk(state.draft)) return showToast(chLength(state.draft));
     await chLoad();
     const draw = chDraw(skills, state.draft.count);
     if (draw.ids.length < state.draft.count) return showToast("Not enough questions in those types. Add another type.");
@@ -3833,7 +3862,9 @@
               <div class="chx-seg" role="group" aria-label="How to play">${[["async", "Anytime"], ["live", "Live"]].map(([mode, label]) => `<button data-ch-mode="${mode}" aria-pressed="${draft.mode === mode}" type="button">${label}</button>`).join("")}</div>
               <p class="chx-hint">${live ? "Everyone plays together, right now. You start the game when your friends are in." : "Everyone plays when they like. Results unlock when all finish."}</p>
               <h2 id="chx-count-label">How many questions?</h2>
-              <div class="chx-seg" role="group" aria-labelledby="chx-count-label">${CH_COUNTS.map((count) => `<button data-ch-count="${count}" aria-pressed="${draft.count === count}" type="button">${count}</button>`).join("")}</div>
+              <div class="chx-seg" role="group" aria-labelledby="chx-count-label">${CH_COUNTS.filter((count) => count <= chMaxCount(draft)).map((count) => `<button data-ch-count="${count}" aria-pressed="${draft.count === count}" type="button">${count}</button>`).join("")}</div>
+              <label class="chx-label">Custom, ${CH_MIN} to ${chMaxCount(draft)}<input class="chx-input" data-ch-custom type="number" inputmode="numeric" min="${CH_MIN}" max="${chMaxCount(draft)}" step="1" placeholder="e.g. 35" aria-describedby="chx-length" aria-invalid="${!chCountOk(draft)}" value="${CH_COUNTS.includes(draft.count) || Number.isNaN(draft.count) ? "" : escapeAttr(String(draft.count))}" /></label>
+              <p class="chx-hint" id="chx-length" data-ch-length aria-live="polite">${chLength(draft)}</p>
               ${live ? "" : `<h2>Results unlock in</h2>
               <div class="chx-seg" role="group" aria-label="Deadline">${[[6, "6 h"], [24, "24 h"], [48, "2 days"], [72, "3 days"]].map(([hours, label]) => `<button data-ch-hours="${hours}" aria-pressed="${draft.hours === hours}" type="button">${label}</button>`).join("")}</div>`}
               <label class="chx-label">Name it<input class="chx-input" data-ch-title maxlength="60" placeholder="Speed round" value="${escapeAttr(draft.title)}" /></label>
@@ -4413,7 +4444,7 @@
               <h2>Invite friends</h2>
               ${chCodeBlocks(challenge.code)}
               <div class="chx-row"><button class="chx-btn is-sky" data-ch-copy="${escapeAttr(challenge.code)}" type="button">Copy code</button><button class="chx-btn is-sky" data-ch-copy="${escapeAttr(chShareLink(challenge))}" type="button">Copy link</button></div>
-              <p>Up to 20 players. Joining closes when the game starts.</p>
+              <p>Up to 20 players. Friends can still join after you start; they come in at the current question.</p>
             </div>
           </div>
         </section>${CH_NOTE}</main>`
@@ -4494,7 +4525,7 @@
       const climbed = round.was.indexOf(id) - position;
       return `<li class="chx-lb ${id === me ? "is-me" : ""}"><span class="chx-lb-rank">${chOrdinal(position)}</span>${chFace(challenge, id)}<span class="chx-what"><b>${escapeHtml(chName(challenge, id))}${id === me ? " (you)" : ""}</b><small>+${round.gains[id].toLocaleString()}${climbed > 0 ? ` · up ${climbed}` : ""}</small></span><em>${round.totals[id].toLocaleString()}</em></li>`;
     };
-    if (chWorld(`live-board-${challenge.id}-${index}-${confirm}-${challenge.answers.length}`, {
+    if (chWorld(`live-board-${challenge.id}-${index}-${confirm}-${challenge.answers.length}-${challenge.players.length}`, {
       top: chTop(`After question ${index + 1} of ${total}`, "ch-list", "", true),
       body: `<main class="chx-main"><section class="chx-sheet is-small">
         <h1 class="chx-center">${escapeHtml(chCall(challenge, round, last))}</h1>
@@ -5588,8 +5619,10 @@
       return true;
     }
     if (target.dataset.chCount) {
-      state.draft.count = Math.max(CH_MIN, Math.min(CH_MAX, Number(target.dataset.chCount)));
-      root.querySelectorAll("[data-ch-count]").forEach((button) => button.setAttribute("aria-pressed", String(Number(button.dataset.chCount) === state.draft.count)));
+      state.draft.count = Math.max(CH_MIN, Math.min(chMaxCount(state.draft), Number(target.dataset.chCount)));
+      const custom = root.querySelector("[data-ch-custom]");
+      if (custom) custom.value = "";
+      chCountShown(state.draft);
       return true;
     }
     if (target.dataset.chHours) {
@@ -5600,6 +5633,7 @@
     if (target.dataset.chMode) {
       state.draft.title = root.querySelector("[data-ch-title]")?.value || state.draft.title;
       state.draft.mode = target.dataset.chMode;
+      if (state.draft.mode === "live" && state.draft.count > CH_MAX_LIVE) state.draft.count = CH_MAX_LIVE;
       render();
       return true;
     }
@@ -5740,7 +5774,7 @@
     const waiting = { ...base("fx-waiting", "Weeknight sprint", false), players: [{ challenge_id: "fx-waiting", user_id: me, display_name: "John", badge: 5, joined_at: nowIso(), finished_at: nowIso() }, { challenge_id: "fx-waiting", user_id: "fx-mara", display_name: "Mara", badge: 2, joined_at: nowIso(), finished_at: null }], answers: [] };
     ids.forEach((id, index) => waiting.answers.push({ challenge_id: "fx-waiting", user_id: me, question_index: index, choice: "A", answer_ms: 5000, correct: index % 3 !== 0, points: index % 3 !== 0 ? chPoints(true, 5000, timers[index]) : 0 }));
     const play = { ...base("fx-play", "Lunch break round", false), players: [{ challenge_id: "fx-play", user_id: "fx-ana", display_name: "Ana", badge: 4, joined_at: nowIso(), finished_at: nowIso() }, { challenge_id: "fx-play", user_id: me, display_name: "John", badge: 5, joined_at: nowIso(), finished_at: null }], answers: [], host_id: "fx-ana" };
-    // A live game: the lobby by default; ?fixture=challenge-live-<ask|verdict|board|guest> shows its other steps.
+    // A live game: the lobby by default; ?fixture=challenge-live-<ask|verdict|board|guest|late> shows its other steps.
     const live = { ...base("fx-live", "Friday night live", false), mode: "live", live_phase: "lobby", live_index: null, live_phase_at: null, live_answered: 0, players: people.map(([userId, name, badge]) => ({ challenge_id: "fx-live", user_id: userId, display_name: name, badge, joined_at: nowIso(), finished_at: null })), answers: [] };
     state.list = [live, revealed, waiting, play];
     state.loaded = true;
@@ -5749,14 +5783,16 @@
   function chLiveFixture(step) {
     const live = chFind("fx-live");
     const ago = (seconds) => new Date(Date.now() - seconds * 1000).toISOString();
-    if (step === "guest") live.host_id = "fx-mara";
+    if (step === "guest" || step === "late") live.host_id = "fx-mara";
     if (step === "ask") Object.assign(live, { live_phase: "question", live_index: 2, live_phase_at: ago(6), live_answered: 2 });
-    if (step === "verdict" || step === "board") {
-      Object.assign(live, { live_phase: "answer", live_index: 2, live_phase_at: ago(step === "board" ? 6 : 0.5), live_answered: 4 });
+    if (step === "verdict" || step === "board" || step === "late") {
+      Object.assign(live, { live_phase: "answer", live_index: 2, live_phase_at: ago(step === "verdict" ? 0.5 : 6), live_answered: 4 });
       // Three questions answered by everyone, the same way the race fixture does it.
       for (const [userId, speed, misses] of [["fixture-user", 6, [1]], ["fx-mara", 4, []], ["fx-jun", 9, [0, 2]], ["fx-ana", 7, [2]]]) {
         for (let index = 0; index <= 2; index += 1) {
           const question = chQuestion(live, index);
+          // late: you joined during question 3, so questions 1 and 2 stay unanswered.
+          if (step === "late" && userId === "fixture-user" && index < 2) continue;
           const right = !misses.includes(index);
           const ms = (speed + index) * 1000;
           live.answers.push({ challenge_id: "fx-live", user_id: userId, question_index: index, choice: right ? question.correct : question.choices.find((choice) => choice.id !== question.correct).id, answer_ms: ms, correct: right, points: chPoints(right, ms, live.question_timers[index]) });
@@ -7282,6 +7318,13 @@
   }
 
   function handleInput(event) {
+    const custom = event.target.closest("[data-ch-custom]");
+    if (custom) {
+      const draft = chState().draft;
+      draft.count = custom.value.trim() === "" ? NaN : Number(custom.value);
+      chCountShown(draft);
+      return;
+    }
     const audioInput = event.target.closest("[data-audio-volume]");
     if (audioInput) {
       app.audio[audioInput.dataset.audioVolume] = Number(audioInput.value);

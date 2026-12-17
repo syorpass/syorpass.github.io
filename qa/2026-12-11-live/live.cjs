@@ -2,7 +2,7 @@
 //   node qa/2026-12-11-live/live.cjs shots   the new screens from the app's fixtures, desktop 1536x736 and phone 390x844
 //   node qa/2026-12-11-live/live.cjs flow    four players on separate browser profiles against a fake Supabase that
 //                                            follows supabase/live_challenges.sql: create, join, start, answer, the host
-//                                            dropping out, a late joiner, the podium. About two minutes.
+//                                            dropping out, a late joiner coming in at question 2, the podium. About two minutes.
 // Screenshots: qa/2026-12-11-live/shots (not committed).
 const path = require("path"), fs = require("fs"), http = require("http"), os = require("os"), cp = require("child_process");
 const { chromium } = require(path.join(process.env.LOCALAPPDATA, "csc-reviewer/qa-deps/node_modules/playwright"));
@@ -43,9 +43,8 @@ function rpc(uid, name, a) {
   }
   if (name === "join_challenge") {
     const target = db.challenges.find((row) => row.code === a.p_code);
-    if (!target || target.ended_at) return refuse("That code is wrong or the challenge has ended.");
+    if (!target || target.ended_at || target.live_phase === "done") return refuse("That code is wrong or the challenge has ended.");
     if (isPlayer(target.id, uid)) return { data: { id: target.id, already_joined: true }, error: null };
-    if (target.mode === "live" && target.live_phase !== "lobby") return refuse("This live game has already started.");
     db.players.push({ challenge_id: target.id, user_id: uid, display_name: Object.values(USERS).find(([u]) => u === uid)[1], badge: 2, joined_at: now(), finished_at: null });
     return { data: { id: target.id, already_joined: false }, error: null };
   }
@@ -134,25 +133,51 @@ const fake = (uid, name) => `window.supabase = { createClient() {
     watch(page, "fixture");
     for (const [tag, w, h] of [["d", 1536, 736], ["m", 390, 844]]) {
       await page.setViewportSize({ width: w, height: h });
-      for (const step of ["challenge-new", "challenge-live", "challenge-live-guest", "challenge-live-ask", "challenge-live-verdict", "challenge-live-board"]) {
+      for (const step of ["challenge-new", "challenge-live", "challenge-live-guest", "challenge-live-ask", "challenge-live-verdict", "challenge-live-board", "challenge-live-late"]) {
         await page.goto(`${BASE}?fixture=${step}`);
         await page.locator(".chx").first().waitFor({ timeout: 15000 });
         if (step === "challenge-new") {
           await page.getByRole("button", { name: "Live", exact: true }).click();
-          await page.locator('[data-ch-count="30"]').click();
+          await page.locator('[data-ch-count="100"]').click();
         }
         await page.waitForTimeout(step === "challenge-live-verdict" ? 1500 : 900);
         await page.screenshot({ path: path.join(SHOTS, `${tag}-${step}.png`) });
         const bad = await overflow(page);
         check(`${tag} ${step} fits`, !bad.length, bad.join(" | "));
       }
-      // The count is one row: 5, 10, 20, 30, one picked at a time.
+      // The count is one row of quick picks, one picked at a time, plus a Custom field from 5 to 200 (100 live).
       await page.goto(`${BASE}?fixture=challenge-new`);
       await page.locator("[data-ch-count]").first().waitFor();
       const counts = await page.locator("[data-ch-count]").evaluateAll((els) => els.map((e) => e.dataset.chCount).join(","));
-      await page.locator('[data-ch-count="30"]').click();
+      await page.locator('[data-ch-count="50"]').click();
       const picked = await page.locator('[data-ch-count][aria-pressed="true"]').evaluateAll((els) => els.map((e) => e.dataset.chCount).join(","));
-      check(`${tag} count row 5-30, one picked`, counts === "5,10,20,30" && picked === "30", `${counts} ${picked}`);
+      check(`${tag} count row 10-100, one picked`, counts === "10,20,50,100" && picked === "50", `${counts} ${picked}`);
+      const custom = page.getByLabel(/^Custom, 5 to 200/);
+      await custom.fill("200");
+      const length200 = await page.locator("[data-ch-length]").textContent();
+      const none = await page.locator('[data-ch-count][aria-pressed="true"]').count();
+      check(`${tag} custom 200 shows its length`, /About 3 h 20 min to play/.test(length200) && none === 0, `${length200} ${none}`);
+      await custom.fill("201");
+      check(`${tag} custom 201 is refused`, (await custom.getAttribute("aria-invalid")) === "true" && /from 5 to 200/.test(await page.locator("[data-ch-length]").textContent()));
+      await page.getByRole("button", { name: "CREATE CHALLENGE" }).click();
+      check(`${tag} create refuses 201`, await page.getByText("Type a number from 5 to 200").first().isVisible());
+      await custom.fill("200");
+      await page.getByRole("button", { name: "Live", exact: true }).click();
+      const liveCustom = page.getByLabel(/^Custom, 5 to 100/);
+      check(`${tag} live caps the count at 100`, (await liveCustom.inputValue()) === "" && (await page.locator('[data-ch-count="100"]').getAttribute("aria-pressed")) === "true" && /About 2 h 5 min for the whole game/.test(await page.locator("[data-ch-length]").textContent()), await page.locator("[data-ch-length]").textContent());
+      await page.screenshot({ path: path.join(SHOTS, `${tag}-count-live.png`) });
+      await page.getByRole("button", { name: "Anytime", exact: true }).click();
+      await page.getByLabel(/^Custom, 5 to 200/).fill("200");
+      await page.screenshot({ path: path.join(SHOTS, `${tag}-count-custom.png`) });
+      // 200 from one small General Information type is more than the pool holds: the usual toast, nothing created.
+      const exact = page.locator(".chx-exact");
+      if (!(await exact.evaluate((e) => e.open))) await exact.locator("summary").click();
+      for (const key of ["Word meaning", "Word analogy", "Number sequence"]) await page.locator(`[data-ch-skill="${key}"]`).click();
+      await page.locator(`[data-ch-skill="Philippine Constitution"]`).click();
+      const before = await page.evaluate(() => document.querySelectorAll("[data-ch-count]").length);
+      await page.getByRole("button", { name: "CREATE CHALLENGE" }).click();
+      check(`${tag} 200 from one small type shows Not enough questions`, await page.getByText("Not enough questions in those types").first().isVisible() && before > 0);
+      for (const key of ["Philippine Constitution", "Word meaning", "Word analogy", "Number sequence"]) await page.locator(`[data-ch-skill="${key}"]`).click();
       await page.getByRole("button", { name: "CREATE CHALLENGE" }).click();
       await page.waitForTimeout(600);
       const made = await page.evaluate(() => window.__chList?.() || null);
@@ -175,7 +200,7 @@ const fake = (uid, name) => `window.supabase = { createClient() {
     const people = {};
     const open = async (key) => {
       const [uid, name] = USERS[key];
-      const context = await browser.newContext({ viewport: key === "host" ? { width: 1536, height: 736 } : { width: 390, height: 844 } });
+      const context = await browser.newContext({ viewport: ["host", "ana"].includes(key) ? { width: 1536, height: 736 } : { width: 390, height: 844 } });
       const page = await context.newPage();
       watch(page, name);
       await page.route("**/supabase-js@2", (r) => r.fulfill({ contentType: "text/javascript", body: fake(uid, name) }));
@@ -193,7 +218,7 @@ const fake = (uid, name) => `window.supabase = { createClient() {
     await onFriends(host);
     await host.getByRole("button", { name: /New challenge/ }).click();
     await host.getByRole("button", { name: "Live", exact: true }).click();
-    await host.getByRole("button", { name: "5", exact: true }).click();
+    await host.getByLabel(/^Custom, 5 to 100/).fill("5");
     await host.getByRole("button", { name: "CREATE CHALLENGE" }).click();
     await host.getByText("Your friends are joining").waitFor({ timeout: 8000 });
     const created = db.calls.find((call) => call.name === "create_challenge").a;
@@ -217,19 +242,9 @@ const fake = (uid, name) => `window.supabase = { createClient() {
     await people.mara.page.screenshot({ path: path.join(SHOTS, "flow-lobby-mara.png") });
 
     await host.getByRole("button", { name: /START · 3 players/ }).click();
-    const pages = () => ["host", "mara", "jun"].map((key) => people[key]?.page).filter(Boolean);
+    const pages = () => ["host", "mara", "jun", "ana"].map((key) => people[key]?.page).filter(Boolean);
     await Promise.all(pages().map((page) => page.locator("[data-chx-live-count]").waitFor({ timeout: 5000 })));
     check("everyone sees the 3-2-1", true);
-
-    // A late joiner is turned away.
-    const ana = await open("ana");
-    await onFriends(ana);
-    await ana.getByRole("button", { name: /Join with a code/ }).click();
-    await ana.locator("[data-ch-code]").fill(code);
-    await ana.getByRole("button", { name: "JOIN", exact: true }).click();
-    await ana.getByText("already started").waitFor({ timeout: 5000 }).then(() => check("a late joiner is refused", true), () => check("a late joiner is refused", false, (db.calls.filter((c) => c.name === "join_challenge").at(-1) || {}).name));
-    await people.ana.context.close();
-    delete people.ana;
 
     // Question 1: everyone answers, so it closes at once.
     await Promise.all(pages().map((page) => page.locator(".chx-tile").first().waitFor({ timeout: 8000 })));
@@ -258,8 +273,23 @@ const fake = (uid, name) => `window.supabase = { createClient() {
     await host.screenshot({ path: path.join(SHOTS, "flow-board-host.png") });
     await people.mara.page.screenshot({ path: path.join(SHOTS, "flow-board-mara.png") });
 
-    // Question 2: the host moves on early, then answers and drops out on the answer screen.
-    await host.getByRole("button", { name: "NEXT QUESTION" }).click();
+    // A late joiner gets in after question 1 and comes in at the current step, desktop 1536x736.
+    const ana = await open("ana");
+    await onFriends(ana);
+    await ana.getByRole("button", { name: /Join with a code/ }).click();
+    await ana.locator("[data-ch-code]").fill(code);
+    await ana.getByRole("button", { name: "JOIN", exact: true }).click();
+    await ana.locator(".chx-lbs, [data-chx-live-count], .chx-tile").first().waitFor({ timeout: 8000 })
+      .then(() => check("a late joiner gets into the running game", isPlayer("c-1", USERS.ana[0])), () => check("a late joiner gets into the running game", false, db.calls.filter((c) => c.name === "join_challenge").length + " joins"));
+    await ana.screenshot({ path: path.join(SHOTS, "flow-late-ana.png") });
+    const anaBoard = await ana.locator(".chx-lbs").innerText().catch(() => "");
+    if (anaBoard) check("the late joiner is on the board with 0 points", /Ana \(you\)\s*\+0\s*0/.test(anaBoard), anaBoard);
+    // The host's phone hears the join within one 2 s check, unless it has already moved on to question 2.
+    const hostSaw = await host.locator(".chx-lbs").filter({ hasText: "Ana" }).waitFor({ timeout: 3500 }).then(() => true, () => db.challenges[0].live_index === 1);
+    check("the host's board counts the late joiner", hostSaw, JSON.stringify([db.challenges[0].live_phase, db.challenges[0].live_index]));
+
+    // Question 2: the host moves on early (unless its phone already did), then answers and drops out on the answer screen.
+    if (db.challenges[0].live_phase === "answer") await host.getByRole("button", { name: "NEXT QUESTION" }).click({ timeout: 3000 }).catch(() => {});
     await Promise.all(pages().map((page) => page.locator(".chx-tile").first().waitFor({ timeout: 8000 })));
     check("the host's NEXT moves everyone to question 2", db.challenges[0].live_index === 1);
     for (const page of pages()) await page.locator(".chx-tile").nth(2).click();
@@ -276,6 +306,7 @@ const fake = (uid, name) => `window.supabase = { createClient() {
     await Promise.all(pages().map((page) => page.locator(".chx-verdict").waitFor({ timeout: 25000 })));
     const blank = db.answers.find((row) => row.question_index === 2 && row.user_id === USERS.jun[0]);
     check("time ran out: Jun's blank answer was saved", blank && blank.choice === null, JSON.stringify(blank));
+    check("the late joiner answered question 2, not question 1", db.answers.some((row) => row.user_id === USERS.ana[0] && row.question_index === 1) && !db.answers.some((row) => row.user_id === USERS.ana[0] && row.question_index === 0));
     check("time ran out: the question closed without the host", db.challenges[0].live_phase === "answer");
 
     // Questions 4 and 5 without the host, then the podium.
@@ -286,6 +317,10 @@ const fake = (uid, name) => `window.supabase = { createClient() {
     }
     await Promise.all(pages().map((page) => page.getByText("Results are in!").waitFor({ timeout: 25000 })));
     check("after the last question everyone gets the results", db.challenges[0].ended_at && db.challenges[0].live_phase === "done");
+    await ana.getByRole("button", { name: "WATCH THE RACE" }).click();
+    await ana.locator(`[data-pick="${USERS.ana[0]}"] span`).filter({ hasText: "No answer" }).waitFor({ timeout: 8000 })
+      .then(() => check("results show the late joiner's missed question as No answer", true), async () => check("results show the late joiner's missed question as No answer", false, await ana.locator(`[data-pick="${USERS.ana[0]}"]`).innerText().catch(() => "no pick box")));
+    await ana.screenshot({ path: path.join(SHOTS, "flow-race-ana.png") });
     await people.mara.page.getByRole("button", { name: "Skip to the podium" }).click();
     await people.mara.page.locator(".chx-win").first().waitFor({ timeout: 8000 });
     check("the podium shows", true);

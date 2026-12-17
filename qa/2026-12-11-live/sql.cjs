@@ -1,4 +1,4 @@
-// Runs supabase/challenges.sql and live_challenges.sql in PGlite (Postgres in WebAssembly) with a small stand-in for
+// Runs supabase/challenges.sql, live_challenges.sql and challenges_late_join_and_counts.sql in PGlite (Postgres in WebAssembly) with a small stand-in for
 // Supabase's auth schema and roles, then both RLS checks. Proves the SQL parses and the rules hold before the owner
 // runs anything on the live project.   node qa/2026-12-11-live/sql.cjs
 const path = require("path"), fs = require("fs");
@@ -35,12 +35,15 @@ insert into auth.users (created_at) values (now() - interval '3 days'), (now() -
   await run("challenges.sql", SQL("challenges.sql"));
   await run("live_challenges.sql", SQL("live_challenges.sql"));
   await run("live_challenges.sql again (safe to rerun)", SQL("live_challenges.sql"));
+  await run("challenges_late_join_and_counts.sql", SQL("challenges_late_join_and_counts.sql"));
+  await run("challenges_late_join_and_counts.sql again (safe to rerun)", SQL("challenges_late_join_and_counts.sql"));
   const published = await db.query("select tablename from pg_publication_tables where pubname = 'supabase_realtime' order by 1");
   const tables = published.rows.map((row) => row.tablename).join(",");
   if (tables !== "challenge_players,challenges") failed += 1;
   console.log(tables === "challenge_players,challenges" ? "ok  " : "FAIL", "realtime publishes", tables);
   await run("challenges_rls_check.sql", SQL("challenges_rls_check.sql"), /RLS CHECK: (\d+)\/\1 passed$/);
   await run("live_challenges_rls_check.sql", SQL("live_challenges_rls_check.sql"), /LIVE CHECK: (\d+)\/\1 passed$/);
+  await run("challenges_late_join_and_counts_check.sql", SQL("challenges_late_join_and_counts_check.sql"), /LATE JOIN CHECK: (\d+)\/\1 passed$/);
   const left = await db.query("select (select count(*) from public.challenges) + (select count(*) from public.challenge_answers) as n");
   if (Number(left.rows[0].n)) failed += 1;
   console.log(Number(left.rows[0].n) ? "FAIL" : "ok  ", "checks rolled back, rows left:", left.rows[0].n);
