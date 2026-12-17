@@ -3,7 +3,7 @@
 -- visitor by switching the database role and JWT claims, so RLS and grants apply as they do for API requests.
 -- To test timing without waiting, it moves the open question's start time back while acting as the table owner.
 -- The whole check is one transaction that ALWAYS rolls back: it ends by raising its result.
--- Expected output: an error message that starts with "LIVE CHECK: 30/30 passed".
+-- Expected output: an error message that starts with "LIVE CHECK: 28/28 passed".
 -- Also run locally against PGlite by qa/2026-12-11-live/sql.cjs.
 
 do $$
@@ -39,13 +39,7 @@ begin
   if phase = 'lobby' and ccode = 'live' then passed := passed + 1; else failures := failures || ' | live create: ' || coalesce(phase, 'null'); end if;
   ccode := r->>'code';
 
-  -- 3-4 a count outside 5-30 is refused
-  total := total + 1;
-  begin
-    perform public.create_challenge('Too many', ids30 || array['x31'], timers30 || array[50], array['test'], 3, 'live');
-    failures := failures || ' | 31 questions accepted';
-  exception when others then passed := passed + 1;
-  end;
+  -- 4 fewer than 5 is refused (the top limit moved to 200 in challenges_late_join_and_counts.sql, checked there)
   total := total + 1;
   begin
     perform public.create_challenge('Too few', ids30[1:4], timers30[1:4], array['test'], 3);
@@ -83,14 +77,7 @@ begin
   if r->>'live_phase' = 'question' and (r->>'live_index')::integer = 0 and (r->>'live_phase_at')::timestamptz > (r->>'server_now')::timestamptz
     then passed := passed + 1; else failures := failures || ' | start: ' || r::text; end if;
 
-  -- 9 the outsider can no longer join
-  perform set_config('request.jwt.claims', json_build_object('sub', c, 'role', 'authenticated')::text, true);
-  total := total + 1;
-  begin
-    perform public.join_challenge(ccode);
-    failures := failures || ' | joined a started live game';
-  exception when others then passed := passed + 1;
-  end;
+  -- (Joining a started game was refused here until challenges_late_join_and_counts.sql; challenges_late_join_and_counts_check.sql covers it now.)
 
   -- 10 an answer during the countdown is refused
   perform set_config('request.jwt.claims', json_build_object('sub', b, 'role', 'authenticated')::text, true);
