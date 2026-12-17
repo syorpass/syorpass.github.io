@@ -5412,9 +5412,15 @@
     const wearing = { ...gxLocker().wearing, ...look };
     const avatar = L.item(wearing.avatar);
     const border = L.item(wearing.border);
-    // Each avatar has its own looping animation (-a.webp); the tiny top-bar face, reduced motion and Calm get the still.
-    const art = size !== "is-top" && chMotion() ? `${avatar.art}-a` : avatar.art;
-    return `<span class="lk-av lk-${border.id} ${size}"><i class="lk-in"><img src="assets/${art}.webp?v=20261216-av3" alt="" decoding="async" /></i>${border.art ? `<img class="lk-deco" src="assets/${border.art}.webp" alt="" />` : ""}</span>`;
+    // Each avatar and border frame has its own loop (-a.webp); reduced motion and Calm get the stills.
+    // The tiny top-bar face is a plain circle: a frame with its crest and wings would not read at 52 px.
+    const a = size !== "is-top" && chMotion() ? "-a" : "";
+    const frame = size === "is-top" ? "" : gxFrame(border, a);
+    return `<span class="lk-av lk-${border.id} ${size}${frame ? " is-framed" : ""}"><i class="lk-in"><img src="assets/${avatar.art}${a}.webp?v=20261217-av5" alt="" decoding="async" /></i>${frame}</span>`;
+  }
+
+  function gxFrame(border, a = chMotion() ? "-a" : "") {
+    return `<img class="lk-frame" src="assets/${border.art}${a}.webp?v=20261217-fr2" alt="" decoding="async" />`;
   }
 
   function gxNewUnlocks(exceptId) {
@@ -5438,13 +5444,13 @@
     const kinds = [["avatar", "Avatars"], ["border", "Borders"], ["banner", "Banners"]];
     const items = L.ITEMS.filter((item) => item.kind === tab);
     // A border is shown on its own, on an empty plate; with your avatar inside, every preview was mostly your face.
-    const preview = (item) => item.kind === "banner" ? `<img class="lk-bannerthumb" src="assets/${item.art}.webp" alt="" />`
-      : item.kind === "border" ? `<span class="lk-av lk-${item.id} is-md is-plate"><i class="lk-in"></i>${item.art ? `<img class="lk-deco" src="assets/${item.art}.webp" alt="" />` : ""}</span>`
+    const preview = (item) => item.kind === "banner" ? `<img class="lk-bannerthumb" src="assets/${item.art}${chMotion() ? "-a" : ""}.webp?v=20261217-bn1" alt="" />`
+      : item.kind === "border" ? `<span class="lk-av lk-${item.id} is-md is-plate is-framed"><i class="lk-in"></i>${gxFrame(item)}</span>`
       : gxAvatar("is-md", { [item.kind]: item.id });
     hubWorld("me", hubTop("me"), `<main class="chx-main lk-page">
       ${pageBack(app.cameFrom === "me" ? ["dashboard", "Home"] : backToTab())}
       <section class="lk-card" aria-labelledby="me-h">
-        <img class="lk-banner" src="assets/${banner.art}.webp" alt="" />
+        <img class="lk-banner" src="assets/${banner.art}${chMotion() ? "-a" : ""}.webp?v=20261217-bn1" alt="" />
         <div class="lk-cardbody">
           ${gxAvatar("is-xl")}
           <h1 id="me-h">${escapeHtml(name)}</h1>

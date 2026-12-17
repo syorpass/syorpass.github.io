@@ -53,7 +53,7 @@ def main(src, base):
     step = max(1, -(-len(sq) // MAX_FRAMES))
     anim = [f.resize((SIZE, SIZE), Image.LANCZOS) for f in sq[::step]]
     dd = [sum(durs[i:i + step]) for i in range(0, len(durs), step)]
-    anim[0].save(base + "-a.webp", save_all=True, append_images=anim[1:], duration=dd, loop=0, quality=62, method=6, background=(0, 0, 0, 0))
+    anim[0].save(base + "-a.webp", save_all=True, append_images=anim[1:], duration=dd, loop=0, quality=62, method=6, allow_mixed=True, minimize_size=True, background=(0, 0, 0, 0))
     sq[0].resize((STILL, STILL), Image.LANCZOS).save(base + ".webp", quality=86, method=6)
     print(base, len(frames), "frames", sum(durs), "ms")
 

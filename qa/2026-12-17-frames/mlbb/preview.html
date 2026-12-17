@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>MLBB-style frame test</title>
+<style>body{margin:0;padding:24px;background:radial-gradient(1200px 520px at 70% 0,#1d2a44,#111827 70%) #111827;font-family:system-ui,sans-serif;color:#fff7ea}
+.row{display:flex;align-items:center;gap:70px;padding:40px 60px}
+.av{position:relative;flex:none}.av .in{position:absolute;inset:0;border-radius:50%;background:#3ee0a8;overflow:hidden}
+.av .in img{position:absolute;left:-3%;bottom:-5%;width:106%;height:106%}
+/* the frame's opening is 42% of its width; the avatar circle sits just under the inner rim */
+.av .f{position:absolute;left:50%;top:50%;width:230%;height:230%;transform:translate(-50%,-50%);pointer-events:none}
+.card{background:#efddb8;border-radius:24px;padding:40px 70px;display:flex;gap:90px;align-items:center;color:#2b2a3a;font-weight:700}
+small{display:block;text-align:center;margin-top:50px}</style>
+<div class="row" id="r"></div>
+<div class="card" id="c"></div>
+<script>
+const f=new URLSearchParams(location.search).get("f")||"frost-ring";
+const one=(size,av)=>`<div><div class="av" style="width:${size}px;height:${size}px"><div class="in"><img src="../../../app/assets/challenge/${av}-a.webp"></div><img class="f" src="${f}.webp"></div><small>${size}px</small></div>`;
+r.innerHTML=one(150,"chick")+one(110,"cat")+one(56,"owl");
+c.innerHTML=one(110,"fox")+one(84,"hamster");
+</script>
