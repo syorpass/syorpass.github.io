@@ -1,0 +1,324 @@
+{
+ "v06-q137": {
+  "subtopic": "Grid movement",
+  "prompt": "Columns of a chart are lettered A, B, C, ... from left to right, and rows are numbered 1, 2, 3, ... from top to bottom. A marker starts at B2, moves 2 columns right, then moves 3 rows down. Where is it now?",
+  "correct": "D5",
+  "wrong": [
+   "E4",
+   "C5",
+   "D4"
+  ],
+  "explanation": "Two columns right of B is D. Three rows down from row 2 is row 5. The marker is at D5.",
+  "provenance": "Original item, 2026-12-22; replaces a repeated pattern"
+ },
+ "v08-q136": {
+  "subtopic": "Direction turns",
+  "prompt": "Dina faces north. She turns right, turns right again, and then turns left. Which direction does she face now?",
+  "correct": "East",
+  "wrong": [
+   "West",
+   "South",
+   "North"
+  ],
+  "explanation": "From north, a right turn faces east, and another right turn faces south. A left turn from south faces east.",
+  "provenance": "Original item, 2026-12-22; replaces a repeated pattern"
+ },
+ "v06-q133": {
+  "subtopic": "Odd group out",
+  "prompt": "Which letter group does not follow the rule that the other three follow?",
+  "correct": "PQS",
+  "wrong": [
+   "BCD",
+   "FGH",
+   "KLM"
+  ],
+  "explanation": "BCD, FGH, and KLM are three letters in a row. PQS skips R, so it breaks the rule.",
+  "provenance": "Original item, 2026-12-22; replaces a repeated pattern"
+ },
+ "v09-q136": {
+  "subtopic": "Vowel code",
+  "prompt": "In a code, each vowel is replaced by * and every other letter stays the same. Which word is written as *R*NG*?",
+  "correct": "ORANGE",
+  "wrong": [
+   "ARRANGE",
+   "ERRING",
+   "URGING"
+  ],
+  "explanation": "ORANGE has vowels in places 1, 3, and 6, which gives *R*NG*. ARRANGE and ERRING have two Rs, and URGING has G after R.",
+  "provenance": "Original item, 2026-12-22; replaces a repeated pattern"
+ },
+ "v07-q133": {
+  "subtopic": "Paired sequence",
+  "prompt": "Continue the pairs 1Z, 2Y, 3X, 4W, ____.",
+  "correct": "5V",
+  "wrong": [
+   "5U",
+   "6V",
+   "4V"
+  ],
+  "explanation": "The number rises by 1 and the letter moves back by 1, so 5V follows 4W.",
+  "provenance": "Original item, 2026-12-22; replaces a repeated pattern"
+ },
+ "v11-q133": {
+  "subtopic": "Symbol relation",
+  "prompt": "The symbol ◆ means 'is taller than.' If P ◆ Q and Q ◆ R, which statement must be true?",
+  "correct": "P ◆ R",
+  "wrong": [
+   "R ◆ P",
+   "R ◆ Q",
+   "Q ◆ P"
+  ],
+  "explanation": "P is taller than Q, and Q is taller than R, so P is taller than R: P ◆ R.",
+  "provenance": "Original item, 2026-12-22; replaces a repeated pattern"
+ },
+ "v07-q135": {
+  "subtopic": "Vowel-shift code",
+  "prompt": "In a code, each vowel becomes the next vowel (A to E, E to I, I to O, O to U, U to A), and consonants stay the same. How is TABLE written?",
+  "correct": "TEBLI",
+  "wrong": [
+   "TEBLE",
+   "TIBLO",
+   "TABLI"
+  ],
+  "explanation": "A becomes E and E becomes I, while T, B, and L stay the same. TABLE is written TEBLI.",
+  "provenance": "Original item, 2026-12-22; replaces a repeated pattern"
+ },
+ "v08-q131": {
+  "subtopic": "Number-letter code",
+  "prompt": "In a code, 1 stands for A, 2 for B, 3 for C, and so on. Which word is written as 3-1-2?",
+  "correct": "CAB",
+  "wrong": [
+   "BAD",
+   "CAD",
+   "ACE"
+  ],
+  "explanation": "3 is C, 1 is A, and 2 is B, so 3-1-2 is CAB.",
+  "provenance": "Original item, 2026-12-22; replaces a repeated pattern"
+ },
+ "v16-q131": {
+  "subtopic": "Alphabet position",
+  "prompt": "Which letter comes three places after the letter just before M in the alphabet?",
+  "correct": "O",
+  "wrong": [
+   "P",
+   "N",
+   "K"
+  ],
+  "explanation": "The letter just before M is L. Three places after L are M, N, O, so the answer is O.",
+  "provenance": "Original item, 2026-12-22; replaces a repeated pattern"
+ },
+ "v13-q131": {
+  "subtopic": "Odd number out",
+  "prompt": "Three of these numbers follow one rule. Which number does not follow it?",
+  "correct": "34",
+  "wrong": [
+   "14",
+   "21",
+   "28"
+  ],
+  "explanation": "14, 21, and 28 are multiples of 7. The number 34 is not.",
+  "provenance": "Original item, 2026-12-22; replaces a repeated pattern"
+ },
+ "v14-q131": {
+  "subtopic": "Symbol values",
+  "prompt": "A ★ is worth 4, and a ● is worth half of a ★. What is the value of ★ + ● + ●?",
+  "correct": "8",
+  "wrong": [
+   "6",
+   "10",
+   "12"
+  ],
+  "explanation": "A ● is worth 2. So 4 + 2 + 2 = 8.",
+  "provenance": "Original item, 2026-12-22; replaces a repeated pattern"
+ },
+ "v15-q131": {
+  "subtopic": "Skipping pattern",
+  "prompt": "What comes next: Monday, Wednesday, Friday, Sunday, ____?",
+  "correct": "Tuesday",
+  "wrong": [
+   "Monday",
+   "Saturday",
+   "Thursday"
+  ],
+  "explanation": "Each step skips one day. Two days after Sunday is Tuesday.",
+  "provenance": "Original item, 2026-12-22; replaces a repeated pattern"
+ },
+ "v18-q131": {
+  "subtopic": "Circular movement",
+  "prompt": "The letters P, Q, R, S, and T are written clockwise around a circle in that order. Starting at S and moving three places clockwise, which letter do you reach?",
+  "correct": "Q",
+  "wrong": [
+   "P",
+   "R",
+   "T"
+  ],
+  "explanation": "From S, the three places are T, P, and Q. The letter reached is Q.",
+  "provenance": "Original item, 2026-12-22; replaces a repeated pattern"
+ },
+ "v19-q131": {
+  "subtopic": "Position tracking",
+  "prompt": "Four cups stand in positions 1 to 4, and a coin is under the cup in position 1. First, the cups in positions 1 and 3 are swapped. Next, the cups in positions 2 and 3 are swapped. Last, the cups in positions 1 and 2 are swapped. Where is the coin now?",
+  "correct": "Position 1",
+  "wrong": [
+   "Position 2",
+   "Position 3",
+   "Position 4"
+  ],
+  "explanation": "The coin moves from position 1 to 3, then from 3 to 2, then from 2 to 1. It ends in position 1.",
+  "provenance": "Original item, 2026-12-22; replaces a repeated pattern"
+ },
+ "v20-q131": {
+  "subtopic": "Conditional steps",
+  "prompt": "Start with the word DRAW. Step 1: move the first letter to the end. Step 2: if the first letter is now a vowel, reverse the whole word and stop; otherwise, go back to Step 1. What is the result?",
+  "correct": "RDWA",
+  "wrong": [
+   "AWDR",
+   "WARD",
+   "DWAR"
+  ],
+  "explanation": "DRAW becomes RAWD, which starts with a consonant, so Step 1 repeats and gives AWDR. It starts with a vowel, so it is reversed to RDWA.",
+  "provenance": "Original item, 2026-12-22; replaces a repeated pattern"
+ },
+ "v04-q135": {
+  "subtopic": "Two-step word code",
+  "prompt": "In a code, the first letter of a word moves to the end and the letters AY are then added. How is MARKET written?",
+  "correct": "ARKETMAY",
+  "wrong": [
+   "ARKETAYM",
+   "MARKETAY",
+   "TEKRAMAY"
+  ],
+  "explanation": "Moving M to the end gives ARKETM. Adding AY gives ARKETMAY.",
+  "provenance": "Original item, 2026-12-22; replaces a repeated pattern"
+ },
+ "v13-q133": {
+  "subtopic": "Two-step word code",
+  "prompt": "In a code, every letter of a word is written twice, and then the last letter is dropped. How is PLAN written?",
+  "correct": "PPLLAAN",
+  "wrong": [
+   "PPLLAANN",
+   "PLLAANN",
+   "PPLAAN"
+  ],
+  "explanation": "Doubling gives PPLLAANN. Dropping the last letter gives PPLLAAN.",
+  "provenance": "Original item, 2026-12-22; replaces a repeated pattern"
+ },
+ "v09-q135": {
+  "subtopic": "Two-step rule",
+  "prompt": "A row of lights shows ON, ON, OFF, ON. A switch changes every light to its opposite and then reverses the order of the row. What does the row show next?",
+  "correct": "OFF, ON, OFF, OFF",
+  "wrong": [
+   "OFF, OFF, ON, OFF",
+   "ON, OFF, ON, ON",
+   "ON, ON, OFF, ON"
+  ],
+  "explanation": "Changing each light gives OFF, OFF, ON, OFF. Reversing that order gives OFF, ON, OFF, OFF.",
+  "provenance": "Original item, 2026-12-22; replaces a repeated pattern"
+ },
+ "v10-q134": {
+  "subtopic": "Alternating code",
+  "prompt": "In a code, letters in the 1st and 3rd places move one letter forward in the alphabet, while letters in the 2nd and 4th places move one letter back. How is ROAD written?",
+  "correct": "SNBC",
+  "wrong": [
+   "SPBE",
+   "QPZE",
+   "SNBE"
+  ],
+  "explanation": "R moves forward to S, O back to N, A forward to B, and D back to C. ROAD is written SNBC.",
+  "provenance": "Original item, 2026-12-22; replaces a repeated pattern"
+ },
+ "v04-q132": {
+  "subtopic": "Symbol positions",
+  "prompt": "A row shows ▲ ○ ■ ◇ ★. The first and last symbols trade places. Which symbol is now two places to the right of ○?",
+  "correct": "◇",
+  "wrong": [
+   "■",
+   "▲",
+   "★"
+  ],
+  "explanation": "The row becomes ★ ○ ■ ◇ ▲. Two places to the right of ○ is ◇.",
+  "provenance": "Original item, 2026-12-22; replaces a repeated pattern"
+ },
+ "v11-q131": {
+  "subtopic": "Symbol grid",
+  "prompt": "Each row and each column of a 3-by-3 grid has ▲, ○, and ■ once. The top row is ▲ ○ ■ and the middle row is ○ ■ ▲. What is the bottom row?",
+  "correct": "■ ▲ ○",
+  "wrong": [
+   "▲ ■ ○",
+   "■ ○ ▲",
+   "○ ▲ ■"
+  ],
+  "explanation": "The columns already have ▲ and ○, ○ and ■, and ■ and ▲. The missing symbols are ■, ▲, and ○, in that order.",
+  "provenance": "Original item, 2026-12-22; replaces a repeated pattern"
+ },
+ "v13-q132": {
+  "subtopic": "Symbol counting rule",
+  "prompt": "Which group has exactly one more ■ than ○?",
+  "correct": "■○■■○",
+  "wrong": [
+   "■○■○",
+   "■■○■",
+   "○■○○■"
+  ],
+  "explanation": "The answer has three ■ and two ○. The others have 2 and 2, 3 and 1, and 2 and 3.",
+  "provenance": "Original item, 2026-12-22; replaces a repeated pattern"
+ },
+ "v14-q132": {
+  "subtopic": "Repeating cycle",
+  "prompt": "The symbols ● ▲ ■ repeat in that order. Which symbol is in the 10th place?",
+  "correct": "●",
+  "wrong": [
+   "▲",
+   "■",
+   "◆"
+  ],
+  "explanation": "Three full cycles fill the first 9 places. The 10th place starts a new cycle with ●.",
+  "provenance": "Original item, 2026-12-22; replaces a repeated pattern"
+ },
+ "v15-q132": {
+  "subtopic": "Symmetry",
+  "prompt": "Which row of symbols reads the same from left to right and from right to left?",
+  "correct": "○▲■▲○",
+  "wrong": [
+   "○▲■○▲",
+   "○○▲■■",
+   "▲○■▲○"
+  ],
+  "explanation": "○▲■▲○ has ■ in the middle and matching symbols on both sides, so it reads the same both ways.",
+  "provenance": "Original item, 2026-12-22; replaces a repeated pattern"
+ },
+ "v16-q134": {
+  "subtopic": "Row rule",
+  "prompt": "Rows follow third = twice the sum of the first two: [2,3,10], [4,1,10], [5,4,?]. What is missing?",
+  "correct": "18",
+  "wrong": [
+   "14",
+   "16",
+   "20"
+  ],
+  "explanation": "The sum of 5 and 4 is 9. Twice 9 is 18.",
+  "provenance": "Original item, 2026-12-22; replaces a repeated pattern"
+ },
+ "v22-q077": {
+  "subtopic": "Purpose of a paragraph",
+  "prompt": "What is the main purpose of the third paragraph of the passage on corals?",
+  "correct": "To explain that recovery depends on how long the heat lasts",
+  "wrong": [
+   "To describe how algae make food for the coral",
+   "To explain why bleaching events now come more often",
+   "To list steps that people can take to protect reefs"
+  ],
+  "explanation": "The third paragraph says the coral can recover if temperatures return to normal within a few weeks, but it starves if the heat lasts longer."
+ },
+ "v22-q078": {
+  "subtopic": "Relationship of ideas",
+  "prompt": "Which statement best describes the relationship between corals and algae in the passage?",
+  "correct": "Each supplies something that the other needs.",
+  "wrong": [
+   "The coral protects the algae but gets nothing back.",
+   "The algae feed on the coral and weaken it.",
+   "The algae need the coral only when the water is warm."
+  ],
+  "explanation": "The first paragraph says that the algae get shelter and raw materials, while the coral receives the sugars that the algae produce. The partnership benefits both sides."
+ }
+}

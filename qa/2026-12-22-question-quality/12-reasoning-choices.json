@@ -1,0 +1,742 @@
+{
+ "v01-q141": {
+  "wrong": [
+   "Everyone who completed the training is a permit examiner.",
+   "Mara is the only examiner who completed the training.",
+   "Some permit examiners have not completed the training."
+  ]
+ },
+ "v01-q143": {
+  "wrong": [
+   "Every file that is not temporary is in the permanent archive.",
+   "Folder R was a temporary file before it was archived.",
+   "Folder R will never be removed from the archive."
+  ]
+ },
+ "v01-q144": {
+  "wrong": [
+   "Application X is complete but was not logged.",
+   "Every logged application is complete.",
+   "Application X will be logged later."
+  ]
+ },
+ "v02-q143": {
+  "wrong": [
+   "Everyone who passed the test completed the course.",
+   "Mara passed the test before taking the course.",
+   "Inspectors who skipped the course failed the test."
+  ]
+ },
+ "v02-q144": {
+  "wrong": [
+   "File K was not covered by the rule.",
+   "The authorization must have been lost.",
+   "Every destroyed file was archived."
+  ],
+  "prompt": "No archived file may be destroyed without written authorization. File K, an archived file, was destroyed, and no written authorization existed. Which conclusion is valid?"
+ },
+ "v02-q145": {
+  "wrong": [
+   "All online applications require follow-up.",
+   "Some online applications do not require follow-up.",
+   "Every application that requires follow-up is incomplete."
+  ]
+ },
+ "v02-q149": {
+  "wrong": [
+   "The workshop will be canceled permanently.",
+   "The workshop will proceed with a smaller budget.",
+   "The budget will be approved at a later date."
+  ]
+ },
+ "v02-q152": {
+  "wrong": [
+   "Every audited report is marked final.",
+   "Report M was found to have no errors.",
+   "Report M was audited after it was marked final."
+  ]
+ },
+ "v02-q153": {
+  "wrong": [
+   "Case P was urgent but has been downgraded.",
+   "Every nonurgent case is in the regular queue.",
+   "Case P will be handled after all urgent cases."
+  ]
+ },
+ "v03-q143": {
+  "wrong": [
+   "Everyone who signed the pledge is a certified encoder.",
+   "Leo signed the pledge before being certified.",
+   "Encoders who are not certified did not sign."
+  ]
+ },
+ "v03-q144": {
+  "wrong": [
+   "Vendor T is the only approved vendor.",
+   "Every approved vendor received a purchase order.",
+   "Vendor T will receive every later order."
+  ]
+ },
+ "v03-q145": {
+  "wrong": [
+   "Every delayed case receives a second review.",
+   "Some delayed cases do not receive a second review.",
+   "Every case that receives a second review was delayed."
+  ]
+ },
+ "v03-q148": {
+  "wrong": [
+   "The database is offline but the banner is broken.",
+   "The banner is red only when the database is offline.",
+   "The database will not go offline today."
+  ]
+ },
+ "v03-q151": {
+  "wrong": [
+   "Every supervisor approved overtime.",
+   "Nia is the only supervisor.",
+   "Nia may approve any kind of request."
+  ]
+ },
+ "v03-q153": {
+  "wrong": [
+   "Site Q passed with the highest rating.",
+   "Every site that did not fail was issued a permit.",
+   "Site Q's permit was withheld at first."
+  ]
+ },
+ "v04-q141": {
+  "wrong": [
+   "Every document with an authorized signature is a valid permit.",
+   "Document X will be valid once it is signed.",
+   "Document X was a valid permit that expired."
+  ]
+ },
+ "v04-q144": {
+  "wrong": [
+   "No transactions were made this morning.",
+   "The system will stay online for the rest of the day.",
+   "Staff use the manual log only when the system is offline."
+  ]
+ },
+ "v04-q151": {
+  "wrong": [
+   "Suppliers are notified before funds are released.",
+   "Funds are released only if the audit is complete.",
+   "Suppliers are paid on the day they are notified."
+  ]
+ },
+ "v05-q141": {
+  "wrong": [
+   "Every document with a control number is an approved voucher.",
+   "Vouchers that are not approved have no control number.",
+   "Voucher M received its number after it was approved."
+  ]
+ },
+ "v05-q142": {
+  "wrong": [
+   "It was moved from Tuesday to Wednesday.",
+   "It may be held on either of the two days.",
+   "It is not scheduled for this week."
+  ]
+ },
+ "v05-q153": {
+  "wrong": [
+   "Legal review was not complete.",
+   "Both requirements were incomplete.",
+   "File N will be released once legal review is repeated."
+  ]
+ },
+ "v06-q142": {
+  "wrong": [
+   "Application R was complete but rejected.",
+   "Application R was submitted late.",
+   "Every application accepted for screening was complete."
+  ]
+ },
+ "v06-q143": {
+  "wrong": [
+   "Every file that is not confidential is publicly posted.",
+   "File K was confidential before it was posted.",
+   "File K may be posted only with permission."
+  ]
+ },
+ "v06-q144": {
+  "wrong": [
+   "All nurses are trained in first aid.",
+   "Some nurses are not trained in first aid.",
+   "Everyone trained in first aid is a volunteer."
+  ],
+  "prompt": "Some nurses are community volunteers. Every community volunteer is trained in first aid. Which conclusion follows?"
+ },
+ "v06-q146": {
+  "wrong": [
+   "Eighty percent of all residents in the province prefer such reminders.",
+   "Twenty percent of all residents dislike text-message reminders.",
+   "Text reminders will reduce missed appointments by 80%."
+  ]
+ },
+ "v06-q147": {
+  "wrong": [
+   "Every employee with clearance entered the vault.",
+   "Mira is the only employee with clearance.",
+   "Mira was given clearance on the day of entry."
+  ]
+ },
+ "v06-q149": {
+  "wrong": [
+   "Only registered participants receive an ID.",
+   "Anyone who enters orientation is registered.",
+   "The participant must attend orientation."
+  ]
+ },
+ "v06-q151": {
+  "wrong": [
+   "Every report the director signs is released.",
+   "The director signed the report after its release.",
+   "The director wrote the report."
+  ]
+ },
+ "v06-q152": {
+  "wrong": [
+   "Every temporary record is a draft log.",
+   "Any record that is not a draft log is archived permanently.",
+   "Some draft logs are archived permanently."
+  ]
+ },
+ "v07-q141": {
+  "wrong": [
+   "Every document with a serial number is a valid permit.",
+   "Document X will be valid once a number is assigned.",
+   "Document X is a permit that has expired."
+  ]
+ },
+ "v07-q142": {
+  "wrong": [
+   "Every shipment that is not delayed is on time.",
+   "Shipment P was delayed at first but caught up.",
+   "No other shipment was on time."
+  ]
+ },
+ "v07-q143": {
+  "wrong": [
+   "All teachers are published writers.",
+   "Some teachers are not published writers.",
+   "Every published writer is a researcher."
+  ],
+  "prompt": "Some teachers are researchers. All researchers are published writers. Which statement follows?"
+ },
+ "v07-q144": {
+  "wrong": [
+   "The alarm was activated, but the lights failed.",
+   "The lights flash only when the alarm is activated.",
+   "The emergency ended before the lights could flash."
+  ]
+ },
+ "v07-q146": {
+  "wrong": [
+   "Five-sixths of all clients served rated it positively.",
+   "Ten of all the clients served rated it poorly.",
+   "Most clients who did not respond were dissatisfied."
+  ]
+ },
+ "v07-q147": {
+  "wrong": [
+   "Every certified technician may conduct any inspection.",
+   "Leo is the only certified technician.",
+   "Leo conducted all the earlier inspections."
+  ]
+ },
+ "v07-q152": {
+  "wrong": [
+   "Payment is released whenever both documents are approved.",
+   "Only the invoice needed to be approved.",
+   "The inspection report was approved before the invoice."
+  ]
+ },
+ "v08-q141": {
+  "wrong": [
+   "Application R was approved by mistake.",
+   "Every application with complete documents is approved.",
+   "Application R will be approved once completed."
+  ]
+ },
+ "v08-q143": {
+  "wrong": [
+   "The inspection certainly finished early.",
+   "The inspection is postponed only when heavy rain occurs.",
+   "No rain of any kind occurred."
+  ]
+ },
+ "v08-q144": {
+  "wrong": [
+   "Every trained employee accessed the server.",
+   "Ramon is the only trained employee.",
+   "Ramon may also give others access."
+  ]
+ },
+ "v08-q145": {
+  "wrong": [
+   "Every signed report has been submitted.",
+   "Every unsigned report was reviewed and returned.",
+   "Some submitted reports are unsigned."
+  ]
+ },
+ "v08-q147": {
+  "wrong": [
+   "About 85% of all visitors to every center like their waiting areas.",
+   "Six of every 40 residents dislike the new waiting area.",
+   "Most visitors liked the new area more than the old one."
+  ]
+ },
+ "v09-q141": {
+  "wrong": [
+   "Every bus that passed inspection is operating today.",
+   "Bus R failed its inspection.",
+   "Bus R will operate once it is repaired."
+  ]
+ },
+ "v09-q143": {
+  "wrong": [
+   "The archive is closed, but the staff forgot to reschedule.",
+   "Returns are rescheduled only when the archive is closed.",
+   "The archive will remain open tomorrow."
+  ]
+ },
+ "v09-q144": {
+  "wrong": [
+   "Every employee with a blue badge entered the room.",
+   "Mia is the only employee with a blue badge.",
+   "Mia was assigned to handle the evidence."
+  ]
+ },
+ "v09-q147": {
+  "wrong": [
+   "Eighty percent of all residents prefer digital receipts.",
+   "Eighteen percent of the respondents did not prefer digital receipts.",
+   "Eighty percent of future users will choose digital receipts."
+  ]
+ },
+ "v10-q141": {
+  "wrong": [
+   "Everyone who completed ethics training is an assessor.",
+   "Dina completed the training after accreditation.",
+   "Assessors who are not accredited skipped the training."
+  ]
+ },
+ "v10-q142": {
+  "wrong": [
+   "Every file that is not wet was placed in the scanner.",
+   "File M was dried before it was scanned.",
+   "Files that were not scanned were wet."
+  ]
+ },
+ "v10-q143": {
+  "wrong": [
+   "Every division supervisor approved overtime.",
+   "Lila is the only division supervisor.",
+   "Lila approved the request on the day it was filed."
+  ]
+ },
+ "v10-q144": {
+  "wrong": [
+   "The alarm activated, but staff ignored it.",
+   "The laboratory is evacuated only for contamination.",
+   "The laboratory had no contamination of any kind."
+  ]
+ },
+ "v10-q150": {
+  "wrong": [
+   "At least four service gates are open.",
+   "At least one more gate will open.",
+   "The same three gates are open every day."
+  ]
+ },
+ "v10-q151": {
+  "wrong": [
+   "Every room with electrical power is secure.",
+   "Every continuously monitored room is a secure records room.",
+   "Room K has a backup power supply."
+  ]
+ },
+ "v11-q141": {
+  "wrong": [
+   "Every indexed contract is archived.",
+   "Contracts that are not archived are not indexed.",
+   "Contract R was indexed after it was archived."
+  ]
+ },
+ "v11-q142": {
+  "wrong": [
+   "Every pass that is not expired opens the gate.",
+   "Pass T was renewed recently.",
+   "Pass T will never expire."
+  ]
+ },
+ "v11-q143": {
+  "wrong": [
+   "Every trained operator started the compressor.",
+   "Jo is the only trained operator.",
+   "Jo was trained on every machine in the plant."
+  ]
+ },
+ "v11-q144": {
+  "wrong": [
+   "The pressure sensor failed, but the warning was delayed.",
+   "A warning appears only when the pressure sensor fails.",
+   "The pressure sensor will not fail in later tests."
+  ]
+ },
+ "v11-q151": {
+  "wrong": [
+   "Every file that is not corrupted is encrypted.",
+   "All backed-up files are encrypted.",
+   "File X was corrupted before it was encrypted."
+  ]
+ },
+ "v12-q141": {
+  "wrong": [
+   "Every door marked on the floor plan is an emergency exit.",
+   "Doors that are not emergency exits are unmarked.",
+   "Door L is marked as the main exit."
+  ]
+ },
+ "v12-q142": {
+  "wrong": [
+   "Every signed memorandum is released.",
+   "Memorandum Q was signed after its release.",
+   "Memorandums that were not released are unsigned."
+  ]
+ },
+ "v12-q143": {
+  "wrong": [
+   "Every verified user uploaded a file.",
+   "Kira is the only verified user.",
+   "Kira was verified on the day of the upload."
+  ]
+ },
+ "v12-q144": {
+  "wrong": [
+   "The backup failed, but the alert was delayed.",
+   "Alerts are recorded only when a backup fails.",
+   "The next nightly backup will not fail."
+  ]
+ },
+ "v12-q151": {
+  "wrong": [
+   "All entries with valid signatures were audited.",
+   "Entries that were not audited have no valid signature.",
+   "Entry Z was signed after it was audited."
+  ]
+ },
+ "v13-q141": {
+  "wrong": [
+   "Every bag with a tracking label is sealed.",
+   "Bags that are not sealed have no tracking label.",
+   "Bag M was labeled before it was sealed."
+  ]
+ },
+ "v13-q142": {
+  "wrong": [
+   "Every booking that is not cancelled appears there.",
+   "Booking V can no longer be cancelled.",
+   "Booking V was cancelled and then restored."
+  ]
+ },
+ "v13-q143": {
+  "wrong": [
+   "Every licensed electrician may reset any breaker.",
+   "Tomas is the only licensed electrician.",
+   "Tomas was licensed before he was hired."
+  ]
+ },
+ "v13-q151": {
+  "wrong": [
+   "Every payment with a complete voucher is approved.",
+   "Payment K was disputed before it was approved.",
+   "Every payment that is not disputed is approved."
+  ]
+ },
+ "v14-q141": {
+  "wrong": [
+   "Every boat with a sticker is registered.",
+   "Boats without registration have no sticker.",
+   "Boat R was registered this year."
+  ]
+ },
+ "v14-q142": {
+  "wrong": [
+   "Every license that is not expired is accepted.",
+   "License P was renewed recently.",
+   "License P will not expire this year."
+  ]
+ },
+ "v14-q143": {
+  "wrong": [
+   "All trained guides led the drill.",
+   "Aya is the only trained guide.",
+   "Aya leads every shelter drill."
+  ]
+ },
+ "v14-q144": {
+  "wrong": [
+   "The sensor failed, but the panel missed it.",
+   "Red appears only when the gate sensor fails.",
+   "The gate sensor will not fail tomorrow."
+  ]
+ },
+ "v14-q145": {
+  "wrong": [
+   "All shelter volunteers know first aid.",
+   "Some shelter volunteers do not know first aid.",
+   "Everyone who knows first aid is a nurse."
+  ],
+  "prompt": "Some shelter volunteers are nurses; all nurses know first aid. What follows?"
+ },
+ "v14-q151": {
+  "wrong": [
+   "All sealed samples are verified.",
+   "Sample X was sealed after it was verified.",
+   "Every sample that is not contaminated is verified."
+  ]
+ },
+ "v15-q141": {
+  "wrong": [
+   "Every document with an issue date is a valid permit.",
+   "Permits that are not valid carry no issue date.",
+   "Permit K was issued this year."
+  ]
+ },
+ "v15-q142": {
+  "wrong": [
+   "Every signed voucher is approved.",
+   "Voucher M was signed after it was approved.",
+   "Vouchers that were not approved are unsigned."
+  ]
+ },
+ "v15-q143": {
+  "wrong": [
+   "All certified inspectors examined the boiler.",
+   "Lito is the only certified inspector.",
+   "Lito found the boiler safe to use."
+  ]
+ },
+ "v15-q144": {
+  "wrong": [
+   "The alarm was activated, but no one heard it.",
+   "The siren sounds only when the alarm is activated.",
+   "The alarm will not be activated later that day."
+  ]
+ },
+ "v15-q145": {
+  "wrong": [
+   "All clerks completed language training.",
+   "Some clerks did not complete language training.",
+   "Everyone who completed language training is an interpreter."
+  ]
+ },
+ "v15-q151": {
+  "wrong": [
+   "Every encrypted file is authenticated.",
+   "File Z was publicly editable before it was encrypted.",
+   "No unauthenticated file is encrypted."
+  ]
+ },
+ "v16-q141": {
+  "wrong": [
+   "Every item with a retention label is an archived contract.",
+   "Contracts that are not archived have no label.",
+   "Contract T was labeled after it was archived."
+  ]
+ },
+ "v16-q142": {
+  "wrong": [
+   "Every sample that is not contaminated is released.",
+   "Sample R was cleaned before its release.",
+   "Samples that were not released are contaminated."
+  ]
+ },
+ "v16-q143": {
+  "wrong": [
+   "All designated custodians approved that disposal.",
+   "Pia is the only designated custodian.",
+   "Pia may dispose of any record at any time."
+  ]
+ },
+ "v16-q144": {
+  "wrong": [
+   "A storage hold was active but not recorded.",
+   "Automatic deletion is blocked only by a storage hold.",
+   "The file has already been deleted."
+  ]
+ },
+ "v16-q151": {
+  "wrong": [
+   "Every protected record is legally held.",
+   "File H will always be legally held.",
+   "Every record that is not a duplicate is legally held."
+  ]
+ },
+ "v17-q141": {
+  "wrong": [
+   "Every contract with a change notice was amended.",
+   "Contracts that were not amended have no change notice.",
+   "Contract V was amended only once."
+  ]
+ },
+ "v17-q143": {
+  "wrong": [
+   "All verified translators approved the warning text.",
+   "Omar is the only verified translator.",
+   "Omar also translated the warning text."
+  ]
+ },
+ "v17-q144": {
+  "wrong": [
+   "The ferry was cleared, but the lamp was delayed.",
+   "The lamp turns green only for cleared ferries.",
+   "The ferry will not be cleared later."
+  ]
+ },
+ "v18-q142": {
+  "wrong": [
+   "Every complete permit is approved.",
+   "Permit R was completed after it was approved.",
+   "Permits that were not approved are incomplete."
+  ]
+ },
+ "v18-q143": {
+  "wrong": [
+   "All trained receivers released the medicine.",
+   "Sami is the only trained receiver.",
+   "Sami also received the medicine on delivery."
+  ]
+ },
+ "v18-q144": {
+  "wrong": [
+   "The phase was active, but the countdown was late.",
+   "The countdown sounds only during a pedestrian phase.",
+   "No pedestrian was waiting to cross."
+  ]
+ },
+ "v18-q151": {
+  "wrong": [
+   "Every shipment eligible for release is potency-cleared.",
+   "Shipment P had no temperature excursion at any time.",
+   "Every shipment without an excursion is potency-cleared."
+  ]
+ },
+ "v19-q142": {
+  "wrong": [
+   "Every batch that is not wet is released.",
+   "Batch K was wet when it was first tested.",
+   "Batches that were not released were wet."
+  ]
+ },
+ "v19-q143": {
+  "wrong": [
+   "The claim for Repair R is late.",
+   "The city pays first and is repaid later.",
+   "The supplier pays only for repairs claimed on time."
+  ]
+ },
+ "v19-q147": {
+  "wrong": [
+   "North route",
+   "South route",
+   "Either route"
+  ]
+ },
+ "v19-q149": {
+  "wrong": [
+   "Every labeled seed lot was distributed.",
+   "Lots that were not distributed have no label.",
+   "Lot X was labeled after it was distributed."
+  ]
+ },
+ "v19-q150": {
+  "wrong": [
+   "Every record that is not temporary is archived.",
+   "Every unsigned record is temporary.",
+   "Memo M will be archived once it is signed."
+  ]
+ },
+ "v20-q141": {
+  "wrong": [
+   "Request R is the only authenticated request.",
+   "Requests that are not authenticated have no token.",
+   "Every request with a valid token is authenticated."
+  ]
+ },
+ "v20-q142": {
+  "wrong": [
+   "Every case that is not overdue is closed.",
+   "Case Q can never become overdue.",
+   "Cases that are not closed are overdue."
+  ]
+ },
+ "v20-q143": {
+  "wrong": [
+   "The alarm sounds only when the reading is too low.",
+   "The freezer must be repaired.",
+   "The reading will return to the safe range."
+  ]
+ },
+ "v20-q144": {
+  "wrong": [
+   "Every accredited laboratory may issue any certificate.",
+   "Laboratory L is the only accredited laboratory.",
+   "Laboratory L was accredited this year."
+  ]
+ },
+ "v20-q147": {
+  "wrong": [
+   "Isolate the room only",
+   "Isolate the room, then evacuate",
+   "Do neither until the cause is known"
+  ]
+ },
+ "v20-q150": {
+  "wrong": [
+   "Every document that is not approved is a draft.",
+   "Document T will be approved later.",
+   "Every archived document was approved."
+  ]
+ },
+ "v08-q142": {
+  "prompt": "Some community gardens are public spaces. All public spaces are accessible on weekends. Which conclusion is valid?",
+  "wrong": [
+   "All community gardens are accessible on weekends.",
+   "Some weekend-accessible places are not gardens.",
+   "Every public space is a community garden."
+  ]
+ },
+ "v11-q145": {
+  "prompt": "Some inspectors are engineers. All engineers are licensed. Which conclusion follows?",
+  "wrong": [
+   "All inspectors are licensed.",
+   "Some inspectors are not licensed.",
+   "Every licensed person is an engineer."
+  ]
+ },
+ "v12-q145": {
+  "prompt": "Some disaster-response volunteers are nurses. Every nurse has first-aid training. Which conclusion is valid?",
+  "wrong": [
+   "All disaster-response volunteers have first-aid training.",
+   "Some nurses are not disaster-response volunteers.",
+   "Everyone with first-aid training is a nurse."
+  ]
+ },
+ "v13-q145": {
+  "prompt": "Some field researchers are statisticians. All statisticians can use the analysis software. Which statement follows?",
+  "wrong": [
+   "All field researchers can use the analysis software.",
+   "Some software users are not field researchers.",
+   "Every statistician does field research."
+  ]
+ },
+ "v12-q149": {
+  "correct": "New software that doubled the unit's processing speed was introduced in the same month.",
+  "explanation": "The new software is another change that could explain the higher output, so the rise cannot be credited to remote work alone."
+ }
+}
