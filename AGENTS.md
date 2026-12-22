@@ -62,9 +62,13 @@ If a referenced file is absent, follow this file and report the missing referenc
 npm run check
 npm run setup
 npm run start
+npm test
+npm run check:sql
 npm run validate:data
 npm run audit:questions
 npm run qa:paper
+npm run qa:render
+npm run qa:safety
 ```
 
 Default local URL:
@@ -72,6 +76,12 @@ Default local URL:
 ```text
 http://127.0.0.1:4173/index.html
 ```
+
+`npm test` runs every check that needs only Node. `npm run check:sql` applies
+`supabase/*.sql` to a throwaway local Postgres (needs Docker) and runs the
+rolled-back security checks; run it after any SQL change. `qa:render` draws every
+distinct chart and passage, and `qa:safety` tests saving, stale tabs, the error
+screen and account deletion; both need Microsoft Edge.
 
 `npm run check` is the fast JavaScript syntax check. The remaining commands are
 triggered only when the risk table under Testing says they apply.
@@ -103,8 +113,9 @@ Default release behavior:
 - perform one live HTTP check that confirms the page and changed cache-busted
   asset are available
 
-GitHub Pages deployment must package the static app only. It must not repeat
-question validation or install a Node runtime solely for validation.
+GitHub Pages deployment packages the static app only. Before it, a separate job
+runs `npm test` (every Node-only check, about a minute) with the runner's own
+Node, and a failure stops the deploy. Do not install anything in that job.
 
 ## Working loop
 

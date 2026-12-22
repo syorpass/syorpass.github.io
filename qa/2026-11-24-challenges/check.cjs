@@ -13,7 +13,8 @@ const server = http.createServer((req, res) => {
   const file = path.join(APP, decodeURIComponent(req.url.split("?")[0]));
   if (!fs.existsSync(file) || !fs.statSync(file).isFile()) { if (!/favicon|\.map$/.test(req.url)) missing.add(req.url); res.writeHead(404); return res.end(); }
   res.writeHead(200, { "content-type": TYPES[path.extname(file)] || "application/octet-stream", "cache-control": "no-store" });
-  res.end(fs.readFileSync(file));
+  // The page pins the real library by hash; these suites swap in a fake one.
+  res.end(file.endsWith(".html") ? fs.readFileSync(file, "utf8").replace(/ integrity="[^"]+" crossorigin="anonymous"/, "") : fs.readFileSync(file));
 }).listen(0);
 const BASE = `http://127.0.0.1:${server.address().port}/index.html`;
 const only = process.argv[2];
@@ -104,7 +105,7 @@ function measure() {
   const page = browser.contexts()[0].pages()[0], errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => m.type() === "error" && !/404|ERR_FAILED|Failed to load/.test(m.text()) && errors.push(m.text()));
-  await page.route("**/supabase-js@2", (r) => r.fulfill({ contentType: "text/javascript", body: FAKE }));
+  await page.route("**/supabase-js@2*/**", (r) => r.fulfill({ contentType: "text/javascript", body: FAKE }));
   await page.route("**/supabase-config.js*", (r) => r.fulfill({ contentType: "text/javascript", body: 'window.CSC_SUPABASE_CONFIG={url:"https://fake.supabase.co",publishableKey:"fake"};' }));
   await page.exposeFunction("__rpc", async (n, a) => rpc(n, a));
   await page.exposeFunction("__select", async (t) => select(t));

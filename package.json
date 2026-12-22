@@ -6,6 +6,8 @@
   "type": "module",
   "scripts": {
     "check": "node --check app/app.js && node --check app/challenge-outbox.js && node --check app/challenge-fx.js && node --check app/captcha.js && node --check app/question-pick.js && node --check app/progression.js && node --check app/locker.js && node --check app/paper-mode.js && node --check app/admin.js && node scripts/check-css-flat.mjs && node scripts/check-duplicate-functions.mjs",
+    "test": "node scripts/run-checks.mjs",
+    "check:sql": "node scripts/check-sql.mjs",
     "check:admin": "node scripts/check-admin-console.mjs",
     "check:challenges": "node scripts/check-challenges.mjs",
     "check:pick": "node scripts/check-question-pick.mjs",
@@ -21,6 +23,8 @@
     "qa:interactions": "node scripts/qa-interactions.cjs qa/current-interactions",
     "qa:motion": "node scripts/qa-motion.cjs qa/current-motion",
     "qa:compare": "node scripts/qa-reference-report.cjs qa/current-states",
+    "qa:render": "node scripts/qa-render-all.cjs",
+    "qa:safety": "node qa/2026-12-22-safety/check.cjs",
     "qa:paper": "node scripts/qa-paper-mode.cjs qa/current-paper-mode"
   }
 }

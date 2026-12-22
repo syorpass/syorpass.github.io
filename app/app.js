@@ -1031,6 +1031,47 @@
   }
 
   function render() {
+    drawSafely(drawView);
+  }
+
+  function renderExam() {
+    drawSafely(drawExam);
+  }
+
+  // Every screen draws through here, so a mistake in one question or page shows a way out instead of a blank page.
+  function drawSafely(draw) {
+    try {
+      draw();
+    } catch (error) {
+      console.error(error);
+      renderCrash();
+    }
+  }
+
+  // Plain markup on purpose: it must not depend on a helper that may be the broken one.
+  function renderCrash() {
+    persistCurrentAttemptRecovery();
+    const attempt = app.view.name === "exam" ? getAttempt(app.view.attemptId) : null;
+    const open = attempt?.status === "in_progress";
+    if (open) startExamTick(attempt);
+    const home = app.view.name === "dashboard";
+    root.innerHTML = `
+      <div class="gx" data-theme="dark"><div class="gx-page"><main class="gx-pagebody gx-center">
+        <section class="gx-system gx-card" role="alert" data-crash>
+          <span class="gx-modal-badge is-danger" aria-hidden="true">!</span>
+          <h1>${attempt ? "This question didn't open" : "This page didn't open"}</h1>
+          <p>${attempt ? "Something went wrong on our side. Your answers so far are kept." : "Something went wrong on our side. Your saved progress is not affected."}</p>
+          ${open && attempt.total_time_seconds ? `<p class="gx-muted">The exam clock is still running.</p>` : ""}
+          <div class="gx-modal-actions is-wrap">
+            ${home ? "" : `<button class="gx-btn is-quiet" data-action="dashboard" type="button">Go to Home</button>`}
+            <button class="gx-btn ${open ? "" : "is-primary"}" data-action="${home ? "reload-app" : "crash-retry"}" type="button">Try again</button>
+            ${open && attempt.total_questions > 1 ? `<button class="gx-btn is-primary" data-action="crash-skip" type="button">${attempt.current_question_index < attempt.total_questions - 1 ? "NEXT QUESTION" : "PREVIOUS QUESTION"}</button>` : ""}
+          </div>
+        </section>
+      </main></div></div>`;
+  }
+
+  function drawView() {
     clearInterval(app.timerId);
     app.timerId = null;
     clearInterval(app.paperPollId);
@@ -1046,7 +1087,7 @@
     if (app.view.name === "signin") return renderSignIn();
     if (app.view.name === "dashboard") return renderDashboard();
     if (app.view.name === "setup") return renderSetup();
-    if (app.view.name === "exam") return renderExam();
+    if (app.view.name === "exam") return drawExam();
     if (app.view.name === "results") return renderResults();
     if (app.view.name === "review") return renderReview();
     if (app.view.name === "practice") return renderPractice();
@@ -1482,9 +1523,10 @@
     root.innerHTML = gxShell(content, "setup", ["dashboard", "Home"]);
   }
 
-  function renderExam() {
+  function drawExam() {
     const attempt = getAttempt(app.view.attemptId);
     if (!attempt) return setView({ name: "dashboard" });
+    if (["submitted", "timed_out"].includes(attempt.status)) return openAttempt(attempt.id);
     if (isPaperAttempt(attempt) && paperPhase(attempt) !== "answering") return renderPaperWorkflow(attempt);
     materializeQuestionClock(attempt);
     const current = currentAnswer(attempt);
@@ -1515,13 +1557,19 @@
     const stim = root.querySelector(".gx-stim");
     if (stim && stimTop) stim.scrollTop = stimTop;
 
-    if ((!app.fixtureMode || QA_TIMING_ENABLED) && attempt.status === "in_progress" && app.modal !== "timeout") {
-      app.timerId = setInterval(() => tickAttempt(attempt.id), 1000);
-    }
+    startExamTick(attempt);
     requestAnimationFrame(() => {
       const nav = root.querySelector(".gx-rail-in");
       if (nav) nav.scrollTop = app.examNavScrollTop;
     });
+  }
+
+  // One clock at a time: answering redraws the exam without going through render().
+  function startExamTick(attempt) {
+    clearInterval(app.timerId);
+    app.timerId = null;
+    if ((app.fixtureMode && !QA_TIMING_ENABLED) || attempt.status !== "in_progress" || app.modal === "timeout") return;
+    app.timerId = setInterval(() => tickAttempt(attempt.id), 1000);
   }
 
   // ---- Game-style exam screen (game.css). Reuses the existing data-action / data-choice / data-goto wiring. ----
@@ -6149,9 +6197,9 @@
         <section class="gx-modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" tabindex="-1">
           <span class="gx-modal-badge is-danger">${gxIcon("x", 30)}</span>
           <h2 id="confirm-title">${deletingAccount ? "Delete your account?" : "Delete this run?"}</h2>
-          <p><strong>${escapeHtml(target)}</strong> ${deletingAccount ? "and every saved run, answer and result" : "and its answers"} will be permanently removed. This can't be undone.</p>
+          <p><strong>${escapeHtml(target)}</strong> ${deletingAccount ? "and every saved run, answer and result" : "and its answers"} will be permanently removed. This can't be undone.${deletingAccount ? " Challenges you hosted stay for the friends who joined them, without you." : ""}</p>
           ${deletingAccount ? `<label class="gx-field"><span>Type <b>DELETE</b> to confirm</span><input data-delete-confirm name="deleteConfirmation" autocomplete="off" spellcheck="false" placeholder="DELETE" /></label>` : ""}
-          <div class="gx-modal-actions"><button class="gx-btn is-quiet" data-action="close-modal" type="button">Cancel</button><button class="gx-btn is-danger" data-action="${deletingAccount ? "confirm-delete-account" : "confirm-delete-attempt"}" type="button" ${deletingAccount ? "disabled" : ""}>${deletingAccount ? "DELETE ACCOUNT" : "DELETE RUN"}</button></div>
+          <div class="gx-modal-actions"><button class="gx-btn is-quiet" data-action="close-modal" type="button">Cancel</button><button class="gx-btn is-danger" data-action="${deletingAccount ? "confirm-delete-account" : "confirm-delete-attempt"}" type="button" ${deletingAccount ? "disabled" : ""}>${deletingAccount ? (app.busyAction === "delete-account" ? "DELETING…" : "DELETE ACCOUNT") : "DELETE RUN"}</button></div>
         </section>
       </div>`;
   }
@@ -7094,6 +7142,15 @@
     if (target.tagName === "A") event.preventDefault();
     const action = target.dataset.action;
     try {
+      if (action === "crash-retry") {
+        app.modal = null;
+        return render();
+      }
+      if (action === "crash-skip") {
+        const { current_question_index: index, total_questions: total } = getAttempt(app.view.attemptId);
+        app.modal = null;
+        return gotoQuestion(index < total - 1 ? index + 1 : index - 1);
+      }
       if (await soHandleClick(target, action)) return;
       if (await chHandleClick(target, action)) return;
       if (await auHandleClick(target, action)) return;
@@ -7517,12 +7574,25 @@
 
   async function confirmDeleteProfile() {
     const confirmation = document.querySelector("[data-delete-confirm]")?.value.trim();
-    if (confirmation !== "DELETE") return;
-    const { error } = await app.client.from("profiles").delete().eq("user_id", app.session.user.id);
-    if (error) throw error;
-    await app.client.auth.signOut();
-    app.session = null;
-    setView({ name: "signin" });
+    if (confirmation !== "DELETE" || app.busyAction) return;
+    const userId = app.session.user.id;
+    await runBusy("delete-account", async () => {
+      const { error } = await app.client.rpc("delete_my_account", { p_confirmation: confirmation });
+      if (error) throw new Error(error.code === "42501" ? error.message : "Your account was not deleted. Try again, or email syorpass@gmail.com.");
+      app.modal = null;
+      app.dirtyAttempts.clear();
+      app.dirtyAnswers.clear();
+      try {
+        Object.keys(localStorage).filter((key) => key.startsWith(`${ATTEMPT_RECOVERY_KEY_PREFIX}:${userId}:`)).forEach((key) => localStorage.removeItem(key));
+      } catch {
+        // The account is already gone; clearing this device is best-effort.
+      }
+      // The server no longer knows this session, so only this device needs to forget it.
+      await app.client.auth.signOut({ scope: "local" });
+      app.session = null;
+      app.authNotice = "Your account and its data were deleted.";
+      setView({ name: "create" });
+    });
   }
 
   async function retakeSameVersion() {
@@ -8344,6 +8414,7 @@
     await flushDirty({ immediate: true });
     app.modal = null;
     setView({ name: "results", attemptId: attempt.id });
+    if (!app.fixtureMode && soUnsaved(attempt)) showToast("Not saved online yet. Keep this page open; it will keep trying.");
   }
 
   function resumeActiveAttempt() {
@@ -8434,6 +8505,7 @@
     let attemptsToSync = [];
     let answerKeys = [];
     let syncSucceeded = false;
+    let settled = false;
     try {
       attemptsToSync = Array.from(app.dirtyAttempts).map(getAttempt).filter(Boolean);
       answerKeys = Array.from(app.dirtyAnswers);
@@ -8442,6 +8514,18 @@
         const attempt = getAttempt(attemptId);
         return attempt?.answers?.[questionId];
       }).filter(Boolean);
+      // Copied now, before any waiting: a submit pressed during this save must not go out ahead of its own answers.
+      const attemptPayloads = attemptsToSync.map((attempt) => [attempt.id, {
+        status: attempt.status,
+        elapsed_seconds: persistedSeconds(attempt.elapsed_seconds),
+        current_question_index: attempt.current_question_index,
+        score: attempt.score ?? null,
+        percent: attempt.percent ?? null,
+        options: attempt.options || {},
+        timed_out: attempt.timed_out || false,
+        submitted_at: attempt.submitted_at || null,
+        paused_at: attempt.paused_at || null
+      }]);
 
       app.dirtyAttempts.clear();
       app.dirtyAnswers.clear();
@@ -8453,29 +8537,20 @@
         if (error) throw error;
       }
 
-      for (const attempt of attemptsToSync) {
-        const payload = {
-          status: attempt.status,
-          elapsed_seconds: persistedSeconds(attempt.elapsed_seconds),
-          current_question_index: attempt.current_question_index,
-          score: attempt.score ?? null,
-          percent: attempt.percent ?? null,
-          options: attempt.options || {},
-          timed_out: attempt.timed_out || false,
-          submitted_at: attempt.submitted_at || null,
-          paused_at: attempt.paused_at || null,
-          updated_at: nowIso()
-        };
-        const { error } = await app.client.from("attempts").update(payload).eq("id", attempt.id).eq("user_id", app.session.user.id);
+      for (const [attemptId, payload] of attemptPayloads) {
+        const { error } = await app.client.from("attempts").update({ ...payload, updated_at: nowIso() }).eq("id", attemptId).eq("user_id", app.session.user.id);
         if (error) throw error;
       }
       syncSucceeded = true;
     } catch (error) {
       attemptsToSync.forEach((attempt) => app.dirtyAttempts.add(attempt.id));
       answerKeys.forEach((key) => app.dirtyAnswers.add(key));
-      if (!options.immediate) scheduleFlush();
-      if (!options.immediate) showToast(`Sync issue: ${readableError(error)}`);
-      if (options.throwOnError) throw error;
+      settled = await settleRefusedSave(error, new Set([...app.dirtyAttempts, ...answerKeys.map((key) => key.split("|")[0])]));
+      if (!settled) {
+        if (!options.immediate) scheduleFlush();
+        if (!options.immediate) showToast(`Sync issue: ${readableError(error)}`);
+        if (options.throwOnError) throw error;
+      }
     } finally {
       app.flushing = false;
       if (syncSucceeded) {
@@ -8491,6 +8566,41 @@
       }
       if (app.dirtyAttempts.size || app.dirtyAnswers.size) scheduleFlush();
     }
+    // Each round takes at least one attempt out of the queue, so this ends.
+    if (settled) return flushDirty(options);
+  }
+
+  // The database refuses changes to an attempt that was submitted (PT409) or deleted (23503, 42501) in another tab or
+  // device. Retrying can never work, so the saved version replaces this tab's copy and the person is told. This device's
+  // recovery copy is left in place. Returns false when nothing was settled, so the caller retries as usual.
+  async function settleRefusedSave(error, attemptIds) {
+    if (!["PT409", "23503", "42501"].includes(error?.code)) return false;
+    const userId = app.session?.user?.id;
+    let saved;
+    try {
+      const result = await app.client.from("attempts").select("*, attempt_answers(*)").eq("user_id", userId).in("id", [...attemptIds]);
+      if (result.error || app.session?.user?.id !== userId) return false;
+      saved = new Map(result.data.map((row) => [row.id, row]));
+    } catch {
+      return false;
+    }
+    let notice = "";
+    for (const id of attemptIds) {
+      const row = saved.get(id);
+      if (row && !["submitted", "timed_out"].includes(row.status)) continue;
+      app.dirtyAttempts.delete(id);
+      [...app.dirtyAnswers].filter((key) => key.startsWith(`${id}|`)).forEach((key) => app.dirtyAnswers.delete(key));
+      app.attempts = row ? app.attempts.map((attempt) => (attempt.id === id ? normalizeAttempt(row) : attempt)) : app.attempts.filter((attempt) => attempt.id !== id);
+      notice = row
+        ? "This run was already submitted in another tab or device. Showing that saved result; later changes here were not added."
+        : "This run was deleted in another tab or device, so changes here can't be saved.";
+      if (app.view.attemptId !== id) continue;
+      app.modal = null;
+      if (row) openAttempt(id);
+      else setView({ name: "dashboard" });
+    }
+    if (notice) showToast(notice);
+    return Boolean(notice);
   }
 
   function dbAnswerPayload(answer) {

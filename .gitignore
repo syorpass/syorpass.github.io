@@ -11,3 +11,5 @@ coverage/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+qa/2026-12-22-safety/shots/

@@ -1,5 +1,16 @@
 # Tickets
 
+## T0051 - Safety And Reliability
+
+Status: built and tested on a branch; waiting for the owner to back up, apply two SQL files and approve the deploy
+
+- Submitted runs cannot be overwritten; the app shows the saved result instead.
+- A drawing error shows an error screen with ways out, never a blank page.
+- `npm test` must pass before a deploy.
+- Delete account removes the sign-in account and all linked data.
+- Backup script and restore steps: `docs/Backup_And_Restore.md`.
+- The Supabase browser library is pinned with an integrity hash.
+
 ## T0050 - Archive Before Administrator Attempt Deletion
 
 Status: done

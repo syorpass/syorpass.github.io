@@ -1,7 +1,7 @@
 # Known Issues And Followups
 
 ## Open
-- Fixed 2026-12-22: every line-chart question (68 items, Mocks 06-22) and line-chart practice showed a blank screen from 2026-12-11. `8f099c2` added a second `gxLineChart` for the Progress page, which replaced the exam's; it is now `gxTrendChart`. `npm run check` fails on duplicate function names (`scripts/check-duplicate-functions.mjs`). Still open: a render error leaves a blank page instead of an error screen; 14 phone tables scroll sideways again; `qa-motion.cjs` still waits for the old Home page and fails.
+- Fixed 2026-12-22: every line-chart question (68 items, Mocks 06-22) and line-chart practice showed a blank screen from 2026-12-11. `8f099c2` added a second `gxLineChart` for the Progress page, which replaced the exam's; it is now `gxTrendChart`. `npm run check` fails on duplicate function names (`scripts/check-duplicate-functions.mjs`). A render error now shows an error screen (2026-12-22). Still open: 14 phone tables scroll sideways again; `qa-motion.cjs` still waits for the old Home page and fails.
 - Friends' game question fit (2026-12-17, `docs/Challenge_Question_Fit_Audit.md`): the bank was written for the mock exam. Sentence structure and long General Information scenario items read poorly in timed rounds, timers are exam timers (median about 55-60 s), and General Information has only about 71 short items. Per-type eligibility and game timers are done (`CH_GAME_RULES`). Still open: short game-native General Information items, and human review of game-eligible items first.
 - iPhone support (2026-12-03): the nested-CSS break on iOS 16 is fixed (flat `challenge.css`), but it was verified only by computed-style equality in headless Edge; no real iPhone or WebKit engine was available, so a check on the friend's iOS 16 phone is still needed. On iOS 16.0-16.1 only, `color-mix()` tints in `game.css`, `cockpit-theme.css` and `v5-production.css` (correct/wrong answer backgrounds, chips, timer warning) are dropped; text and borders still show the state. `text-wrap` is ignored before iOS 17.5 (line breaks only). Won't fix (2026-12-11): the `color-mix()` gap is limited to iOS 16.0-16.1, which every iOS 16 device can update past, and states stay readable there; a fallback would need fixed colour tables for every section tone and theme.
 - Link move to `https://syorpass.github.io/` (finished 2026-12-16): all GitHub, Supabase, Turnstile and Google steps are done and verified. Left: after a few weeks remove the old `zenon-dev98.github.io/csc-practice-reviewer/` entry from Supabase Redirect URLs, the old Turnstile hostname and the old Google authorized domain; keep the `zenon-dev98/csc-practice-reviewer` redirect repository. The Google consent screen's User support email is still the maintainer's personal Gmail (only addresses of the signed-in Google account can be chosen). Guest sessions and unsynced drafts stored at the old origin did not carry over.
@@ -18,7 +18,9 @@
 - T0028 repaired the Study Hub ring legend, Review Mistakes/Your Records collision, Mock Exam Setup density, and Results score/insight geometry; the final fixture and external-Edge sweeps passed without sampled overflow.
 - Optional music and sound effects are now present as explicitly user-controlled, disabled-by-default CC0 assets. No audible autoplay occurs before interaction.
 
-- Supabase backup/export workflow is not defined yet.
+- Backups are defined (`docs/Backup_And_Restore.md`, 2026-12-22) but only happen when the owner runs the script; no live backup has been made yet.
+- `supabase/finished_attempts_guard.sql` and `supabase/account_delete.sql` are written and tested locally but not applied to the live project. Until then a stale tab can still overwrite a submitted run on the server, and Delete account says it did not work.
+- Two tabs on the same unfinished run still overwrite each other (last save wins). Only submitted runs are protected.
 - The answer key has been captured from images but needs a second manual verification pass before scoring is considered final.
 - The source booklet is missing or weak on Filipino verbal items, data interpretation, and symbolic reasoning. The manually authored bank now covers every official domain with no detected duplicates, but legal nuance, Filipino usage, distractor quality, and pedagogy still need an independent human second review before the bank should be treated as high-confidence study material.
 - Stitch was used for the menu/dashboard redesign, but generated code export was not available through `Code to Clipboard`; it copied the prompt instead. Future Stitch iterations may still use Figma, MCP, or other export routes if configured.
@@ -45,7 +47,6 @@
 - Generate vNext page references only after the T0026 naming, content-removal, records, setup-toggle, results-highlight, and audio-scope decisions are approved.
 - Implement the approved T0026 information architecture as a separate ticket, then run the full desktop/mobile fixture and interaction loops.
 
-- Add a Supabase backup/export ticket before public use.
 - Add a qualified second-review ticket for authored Filipino, data-interpretation, legal/general-information, and symbolic-reasoning items; promote individual items from `needs_review` only after that review.
 - Add a Stitch MCP/Figma export ticket if direct generated-source handoff becomes available.
 - Re-run the hardened mockup-adaptation rules whenever a new `states/` or `states/v2/` reference is added.
