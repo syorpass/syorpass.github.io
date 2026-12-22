@@ -334,7 +334,7 @@ function measure() {
     await page.locator('[data-action="account-settings"]').first().click();
     await page.locator("#account-settings-title").waitFor();
     check("email members keep password change", (await page.locator('[data-action="open-password"]').count()) === 1);
-    await page.locator('[data-action="signout"]').first().click();
+    await page.locator('.gx-modal [data-action="signout"]').first().click();
     check("sign out returns to log in", await says("Welcome back"), await key());
     await button("Forgot password?").click();
     check("the reset page keeps the email", await says("Reset password"));
