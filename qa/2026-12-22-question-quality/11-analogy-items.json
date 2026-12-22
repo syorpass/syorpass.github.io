@@ -1,0 +1,330 @@
+{
+ "v01-q129": {
+  "wrong": [
+   "receipt",
+   "document",
+   "calendar"
+  ]
+ },
+ "v02-q126": {
+  "wrong": [
+   "file loss after a crash",
+   "slow computer speed",
+   "forgotten passwords"
+  ],
+  "explanation": "Inoculation protects against disease; a firewall protects against unauthorized network access."
+ },
+ "v03-q126": {
+  "wrong": [
+   "publication",
+   "instruction",
+   "attendance"
+  ]
+ },
+ "v04-q124": {
+  "wrong": [
+   "trial court",
+   "national agency",
+   "chief of police"
+  ]
+ },
+ "v06-q128": {
+  "wrong": [
+   "bailiff",
+   "lawyer",
+   "witness"
+  ]
+ },
+ "v06-q130": {
+  "wrong": [
+   "programmer",
+   "storage",
+   "measurement"
+  ]
+ },
+ "v08-q126": {
+  "wrong": [
+   "PATIENT",
+   "HOSPITAL",
+   "HEARTBEAT"
+  ]
+ },
+ "v09-q125": {
+  "wrong": [
+   "LIBRARY",
+   "READERS",
+   "SHELVES"
+  ]
+ },
+ "v12-q124": {
+  "wrong": [
+   "HAMMER",
+   "SOUND",
+   "REPAIR"
+  ]
+ },
+ "v12-q125": {
+  "wrong": [
+   "NUMBER",
+   "SCIENTIST",
+   "LABORATORY"
+  ]
+ },
+ "v19-q122": {
+  "wrong": [
+   "ponds",
+   "fishermen",
+   "nets"
+  ]
+ },
+ "v19-q127": {
+  "wrong": [
+   "witness list",
+   "hearing room",
+   "complaint"
+  ]
+ },
+ "v19-q128": {
+  "wrong": [
+   "lower demand",
+   "longer warranty",
+   "better design"
+  ]
+ },
+ "v19-q129": {
+  "wrong": [
+   "audit office",
+   "auditor",
+   "annual budget"
+  ]
+ },
+ "v19-q130": {
+  "wrong": [
+   "auditors",
+   "depreciation",
+   "suppliers"
+  ]
+ },
+ "v20-q123": {
+  "wrong": [
+   "supervisor",
+   "manual",
+   "ingredient"
+  ]
+ },
+ "v20-q126": {
+  "wrong": [
+   "river depth",
+   "rainfall",
+   "dam operator"
+  ]
+ },
+ "v20-q128": {
+  "wrong": [
+   "truth",
+   "silence",
+   "speaker"
+  ]
+ },
+ "v20-q129": {
+  "wrong": [
+   "experiment",
+   "record",
+   "observer"
+  ]
+ },
+ "v17-q127": {
+  "wrong": [
+   "COURT OF APPEALS",
+   "CONGRESS",
+   "BARANGAY ASSEMBLY"
+  ]
+ },
+ "v18-q126": {
+  "wrong": [
+   "ELECTRICITY BILL",
+   "LOW BATTERY",
+   "LIGHT SWITCH"
+  ]
+ },
+ "v09-q130": {
+  "prompt": "EDITORIAL is to OPINION as NEWS REPORT is to _____",
+  "correct": "FACT",
+  "wrong": [
+   "READER",
+   "HEADLINE",
+   "JOURNALIST"
+  ],
+  "explanation": "An editorial mainly presents opinion; a news report mainly presents fact. The other choices are only connected with newspapers."
+ },
+ "v12-q127": {
+  "prompt": "SCAFFOLD is to CONSTRUCTION as SPLINT is to _____",
+  "correct": "HEALING",
+  "wrong": [
+   "BONE",
+   "DOCTOR",
+   "INJURY"
+  ],
+  "explanation": "A scaffold gives temporary support during construction; a splint gives temporary support during healing."
+ },
+ "v12-q128": {
+  "prompt": "SIEVE is to LUMPS as EDITOR is to _____",
+  "correct": "ERRORS",
+  "wrong": [
+   "WRITERS",
+   "PAGES",
+   "READERS"
+  ],
+  "explanation": "A sieve removes lumps; an editor removes errors."
+ },
+ "v14-q126": {
+  "prompt": "TOLL is to EXPRESSWAY as RENT is to _____.",
+  "correct": "APARTMENT",
+  "wrong": [
+   "LANDLORD",
+   "TENANT",
+   "CONTRACT"
+  ],
+  "explanation": "A toll is paid to use an expressway; rent is paid to use an apartment."
+ },
+ "v14-q128": {
+  "prompt": "BRAKE is to SPEED as DIMMER is to _____.",
+  "correct": "BRIGHTNESS",
+  "wrong": [
+   "SWITCH",
+   "CEILING",
+   "ELECTRICIAN"
+  ],
+  "explanation": "A brake reduces speed; a dimmer reduces brightness."
+ },
+ "v15-q122": {
+  "prompt": "ORCHARD is to FRUIT TREES as VINEYARD is to _____.",
+  "correct": "GRAPES",
+  "wrong": [
+   "WINE",
+   "FARMERS",
+   "BARRELS"
+  ],
+  "explanation": "An orchard is where fruit trees are grown; a vineyard is where grapes are grown."
+ },
+ "v16-q122": {
+  "prompt": "ARMORY is to WEAPONS as TREASURY is to _____.",
+  "correct": "FUNDS",
+  "wrong": [
+   "TAXPAYERS",
+   "AUDITS",
+   "CASHIERS"
+  ],
+  "explanation": "Weapons are kept in an armory; funds are kept in a treasury."
+ },
+ "v16-q123": {
+  "prompt": "TAILOR is to CUSTOMER as LANDLORD is to _____.",
+  "correct": "TENANT",
+  "wrong": [
+   "HOUSE",
+   "RENT",
+   "LEASE"
+  ],
+  "explanation": "A tailor serves a paying customer; a landlord provides housing to a paying tenant. The others are things, not the person served."
+ },
+ "v16-q125": {
+  "prompt": "CHOREOGRAPHER is to DANCE as PLAYWRIGHT is to _____.",
+  "correct": "DRAMA",
+  "wrong": [
+   "THEATER",
+   "ACTOR",
+   "REHEARSAL"
+  ],
+  "explanation": "A choreographer creates a dance; a playwright creates a drama."
+ },
+ "v17-q121": {
+  "prompt": "COMPASS is to BEARING as SPIRIT LEVEL is to _____.",
+  "correct": "TILT",
+  "wrong": [
+   "DEPTH",
+   "WEIGHT",
+   "CARPENTER"
+  ],
+  "explanation": "A compass shows a bearing; a spirit level shows whether a surface has a tilt."
+ },
+ "v18-q123": {
+  "prompt": "NEGOTIATION is to AGREEMENT as COURTSHIP is to _____.",
+  "correct": "MARRIAGE",
+  "wrong": [
+   "ROMANCE",
+   "LOVE LETTER",
+   "WEDDING GUEST"
+  ],
+  "explanation": "A successful negotiation ends in an agreement; a successful courtship ends in marriage."
+ },
+ "v18-q124": {
+  "prompt": "HUMBLE is to ARROGANT as TRIVIAL is to _____.",
+  "correct": "IMPORTANT",
+  "wrong": [
+   "SMALL",
+   "SIMPLE",
+   "USELESS"
+  ],
+  "explanation": "Humble and arrogant are opposites; trivial and important are opposites."
+ },
+ "v18-q130": {
+  "prompt": "NAVIGATOR is to COURSE as BUDGET OFFICER is to _____.",
+  "correct": "SPENDING PLAN",
+  "wrong": [
+   "TREASURY",
+   "SALARY",
+   "RECEIPT"
+  ],
+  "explanation": "A navigator plots a ship's course; a budget officer prepares the spending plan."
+ },
+ "v19-q121": {
+  "prompt": "ANEMOMETER is to WIND SPEED as WATER METER is to _____.",
+  "correct": "water consumption",
+  "wrong": [
+   "water source",
+   "water quality",
+   "water pipes"
+  ],
+  "explanation": "An anemometer measures wind speed; a water meter measures how much water is consumed."
+ },
+ "v20-q121": {
+  "prompt": "PROTRACTOR is to ANGLE as MEASURING CUP is to _____.",
+  "correct": "volume",
+  "wrong": [
+   "temperature",
+   "recipe",
+   "kitchen"
+  ],
+  "explanation": "A protractor measures an angle; a measuring cup measures volume."
+ },
+ "v20-q122": {
+  "prompt": "ANCHOR is to SHIP as TENT PEG is to _____.",
+  "correct": "tent",
+  "wrong": [
+   "rope",
+   "camper",
+   "ground"
+  ],
+  "explanation": "An anchor holds a ship in place; a tent peg holds a tent in place."
+ },
+ "v20-q124": {
+  "prompt": "RIPE is to UNRIPE as VACANT is to _____.",
+  "correct": "occupied",
+  "wrong": [
+   "empty",
+   "spacious",
+   "rented house"
+  ],
+  "explanation": "Ripe and unripe are opposites; vacant and occupied are opposites."
+ },
+ "v20-q127": {
+  "prompt": "MENU is to DISHES as SYLLABUS is to _____.",
+  "correct": "topics",
+  "wrong": [
+   "teachers",
+   "grades",
+   "classrooms"
+  ],
+  "explanation": "A menu lists the dishes offered; a syllabus lists the topics covered."
+ }
+}

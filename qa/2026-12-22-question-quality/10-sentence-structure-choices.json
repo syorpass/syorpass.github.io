@@ -1,0 +1,764 @@
+{
+ "v01-q059": {
+  "wrong": [
+   "The committee have reviewed the complaint yesterday.",
+   "The committee has reviewed the complaint yesterday.",
+   "The committee, reviewed the complaint yesterday."
+  ]
+ },
+ "v01-q060": {
+  "wrong": [
+   "The clerk verified the name, recording the date, and issued the receipt.",
+   "The clerk verified the name, recorded the date, and was issuing the receipt.",
+   "The clerk verified the name, to record the date, and issued the receipt."
+  ]
+ },
+ "v01-q061": {
+  "wrong": [
+   "The missing signature was noticed after reviewing the folder by Mara.",
+   "After reviewing the folder, the missing signature caught Mara's eye.",
+   "After reviewing the folder, there was a missing signature that Mara noticed."
+  ]
+ },
+ "v01-q062": {
+  "wrong": [
+   "The road was flooded because the inspection team continued by using an alternate route.",
+   "The inspection team continued, the road was flooded, an alternate route was used.",
+   "Although the inspection team used an alternate route, the road was flooded."
+  ]
+ },
+ "v01-q063": {
+  "wrong": [
+   "Sinuri ng maingat ng auditor ang bawat resibo.",
+   "Ang bawat mga resibo ay maingat na sinuri ng auditor.",
+   "Maingat ng sinuri ng auditor ang bawat resibo."
+  ]
+ },
+ "v01-q064": {
+  "wrong": [
+   "Mangyaring pakisumite po ninyo ang form bago sumapit ang takdang oras.",
+   "Ang form bago ang takdang oras.",
+   "Pakisumite ang form nang maaga at bago ang takdang oras na itinakda."
+  ]
+ },
+ "v01-q065": {
+  "wrong": [
+   "Dahil hindi kumpleto ang kalakip, kaya ibinalik ang aplikasyon.",
+   "Hindi kumpleto ang kalakip dahil ibinalik ang aplikasyon.",
+   "Bagaman hindi kumpleto ang kalakip, ibinalik ang aplikasyon."
+  ]
+ },
+ "v01-q066": {
+  "wrong": [
+   "Mabilis ang sistema, kaya kailangan pa rin itong bantayan laban sa maling datos.",
+   "Bagaman mabilis ang sistema, ngunit kailangan pa rin itong bantayan laban sa maling datos.",
+   "Mabilis ang sistema sapagkat kailangan pa rin itong bantayan laban sa maling datos."
+  ]
+ },
+ "v02-q054": {
+  "wrong": [
+   "The server was restored, online applications resumed.",
+   "Online applications resumed, the server was restored.",
+   "The server was restored because online applications resumed."
+  ]
+ },
+ "v02-q056": {
+  "wrong": [
+   "The job requires checking forms, accurate encoding, and to answer inquiries.",
+   "The job requires checking forms, encoding data accurately, and that inquiries be answered.",
+   "The job requires to check forms, encoding data accurately, and answering inquiries."
+  ]
+ },
+ "v02-q059": {
+  "wrong": [
+   "May tagas ang bubong sapagkat nabasa ang mga kahon.",
+   "Dahil may tagas ang bubong, kaya nabasa ang mga kahon.",
+   "Nabasa ang mga kahon, bagaman may tagas ang bubong."
+  ]
+ },
+ "v02-q060": {
+  "wrong": [
+   "Layunin ng programa ang magturo, pagsasanay, at susuriin ang resulta.",
+   "Layunin ng programa ang pagtuturo, magsanay, at pagsusuri ng resulta.",
+   "Layunin ng programa ang pagtuturo, pagsasanay, at suriin ang resulta."
+  ]
+ },
+ "v02-q061": {
+  "wrong": [
+   "Habang nag-iinspeksiyon sa gusali, nakita ang sirang hagdan.",
+   "Nakita ng inhinyero ang sirang hagdan na nag-iinspeksiyon sa gusali.",
+   "Ang sirang hagdan, habang nag-iinspeksiyon sa gusali, ay nakita ng inhinyero."
+  ]
+ },
+ "v03-q054": {
+  "wrong": [
+   "The meeting ended the secretariat distributed the minutes.",
+   "The meeting ended, then the secretariat distributed, the minutes.",
+   "The meeting; ended the secretariat distributed the minutes."
+  ]
+ },
+ "v03-q055": {
+  "wrong": [
+   "The new printer is faster than the old office.",
+   "The new printer is more faster than the old printer.",
+   "The new printer is as fast than the old printer."
+  ]
+ },
+ "v03-q056": {
+  "wrong": [
+   "After reviewing the attachments, the application was approved.",
+   "The application was approved after reviewing the attachments.",
+   "Having reviewed the attachments, the application was approved by the office."
+  ]
+ },
+ "v03-q057": {
+  "wrong": [
+   "The project aims to shorten queues, improving accuracy, and clear instructions.",
+   "The project aims at shorter queues, to improve accuracy, and clarify instructions.",
+   "The project aims to shorten queues, to improve accuracy, and clarifying instructions."
+  ]
+ },
+ "v03-q059": {
+  "wrong": [
+   "Mas malinaw ang bagong memo kaysa kahapon.",
+   "Mas malinaw ang bagong memo kaysa sa lumang tanggapan.",
+   "Mas malinaw ang bagong memo tulad ng lumang memo."
+  ]
+ },
+ "v03-q060": {
+  "wrong": [
+   "Kailangang suriin ang datos, pagwawasto ng mali, at ipaliwanag ang resulta.",
+   "Kailangang suriin ang datos, iwasto ang mali, at pagpapaliwanag ng resulta.",
+   "Kailangang pagsusuri ng datos, iwasto ang mali, at ipaliwanag ang resulta."
+  ]
+ },
+ "v03-q061": {
+  "wrong": [
+   "Natagpuan sa aparador ng auditor ang nawawalang voucher.",
+   "Natagpuan ng auditor ang voucher sa nawawalang aparador.",
+   "Natagpuan sa nawawalang voucher ng auditor ang aparador."
+  ]
+ },
+ "v04-q051": {
+  "wrong": [
+   "Because the deadline was extended; the team reviewed every attachment again.",
+   "The deadline was extended, the team reviewed every attachment again.",
+   "The deadline was extended because the team reviewed every attachment again."
+  ]
+ },
+ "v04-q052": {
+  "wrong": [
+   "Stored in labeled boxes, the archivist inspected the files.",
+   "The archivist, stored in labeled boxes, inspected the files.",
+   "Stored in labeled boxes, the files' inspection was done by the archivist."
+  ]
+ },
+ "v04-q056": {
+  "wrong": [
+   "Dahil kumpleto ang papeles, kaya agad naiproseso ang aplikasyon.",
+   "Kumpleto ang papeles dahil agad naiproseso ang aplikasyon.",
+   "Bagaman kumpleto ang papeles, agad naiproseso ang aplikasyon."
+  ]
+ },
+ "v04-q058": {
+  "wrong": [
+   "Layunin ng proyekto ang paglilinis ng kanal, magtanim ng puno, at edukasyon sa basura.",
+   "Layunin ng proyekto na linisin ang kanal, pagtatanim ng puno, at magturo tungkol sa basura.",
+   "Layunin ng proyekto ang paglilinis ng kanal, pagtatanim ng puno, at magturo tungkol sa basura."
+  ]
+ },
+ "v05-q051": {
+  "wrong": [
+   "The deadline passed, the portal stopped accepting uploads.",
+   "The deadline passed therefore the portal stopped accepting uploads.",
+   "The deadline passed, therefore, the portal stopped accepting uploads."
+  ]
+ },
+ "v05-q052": {
+  "wrong": [
+   "Walking into the records room, the blue folder slipped from Dina's hand.",
+   "Walking into the records room, the blue folder fell from Dina's hand.",
+   "Dina's blue folder dropped, walking into the records room."
+  ]
+ },
+ "v05-q053": {
+  "wrong": [
+   "Processing online applications is faster than walk-in clients.",
+   "Processing online applications is faster than to process walk-in applications.",
+   "Online applications are faster than processing walk-in applications."
+  ]
+ },
+ "v05-q055": {
+  "wrong": [
+   "Although the printer failed. The team sent the notices by email.",
+   "The printer failed. Although the team sent the notices by email.",
+   "Although the printer failed, but the team sent the notices by email."
+  ]
+ },
+ "v05-q056": {
+  "wrong": [
+   "Nawala ang kuryente dahil gumamit ang sentro ng generator.",
+   "Dahil nawala ang kuryente, kaya gumamit ang sentro ng generator.",
+   "Nawala ang kuryente, ngunit kaya gumamit ang sentro ng generator."
+  ]
+ },
+ "v05-q058": {
+  "wrong": [
+   "Mas mabilis ang bagong scanner kaysa sa lumang kawani.",
+   "Mas mabilis ang bagong scanner gaya ng lumang kagamitan.",
+   "Mas mabilis ang bagong scanner kaysa noong isang taon."
+  ]
+ },
+ "v05-q059": {
+  "wrong": [
+   "Maliit ang silid dahil maayos ang bentilasyon nito.",
+   "Bagama't maliit ang silid, ngunit maayos ang bentilasyon nito.",
+   "Maliit ang silid, kaya maayos ang bentilasyon nito."
+  ]
+ },
+ "v05-q060": {
+  "wrong": [
+   "Personal na dumalo nang harapan ang bawat kinatawan.",
+   "Dumalo nang personal at harapan ang bawat isang kinatawan.",
+   "Ang bawat kinatawan mismo ay personal na dumalo nang harapan."
+  ]
+ },
+ "v06-q051": {
+  "wrong": [
+   "While the maintenance crew was testing the generator. The lights remained off.",
+   "While the maintenance crew was testing the generator; the lights remained off.",
+   "While the maintenance crew was testing the generator and checking the lights."
+  ]
+ },
+ "v06-q052": {
+  "wrong": [
+   "After inspecting the beams, the report was signed by the engineer.",
+   "After inspecting the beams, there was a report signed by the engineer.",
+   "After inspecting the beams, the engineer's report was signed."
+  ]
+ },
+ "v06-q053": {
+  "wrong": [
+   "The coordinator schedules visits, attendance verification, and to prepare summaries.",
+   "The coordinator schedules visits, verifying attendance, and prepares summaries.",
+   "The coordinator schedules visits, verifies attendance, and the preparation of summaries."
+  ]
+ },
+ "v06-q055": {
+  "wrong": [
+   "Due to the fact that rain occurred, the event was postponed.",
+   "The reason why the event was postponed is because it rained.",
+   "The postponement of the event was made on account of the fact that it rained."
+  ]
+ },
+ "v06-q057": {
+  "wrong": [
+   "Naantala ang biyahe kaya bumagsak ang puno sa kalsada.",
+   "Bagaman bumagsak ang puno sa kalsada, naantala ang biyahe.",
+   "Dahil naantala ang biyahe, bumagsak ang puno sa kalsada."
+  ]
+ },
+ "v06-q058": {
+  "wrong": [
+   "Layunin ang pagpaplano, makipag-ugnayan, at mabilis na tugon.",
+   "Layunin ng pagsasanay na magplano, pakikipag-ugnayan, at tumugon nang mabilis.",
+   "Layunin ng pagsasanay ang pagpaplano, makipag-ugnayan, at pagtugon nang mabilis."
+  ]
+ },
+ "v06-q059": {
+  "wrong": [
+   "Mas mababa ang gastos ngayong buwan kaysa noong nakaraang opisina.",
+   "Mas mababa ang gastos ngayong buwan kaysa sa opisina noong nakaraang buwan.",
+   "Mas mababa ang buwan na ito kaysa sa gastos noong nakaraang buwan."
+  ]
+ },
+ "v07-q051": {
+  "wrong": [
+   "Inspectors found a damaged support because they closed the bridge.",
+   "Inspectors found a damaged support, they closed the bridge.",
+   "Although inspectors found a damaged support, they closed the bridge."
+  ]
+ },
+ "v07-q053": {
+  "wrong": [
+   "The position requires accuracy, being patient, and to be discreet.",
+   "The position requires accurate work, patience, and to use discretion.",
+   "The position requires being accurate, patience, and discretion."
+  ]
+ },
+ "v07-q054": {
+  "wrong": [
+   "The meeting was postponed later until Friday.",
+   "The meeting was postponed to a later time, which was Friday.",
+   "The meeting was moved and postponed until Friday."
+  ]
+ },
+ "v07-q056": {
+  "wrong": [
+   "The new scanner processes forms faster than the old scanner's trays.",
+   "The new scanner processes more faster than the old scanner does.",
+   "The new scanner's speed is higher than the old scanner."
+  ],
+  "explanation": "The helping verb does completes the comparison: forms are processed faster than the old scanner processes them. The other choices compare unlike things or use a double comparative."
+ },
+ "v07-q058": {
+  "wrong": [
+   "Layunin ng programa ang pagbabawas ng pila, pabilisin ang serbisyo, at mahusay na impormasyon.",
+   "Layunin ng programa na mababa ang pila, mabilis na serbisyo, at pagbutihin ang impormasyon.",
+   "Layunin ng programa na bawasan ang pila, pabilisin ang serbisyo, at pagbuti ng impormasyon."
+  ]
+ },
+ "v07-q060": {
+  "wrong": [
+   "Mas mabilis ang aplikasyon ng Sangay A kaysa sa Sangay B.",
+   "Ang pagproseso ng Sangay A ay mas mabilis kaysa sa mga kawani ng Sangay B.",
+   "Mas mabilis magproseso ng aplikasyon ang Sangay A gaya ng Sangay B."
+  ]
+ },
+ "v08-q051": {
+  "wrong": [
+   "Due to the fact that the printer was in a state of being unavailable, the receipt was emailed by the clerk.",
+   "The printer was unavailable, so because of this, the clerk emailed the receipt.",
+   "Because the printer could not be used and was unavailable, the receipt was emailed by the clerk."
+  ]
+ },
+ "v08-q052": {
+  "wrong": [
+   "The inspection ended at noon, the team submitted its notes by three.",
+   "The inspection ended at noon the team submitted its notes by three.",
+   "The inspection ended at noon and, the team submitted its notes by three."
+  ]
+ },
+ "v08-q055": {
+  "wrong": [
+   "The permit was released, the missing document arrived.",
+   "The permit was released although the missing document arrived.",
+   "The missing document arrived because the permit was released."
+  ]
+ },
+ "v08-q056": {
+  "wrong": [
+   "The trial reduced waiting time because it did not reduce processing errors.",
+   "The trial reduced waiting time; therefore, it reduced processing errors.",
+   "Although the trial reduced processing errors, it did not reduce waiting time."
+  ]
+ },
+ "v08-q057": {
+  "wrong": [
+   "Ipinadala ng hepe ang binagong gabay ng mga yunit kahapon.",
+   "Ipinadala ng mga yunit sa hepe ang binagong gabay kahapon.",
+   "Ipinadala ng hepe ang gabay sa mga binagong yunit kahapon."
+  ]
+ },
+ "v08-q058": {
+  "wrong": [
+   "Layunin ng proyekto ang paglilinis ng kanal, magtanim ng puno, at ang pagtuturo.",
+   "Layunin ng proyekto na maglinis ng kanal, pagtatanim ng puno, at magturo ng wastong pagtatapon.",
+   "Layunin ng proyekto ang maglinis ng kanal, magtanim ng puno, at pagtuturo ng wastong pagtatapon."
+  ]
+ },
+ "v08-q059": {
+  "wrong": [
+   "Bagaman barado ang daluyan, kaya umapaw ang tubig.",
+   "Umapaw ang tubig sa kalsada, kaya barado ang daluyan.",
+   "Barado ang daluyan, ngunit umapaw ang tubig sa kalsada."
+  ]
+ },
+ "v09-q053": {
+  "wrong": [
+   "The backup failed that evening because it had passed the morning test.",
+   "The backup failed unexpectedly that evening, so it passed the morning test.",
+   "Passing the morning test, the evening saw the backup fail unexpectedly."
+  ]
+ },
+ "v09-q054": {
+  "wrong": [
+   "Processing a renewal is faster than a new application.",
+   "To process a renewal is faster than processing a new application.",
+   "Processing a renewal is faster than to process a new application."
+  ]
+ },
+ "v09-q055": {
+  "wrong": [
+   "Permits, which expire this month, require immediate renewal.",
+   "Permits require immediate renewal, which expire this month.",
+   "Permits expiring this month, require immediate renewal."
+  ]
+ },
+ "v09-q056": {
+  "wrong": [
+   "The agency will reimburse travel only if it was approved in advance or supported by original receipts.",
+   "The agency will reimburse travel if it was approved in advance; original receipts are optional.",
+   "The agency will reimburse only travel, approved in advance, with original receipts later."
+  ]
+ },
+ "v09-q058": {
+  "wrong": [
+   "Nagsagawa ang teknisyan ng pagsukat ng presyon at gumawa ng pagtatala ng resulta.",
+   "Ang presyon ay sinukat at ang resulta ay naitala.",
+   "Ang teknisyan ang siyang nagsagawa ng pagsukat ng presyon at ng pagtatala ng resulta nito."
+  ]
+ },
+ "v09-q059": {
+  "wrong": [
+   "Makapapasok ang aplikanteng may ID o appointment slip.",
+   "Makapapasok ang aplikanteng may ID kahit walang appointment slip.",
+   "Makapapasok lamang ang aplikanteng may ID kung nawala ang appointment slip."
+  ]
+ },
+ "v09-q060": {
+  "wrong": [
+   "Mas maikli ang pila sa silangan kaysa sa kanlurang pasukan ng gusali.",
+   "Mas maikli ang pila sa silangang pasukan kaysa sa mga tao sa kanlurang pasukan.",
+   "Mas maikli ang silangang pasukan kaysa sa pila sa kanlurang pasukan."
+  ]
+ },
+ "v10-q051": {
+  "wrong": [
+   "The revised map show both evacuation routes and assembly areas.",
+   "The revised map showing both evacuation routes and assembly areas.",
+   "The revised map shows both evacuation routes and also shows assembly areas too."
+  ]
+ },
+ "v10-q052": {
+  "wrong": [
+   "The officer inspected every page with a missing scanner.",
+   "Using a scanner, every page was inspected.",
+   "Every page using a scanner was inspected by the officer."
+  ]
+ },
+ "v10-q054": {
+  "wrong": [
+   "Due to the fact that two reports were missing, the committee made a postponement of the vote.",
+   "The committee postponed the vote until a later time because of two reports that were missing.",
+   "The vote was postponed by the committee for the reason that two reports were missing."
+  ]
+ },
+ "v10-q056": {
+  "wrong": [
+   "Maagang nagpaskil ng kalihim ang iskedyul sa pasukan.",
+   "Maagang ipinaskil ang kalihim ng iskedyul sa pasukan.",
+   "Maaga ng ipinaskil ng kalihim ang iskedyul sa pasukan."
+  ]
+ },
+ "v10-q057": {
+  "wrong": [
+   "Dahil binago ang ruta, nasira ang tulay.",
+   "Nasira ang tulay kahit binago ang ruta.",
+   "Binago ang ruta bago nasira ang tulay."
+  ]
+ },
+ "v11-q051": {
+  "wrong": [
+   "The instructions beside the machine explains each safety step.",
+   "Explaining each safety step beside the machine.",
+   "The instructions beside the machine explaining each safety step."
+  ]
+ },
+ "v11-q052": {
+  "wrong": [
+   "It is the case that submissions of forms are to be done at Window 3 by clients.",
+   "Forms may be submitted at Window 3.",
+   "The submission of the form is done at Window 3."
+  ]
+ },
+ "v11-q055": {
+  "wrong": [
+   "The current filing rate is higher than last month's office.",
+   "The current filing rate is higher than the records office of last month.",
+   "The current filing rate is more higher than the filing rate recorded last month."
+  ]
+ },
+ "v11-q056": {
+  "wrong": [
+   "Ang pagsusumite ng ulat ay isinagawa ng pangkat bago magtanghali.",
+   "Naisagawa ng pangkat ang pagsusumite ng ulat bago magtanghali.",
+   "Ang ulat ay siyang isinumite ng pangkat bago magtanghali."
+  ]
+ },
+ "v11-q057": {
+  "wrong": [
+   "Kinansela ang biyahe, kaya malakas ang hangin.",
+   "Kinansela ang biyahe bago lumakas ang hangin.",
+   "Kinansela ang biyahe kahit malakas ang hangin."
+  ]
+ },
+ "v11-q058": {
+  "wrong": [
+   "Kailangang suriin ang talaan, ang pagkukumpuni ng mali, at isumite ang kopya.",
+   "Kailangang pagsusuri ng talaan, itama ang mali, at ang kopya ay isusumite.",
+   "Kailangang suriin ang talaan, itama ang mali, at pagsusumite ng kopya."
+  ]
+ },
+ "v12-q057": {
+  "wrong": [
+   "Naantala ang biyahe, isinara ang tulay para sa agarang inspeksiyon.",
+   "Dahil isinara ang tulay para sa agarang inspeksiyon, kaya naantala ang biyahe.",
+   "Naantala ang biyahe upang isinara ang tulay para sa agarang inspeksiyon."
+  ]
+ },
+ "v13-q051": {
+  "wrong": [
+   "While the panel reviewed the appeal and the secretariat organized the exhibits.",
+   "While the panel reviewed the appeal. The secretariat organized the exhibits.",
+   "While the panel reviewed the appeal; the secretariat organized the exhibits."
+  ]
+ },
+ "v13-q054": {
+  "wrong": [
+   "The power failed because the meeting continued using emergency lights.",
+   "The meeting continued using emergency lights, the power failed.",
+   "The power failed, so the meeting could not continue."
+  ]
+ },
+ "v13-q058": {
+  "wrong": [
+   "Natapos ang pagsasanay kailangan pa rin ang regular na ensayo.",
+   "Natapos ang pagsasanay, kaya hindi na kailangan ang regular na ensayo.",
+   "Natapos ang pagsasanay sapagkat kailangan pa rin ang regular na ensayo."
+  ]
+ },
+ "v14-q052": {
+  "wrong": [
+   "Bring: three items, water, medicine, and identification.",
+   "Bring three: items, water, medicine, and identification.",
+   "Bring three items, water: medicine, and identification."
+  ],
+  "explanation": "A colon introduces a list after a complete clause: Bring three items. The other versions break the clause before it is complete."
+ },
+ "v14-q054": {
+  "wrong": [
+   "The shelter assignment changed, the capacity test found crowding in the hall.",
+   "The capacity test found crowding because the shelter assignment changed.",
+   "Although the capacity test found crowding, the shelter assignment changed."
+  ]
+ },
+ "v14-q058": {
+  "wrong": [
+   "Nagsara ang daan, bumagsak ang malaking sanga ng puno.",
+   "Bumagsak ang malaking sanga dahil nagsara ang daan.",
+   "Dahil bumagsak ang malaking sanga, kaya nagsara ang daan."
+  ]
+ },
+ "v14-q059": {
+  "wrong": [
+   "Mas maikli ang Rutang A kaysa sa mga dumaraan sa Rutang B.",
+   "Mas maikli ang Rutang A gaya ng Rutang B.",
+   "Mas maikli ang Rutang A kaysa kahapon."
+  ]
+ },
+ "v15-q051": {
+  "wrong": [
+   "The server was offline, submissions were delayed.",
+   "Because the server was offline, therefore submissions were delayed.",
+   "Submissions were delayed due to the fact that the server was offline at the time."
+  ]
+ },
+ "v15-q053": {
+  "wrong": [
+   "The office reduced the fee, but retaining the verification step.",
+   "The office reduced the fee, but, it retained the verification step.",
+   "Although the office reduced the fee, but it retained the verification step."
+  ]
+ },
+ "v15-q056": {
+  "wrong": [
+   "Matapos suriin ang gusali, nilagdaan ng ulat ang inhinyero.",
+   "Matapos suriin ang gusali, nilagdaan ang ulat.",
+   "Nilagdaan ng inhinyero ang gusali matapos suriin ang ulat."
+  ]
+ },
+ "v15-q057": {
+  "wrong": [
+   "Layunin ang paglilinis ng kanal, magtanim, at ang resulta ay itatala.",
+   "Layunin ng proyekto ang maglinis, pagtatanim ng puno, at nagtala ng resulta.",
+   "Layunin ng proyekto ang paglilinis ng kanal, magtanim ng puno, at pagtatala ng resulta."
+  ]
+ },
+ "v15-q058": {
+  "wrong": [
+   "Binaha ang biyahe dahil naantala ang tulay.",
+   "Naantala ang biyahe, kaya binaha ang mababang tulay.",
+   "Bagaman binaha ang mababang tulay, naantala ang biyahe."
+  ]
+ },
+ "v16-q051": {
+  "wrong": [
+   "The reason the meeting moved online was because the road was closed.",
+   "The meeting moved online, the road was closed.",
+   "The road was closed because the meeting moved online."
+  ]
+ },
+ "v16-q053": {
+  "wrong": [
+   "The pump restarted but remaining low pressure.",
+   "The pump restarted, the pressure remained low.",
+   "The pump restarted, but remained low the pressure."
+  ]
+ },
+ "v16-q056": {
+  "wrong": [
+   "Pagkatapos bilangin ang mga sobre, inilagay ang mga ito sa kaha.",
+   "Binilang ang mga sobre bago inilagay sa kaha.",
+   "Pagkatapos bilangin ang mga sobre, inilagay si Ana sa kaha."
+  ]
+ },
+ "v16-q058": {
+  "wrong": [
+   "Dahil umapaw ang tubig sa kalsada, barado ang kanal.",
+   "Barado ang kanal, ngunit umapaw ang tubig sa kalsada.",
+   "Barado ang kanal upang umapaw ang tubig sa kalsada."
+  ]
+ },
+ "v17-q051": {
+  "wrong": [
+   "The portal did a separation of original values from later amendments.",
+   "Original values were separated by the portal from amendments that came later on.",
+   "The portal separated and set apart original values from later amendments."
+  ]
+ },
+ "v17-q053": {
+  "wrong": [
+   "The return rate increased, and continuing sanitation separately.",
+   "The return rate increased, sanitation testing continued separately.",
+   "The return rate increased and, sanitation testing continued separately."
+  ]
+ },
+ "v17-q056": {
+  "wrong": [
+   "Matapos suriin ang tala, itinama ang maling identifier.",
+   "Matapos suriin ni Lino ang tala, itinama siya ng maling identifier.",
+   "Itinama ni Lino ang maling tala matapos suriin ng identifier."
+  ],
+  "prompt": "Alin ang malinaw kung sino ang nagsuri ng tala at nagtama ng identifier?"
+ },
+ "v17-q057": {
+  "wrong": [
+   "Sinukat nila ang temperatura, pagsusuri ng seal, at itinala ang konsumo.",
+   "Pagsukat ng temperatura, sinuri ang seal, at itinala ang konsumo ang ginawa nila.",
+   "Sinukat nila ang temperatura, sinuri ang seal, at ang pagtatala ng konsumo."
+  ]
+ },
+ "v17-q058": {
+  "wrong": [
+   "Mas madalas umandar ang cooling unit, kaya sira ang seal.",
+   "Sira ang seal, ngunit kaya mas madalas umandar ang cooling unit.",
+   "Dahil sira ang seal, kaya mas madalas umandar ang cooling unit."
+  ]
+ },
+ "v18-q051": {
+  "wrong": [
+   "The route was shortened after the finding was made by logger data of the long unloading stop.",
+   "Logger data identified the long unloading stop.",
+   "The route was made shorter and reduced in length after logger data identified the long unloading stop."
+  ]
+ },
+ "v18-q053": {
+  "wrong": [
+   "Incomplete crossings fell but increasing average vehicle delay.",
+   "Incomplete crossings fell, average vehicle delay increased.",
+   "Incomplete crossings fell, but average vehicle delay increasing."
+  ]
+ },
+ "v18-q056": {
+  "wrong": [
+   "Matapos ihanda ang kahon, isinara ito bago bumiyahe.",
+   "Matapos ihanda ni Mila ang kahon, isinara siya nito bago bumiyahe.",
+   "Isinara ang kahon ni Mila matapos ihanda ang biyahe."
+  ],
+  "prompt": "Alin ang malinaw kung sino ang naghanda at nagsara ng kahon?"
+ },
+ "v18-q057": {
+  "wrong": [
+   "Layunin ang pagsukat ng oras, tukuyin ang hadlang, at ang signal ay sinubukan.",
+   "Layunin ng pilot na sukatin ang oras, pagtukoy ng hadlang, at subukan ang bagong signal.",
+   "Layunin ng pilot ang pagsukat ng oras, pagtukoy ng hadlang, at subukan ang bagong signal."
+  ]
+ },
+ "v18-q058": {
+  "wrong": [
+   "Dahil tumaas ang temperaturang naitala, matagal na bukas ang kahon.",
+   "Matagal na bukas ang kahon, ngunit tumaas ang temperaturang naitala.",
+   "Matagal na bukas ang kahon upang tumaas ang temperaturang naitala."
+  ]
+ },
+ "v19-q051": {
+  "wrong": [
+   "Before approving repair payment, warranty coverage is checked.",
+   "The office checks warranty coverage after approving repair payment.",
+   "Checking of warranty coverage before approval of repair payment by the office."
+  ],
+  "prompt": "Which sentence clearly states that the office checks warranty coverage before payment is approved?"
+ },
+ "v19-q053": {
+  "wrong": [
+   "False alarms declined, one sensor gap remained unresolved.",
+   "False alarms declined, but one sensor gap remaining unresolved.",
+   "False alarms declined but, one sensor gap remained unresolved."
+  ]
+ },
+ "v19-q056": {
+  "wrong": [
+   "Matapos sukatin ang moisture, nilagyan ng label ang batch.",
+   "Matapos sukatin ni Nilo ang moisture, nilagyan siya ng label ng batch.",
+   "Nilagyan ng label ang batch matapos sukatin ang moisture."
+  ]
+ },
+ "v19-q057": {
+  "wrong": [
+   "Dapat tukuyin ang asset, beripikasyon ng warranty, at itala ang tugon ng supplier.",
+   "Dapat ang pagtukoy ng asset, beripikahin ang warranty, at itala ang tugon ng supplier.",
+   "Dapat tukuyin ang asset, beripikahin ang warranty, at ang pagtatala ng tugon ng supplier."
+  ]
+ },
+ "v19-q058": {
+  "wrong": [
+   "Dahil nabayaran ng lungsod ang covered repair, hindi naabisuhan ang supplier.",
+   "Hindi naabisuhan ang supplier, ngunit kaya nabayaran ng lungsod ang covered repair.",
+   "Dahil naabisuhan ang supplier, nabayaran ng lungsod ang covered repair."
+  ]
+ },
+ "v20-q051": {
+  "wrong": [
+   "Ana wrote the report and it was submitted by Ana on time.",
+   "The report was written by Ana, and it was submitted on time by her.",
+   "Ana wrote the report, submitted it on time."
+  ]
+ },
+ "v20-q053": {
+  "wrong": [
+   "The role requires measuring samples, recording results, and to report anomalies.",
+   "The role requires to measure samples, recording results, and reporting anomalies.",
+   "The role requires measuring samples, to record results, and reporting anomalies."
+  ]
+ },
+ "v20-q055": {
+  "wrong": [
+   "No-shows left slots unused because staff released them after a grace period, so waiting capacity improved.",
+   "Staff released unused slots after a grace period, although this improved the available waiting capacity.",
+   "Because waiting capacity improved, staff released the slots that no-shows left unused after a grace period."
+  ]
+ },
+ "v20-q056": {
+  "wrong": [
+   "Matapos suriin ang larawan, pinatunayan ang lokasyon sa mapa.",
+   "Pinatunayan ang lokasyon sa mapa matapos suriin ang larawan ni Bea.",
+   "Matapos suriin ni Bea ang larawan, pinatunayan siya ng lokasyon sa mapa."
+  ]
+ },
+ "v20-q058": {
+  "wrong": [
+   "Itinakda ang paglilinis, saka ininspeksiyon ang kanal kung may bara.",
+   "Kinunan ng larawan ang bara, saka ininspeksiyon ang kanal kung may bara.",
+   "Itinakda ang paglilinis bago kinunan ng larawan at ininspeksiyon ang bara."
+  ]
+ },
+ "v20-q060": {
+  "wrong": [
+   "Ang mga rekord ay sinailalim ng pangkat sa pagsusuri para sa pagtukoy ng dobleng entry.",
+   "Nagsagawa ang pangkat ng pagsusuri sa mga rekord upang magkaroon ng pagtukoy sa dobleng entry.",
+   "Sinuri ng pangkat ang mga dobleng entry upang matukoy ang mga rekord."
+  ],
+  "explanation": "Ang sinuri ay tuwirang pandiwa, at nananatili ang layuning matukoy ang dobleng entry. Ang ibang bersiyon ay maligoy o binabago ang diwa."
+ }
+}

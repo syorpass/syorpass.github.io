@@ -1,0 +1,144 @@
+{
+ "v06-q089": {
+  "wrong": [
+   "11/24",
+   "3/4",
+   "2"
+  ]
+ },
+ "v14-q112": {
+  "wrong": [
+   "58 sq m",
+   "196 sq m",
+   "408 sq m"
+  ],
+  "correct": "204 sq m"
+ },
+ "v14-q160": {
+  "wrong": [
+   "16,430 kWh",
+   "18,210 kWh",
+   "20,600 kWh"
+  ],
+  "correct": "17,430 kWh"
+ },
+ "v15-q115": {
+  "wrong": [
+   "4 hours 8 minutes",
+   "5 hours 20 minutes",
+   "9 hours 36 minutes"
+  ]
+ },
+ "v16-q107": {
+  "wrong": [
+   "144 sq m",
+   "180 sq m",
+   "198 sq m"
+  ],
+  "correct": "162 sq m"
+ },
+ "v16-q165": {
+  "wrong": [
+   "92.4%",
+   "97.5%",
+   "98.1%"
+  ],
+  "correct": "95.6%",
+  "prompt": "What percentage of the total planned length was cleared, to the nearest tenth of a percent?"
+ },
+ "v17-q107": {
+  "wrong": [
+   "160 sq m",
+   "195 sq m",
+   "360 sq m"
+  ],
+  "correct": "180 sq m"
+ },
+ "v17-q158": {
+  "wrong": [
+   "70.0%",
+   "78.5%",
+   "82.0%"
+  ],
+  "correct": "75.2%",
+  "prompt": "What percentage of all followed-up children improved, to the nearest tenth of a percent?"
+ },
+ "v17-q162": {
+  "wrong": [
+   "82.5%",
+   "90.0%",
+   "93.3%"
+  ],
+  "correct": "87.0%",
+  "prompt": "What was overall passenger occupancy across the routes, to the nearest tenth of a percent?"
+ },
+ "v17-q169": {
+  "wrong": [
+   "1.50 kg",
+   "2.00 kg",
+   "2.35 kg"
+  ],
+  "correct": "1.81 kg",
+  "prompt": "What was the combined harvest per square meter across all gardens, to the nearest hundredth of a kilogram?"
+ },
+ "v17-q170": {
+  "wrong": [
+   "PHP 45.00",
+   "PHP 50.00",
+   "PHP 52.40"
+  ],
+  "correct": "PHP 48.83",
+  "prompt": "What was the combined operating cost per kilogram harvested, to the nearest centavo?"
+ },
+ "v18-q107": {
+  "wrong": [
+   "400 cu m",
+   "460 cu m",
+   "520 cu m"
+  ],
+  "correct": "480 cu m"
+ },
+ "v18-q115": {
+  "wrong": [
+   "6 hours 40 minutes",
+   "7 hours 5 minutes",
+   "8 hours 30 minutes"
+  ]
+ },
+ "v18-q161": {
+  "wrong": [
+   "245",
+   "275",
+   "300"
+  ],
+  "correct": "265",
+  "prompt": "What was total supplied water not billed or authorized-unbilled, in thousand cubic meters?"
+ },
+ "v18-q170": {
+  "wrong": [
+   "PHP 58.00",
+   "PHP 60.00",
+   "PHP 65.50"
+  ],
+  "correct": "PHP 62.14",
+  "prompt": "What was the combined operating cost per attendee, to the nearest centavo?"
+ },
+ "v19-q107": {
+  "wrong": [
+   "192 sq m",
+   "224 sq m",
+   "432 sq m"
+  ],
+  "correct": "216 sq m"
+ },
+ "v21-q166": {
+  "wrong": [
+   "10.0%",
+   "25.0%",
+   "40.0%"
+  ],
+  "correct": "33.3%",
+  "prompt": "By what percentage did the number of applicants scoring 80-100 increase from Batch 1 to Batch 2, to the nearest tenth of a percent?",
+  "explanation": "The count rose from 30 to 40, an increase of 10. Relative to the starting count, 10/30 is about 33.3%. Dividing by 40 instead gives the wrong answer of 25.0%."
+ }
+}

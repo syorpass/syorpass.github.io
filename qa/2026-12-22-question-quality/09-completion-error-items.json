@@ -1,0 +1,527 @@
+{
+ "v01-q041": {
+  "wrong": [
+   "quorum",
+   "majority",
+   "deadline"
+  ],
+  "prompt": "The committee could not reach a _____ because two members still opposed the recommendation that all of them had to accept."
+ },
+ "v01-q042": {
+  "wrong": [
+   "costly",
+   "outdated",
+   "temporary"
+  ]
+ },
+ "v01-q044": {
+  "wrong": [
+   "itago",
+   "palitan",
+   "ipagpaliban"
+  ]
+ },
+ "v02-q031": {
+  "wrong": [
+   "round off",
+   "reduce",
+   "postpone"
+  ]
+ },
+ "v02-q032": {
+  "wrong": [
+   "withdraw",
+   "defend",
+   "announce"
+  ]
+ },
+ "v02-q034": {
+  "wrong": [
+   "exclusive",
+   "confidential",
+   "temporary"
+  ]
+ },
+ "v02-q035": {
+  "wrong": [
+   "certify",
+   "file",
+   "forward"
+  ]
+ },
+ "v02-q036": {
+  "wrong": [
+   "costly",
+   "complicated",
+   "formal"
+  ]
+ },
+ "v02-q037": {
+  "wrong": [
+   "ipatupad",
+   "ipamahagi",
+   "ilathala"
+  ],
+  "prompt": "Dahil may bagong ebidensiyang salungat dito, kailangang _____ ng komite ang naunang rekomendasyon."
+ },
+ "v02-q038": {
+  "wrong": [
+   "paikliin",
+   "palitan",
+   "pangunahan"
+  ],
+  "prompt": "Upang maging kapani-paniwala ang ulat, dapat _____ ito ng sapat at mapatutunayang datos.",
+  "correct": "suportahan"
+ },
+ "v02-q040": {
+  "wrong": [
+   "kinopya",
+   "nilagdaan",
+   "itinago"
+  ]
+ },
+ "v03-q031": {
+  "wrong": [
+   "additional",
+   "original",
+   "recent"
+  ]
+ },
+ "v03-q032": {
+  "wrong": [
+   "justify",
+   "report",
+   "confirm"
+  ]
+ },
+ "v03-q033": {
+  "wrong": [
+   "withdraw",
+   "summarize",
+   "return"
+  ]
+ },
+ "v03-q034": {
+  "wrong": [
+   "technical",
+   "legal",
+   "formal"
+  ]
+ },
+ "v03-q035": {
+  "wrong": [
+   "differ",
+   "overlap",
+   "expire"
+  ]
+ },
+ "v03-q037": {
+  "wrong": [
+   "burahin",
+   "bilugan",
+   "itago"
+  ]
+ },
+ "v03-q039": {
+  "wrong": [
+   "agad na inaprubahan",
+   "maagang binayaran",
+   "muling ipinadala"
+  ]
+ },
+ "v03-q040": {
+  "wrong": [
+   "itinago",
+   "pinalitan",
+   "ipinagpaliban"
+  ]
+ },
+ "v04-q039": {
+  "wrong": [
+   "ayaw",
+   "bawal",
+   "huwag"
+  ]
+ },
+ "v05-q038": {
+  "wrong": [
+   "yata",
+   "pala",
+   "naman"
+  ],
+  "prompt": "Tiniyak ng tagapangulo na maririnig _____ ang mungkahi ng bawat sektor bago bumoto."
+ },
+ "v08-q032": {
+  "wrong": [
+   "widened",
+   "reopened",
+   "repainted"
+  ]
+ },
+ "v08-q034": {
+  "wrong": [
+   "require",
+   "support",
+   "record"
+  ],
+  "prompt": "Staff still had to use their own judgment because the new checklist was never meant to _____ it.",
+  "explanation": "The word because explains why judgment was still needed: the checklist was not meant to replace it."
+ },
+ "v08-q037": {
+  "wrong": [
+   "susuriin",
+   "sinusuri",
+   "suriin"
+  ],
+  "prompt": "Nang dumating kahapon ang inspektor, tapos na ang gawain: _____ na ng pangkat ang lahat ng emergency exit.",
+  "explanation": "Tapos na ang gawain bago dumating ang inspektor, kaya kailangan ang perpektibong nasuri."
+ },
+ "v09-q035": {
+  "wrong": [
+   "question",
+   "withdraw",
+   "estimate"
+  ]
+ },
+ "v11-q039": {
+  "wrong": [
+   "kahit",
+   "upang",
+   "subalit"
+  ]
+ },
+ "v12-q039": {
+  "wrong": [
+   "samantala",
+   "upang",
+   "gayunman"
+  ]
+ },
+ "v12-q040": {
+  "wrong": [
+   "sa halip na",
+   "bunga nito",
+   "halimbawa"
+  ]
+ },
+ "v13-q039": {
+  "wrong": [
+   "subalit",
+   "kahit hindi",
+   "sa halip"
+  ]
+ },
+ "v13-q040": {
+  "wrong": [
+   "kahit tiyak na",
+   "dahil wala namang",
+   "samantalang malinaw na"
+  ]
+ },
+ "v14-q037": {
+  "wrong": [
+   "subalit",
+   "kahit wala",
+   "sa halip"
+  ]
+ },
+ "v14-q040": {
+  "wrong": [
+   "kahit hindi",
+   "sapagkat hindi",
+   "samantalang hindi"
+  ]
+ },
+ "v15-q036": {
+  "wrong": [
+   "sa kabila nito",
+   "halimbawa",
+   "upang"
+  ]
+ },
+ "v20-q031": {
+  "wrong": [
+   "total populations",
+   "office locations",
+   "staff numbers"
+  ]
+ },
+ "v20-q032": {
+  "wrong": [
+   "vague",
+   "lengthy",
+   "speculative"
+  ]
+ },
+ "v20-q033": {
+  "wrong": [
+   "approved",
+   "paid",
+   "closed"
+  ]
+ },
+ "v20-q034": {
+  "wrong": [
+   "confirm",
+   "improve",
+   "explain"
+  ]
+ },
+ "v20-q036": {
+  "wrong": [
+   "proved",
+   "assumed",
+   "stated"
+  ],
+  "correct": "did not claim"
+ },
+ "v20-q037": {
+  "wrong": [
+   "inaprubahan",
+   "isinumite",
+   "inilathala"
+  ]
+ },
+ "v20-q038": {
+  "wrong": [
+   "itanong",
+   "itala",
+   "suriin"
+  ]
+ },
+ "v20-q039": {
+  "wrong": [
+   "pinagsama",
+   "pinagpalit",
+   "tinantiya"
+  ]
+ },
+ "v20-q040": {
+  "wrong": [
+   "lahat ng kanal doon ay bagong linis",
+   "mas mababa ang bilang ng residente roon",
+   "mas maaga silang nakatanggap ng babala"
+  ],
+  "correct": "maaaring mahina ang koneksiyon o kakaunti ang nag-uulat doon"
+ },
+ "v06-q042": {
+  "prompt": "Choose the incorrect portion: [A] The furniture [B] in both waiting rooms [C] need replacement [D] before the rainy season.",
+  "correct": "need replacement",
+  "wrong": [
+   "The furniture",
+   "in both waiting rooms",
+   "before the rainy season"
+  ],
+  "explanation": "Furniture is a noncount noun and takes a singular verb, so the segment should read needs replacement; rooms is only part of the phrase between them."
+ },
+ "v06-q047": {
+  "prompt": "Aling bahagi ang di-wasto? [A] Ibinigay ng kawani [B] ang listahan [C] kay hepe [D] bago magtanghali.",
+  "correct": "kay hepe",
+  "wrong": [
+   "Ibinigay ng kawani",
+   "ang listahan",
+   "bago magtanghali"
+  ],
+  "explanation": "Ginagamit ang kay sa pangalan ng tao. Ang hepe ay pangngalang pambalana, kaya dapat ay sa hepe."
+ },
+ "v06-q048": {
+  "prompt": "Hanapin ang maling bahagi: [A] Kahapon ng umaga, [B] darating ang opisyal [C] sa tanggapan [D] para sa inspeksiyon.",
+  "correct": "darating ang opisyal",
+  "wrong": [
+   "Kahapon ng umaga,",
+   "sa tanggapan",
+   "para sa inspeksiyon"
+  ],
+  "explanation": "Tapos na ang kilos dahil sa panandang kahapon, kaya dapat ay dumating ang opisyal."
+ },
+ "v06-q049": {
+  "prompt": "Piliin ang may kamalian: [A] Napansin ng kahera [B] na magkaiba ang halaga [C] sa resibo at sa talaan, [D] kaya't dahil dito ay itinigil niya ang bayad.",
+  "correct": "kaya't dahil dito ay itinigil niya ang bayad",
+  "wrong": [
+   "Napansin ng kahera",
+   "na magkaiba ang halaga",
+   "sa resibo at sa talaan"
+  ],
+  "explanation": "Iisa ang gawain ng kaya't at dahil dito, kaya kalabisan ang paggamit ng dalawa. Sapat na ang kaya itinigil niya ang bayad."
+ },
+ "v07-q044": {
+  "answer": "A",
+  "correct": "After reviewing the contract",
+  "wrong": [
+   "the final recommendation",
+   "was written by Paolo",
+   "before noon"
+  ],
+  "explanation": "After reviewing the contract has no logical subject: it attaches to the final recommendation, which cannot review anything. Paolo should follow the opening phrase."
+ },
+ "v09-q043": {
+  "prompt": "Which sentence says that nobody except the officer reviewed the reports?",
+  "answer": "D",
+  "correct": "Only the officer reviewed the reports.",
+  "wrong": [
+   "The officer only reviewed the reports.",
+   "The officer reviewed only the reports.",
+   "The officer reviewed the only reports."
+  ],
+  "explanation": "Only limits the word it stands next to. Placed before the officer, it means no one else did the review; the other positions limit the action or the reports."
+ },
+ "v09-q046": {
+  "wrong": [
+   "Dumalo rin sa pulong ang hepe.",
+   "Nagsulat din siya ng puna.",
+   "Nagsalita rin ang kinatawan."
+  ],
+  "explanation": "Dapat ay umalis din dahil nagtatapos ang umalis sa katinig na s. Ginagamit ang rin pagkatapos ng patinig, gaya sa dumalo rin at nagsalita rin."
+ },
+ "v11-q049": {
+  "wrong": [
+   "Makulay raw ang bagong mapa.",
+   "Magaling daw ang nagsanay sa kanila.",
+   "Maliwanag daw ang pasilyo."
+  ],
+  "explanation": "Nagtatapos sa katinig na s ang mataas, kaya dapat ay mataas daw. Ginagamit ang raw pagkatapos ng patinig o ng malapatinig na w at y, gaya ng makulay raw."
+ },
+ "v13-q042": {
+  "prompt": "Identify the error: The new machinery were tested in the laboratory on Monday.",
+  "correct": "were tested",
+  "wrong": [
+   "The new machinery",
+   "in the laboratory",
+   "on Monday"
+  ],
+  "explanation": "Machinery is a noncount noun and takes a singular verb: The new machinery was tested."
+ },
+ "v14-q047": {
+  "prompt": "Tukuyin ang mali: Tinanong ng bisita kong bukas ang tanggapan tuwing Sabado.",
+  "correct": "kong",
+  "wrong": [
+   "Tinanong ng bisita",
+   "bukas ang tanggapan",
+   "tuwing Sabado"
+  ],
+  "explanation": "Kung ang ginagamit sa di-tuwirang tanong: Tinanong ng bisita kung bukas ang tanggapan. Ang kong ay panghalip na ko na may pang-angkop."
+ },
+ "v05-q047": {
+  "prompt": "Tukuyin ang di-wastong bahagi: [A] Ang mga magsasaka [B] ay nagdala [C] ng kanyang mga ani [D] sa pamilihan.",
+  "correct": "ng kanyang mga ani",
+  "wrong": [
+   "Ang mga magsasaka",
+   "ay nagdala",
+   "sa pamilihan"
+  ],
+  "explanation": "Maramihan ang mga magsasaka, kaya dapat ay ng kanilang mga ani."
+ },
+ "v15-q041": {
+  "prompt": "Find the error: The quality of the donated blankets were praised by the evacuees.",
+  "correct": "were praised",
+  "wrong": [
+   "The quality",
+   "of the donated blankets",
+   "by the evacuees"
+  ],
+  "explanation": "The subject is quality, which is singular, so the verb should be was praised."
+ },
+ "v15-q045": {
+  "prompt": "Find the error: While driving to the airport, a flat tire delayed the delegates for an hour.",
+  "correct": "While driving to the airport",
+  "wrong": [
+   "a flat tire",
+   "delayed the delegates",
+   "for an hour"
+  ],
+  "explanation": "While driving to the airport attaches to a flat tire, which was not driving. The people driving should be named, as in While the delegates were driving to the airport."
+ },
+ "v15-q049": {
+  "prompt": "Tukuyin ang mali: Dahil kulang ang papeles, kaya hindi ito tinanggap ng kahera kahapon.",
+  "correct": "kaya hindi ito tinanggap",
+  "wrong": [
+   "Dahil kulang ang papeles",
+   "ng kahera",
+   "kahapon"
+  ],
+  "explanation": "Nagpapahayag na ng sanhi ang dahil, kaya kalabisan ang kaya. Wasto ang Dahil kulang ang papeles, hindi ito tinanggap ng kahera kahapon."
+ },
+ "v15-q050": {
+  "prompt": "Tukuyin ang mali: Umakyat pataas ang mga manggagawa sa bubong upang palitan ang yero.",
+  "correct": "Umakyat pataas",
+  "wrong": [
+   "ang mga manggagawa",
+   "sa bubong",
+   "upang palitan ang yero"
+  ],
+  "explanation": "Nasa kahulugan na ng umakyat ang pataas, kaya kalabisan ito. Sapat na ang umakyat."
+ },
+ "v16-q044": {
+  "prompt": "Find the error: The workshop covered identifying risks, planning responses, and how reports should be written.",
+  "correct": "how reports should be written",
+  "wrong": [
+   "The workshop covered",
+   "identifying risks",
+   "planning responses"
+  ],
+  "explanation": "The series uses -ing phrases, so the last item should be writing reports."
+ },
+ "v16-q047": {
+  "prompt": "Tukuyin ang mali: Ibinalik namin ang mga susi sa guwardiya bago tayo umuwing tatlo at iniwan siyang nagbabantay.",
+  "correct": "tayo",
+  "wrong": [
+   "Ibinalik namin",
+   "ang mga susi",
+   "iniwan siyang nagbabantay"
+  ],
+  "explanation": "Nagsimula ang pangungusap sa namin, na hindi kasama ang kausap, kaya dapat ay kami at hindi tayo: bago kami umuwing tatlo."
+ },
+ "v16-q050": {
+  "prompt": "Tukuyin ang mali: Ang pangwakas na konklusyon sa dulo ng ulat ay naglalaman ng dalawang mungkahi.",
+  "correct": "pangwakas na konklusyon sa dulo",
+  "wrong": [
+   "ng ulat",
+   "ay naglalaman",
+   "ng dalawang mungkahi"
+  ],
+  "explanation": "Magkakapareho ang diwa ng pangwakas, konklusyon, at sa dulo. Sapat na ang konklusyon ng ulat."
+ },
+ "v17-q045": {
+  "prompt": "Find the error: While reviewing the portal, several duplicate suppliers were noticed in the records."
+ },
+ "v18-q042": {
+  "prompt": "Find the error: By noon yesterday, the team has completed the crossing study.",
+  "correct": "has completed",
+  "wrong": [
+   "By noon yesterday",
+   "the team",
+   "the crossing study"
+  ],
+  "explanation": "The study was finished before a past point, noon yesterday, so the past perfect had completed is needed."
+ },
+ "v19-q046": {
+  "prompt": "Tukuyin ang mali: Maingat ng kinuha ang germination sample bago ilabas ang batch.",
+  "correct": "Maingat ng kinuha",
+  "wrong": [
+   "ang germination sample",
+   "bago ilabas",
+   "ang batch"
+  ],
+  "explanation": "Nang ang ginagamit sa paraan ng kilos: maingat nang kinuha ang sample."
+ },
+ "v20-q044": {
+  "prompt": "Identify the erroneous part: Walking through the archive, / Mara was nearly struck / by a unstable shelf / beside the doorway.",
+  "correct": "by a unstable shelf",
+  "wrong": [
+   "Walking through the archive",
+   "Mara was nearly struck",
+   "beside the doorway"
+  ],
+  "explanation": "Unstable begins with a vowel sound, so the article should be an: by an unstable shelf. The opening phrase correctly describes Mara."
+ },
+ "v20-q050": {
+  "prompt": "Tukuyin ang maling bahagi: Ipinagbigay-alam ng opisyal / ang mga residente / ang bagong iskedyul / bago magsara ang tanggapan.",
+  "correct": "ang mga residente",
+  "wrong": [
+   "Ipinagbigay-alam ng opisyal",
+   "ang bagong iskedyul",
+   "bago magsara ang tanggapan"
+  ],
+  "explanation": "Ang bagong iskedyul ang ipinagbigay-alam, kaya ang tumanggap ay dapat na sa mga residente."
+ }
+}

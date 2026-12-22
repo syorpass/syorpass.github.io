@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T04:31:40.225Z",
+  "generatedAt": "2026-12-22T04:39:07.324Z",
   "source": "app/question-bank",
   "versionCount": 23,
   "totalQuestions": 3910,
@@ -1089,8 +1089,8 @@
         "Data interpretation": 16
       },
       "answerPositions": {
-        "A": 43,
-        "B": 43,
+        "A": 44,
+        "B": 42,
         "C": 42,
         "D": 42
       },

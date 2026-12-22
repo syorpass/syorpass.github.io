@@ -1,0 +1,1413 @@
+{
+ "v01-q021": {
+  "wrong": [
+   "Slow because of doubt",
+   "Polite and patient",
+   "Skilled from long practice"
+  ]
+ },
+ "v01-q022": {
+  "wrong": [
+   "Already approved",
+   "Better than other plans",
+   "Cheaper than expected"
+  ]
+ },
+ "v01-q023": {
+  "wrong": [
+   "Strict about the rules",
+   "Experienced in judging",
+   "Loyal to relatives"
+  ]
+ },
+ "v01-q024": {
+  "wrong": [
+   "Too costly to maintain",
+   "Slow to respond",
+   "Damaged by misuse"
+  ]
+ },
+ "v01-q025": {
+  "wrong": [
+   "Formal and polite",
+   "Detailed and complete",
+   "Early or advance"
+  ]
+ },
+ "v01-q026": {
+  "wrong": [
+   "Remove completely",
+   "Explain to clients",
+   "Move to another place"
+  ]
+ },
+ "v01-q027": {
+  "wrong": [
+   "Correct where wrong",
+   "Compute again",
+   "Reduce to a total"
+  ],
+  "correct": "Support with proof"
+ },
+ "v01-q028": {
+  "wrong": [
+   "Cancel for good",
+   "Shorten to one session",
+   "Move to another place"
+  ]
+ },
+ "v01-q029": {
+  "wrong": [
+   "Mabilis at maliksi",
+   "Matiyaga at mabagal",
+   "Mahigpit sa kapuwa"
+  ]
+ },
+ "v01-q030": {
+  "wrong": [
+   "Mahinahon at hindi natataranta",
+   "Maingat ngunit mabagal",
+   "Mapilit at mapag-utos"
+  ]
+ },
+ "v02-q021": {
+  "wrong": [
+   "Polite to every visitor",
+   "Careful with public funds",
+   "Quick to finish paperwork"
+  ]
+ },
+ "v02-q022": {
+  "wrong": [
+   "Final but not yet announced",
+   "Meant only for selected staff",
+   "Prepared too late to be useful"
+  ]
+ },
+ "v02-q023": {
+  "wrong": [
+   "Long and detailed",
+   "Angry and blaming",
+   "Rehearsed and formal"
+  ]
+ },
+ "v02-q024": {
+  "wrong": [
+   "Written in formal language",
+   "Correct in spelling",
+   "Complete in every field"
+  ]
+ },
+ "v02-q025": {
+  "wrong": [
+   "Calm but unfriendly",
+   "Firm about the rules",
+   "Brave under pressure"
+  ]
+ },
+ "v02-q026": {
+  "wrong": [
+   "Pansamantala at madaling magbago",
+   "Lihim at hindi ipinaaalam",
+   "Malaki at mahirap abutin"
+  ]
+ },
+ "v02-q027": {
+  "wrong": [
+   "Malapit ngunit may kaunting mali",
+   "Mabilis ngunit maingat",
+   "Malinaw ang pagkakasulat"
+  ]
+ },
+ "v02-q028": {
+  "wrong": [
+   "Mahigpit at walang awa",
+   "Tahimik at hindi umiimik",
+   "Mabilis at hindi pinag-isipan"
+  ]
+ },
+ "v02-q029": {
+  "wrong": [
+   "Malubha at mapanganib",
+   "Matagal nang alam",
+   "Hindi sinasadya"
+  ]
+ },
+ "v02-q030": {
+  "wrong": [
+   "Hindi maayos ang ayos",
+   "Luma at sira na",
+   "Hindi pantay ang hati"
+  ]
+ },
+ "v03-q021": {
+  "wrong": [
+   "Strict about following the rules",
+   "Willing to share with others",
+   "Short of money for basic needs"
+  ]
+ },
+ "v03-q022": {
+  "wrong": [
+   "Not open to the public",
+   "Difficult to fill",
+   "About to be removed"
+  ]
+ },
+ "v03-q023": {
+  "wrong": [
+   "Steadily increasing",
+   "Growing more serious",
+   "Coming from many places"
+  ]
+ },
+ "v03-q024": {
+  "wrong": [
+   "Quick to complete its work",
+   "Expensive but dependable",
+   "Kept for emergencies only"
+  ],
+  "correct": "Able to recover from trouble"
+ },
+ "v03-q025": {
+  "wrong": [
+   "Explained",
+   "Noticed",
+   "Cancelled"
+  ]
+ },
+ "v03-q026": {
+  "wrong": [
+   "Mahalaga at dapat unahin",
+   "Matagal nang nakabinbin",
+   "Lihim at hindi inihahayag"
+  ],
+  "correct": "Komplikado at maraming detalye"
+ },
+ "v03-q027": {
+  "wrong": [
+   "Napipilitan ngunit sumusunod",
+   "Mahusay at may karanasan",
+   "Mapagbigay ng sariling pera"
+  ]
+ },
+ "v03-q028": {
+  "wrong": [
+   "Malinaw ang paliwanag",
+   "Mahigpit ang tuntunin",
+   "Bago ang nilalaman"
+  ]
+ },
+ "v03-q029": {
+  "wrong": [
+   "Nagulat at hindi makapaniwala",
+   "Nasabik at masaya",
+   "Nagpasalamat sa mga inhinyero"
+  ]
+ },
+ "v03-q030": {
+  "wrong": [
+   "Ipinangako ngunit nakalimutan",
+   "Ipinaliwanag nang malinaw",
+   "Ipinagpaliban sa ibang araw"
+  ]
+ },
+ "v04-q021": {
+  "wrong": [
+   "Impossible to explain",
+   "Caused by carelessness",
+   "Easy to correct"
+  ]
+ },
+ "v04-q022": {
+  "wrong": [
+   "made after a long debate",
+   "supported by most but not all",
+   "made final by the chair"
+  ]
+ },
+ "v04-q023": {
+  "wrong": [
+   "long and detailed",
+   "short and informal",
+   "lively and entertaining"
+  ]
+ },
+ "v04-q024": {
+  "wrong": [
+   "record automatically",
+   "check more carefully",
+   "make cheaper"
+  ]
+ },
+ "v04-q025": {
+  "wrong": [
+   "temporarily suspended",
+   "partly revised",
+   "strictly enforced"
+  ]
+ },
+ "v04-q026": {
+  "wrong": [
+   "Magalang at maingat",
+   "Mahaba at detalyado",
+   "Mabagsik at nakasasakit"
+  ]
+ },
+ "v04-q027": {
+  "wrong": [
+   "nakagugulat",
+   "biglaan at padalos-dalos",
+   "malinaw at madaling maunawaan"
+  ]
+ },
+ "v04-q028": {
+  "wrong": [
+   "Mabilis at maikli",
+   "Lihim at sarado",
+   "Matagal ngunit pabaya"
+  ]
+ },
+ "v04-q029": {
+  "wrong": [
+   "bumagal ngunit nagpatuloy",
+   "lumaki ang gastos",
+   "nailipat sa ibang lugar"
+  ]
+ },
+ "v04-q030": {
+  "wrong": [
+   "napakarami at sobra",
+   "huli sa takdang araw",
+   "hindi pantay ang hati"
+  ]
+ },
+ "v05-q021": {
+  "wrong": [
+   "too small for its purpose",
+   "built without a permit",
+   "closed for repainting"
+  ],
+  "correct": "in poor condition from neglect"
+ },
+ "v05-q022": {
+  "wrong": [
+   "expensive or rare",
+   "strong-smelling",
+   "newly delivered"
+  ]
+ },
+ "v05-q023": {
+  "wrong": [
+   "higher than expected",
+   "set by an outside office",
+   "announced too late"
+  ],
+  "correct": "not based on any reason"
+ },
+ "v05-q024": {
+  "wrong": [
+   "spent early",
+   "divided among units",
+   "delayed by the council"
+  ]
+ },
+ "v05-q025": {
+  "wrong": [
+   "given only in part",
+   "withdrawn later",
+   "written but unsigned"
+  ],
+  "correct": "understood without words"
+ },
+ "v05-q026": {
+  "wrong": [
+   "naaayon",
+   "kasunod",
+   "kaugnay"
+  ]
+ },
+ "v05-q027": {
+  "wrong": [
+   "kinakabahan ngunit sumasali",
+   "sabik manalo sa lahat",
+   "mahusay sa paglalaro"
+  ]
+ },
+ "v05-q028": {
+  "wrong": [
+   "maingat at mabusisi",
+   "mabagal at mahina",
+   "lihim at mapanlinlang"
+  ]
+ },
+ "v05-q030": {
+  "wrong": [
+   "galit",
+   "pagod",
+   "hiya"
+  ]
+ },
+ "v06-q021": {
+  "wrong": [
+   "slow to finish work",
+   "strict toward other staff",
+   "trained to handle packages"
+  ]
+ },
+ "v06-q022": {
+  "wrong": [
+   "difficult to reach",
+   "higher than the ground around it",
+   "clearly visible from afar"
+  ]
+ },
+ "v06-q023": {
+  "wrong": [
+   "signed by an officer",
+   "original and not copied",
+   "submitted before the deadline"
+  ]
+ },
+ "v06-q024": {
+  "wrong": [
+   "serious and costly",
+   "repeated several times",
+   "reported by others"
+  ]
+ },
+ "v06-q025": {
+  "wrong": [
+   "openly false",
+   "brief and impatient",
+   "unrelated to the question"
+  ],
+  "correct": "open to more than one meaning"
+ },
+ "v06-q026": {
+  "wrong": [
+   "mainitin ang ulo",
+   "tahimik at mapag-isa",
+   "mapanghusga"
+  ]
+ },
+ "v06-q027": {
+  "wrong": [
+   "magalang at pormal",
+   "mahaba at paulit-ulit",
+   "pahapyaw at maikli"
+  ]
+ },
+ "v06-q028": {
+  "wrong": [
+   "pag-asa at pananabik",
+   "hinanakit sa mga opisyal",
+   "pagmamadali"
+  ]
+ },
+ "v06-q029": {
+  "wrong": [
+   "kulang nang kaunti",
+   "sobra sa kailangan",
+   "mababa ang kalidad"
+  ]
+ },
+ "v06-q030": {
+  "wrong": [
+   "maaari ngunit hindi kailangan",
+   "nakagawian na",
+   "mahirap gawin"
+  ]
+ },
+ "v07-q021": {
+  "wrong": [
+   "Quick and efficient",
+   "Proud of good work",
+   "Experienced and well trained"
+  ]
+ },
+ "v07-q022": {
+  "wrong": [
+   "Required to take part",
+   "Interested in applying",
+   "Already chosen"
+  ]
+ },
+ "v07-q023": {
+  "wrong": [
+   "Quick to learn new tasks",
+   "Honest about mistakes",
+   "Slow but accurate"
+  ],
+  "correct": "Careful and hardworking"
+ },
+ "v07-q024": {
+  "wrong": [
+   "Difficult and technical",
+   "Urgent and stressful",
+   "Costly to complete"
+  ]
+ },
+ "v07-q025": {
+  "wrong": [
+   "Approve in advance",
+   "Copy for the files",
+   "Add up again"
+  ]
+ },
+ "v07-q026": {
+  "wrong": [
+   "Matapang at hindi umuurong",
+   "Walang kinikilingan",
+   "Tahimik at hindi nakikialam"
+  ]
+ },
+ "v07-q027": {
+  "wrong": [
+   "Mahigpit sa patakaran",
+   "Mainitin ang ulo",
+   "Mapaghinala sa iba"
+  ]
+ },
+ "v07-q028": {
+  "wrong": [
+   "Bilangin at itala",
+   "Basahin at suriin",
+   "Kopyahin at itabi"
+  ]
+ },
+ "v07-q030": {
+  "wrong": [
+   "Mahigpit magparusa",
+   "Mabagal magpasya",
+   "Mapaghinala sa lahat"
+  ]
+ },
+ "v08-q021": {
+  "wrong": [
+   "Notice early",
+   "Finish quickly",
+   "Delay for a while"
+  ]
+ },
+ "v08-q022": {
+  "wrong": [
+   "Strict",
+   "Lengthy",
+   "Outdated"
+  ]
+ },
+ "v08-q023": {
+  "wrong": [
+   "Formal and businesslike",
+   "Large and festive",
+   "Brief and hurried"
+  ]
+ },
+ "v08-q024": {
+  "wrong": [
+   "Done without prior notice",
+   "Done to find mistakes",
+   "Done by an untrained person"
+  ]
+ },
+ "v08-q025": {
+  "wrong": [
+   "Required for good results",
+   "Suited only to experts",
+   "Limited in effect"
+  ]
+ },
+ "v08-q026": {
+  "wrong": [
+   "Pakiusap",
+   "Tanong",
+   "Paliwanag"
+  ]
+ },
+ "v08-q027": {
+  "wrong": [
+   "Punit o butas",
+   "Bura o tanggal",
+   "Lukot o tupi"
+  ]
+ },
+ "v08-q028": {
+  "wrong": [
+   "Pagod o hapo",
+   "Sabik o nananabik",
+   "Gulat o nabigla"
+  ]
+ },
+ "v08-q029": {
+  "wrong": [
+   "Naunang ipinadala",
+   "Pinaikling bersiyon",
+   "Hiwalay na hihingin"
+  ]
+ },
+ "v08-q030": {
+  "wrong": [
+   "Reveal",
+   "Speed up the repair of",
+   "Raise the cost of repairing"
+  ]
+ },
+ "v09-q021": {
+  "wrong": [
+   "Afraid",
+   "Angry",
+   "Unable"
+  ]
+ },
+ "v09-q022": {
+  "wrong": [
+   "Ambitious and costly",
+   "Popular with everyone",
+   "New and untested"
+  ]
+ },
+ "v09-q023": {
+  "wrong": [
+   "Quiet and peaceful",
+   "Late but planned",
+   "Disappointing"
+  ]
+ },
+ "v09-q024": {
+  "wrong": [
+   "Formal and technical",
+   "Repeated by mistake",
+   "Hard to understand"
+  ]
+ },
+ "v09-q025": {
+  "wrong": [
+   "Surprising or unexpected",
+   "Pleasing to the public",
+   "Difficult to prove"
+  ]
+ },
+ "v09-q026": {
+  "wrong": [
+   "Gutom at uhaw",
+   "Nawawalan ng pag-asa",
+   "Basang-basa"
+  ]
+ },
+ "v09-q027": {
+  "wrong": [
+   "alamat",
+   "balita",
+   "usapan"
+  ]
+ },
+ "v09-q028": {
+  "wrong": [
+   "Tiyak na patunay",
+   "Pangambang walang batayan",
+   "Ulat na nakasulat"
+  ]
+ },
+ "v09-q029": {
+  "wrong": [
+   "Pag-iingat sa sarili",
+   "Takot sa parusa",
+   "Hiya sa maraming tao"
+  ]
+ },
+ "v09-q030": {
+  "wrong": [
+   "Doubtful of everyone's honesty",
+   "Slow because of too much work",
+   "Silent about what was found"
+  ]
+ },
+ "v10-q021": {
+  "wrong": [
+   "Drunk and disorderly",
+   "Loud but harmless",
+   "Upset by a long wait"
+  ]
+ },
+ "v10-q022": {
+  "wrong": [
+   "Replace for a time",
+   "Train and supervise",
+   "Give rest to"
+  ]
+ },
+ "v10-q023": {
+  "wrong": [
+   "Easily lost",
+   "Official or government-issued",
+   "Kept for a long time"
+  ]
+ },
+ "v10-q024": {
+  "wrong": [
+   "Accurate but dull",
+   "Vague and incomplete",
+   "Prepared in advance"
+  ]
+ },
+ "v10-q025": {
+  "wrong": [
+   "Angry",
+   "Well informed",
+   "Impatient"
+  ]
+ },
+ "v10-q026": {
+  "wrong": [
+   "Magastos",
+   "Biglaan",
+   "Pansamantala"
+  ]
+ },
+ "v10-q027": {
+  "wrong": [
+   "Mahiyain at tahimik",
+   "Masipag at maagap",
+   "Mabait ngunit mabagal"
+  ]
+ },
+ "v10-q028": {
+  "wrong": [
+   "Nakansela na at ililipat",
+   "Mas maaga kaysa dati",
+   "Siksik at walang pahinga"
+  ]
+ },
+ "v10-q029": {
+  "wrong": [
+   "Mabilis na pagbasa sa mga pahina",
+   "Pormal na pagpapatibay ng mga pinuno",
+   "Malayang pagtalakay ng magkabilang panig"
+  ]
+ },
+ "v10-q030": {
+  "wrong": [
+   "Pagkakaroon ng malalaking halagang nakataya",
+   "Pagkakasalungat ng isang kontrata sa batas",
+   "Pagiging luma at hindi na napapanahon ng mga kasunduan"
+  ]
+ },
+ "v11-q021": {
+  "wrong": [
+   "Small and crowded",
+   "Clean and well lit",
+   "Old and poorly kept"
+  ],
+  "correct": "Plain and without comforts"
+ },
+ "v11-q022": {
+  "wrong": [
+   "Strict with visitors",
+   "Brave in danger",
+   "New to the job"
+  ]
+ },
+ "v11-q023": {
+  "wrong": [
+   "Already chosen",
+   "Cheaper than the rest",
+   "Quick to complete"
+  ],
+  "correct": "Capable of working"
+ },
+ "v11-q024": {
+  "wrong": [
+   "Friendly but careless",
+   "Fair and consistent",
+   "New to the work"
+  ]
+ },
+ "v11-q025": {
+  "wrong": [
+   "Copy one record into another",
+   "Estimate a missing balance",
+   "Close an old account"
+  ],
+  "correct": "Make two records agree"
+ },
+ "v11-q026": {
+  "wrong": [
+   "Mabilis ngunit panandalian",
+   "Tuloy-tuloy at malakas",
+   "Hindi inaasahan"
+  ]
+ },
+ "v11-q027": {
+  "wrong": [
+   "Mabilis ngunit pabaya",
+   "Tahimik at walang reklamo",
+   "Magkakasama at nagtutulungan"
+  ]
+ },
+ "v11-q028": {
+  "wrong": [
+   "Mahirap tuparin sa oras",
+   "Lihim at hindi inihayag",
+   "Luma at paulit-ulit"
+  ]
+ },
+ "v11-q029": {
+  "wrong": [
+   "Mabagal at maraming tanong",
+   "Mapaghinala sa mga saksi",
+   "Masipag at mabilis magbasa"
+  ]
+ },
+ "v11-q030": {
+  "wrong": [
+   "ikinagagalit",
+   "inaasahan",
+   "ikinahihiya"
+  ]
+ },
+ "v12-q021": {
+  "wrong": [
+   "more than enough for the purpose",
+   "recently installed",
+   "built to last"
+  ]
+ },
+ "v12-q022": {
+  "wrong": [
+   "give up",
+   "review",
+   "register"
+  ]
+ },
+ "v12-q023": {
+  "wrong": [
+   "lasting very long",
+   "caused by storms",
+   "expected or scheduled"
+  ]
+ },
+ "v12-q024": {
+  "wrong": [
+   "attractive to visitors",
+   "reserved for one group",
+   "safe in any weather"
+  ]
+ },
+ "v12-q025": {
+  "wrong": [
+   "strongly opposed",
+   "not yet informed",
+   "quietly hopeful"
+  ]
+ },
+ "v12-q026": {
+  "wrong": [
+   "Pinagmulta",
+   "Sinuspinde muna",
+   "Pinagsabihan"
+  ]
+ },
+ "v12-q027": {
+  "wrong": [
+   "Matulungin sa nangangailangan",
+   "Mahiyain at tahimik",
+   "Matalino at mahusay magsalita"
+  ]
+ },
+ "v12-q028": {
+  "wrong": [
+   "malinaw at madaling maunawaan",
+   "bago at hindi pa nasusubok",
+   "lihim at hindi inihahayag"
+  ]
+ },
+ "v12-q029": {
+  "wrong": [
+   "Takot magsalita sa hukuman",
+   "Pabago-bago ang salaysay",
+   "Malayo ang tirahan"
+  ]
+ },
+ "v12-q030": {
+  "wrong": [
+   "Kahalagahan o halaga",
+   "Kasaysayan o pinagmulan",
+   "Tungkulin o gawain"
+  ]
+ },
+ "v13-q021": {
+  "wrong": [
+   "record",
+   "pay in advance",
+   "postpone"
+  ]
+ },
+ "v13-q022": {
+  "wrong": [
+   "quick but accurate",
+   "strict but fair",
+   "experienced and skilled"
+  ]
+ },
+ "v13-q023": {
+  "wrong": [
+   "unsafe to drink",
+   "expensive to deliver",
+   "delayed in arriving"
+  ]
+ },
+ "v13-q024": {
+  "wrong": [
+   "crowded with activities",
+   "divided into parts",
+   "kept from the public"
+  ]
+ },
+ "v13-q025": {
+  "wrong": [
+   "cold and hungry",
+   "nervous and restless",
+   "bored but alert"
+  ]
+ },
+ "v13-q026": {
+  "wrong": [
+   "Suliranin",
+   "Gastusin",
+   "Tungkuling iniatas"
+  ]
+ },
+ "v13-q027": {
+  "wrong": [
+   "kasunduan",
+   "paligsahan",
+   "pagkakaibigan"
+  ]
+ },
+ "v13-q028": {
+  "wrong": [
+   "malawak at maaliwalas",
+   "tahimik at ligtas",
+   "malinis at maayos"
+  ]
+ },
+ "v13-q029": {
+  "wrong": [
+   "Layunin",
+   "Buod",
+   "Halimbawa"
+  ]
+ },
+ "v13-q030": {
+  "wrong": [
+   "may ilang kondisyong kailangang sundin",
+   "mabilis at hindi pinag-aralan",
+   "lihim at hindi ipinaaalam sa iba"
+  ]
+ },
+ "v14-q021": {
+  "wrong": [
+   "measure",
+   "hide",
+   "distribute"
+  ]
+ },
+ "v14-q022": {
+  "wrong": [
+   "bold and original",
+   "brief and direct",
+   "complete in every detail"
+  ]
+ },
+ "v14-q023": {
+  "wrong": [
+   "already getting worse",
+   "possible but unlikely",
+   "larger than usual"
+  ]
+ },
+ "v14-q024": {
+  "wrong": [
+   "ask for another copy of",
+   "replace with a new one",
+   "explain the contents of"
+  ]
+ },
+ "v14-q025": {
+  "wrong": [
+   "longer than expected",
+   "caused by a mistake",
+   "approved by a superior"
+  ]
+ },
+ "v14-q026": {
+  "wrong": [
+   "mungkahi",
+   "papuri",
+   "pangako"
+  ]
+ },
+ "v14-q027": {
+  "wrong": [
+   "mahaba at detalyado",
+   "nakaaaliw at masaya",
+   "pormal at teknikal"
+  ]
+ },
+ "v14-q028": {
+  "wrong": [
+   "sabay-sabay",
+   "mabilis ngunit maingat",
+   "palihim"
+  ]
+ },
+ "v14-q029": {
+  "wrong": [
+   "huling dumating",
+   "hindi pa naaprubahan",
+   "nakalaan sa iba"
+  ]
+ },
+ "v14-q030": {
+  "wrong": [
+   "lihim at hindi inihahayag",
+   "mahigpit at walang awa",
+   "makatarungan sa lahat"
+  ]
+ },
+ "v15-q021": {
+  "wrong": [
+   "helpful but optional",
+   "valid for one year",
+   "easy to obtain"
+  ]
+ },
+ "v15-q022": {
+  "wrong": [
+   "small and close-knit",
+   "experienced in service",
+   "chosen by election"
+  ]
+ },
+ "v15-q023": {
+  "wrong": [
+   "discourage",
+   "limit",
+   "excuse"
+  ]
+ },
+ "v15-q024": {
+  "wrong": [
+   "announce again",
+   "shorten",
+   "approve"
+  ]
+ },
+ "v15-q025": {
+  "wrong": [
+   "worry",
+   "question",
+   "surprise"
+  ]
+ },
+ "v15-q026": {
+  "wrong": [
+   "mahiyain sa harap ng tao",
+   "maalalahanin sa matatanda",
+   "matiyagang naghihintay ng utos"
+  ]
+ },
+ "v15-q027": {
+  "wrong": [
+   "natutuhan sa paaralan",
+   "iniutos ng pinuno",
+   "hiniram sa ibang lugar"
+  ]
+ },
+ "v15-q028": {
+  "wrong": [
+   "mapagbigay",
+   "matalino",
+   "tanyag"
+  ]
+ },
+ "v15-q029": {
+  "wrong": [
+   "pagtanggi",
+   "pagmamadali",
+   "pagtataka"
+  ]
+ },
+ "v15-q030": {
+  "wrong": [
+   "mahaba at detalyado",
+   "malinaw ngunit walang batayan",
+   "nakaaaliw at madaling tandaan"
+  ]
+ },
+ "v16-q021": {
+  "wrong": [
+   "too shy to be seen",
+   "rude or impatient",
+   "not allowed"
+  ]
+ },
+ "v16-q022": {
+  "wrong": [
+   "sudden",
+   "yearly",
+   "fair to everyone"
+  ]
+ },
+ "v16-q023": {
+  "wrong": [
+   "inform by letter",
+   "expand with new members",
+   "praise in public"
+  ]
+ },
+ "v16-q024": {
+  "wrong": [
+   "remind",
+   "reward with money",
+   "introduce"
+  ]
+ },
+ "v16-q025": {
+  "wrong": [
+   "the same for everyone",
+   "easy to follow",
+   "approved by the head"
+  ]
+ },
+ "v16-q026": {
+  "wrong": [
+   "mabilis at maliksi",
+   "matalas ang isip",
+   "maingat sa salita"
+  ],
+  "correct": "patuloy na nagsisikap"
+ },
+ "v16-q027": {
+  "wrong": [
+   "makatarungan sa lahat",
+   "nakasulat sa batas",
+   "binago kamakailan"
+  ]
+ },
+ "v16-q028": {
+  "wrong": [
+   "paminsan-minsang tumitingin",
+   "may mataas na pinag-aralan",
+   "nag-iisa at walang katulong"
+  ]
+ },
+ "v16-q029": {
+  "wrong": [
+   "pabaya",
+   "sakim",
+   "baguhan"
+  ]
+ },
+ "v16-q030": {
+  "wrong": [
+   "lasing at maingay",
+   "mainipin at nagmamadali",
+   "naliligaw at nalilito"
+  ]
+ },
+ "v17-q021": {
+  "wrong": [
+   "strict and hard to change",
+   "brief and simple",
+   "hinted but not stated"
+  ]
+ },
+ "v17-q022": {
+  "wrong": [
+   "open to the public",
+   "wide and shaded",
+   "newly built"
+  ]
+ },
+ "v17-q023": {
+  "wrong": [
+   "a missing entry",
+   "a complete agreement",
+   "a monthly total"
+  ]
+ },
+ "v17-q024": {
+  "wrong": [
+   "return for changes",
+   "publish",
+   "rewrite"
+  ]
+ },
+ "v17-q025": {
+  "wrong": [
+   "reacting quickly after damage occurs",
+   "asking the public for advice",
+   "following the usual schedule"
+  ]
+ },
+ "v17-q026": {
+  "wrong": [
+   "malaki ngunit panandalian",
+   "tahimik ngunit tapat",
+   "may hinihinging kapalit"
+  ]
+ },
+ "v17-q027": {
+  "wrong": [
+   "reklamong nakasulat",
+   "mungkahing plano",
+   "matinding galit"
+  ]
+ },
+ "v17-q028": {
+  "wrong": [
+   "nag-atubili",
+   "nagtanong",
+   "nagulat"
+  ]
+ },
+ "v17-q029": {
+  "wrong": [
+   "paghintayin",
+   "pagdudahan",
+   "tanggihan"
+  ]
+ },
+ "v17-q030": {
+  "wrong": [
+   "kaguluhan at ingay",
+   "gutom at uhaw",
+   "pansamantalang katahimikan"
+  ]
+ },
+ "v18-q021": {
+  "wrong": [
+   "correct in every detail",
+   "easy to understand",
+   "submitted on time"
+  ]
+ },
+ "v18-q022": {
+  "wrong": [
+   "dangerous",
+   "unexpected",
+   "repeated"
+  ]
+ },
+ "v18-q023": {
+  "wrong": [
+   "claim back",
+   "estimate",
+   "reduce"
+  ]
+ },
+ "v18-q024": {
+  "wrong": [
+   "confused",
+   "impatient",
+   "demanding"
+  ]
+ },
+ "v18-q025": {
+  "wrong": [
+   "written by hand",
+   "out of date",
+   "hard to see"
+  ]
+ },
+ "v18-q026": {
+  "wrong": [
+   "malinaw ang pagkakasulat",
+   "mahigpit ang parusa",
+   "bago at kakaiba"
+  ],
+  "correct": "epektibo at may resulta"
+ },
+ "v18-q027": {
+  "wrong": [
+   "mahal at mahirap bilhin",
+   "matapang at mabilis umepekto",
+   "bago at hindi pa nasusubok"
+  ],
+  "correct": "madaling maapektuhan o masira"
+ },
+ "v18-q028": {
+  "wrong": [
+   "mahinahon at magalang",
+   "biglaan",
+   "pahapyaw"
+  ]
+ },
+ "v18-q029": {
+  "wrong": [
+   "mabilis",
+   "ligtas",
+   "maayos ang pila"
+  ]
+ },
+ "v18-q030": {
+  "wrong": [
+   "tapat na naglalahad ng lahat ng gastos",
+   "mabilis tumugon sa bawat hiling",
+   "mahigpit na nagpaparusa sa may sala"
+  ],
+  "correct": "tumatanggap ng pananagutan sa kilos nito"
+ },
+ "v19-q021": {
+  "wrong": [
+   "officially insured",
+   "recently repaired",
+   "strong enough to resist fire"
+  ]
+ },
+ "v19-q022": {
+  "wrong": [
+   "already proven",
+   "long and technical",
+   "surprising or unusual"
+  ],
+  "correct": "seemingly reasonable"
+ },
+ "v19-q023": {
+  "wrong": [
+   "borrow",
+   "compute",
+   "return"
+  ],
+  "correct": "distribute"
+ },
+ "v19-q024": {
+  "wrong": [
+   "review",
+   "copy",
+   "release"
+  ]
+ },
+ "v19-q025": {
+  "wrong": [
+   "widely accepted",
+   "newly discovered",
+   "simple and easy to explain"
+  ],
+  "correct": "strong and not easily changed"
+ },
+ "v19-q026": {
+  "wrong": [
+   "maaga",
+   "mahal ang benta",
+   "mataas ang uri"
+  ]
+ },
+ "v19-q027": {
+  "wrong": [
+   "paulit-ulit",
+   "pahiwatig lamang",
+   "huli na nang ipinaalam"
+  ]
+ },
+ "v19-q028": {
+  "wrong": [
+   "mabagal at matagal",
+   "mahigpit magparusa",
+   "palatanong at mapaghinala"
+  ]
+ },
+ "v19-q029": {
+  "wrong": [
+   "mahaba ngunit walang bunga",
+   "pormal at nakasulat",
+   "lihim at pribado"
+  ]
+ },
+ "v19-q030": {
+  "wrong": [
+   "handang tumulong sa nangangailangan",
+   "mabilis kumilos kapag inutusan",
+   "may malawak na karanasan"
+  ]
+ },
+ "v20-q021": {
+  "wrong": [
+   "become unsafe for a time",
+   "bend under heavy loads",
+   "block the river"
+  ]
+ },
+ "v20-q022": {
+  "wrong": [
+   "dangerous",
+   "too late",
+   "necessary but difficult"
+  ]
+ },
+ "v20-q023": {
+  "wrong": [
+   "extend",
+   "summarize",
+   "move to another place"
+  ]
+ },
+ "v20-q024": {
+  "wrong": [
+   "easy to understand",
+   "expensive to carry out",
+   "approved by all"
+  ]
+ },
+ "v20-q025": {
+  "wrong": [
+   "noisy and crowded",
+   "held without permission",
+   "poorly planned"
+  ]
+ },
+ "v20-q026": {
+  "wrong": [
+   "sapilitan",
+   "maayos at planado",
+   "pansamantala"
+  ]
+ },
+ "v20-q027": {
+  "wrong": [
+   "opisyal",
+   "inhinyero",
+   "mananaliksik na baguhan"
+  ]
+ },
+ "v20-q028": {
+  "wrong": [
+   "mahaba",
+   "masaya",
+   "maayos ang daloy"
+  ]
+ },
+ "v20-q029": {
+  "wrong": [
+   "sabay-sabay at malakas",
+   "tahimik at nag-iisa",
+   "paulit-ulit"
+  ]
+ },
+ "v20-q030": {
+  "wrong": [
+   "pakikiramay",
+   "pansamantala",
+   "pangako"
+  ]
+ },
+ "v21-q028": {
+  "wrong": [
+   "too tired to keep going",
+   "eager to try even harder",
+   "too proud to accept help"
+  ]
+ }
+}
