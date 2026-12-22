@@ -3,6 +3,8 @@
 //   node qa/2026-12-11-live/live.cjs flow    four players on separate browser profiles against a fake Supabase that
 //                                            follows supabase/live_challenges.sql: create, join, start, answer, the host
 //                                            dropping out, a late joiner coming in at question 2, the podium. About two minutes.
+//   node qa/2026-12-11-live/live.cjs big     a full room: 20 players with long names, 100 questions, over 1,000 answers,
+//                                            ended early; desktop and phone
 // Screenshots: qa/2026-12-11-live/shots (not committed).
 const path = require("path"), fs = require("fs"), http = require("http"), os = require("os"), cp = require("child_process");
 const { chromium } = require(path.join(process.env.LOCALAPPDATA, "csc-reviewer/qa-deps/node_modules/playwright"));
@@ -24,6 +26,8 @@ const mode = process.argv[2] || "shots";
 // ---- Fake Supabase following supabase/challenges.sql + live_challenges.sql ----
 const USERS = { host: ["11111111-1111-4111-8111-111111111111", "Chi"], mara: ["22222222-2222-4222-8222-222222222222", "Mara"], jun: ["33333333-3333-4333-8333-333333333333", "Jun"], ana: ["44444444-4444-4444-8444-444444444444", "Ana"] };
 const TEST_TIMER = 12; // seconds per question, so a dropped host's timeout can be tested quickly
+const slowClock = new Set(); // players whose challenge_clock answer takes 1.5 s
+const asked = []; // every challenge_answers read: { uid, gte, range }
 const db = { challenges: [], players: [], answers: [], calls: [] };
 const now = () => new Date().toISOString();
 const refuse = (message) => ({ data: null, error: { code: "55000", message } });
@@ -31,11 +35,12 @@ const isPlayer = (cid, uid) => db.players.some((p) => p.challenge_id === cid && 
 const visible = (c, index) => c.ended_at || (c.mode === "live" && (c.live_index > index || (c.live_index === index && ["answer", "done"].includes(c.live_phase))));
 function rpc(uid, name, a) {
   db.calls.push({ uid, name, a });
-  const c = db.challenges.find((row) => row.id === a.p_challenge);
+  const c = db.challenges.find((row) => row.id === a?.p_challenge);
   if (name === "challenge_clock") return { data: now(), error: null };
   if (name === "create_challenge") {
     const count = a.p_question_ids.length;
-    if (count < 5 || count > 30) return refuse("A challenge has 5 to 30 questions.");
+    if (db.oldRules && count > 30) return refuse("A challenge has 5 to 30 questions.");
+    if (count < 5 || count > (a.p_mode === "live" ? 100 : 200)) return refuse("A challenge has 5 to 200 questions.");
     const id = `c-${db.challenges.length + 1}`, live = a.p_mode === "live";
     db.challenges.push({ id, code: `LIVE${db.challenges.length + 2}X`.slice(0, 6).replace(/[01IO]/g, "Z"), host_id: uid, title: a.p_title, question_ids: a.p_question_ids, question_timers: a.p_question_timers.map(() => TEST_TIMER), question_types: a.p_question_types, choice_seed: 99, created_at: now(), deadline: new Date(Date.now() + a.p_hours * 36e5).toISOString(), ended_at: null, mode: live ? "live" : "async", live_index: null, live_phase: live ? "lobby" : null, live_phase_at: null, live_answered: 0 });
     db.players.push({ challenge_id: id, user_id: uid, display_name: Object.values(USERS).find(([u]) => u === uid)[1], badge: 1, joined_at: now(), finished_at: null });
@@ -45,6 +50,7 @@ function rpc(uid, name, a) {
     const target = db.challenges.find((row) => row.code === a.p_code);
     if (!target || target.ended_at || target.live_phase === "done") return refuse("That code is wrong or the challenge has ended.");
     if (isPlayer(target.id, uid)) return { data: { id: target.id, already_joined: true }, error: null };
+    if (db.oldRules && target.mode === "live" && target.live_phase !== "lobby") return refuse("This live game has already started.");
     db.players.push({ challenge_id: target.id, user_id: uid, display_name: Object.values(USERS).find(([u]) => u === uid)[1], badge: 2, joined_at: now(), finished_at: null });
     return { data: { id: target.id, already_joined: false }, error: null };
   }
@@ -91,7 +97,17 @@ function rpc(uid, name, a) {
   }
   return refuse("unknown function " + name);
 }
-function select(uid, table) {
+// Like Supabase: ordered, filtered, and never more than 1,000 rows at a time.
+function select(uid, table, q = {}) {
+  const result = rowsFor(uid, table);
+  if (table === "challenge_answers") {
+    asked.push({ uid, ...q });
+    result.data = result.data.filter((row) => row.question_index >= (q.gte ?? 0)).sort((a, b) => a.question_index - b.question_index || a.user_id.localeCompare(b.user_id));
+  }
+  const [first, last] = q.range || [0, 999];
+  return { ...result, data: result.data.slice(first, Math.min(last + 1, first + 1000)) };
+}
+function rowsFor(uid, table) {
   const mine = (cid) => isPlayer(cid, uid);
   if (table === "challenges") return { data: db.challenges.filter((c) => mine(c.id)), error: null };
   if (table === "challenge_players") return { data: db.players.filter((p) => mine(p.challenge_id)), error: null };
@@ -102,10 +118,12 @@ const fake = (uid, name) => `window.supabase = { createClient() {
   const user = { id: "${uid}", email: "${name.toLowerCase()}@example.test", user_metadata: { nickname: "${name}", full_name: "${name}" } };
   const session = { user, access_token: "x" };
   const table = (t) => {
-    const q = {};
+    const q = {}, asked = {};
     for (const m of ["select", "eq", "is", "order", "limit", "in", "insert", "update", "upsert", "delete"]) q[m] = () => q;
+    q.gte = (column, value) => { asked.gte = value; return q; };
+    q.range = (first, last) => { asked.range = [first, last]; return q; };
     q.single = q.maybeSingle = async () => ({ data: t === "profiles" ? { user_id: user.id, name: "${name}", email: user.email, avatar_preset: 1 } : null, error: null });
-    q.then = (a, b) => window.__select(t).then(a, b);
+    q.then = (a, b) => window.__select(t, asked).then(a, b);
     return q;
   };
   const channel = (topic) => { const c = { topic, on: (kind, filter) => { (window.__channels ||= []).push([topic, kind, filter.table, filter.filter]); return c; }, subscribe: () => c }; return c; };
@@ -114,7 +132,9 @@ const fake = (uid, name) => `window.supabase = { createClient() {
 
 (async () => {
   const port = 9500 + Math.floor(Math.random() * 300), profile = fs.mkdtempSync(path.join(os.tmpdir(), "live-"));
-  const edge = cp.spawn("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", ["--headless=new", "--mute-audio", `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, "--no-first-run", "--hide-scrollbars", "about:blank"], { stdio: "ignore" });
+  cp.spawn("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", ["--headless=new", "--mute-audio", `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, "--no-first-run", "--hide-scrollbars", "about:blank"], { stdio: "ignore" });
+  // The spawned msedge.exe hands off to another process, so kill() leaves the browser running; stop it by profile folder.
+  process.on("exit", () => { try { cp.execFileSync("powershell", ["-NoProfile", "-Command", `Get-CimInstance Win32_Process -Filter "Name='msedge.exe'" | Where-Object { $_.CommandLine -like '*${path.basename(profile)}*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }`], { stdio: "ignore" }); } catch { /* already gone */ } });
   let browser;
   for (let i = 0; i < 60 && !browser; i += 1) { try { browser = await chromium.connectOverCDP(`http://127.0.0.1:${port}`); } catch { await wait(250); } }
   const errors = [];
@@ -144,6 +164,7 @@ const fake = (uid, name) => `window.supabase = { createClient() {
         await page.screenshot({ path: path.join(SHOTS, `${tag}-${step}.png`) });
         const bad = await overflow(page);
         check(`${tag} ${step} fits`, !bad.length, bad.join(" | "));
+        if (step === "challenge-live") check(`${tag} lobby players sit side by side`, await page.locator(".chx-mate").evaluateAll((els) => els[0].getBoundingClientRect().top === els[1].getBoundingClientRect().top));
       }
       // The count is one row of quick picks, one picked at a time, plus a Custom field from 5 to 200 (100 live).
       await page.goto(`${BASE}?fixture=challenge-new`);
@@ -156,7 +177,7 @@ const fake = (uid, name) => `window.supabase = { createClient() {
       await custom.fill("200");
       const length200 = await page.locator("[data-ch-length]").textContent();
       const none = await page.locator('[data-ch-count][aria-pressed="true"]').count();
-      check(`${tag} custom 200 shows its length`, /About 3 h 20 min to play/.test(length200) && none === 0, `${length200} ${none}`);
+      check(`${tag} custom 200 shows its length`, /About 1 h 40 min to play/.test(length200) && none === 0, `${length200} ${none}`);
       await custom.fill("201");
       check(`${tag} custom 201 is refused`, (await custom.getAttribute("aria-invalid")) === "true" && /from 5 to 200/.test(await page.locator("[data-ch-length]").textContent()));
       await page.getByRole("button", { name: "CREATE CHALLENGE" }).click();
@@ -164,7 +185,7 @@ const fake = (uid, name) => `window.supabase = { createClient() {
       await custom.fill("200");
       await page.getByRole("button", { name: "Live", exact: true }).click();
       const liveCustom = page.getByLabel(/^Custom, 5 to 100/);
-      check(`${tag} live caps the count at 100`, (await liveCustom.inputValue()) === "" && (await page.locator('[data-ch-count="100"]').getAttribute("aria-pressed")) === "true" && /About 2 h 5 min for the whole game/.test(await page.locator("[data-ch-length]").textContent()), await page.locator("[data-ch-length]").textContent());
+      check(`${tag} live caps the count at 100`, (await liveCustom.inputValue()) === "" && (await page.locator('[data-ch-count="100"]').getAttribute("aria-pressed")) === "true" && /About 1 h 15 min for the whole game/.test(await page.locator("[data-ch-length]").textContent()), await page.locator("[data-ch-length]").textContent());
       await page.screenshot({ path: path.join(SHOTS, `${tag}-count-live.png`) });
       await page.getByRole("button", { name: "Anytime", exact: true }).click();
       await page.getByLabel(/^Custom, 5 to 200/).fill("200");
@@ -183,6 +204,26 @@ const fake = (uid, name) => `window.supabase = { createClient() {
       const made = await page.evaluate(() => window.__chList?.() || null);
       check(`${tag} created a challenge screen`, await page.getByText("Send this to your friends").isVisible());
     }
+    // A 200-question draw: all different, only the chosen types, and quick enough for a phone.
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${BASE}?fixture=challenge-new`);
+    await page.getByLabel(/^Custom, 5 to 200/).fill("200");
+    const slow = await page.context().newCDPSession(page);
+    await slow.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+    const t0 = Date.now();
+    await page.getByRole("button", { name: "CREATE CHALLENGE" }).click();
+    await page.getByText("Send this to your friends").waitFor({ timeout: 30000 });
+    const took = Date.now() - t0;
+    await slow.send("Emulation.setCPUThrottlingRate", { rate: 1 });
+    check("200 questions are drawn within 3 s on a slow phone", took < 3000, `${took} ms`);
+    console.log(`     200-question draw: ${took} ms at 4x slowdown`);
+    // The rules behind the draw and the score, straight from the app's code.
+    const source = fs.readFileSync(path.join(APP, "app.js"), "utf8");
+    const tally = new Function(`${source.match(/  function chTally\([\s\S]*?\n  \}/)[0]}; return chTally;`)();
+    const hit = { correct: true, points: 500 }, rows = [hit, hit, undefined, hit, hit, undefined];
+    const got = tally((n) => rows[n], rows.length);
+    check("a missed question breaks the streak: no bonus across it", got.total === 2000 && got.streak === 2 && got.bestStreak === 2, JSON.stringify(got));
+
     // The fixture lobby's START walks the same steps locally.
     await page.setViewportSize({ width: 1536, height: 736 });
     await page.goto(`${BASE}?fixture=challenge-live`);
@@ -198,18 +239,20 @@ const fake = (uid, name) => `window.supabase = { createClient() {
 
   if (mode === "flow") {
     const people = {};
-    const open = async (key) => {
+    const open = async (key, clockAhead = 0, inGame = true) => {
       const [uid, name] = USERS[key];
       const context = await browser.newContext({ viewport: ["host", "ana"].includes(key) ? { width: 1536, height: 736 } : { width: 390, height: 844 } });
       const page = await context.newPage();
       watch(page, name);
+      // A phone whose own clock is wrong by some minutes.
+      if (clockAhead) await page.addInitScript((ms) => { const Real = Date; window.Date = class extends Real { constructor(...a) { a.length ? super(...a) : super(Real.now() + ms); } static now() { return Real.now() + ms; } }; }, clockAhead);
       await page.route("**/supabase-js@2", (r) => r.fulfill({ contentType: "text/javascript", body: fake(uid, name) }));
       await page.route("**/supabase-config.js*", (r) => r.fulfill({ contentType: "text/javascript", body: 'window.CSC_SUPABASE_CONFIG={url:"https://fake.supabase.co",publishableKey:"fake"};' }));
-      await page.exposeFunction("__rpc", async (n, a) => rpc(uid, n, a));
-      await page.exposeFunction("__select", async (t) => select(uid, t));
+      await page.exposeFunction("__rpc", async (n, a) => { if (n === "challenge_clock" && slowClock.has(uid)) await wait(1500); return rpc(uid, n, a); });
+      await page.exposeFunction("__select", async (t, q) => select(uid, t, q));
       await page.goto(BASE);
       await page.locator(".gx, .chx").first().waitFor({ timeout: 20000 });
-      people[key] = { page, context, uid, name };
+      if (inGame) people[key] = { page, context, uid, name };
       return page;
     };
     const onFriends = async (page) => { await page.goto(BASE); await page.locator('[data-action="ch-list"]').first().click(); await page.locator(".chx-door").first().waitFor({ timeout: 15000 }); };
@@ -241,6 +284,12 @@ const fake = (uid, name) => `window.supabase = { createClient() {
     await host.screenshot({ path: path.join(SHOTS, "flow-lobby-host.png") });
     await people.mara.page.screenshot({ path: path.join(SHOTS, "flow-lobby-mara.png") });
 
+    // Ana has the app open but joins later. Her clock runs 10 minutes ahead and the server's clock is slow to reach her:
+    // she must not call time on anyone.
+    slowClock.add(USERS.ana[0]);
+    const ana = await open("ana", 600000, false);
+    await onFriends(ana);
+
     await host.getByRole("button", { name: /START · 3 players/ }).click();
     const pages = () => ["host", "mara", "jun", "ana"].map((key) => people[key]?.page).filter(Boolean);
     await Promise.all(pages().map((page) => page.locator("[data-chx-live-count]").waitFor({ timeout: 5000 })));
@@ -256,6 +305,12 @@ const fake = (uid, name) => `window.supabase = { createClient() {
     await host.waitForTimeout(300);
     check("the host's answer locks in and others are counted", /Locked in · 1 of 3 answered/.test(await host.locator("[data-chx-answered]").textContent()), await host.locator("[data-chx-answered]").textContent());
     await host.screenshot({ path: path.join(SHOTS, "flow-locked-host.png") });
+    // The host's phone reloads after answering: the answer stands and cannot be given twice.
+    await host.reload();
+    await host.locator('.chx-tile.is-picked, .chx-tab[data-action="ch-list"]').first().waitFor({ timeout: 8000 });
+    if (!(await host.locator(".chx-tile").count())) { await host.locator('.chx-tab[data-action="ch-list"]').click(); await host.locator('[data-ch-open="c-1"]').click(); }
+    await host.locator(".chx-tile.is-picked").waitFor({ timeout: 5000 });
+    check("a refresh keeps the host's locked answer", /Locked in/.test(await host.locator("[data-chx-answered]").textContent()) && (await host.locator(".chx-tile:not(:disabled)").count()) === 0);
     await people.mara.page.locator(".chx-tile").nth(1).click();
     await people.jun.page.locator(".chx-tile").nth(0).click();
     await Promise.all(pages().map((page) => page.locator(".chx-verdict").waitFor({ timeout: 5000 })));
@@ -274,16 +329,20 @@ const fake = (uid, name) => `window.supabase = { createClient() {
     await people.mara.page.screenshot({ path: path.join(SHOTS, "flow-board-mara.png") });
 
     // A late joiner gets in after question 1 and comes in at the current step, desktop 1536x736.
-    const ana = await open("ana");
-    await onFriends(ana);
+    people.ana = { page: ana, context: ana.context(), uid: USERS.ana[0], name: "Ana" };
     await ana.getByRole("button", { name: /Join with a code/ }).click();
     await ana.locator("[data-ch-code]").fill(code);
+    // The app without the new SQL: a clear refusal, and the same button works once the SQL is in.
+    db.oldRules = true;
+    await ana.getByRole("button", { name: "JOIN", exact: true }).click();
+    check("old database rules: joining late says the game has started", await ana.getByText("This live game has already started.").first().waitFor({ timeout: 2000 }).then(() => true, () => false));
+    db.oldRules = false;
     await ana.getByRole("button", { name: "JOIN", exact: true }).click();
     await ana.locator(".chx-lbs, [data-chx-live-count], .chx-tile").first().waitFor({ timeout: 8000 })
       .then(() => check("a late joiner gets into the running game", isPlayer("c-1", USERS.ana[0])), () => check("a late joiner gets into the running game", false, db.calls.filter((c) => c.name === "join_challenge").length + " joins"));
     await ana.screenshot({ path: path.join(SHOTS, "flow-late-ana.png") });
-    const anaBoard = await ana.locator(".chx-lbs").innerText().catch(() => "");
-    if (anaBoard) check("the late joiner is on the board with 0 points", /Ana \(you\)\s*\+0\s*0/.test(anaBoard), anaBoard);
+    const anaBoard = await ana.locator(".chx-lbs").innerText({ timeout: 2500 }).catch(() => "");
+    check("the late joiner is on the board with 0 points", /Ana \(you\)\s*\+0\s*0/.test(anaBoard), anaBoard);
     // The host's phone hears the join within one 2 s check, unless it has already moved on to question 2.
     const hostSaw = await host.locator(".chx-lbs").filter({ hasText: "Ana" }).waitFor({ timeout: 3500 }).then(() => true, () => db.challenges[0].live_index === 1);
     check("the host's board counts the late joiner", hostSaw, JSON.stringify([db.challenges[0].live_phase, db.challenges[0].live_index]));
@@ -291,7 +350,8 @@ const fake = (uid, name) => `window.supabase = { createClient() {
     // Question 2: the host moves on early (unless its phone already did), then answers and drops out on the answer screen.
     if (db.challenges[0].live_phase === "answer") await host.getByRole("button", { name: "NEXT QUESTION" }).click({ timeout: 3000 }).catch(() => {});
     await Promise.all(pages().map((page) => page.locator(".chx-tile").first().waitFor({ timeout: 8000 })));
-    check("the host's NEXT moves everyone to question 2", db.challenges[0].live_index === 1);
+    check("the host's NEXT moves everyone to question 2", db.challenges[0].live_index === 1, JSON.stringify([db.challenges[0].live_index, db.challenges[0].live_phase, db.calls.filter((c) => c.name !== "challenge_clock").slice(-8).map((c) => [c.uid.slice(0, 1), c.name, c.a.p_index ?? c.a.p_question_index, c.a.p_phase])]));
+    check("a phone with a wrong clock has not answered or ended the question", !db.answers.some((row) => row.user_id === USERS.ana[0]) && db.challenges[0].live_phase === "question");
     for (const page of pages()) await page.locator(".chx-tile").nth(2).click();
     await Promise.all(pages().map((page) => page.locator(".chx-verdict").waitFor({ timeout: 5000 })));
     await people.host.context.close();
@@ -329,14 +389,97 @@ const fake = (uid, name) => `window.supabase = { createClient() {
     // An async challenge still sends the original five arguments.
     await onFriends(people.mara.page);
     await people.mara.page.getByRole("button", { name: /New challenge/ }).click();
+    db.oldRules = true;
+    await people.mara.page.locator('[data-ch-count="50"]').click();
+    await people.mara.page.getByRole("button", { name: "CREATE CHALLENGE" }).click();
+    check("old database rules: 50 questions says 5 to 30", await people.mara.page.getByText("A challenge has 5 to 30 questions.").first().waitFor({ timeout: 4000 }).then(() => true, () => false));
+    await people.mara.page.locator('[data-ch-count="10"]').click();
     await people.mara.page.getByRole("button", { name: "CREATE CHALLENGE" }).click();
     await people.mara.page.getByText("Send this to your friends").waitFor({ timeout: 8000 });
     const asyncCall = db.calls.filter((call) => call.name === "create_challenge").at(-1).a;
     check("async create keeps five arguments and 10 questions", !("p_mode" in asyncCall) && asyncCall.p_question_ids.length === 10, Object.keys(asyncCall).join(","));
   }
 
+  if (mode === "big") {
+    const uid = USERS.host[0], bank = {};
+    const vm = require("vm");
+    vm.createContext(bank); bank.window = bank;
+    for (const file of ["manifest.js", "version-01.js"]) vm.runInContext(fs.readFileSync(path.join(APP, "question-bank", file), "utf8"), bank);
+    const ids = bank.CSC_EXAM_VERSIONS.flatMap((version) => version.questions).filter((q) => !q.stimulus).map((q) => q.id).slice(0, 100);
+    const names = ["Maximiliana Bartolome Jr", "WWWWWWWWWWWWWWWWWWWWWWWW", "Jo", "Ma. Cristina Evangelista"];
+    const everyone = [uid, ...Array.from({ length: 19 }, (_, n) => `9${String(n).padStart(7, "0")}-0000-4000-8000-000000000000`)];
+    const game = { id: "c-big", code: "K7QX2M", host_id: everyone[1], title: "The whole barangay review night, last one before the exam!!!", question_ids: ids, question_timers: ids.map(() => 30), question_types: [], choice_seed: 5, created_at: now(), deadline: new Date(Date.now() + 9e6).toISOString(), ended_at: null, mode: "live", live_index: null, live_phase: "lobby", live_phase_at: null, live_answered: 0 };
+    db.challenges.push(game);
+    everyone.forEach((user_id, n) => db.players.push({ challenge_id: "c-big", user_id, display_name: names[n] || `Player ${n + 1}`, badge: 1, joined_at: new Date(Date.now() - 9e5 + n).toISOString(), finished_at: null }));
+    const answered = (upTo) => { db.answers.length = 0; for (let q = 0; q <= upTo; q += 1) everyone.forEach((user_id, n) => { if (n === 0 && q < 50) return; const ok = (n * 7 + q * 5) % 4 !== 0; db.answers.push({ challenge_id: "c-big", user_id, question_index: q, choice: "ABCD"[(n + q) % 4], answer_ms: 3000 + n * 700, correct: ok, points: ok ? 900 - n * 10 : 0 }); }); };
+    const page = await browser.contexts()[0].newPage();
+    watch(page, "big");
+    await page.route("**/supabase-js@2", (r) => r.fulfill({ contentType: "text/javascript", body: fake(uid, "Chi") }));
+    await page.route("**/supabase-config.js*", (r) => r.fulfill({ contentType: "text/javascript", body: 'window.CSC_SUPABASE_CONFIG={url:"https://fake.supabase.co",publishableKey:"fake"};' }));
+    await page.exposeFunction("__rpc", async (n, a) => rpc(uid, n, a));
+    await page.exposeFunction("__select", async (t, q) => select(uid, t, q));
+    for (const [tag, w, h] of [["d", 1536, 736], ["m", 390, 844]]) {
+      await page.setViewportSize({ width: w, height: h });
+      const snap = async (name) => {
+        await page.waitForTimeout(700);
+        await page.screenshot({ path: path.join(SHOTS, `${tag}-big-${name}.png`) });
+        const bad = await overflow(page);
+        check(`${tag} full room ${name} fits`, !bad.length, bad.join(" | "));
+      };
+      Object.assign(game, { ended_at: null, live_index: null, live_phase: "lobby", live_phase_at: null });
+      db.answers.length = 0;
+      await page.goto(BASE);
+      await page.locator('[data-action="ch-list"]').first().click();
+      await snap("list");
+      await page.locator("[data-ch-open]").first().click();
+      await page.getByText("You're in!").waitFor({ timeout: 8000 });
+      await snap("lobby");
+      // Question 61: 60 closed questions hold about 1,150 answers, more than one page of rows.
+      asked.length = 0;
+      answered(60);
+      Object.assign(game, { live_index: 60, live_phase: "question", live_phase_at: now(), live_answered: 20 - 1 });
+      db.answers = db.answers.filter((row) => row.question_index < 60);
+      await page.locator(".chx-tile").first().waitFor({ timeout: 8000 });
+      await snap("ask");
+      await page.waitForTimeout(6500);
+      check(`${tag} play reads the history once, page by page, then only new answers`, asked.some((read) => read.range?.[0] === 1000) && asked.length >= 4 && asked.slice(-2).every((read) => read.gte === 60 && !read.range), JSON.stringify(asked.slice(0, 4)));
+      answered(60);
+      Object.assign(game, { live_phase: "answer", live_phase_at: now(), live_answered: 20 });
+      await page.locator(".chx-verdict").waitFor({ timeout: 8000 });
+      await snap("verdict");
+      await page.locator(".chx-lbs").waitFor({ timeout: 9000 });
+      await snap("board");
+      const want = {};
+      everyone.forEach((user_id) => { let streak = 0; want[user_id] = 0; for (let q = 0; q <= 60; q += 1) { const row = db.answers.find((a) => a.user_id === user_id && a.question_index === q); streak = row?.correct ? streak + 1 : 0; if (row?.correct) want[user_id] += row.points + (streak >= 3 ? 100 : 0); } });
+      const top = Math.max(...Object.values(want)).toLocaleString("en-US");
+      check(`${tag} the leader's score counts every answer past 1,000 rows`, (await page.locator(".chx-lb em").first().textContent()) === top, `${await page.locator(".chx-lb em").first().textContent()} wanted ${top}`);
+      // Three hours are up in the middle of the game; nobody pressed anything.
+      Object.assign(game, { live_index: 61, live_phase: "question", live_phase_at: now() });
+      const deadline = game.deadline;
+      game.deadline = new Date(Date.now() - 1000).toISOString();
+      await page.getByText("Results are in!").waitFor({ timeout: 9000 });
+      check(`${tag} a game that runs out of time shows its results`, true);
+      await snap("ready");
+      await page.getByRole("button", { name: "WATCH THE RACE" }).click();
+      await page.locator(".chx-pick.is-in").first().waitFor({ timeout: 8000 });
+      check(`${tag} the race stops at the last question played`, (await page.locator(".chx-dot").count()) === 61);
+      await snap("race");
+      await page.locator('[data-ch-jump="60"]').click();
+      await page.waitForTimeout(500);
+      const seen = await page.locator(".chx-dot.is-on").evaluate((dot) => { const a = dot.getBoundingClientRect(), b = dot.parentElement.getBoundingClientRect(); return a.left >= b.left - 1 && a.right <= b.right + 1 && b.height < 60 && b.width > 150; });
+      check(`${tag} 61 question buttons stay on one row, the current one in view`, seen);
+      await snap("race-last");
+      await page.getByRole("button", { name: "Skip to the podium" }).click();
+      await page.locator(".chx-win.is-first").waitFor({ timeout: 8000 });
+      await page.waitForTimeout(1200);
+      await snap("podium");
+      check(`${tag} nobody is marked "didn't finish" in a live game`, (await page.getByText(/didn't finish/).count()) === 0);
+      game.deadline = deadline;
+    }
+  }
+
   check("no page errors", !errors.length, errors.slice(0, 4).join(" | "));
   console.log(`passed ${passed.length}, failed ${failed.length}`);
-  edge.kill(); server.close();
+  server.close();
   process.exit(failed.length ? 1 : 0);
 })().catch((e) => { console.error("STOPPED", e.message.slice(0, 800)); console.log(`passed ${passed.length}, failed ${failed.length + 1}`); process.exit(1); });

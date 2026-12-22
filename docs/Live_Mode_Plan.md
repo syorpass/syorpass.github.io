@@ -63,7 +63,7 @@ Same as today: `1000 x (1 - time / timer / 2)` for a right answer, 0 for a wrong
 - **Realtime:**
   - the `challenges` row is added to the `supabase_realtime` publication, so phones hear the host move on
   - a private Realtime channel per challenge, limited to its players by a `realtime.messages` policy, carries the lobby list and the "answered" count
-- **Joining:** joining a live challenge closes once it has started.
+- **Joining:** joining a live challenge closes once it has started. **Changed 2026-12-17 (user request):** players may join until the game ends; see `docs/Friends_Games_Release_Guide.md`.
 - **Rollback:** drop the new columns, functions and policy. The async data is not touched.
 - **Verification:** before going live, extend `supabase/challenges_rls_check.sql`. It must prove that:
   - a non-host cannot advance the game

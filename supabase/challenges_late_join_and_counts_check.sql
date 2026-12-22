@@ -2,7 +2,7 @@
 -- Acts as three existing members (host A, friend B, late joiner C) and as a signed-out visitor by switching the
 -- database role and JWT claims, so RLS and grants apply as they do for API requests.
 -- The whole check is one transaction that ALWAYS rolls back: it ends by raising its result.
--- Expected output: an error message that starts with "LATE JOIN CHECK: 19/19 passed".
+-- Expected output: an error message that starts with "LATE JOIN CHECK: 23/23 passed".
 -- Also run locally against PGlite by qa/2026-12-11-live/sql.cjs.
 
 do $$
@@ -169,6 +169,52 @@ begin
   total := total + 1;
   r := public.submit_challenge_answer(eid, 199, 'A', 15000, true);
   if (r->>'points')::integer = 750 then passed := passed + 1; else failures := failures || ' | q200: ' || r::text; end if;
+
+  -- 20 a game whose 3 hours ran out refuses a new player, even though nobody ended it
+  r := public.create_challenge('Expired check', ids, timers, array['test'], 3, 'live');
+  eid := (r->>'id')::uuid; ecode := r->>'code';
+  perform public.live_advance(eid, null, 'lobby');
+  perform set_config('role', 'postgres', true);
+  update public.challenges set created_at = now() - interval '3 hours', deadline = now() - interval '1 second' where id = eid;
+  perform set_config('role', 'authenticated', true);
+  perform set_config('request.jwt.claims', json_build_object('sub', c, 'role', 'authenticated')::text, true);
+  total := total + 1;
+  begin
+    perform public.join_challenge(ecode);
+    failures := failures || ' | joined an expired game';
+  exception when others then passed := passed + 1;
+  end;
+
+  -- 21 a guest can join a started live game (B plays the guest here)
+  perform set_config('request.jwt.claims', json_build_object('sub', a, 'role', 'authenticated')::text, true);
+  r := public.create_challenge('Guest check', ids, timers, array['test'], 3, 'live');
+  eid := (r->>'id')::uuid; ecode := r->>'code';
+  perform public.live_advance(eid, null, 'lobby');
+  perform set_config('request.jwt.claims', json_build_object('sub', b, 'role', 'authenticated', 'is_anonymous', true, 'user_metadata', json_build_object('nickname', 'Guest'))::text, true);
+  total := total + 1;
+  r := public.join_challenge(ecode);
+  if r->>'already_joined' = 'false' then passed := passed + 1; else failures := failures || ' | guest late join: ' || r::text; end if;
+
+  -- 22 answering and advancing: the count starts again at 0 for the next question
+  perform set_config('role', 'postgres', true);
+  update public.challenges set live_phase_at = clock_timestamp() - interval '2 seconds' where id = eid;
+  perform set_config('role', 'authenticated', true);
+  perform public.submit_challenge_answer(eid, 0, 'A', 1, true);
+  perform set_config('request.jwt.claims', json_build_object('sub', a, 'role', 'authenticated')::text, true);
+  perform public.live_advance(eid, 0, 'question');
+  r := public.live_advance(eid, 0, 'answer');
+  total := total + 1;
+  if (r->>'live_answered')::integer = 0 and (r->>'live_index')::integer = 1 then passed := passed + 1; else failures := failures || ' | next question starts at ' || r::text; end if;
+
+  -- 23 two players finish an anytime challenge: the last one reveals the results
+  r := public.create_challenge('Finish check', ids, timers, array['test'], 24);
+  eid := (r->>'id')::uuid; ecode := r->>'code';
+  perform set_config('request.jwt.claims', json_build_object('sub', b, 'role', 'authenticated')::text, true);
+  perform public.join_challenge(ecode);
+  r := public.finish_challenge(eid);
+  perform set_config('request.jwt.claims', json_build_object('sub', a, 'role', 'authenticated')::text, true);
+  total := total + 1;
+  if r->>'revealed' = 'false' and public.finish_challenge(eid)->>'revealed' = 'true' then passed := passed + 1; else failures := failures || ' | finishing did not reveal'; end if;
 
   raise exception 'LATE JOIN CHECK: %/% passed%', passed, total, case when failures = '' then '' else '. Failures:' || failures end;
 end;
