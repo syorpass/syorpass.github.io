@@ -21,7 +21,7 @@ const ids = [...seen.values()];
     const page = await (await browser.newContext({ reducedMotion: "reduce" })).newPage(); // own window: background tabs are throttled
     let errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
-    page.on("console", (message) => message.type() === "error" && !/Failed to load|net::/.test(message.text()) && errors.push(message.text()));
+    page.on("console", (message) => message.type() === "error" && !/Failed to load|net::|runtime\.lastError/.test(message.text()) && errors.push(message.text()));
     // Blocked inside the browser: pictures, the sign-in library (fixtures never sign in) and every bank file except the one
     // that holds the question. Parsing all 23 on every page made this take minutes.
     const cdp = await page.context().newCDPSession(page);

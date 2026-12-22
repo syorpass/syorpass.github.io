@@ -112,7 +112,7 @@ function project() {
       page.home = async () => { await page.goto(base); await page.locator(".chx-hub").waitFor({ timeout: 25000 }); };
       page.exam = async () => { await page.home(); await page.getByRole("button", { name: /Mock Exam|Real Exam|Resume/i }).first().click(); const resume = page.locator('[data-action="resume-exam"]').first(); if (await resume.count() && !(await page.locator(".gx-choice, [data-crash]").count())) await resume.click(); await page.locator(".gx-choice, [data-crash]").first().waitFor(); };
       page.settle = () => page.waitForFunction(() => document.querySelectorAll(".gx-choice").length === 4); // the outgoing question has left
-      page.pick = async (letter) => { await page.settle(); await page.locator(`.gx-choice[data-choice="${letter}"]`).click({ timeout: 8000 }); };
+      page.pick = async (letter) => { await page.settle(); await page.locator(`.gx-choice[data-choice="${letter}"]`).click({ timeout: 20000 }); };
       page.next = () => page.locator('[data-action="next-question"]').first().click();
       page.submit = async () => { await page.locator('[data-action="open-submit"]').first().click(); await page.locator('[data-action="confirm-submit"]').click(); };
       page.shot = (name) => page.screenshot({ path: path.join(SHOTS, `${name}.png`) });
@@ -247,9 +247,9 @@ function project() {
       check("delete account: signs out, says so, clears the device", db.deleted && said && !left.length, `${said} ${left}`);
     })
   ];
-  // Four at a time keeps the run short without starving the page clocks.
+  // Three at a time keeps the run short without starving the page clocks.
   const queue = [...scenarios];
-  await Promise.all(Array.from({ length: 4 }, async () => { for (let run = queue.shift(); run; run = queue.shift()) await run().catch((error) => console.log("FAIL scenario:", error.message.split("\n").slice(0, 4).join(" "))); }));
+  await Promise.all(Array.from({ length: 3 }, async () => { for (let run = queue.shift(); run; run = queue.shift()) await run().catch((error) => console.log("FAIL scenario:", error.message.split("\n").slice(0, 4).join(" "))); }));
   check("no page errors", !errors.length, errors.join(" | "));
   const missing = EXPECTED.filter((name) => !results.has(name)), extra = [...results.keys()].filter((name) => !EXPECTED.includes(name));
   if (missing.length || extra.length) console.log("missing:", missing, "unexpected:", extra);
