@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T04:45:28.594Z",
+  "generatedAt": "2026-12-22T04:56:18.968Z",
   "source": "app/question-bank",
   "versionCount": 23,
   "totalQuestions": 3910,
@@ -12,7 +12,7 @@
   "findings": [],
   "blockers": [],
   "exactDuplicatePromptGroupCount": 0,
-  "templateDuplicatePromptGroupCount": 3,
+  "templateDuplicatePromptGroupCount": 4,
   "shuffledDuplicateGroupCount": 0,
   "repeatedExplanationGroupCount": 0,
   "ambiguousLogicGroups": [],
@@ -47,6 +47,22 @@
           "id": "v21-q085",
           "version": 21,
           "itemNumber": 85
+        }
+      ]
+    },
+    {
+      "key": "what is # of #?",
+      "count": 2,
+      "questions": [
+        {
+          "id": "v02-q087",
+          "version": 2,
+          "itemNumber": 87
+        },
+        {
+          "id": "v20-q087",
+          "version": 20,
+          "itemNumber": 87
         }
       ]
     },

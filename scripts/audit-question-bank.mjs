@@ -142,6 +142,12 @@ for (const question of allQuestions) {
   if (new Set(choices.map((choice) => choice.toLocaleLowerCase("en-US"))).size !== choices.length) {
     findings.push({ severity: "blocker", code: "duplicate_choices", id: question.id });
   }
+  // Giveaway: the three wrong choices share one number format and the answer alone differs ("PHP 1,200" x3 against "PHP 1,250.50").
+  if (choices.length === 4 && choices.every((choice) => /\d/.test(choice))) {
+    const format = (text) => text.replace(/\d[\d,.]*(\/\d+)?/g, "#");
+    const wrongFormats = new Set(choices.filter((choice) => choice !== correct).map(format));
+    if (wrongFormats.size === 1 && !wrongFormats.has(format(correct))) findings.push({ severity: "blocker", code: "answer_number_format_differs", id: question.id });
+  }
   const fillerCount = choices.filter((choice) => fillerChoices.has(choice.toLocaleLowerCase("en-US"))).length;
   if (fillerCount) findings.push({ severity: "medium", code: "generic_filler_choice", id: question.id, count: fillerCount });
   const comparison = stripPromptPollution(question.prompt).match(/Unit A has (\d+) pending requests and Unit B has (\d+)\. How many more pending requests does Unit A have\?/i);
@@ -233,6 +239,7 @@ if (findingTotals.reversed_more_than_comparison) blockers.push(`${findingTotals.
 if (ambiguousLogicGroups.length) blockers.push(`${ambiguousLogicGroups.length} logic stimulus groups do not have exactly one solution.`);
 if (findingTotals.wrong_choice_count) blockers.push(`${findingTotals.wrong_choice_count} questions do not have exactly four choices.`);
 if (findingTotals.duplicate_choices) blockers.push(`${findingTotals.duplicate_choices} questions contain duplicate choice text.`);
+if (findingTotals.answer_number_format_differs) blockers.push(`${findingTotals.answer_number_format_differs} questions give the answer a different number format from the wrong choices.`);
 if (findingTotals.missing_correct_choice) blockers.push(`${findingTotals.missing_correct_choice} questions have a missing answer-key choice.`);
 if (findingTotals.missing_provenance) blockers.push(`${findingTotals.missing_provenance} questions lack provenance.`);
 if (findingTotals.duplicate_or_missing_id) blockers.push(`${findingTotals.duplicate_or_missing_id} questions have duplicate or missing IDs.`);

@@ -1,0 +1,710 @@
+{
+ "v12-q092": {
+  "subtopic": "Constant increase",
+  "prompt": "What number comes next: 2.5, 5, 7.5, 10, ____?",
+  "correct": "12.5",
+  "wrong": [
+   "11",
+   "12",
+   "15"
+  ],
+  "explanation": "Add 2.5 each time. 10 + 2.5 = 12.5.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v15-q091": {
+  "subtopic": "Constant decrease",
+  "prompt": "What number comes next: 45, 39, 33, 27, ____?",
+  "correct": "21",
+  "wrong": [
+   "19",
+   "20",
+   "24"
+  ],
+  "explanation": "Subtract 6 each time. 27 - 6 = 21.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v15-q092": {
+  "subtopic": "Constant multiplication",
+  "prompt": "What number comes next: 2, 8, 32, 128, ____?",
+  "correct": "512",
+  "wrong": [
+   "256",
+   "384",
+   "160"
+  ],
+  "explanation": "Multiply by 4 each time. 128 x 4 = 512.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v10-q092": {
+  "subtopic": "Fraction sequence",
+  "prompt": "What number comes next: 1/2, 1, 3/2, 2, ____?",
+  "correct": "5/2",
+  "wrong": [
+   "3",
+   "9/4",
+   "7/2"
+  ],
+  "explanation": "Add 1/2 each time. 2 + 1/2 = 5/2.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v16-q092": {
+  "subtopic": "Alternating steps",
+  "prompt": "What number comes next: 5, 9, 6, 10, 7, 11, ____?",
+  "correct": "8",
+  "wrong": [
+   "12",
+   "9",
+   "10"
+  ],
+  "explanation": "Add 4, then subtract 3, and repeat. 11 - 3 = 8.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v11-q092": {
+  "subtopic": "Constant decrease",
+  "prompt": "What number comes next: 88, 77, 66, 55, ____?",
+  "correct": "44",
+  "wrong": [
+   "45",
+   "43",
+   "33"
+  ],
+  "explanation": "Subtract 11 each time. 55 - 11 = 44.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v09-q093": {
+  "subtopic": "Descending squares",
+  "prompt": "What number comes next: 121, 100, 81, 64, ____?",
+  "correct": "49",
+  "wrong": [
+   "47",
+   "54",
+   "36"
+  ],
+  "explanation": "These are the squares of 11, 10, 9, and 8. The next is 7 x 7 = 49.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v18-q092": {
+  "subtopic": "Doubling fractions",
+  "prompt": "What number comes next: 1/16, 1/8, 1/4, 1/2, ____?",
+  "correct": "1",
+  "wrong": [
+   "3/4",
+   "2",
+   "1 1/2"
+  ],
+  "explanation": "Double each term. 1/2 x 2 = 1.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v20-q092": {
+  "subtopic": "Repeated terms",
+  "prompt": "What number comes next: 10, 20, 20, 30, 30, 40, ____?",
+  "correct": "40",
+  "wrong": [
+   "50",
+   "45",
+   "30"
+  ],
+  "explanation": "Add 10, then repeat the number. After reaching 40, repeat it: 40.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v06-q091": {
+  "subtopic": "Constant decrease",
+  "prompt": "What number comes next: 102, 94, 86, 78, ____?",
+  "correct": "70",
+  "wrong": [
+   "68",
+   "71",
+   "72"
+  ],
+  "explanation": "Subtract 8 each time. 78 - 8 = 70.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v16-q093": {
+  "subtopic": "Constant multiplication",
+  "prompt": "What number comes next: 1, 3, 9, 27, ____?",
+  "correct": "81",
+  "wrong": [
+   "36",
+   "54",
+   "63"
+  ],
+  "explanation": "Multiply by 3 each time. 27 x 3 = 81.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v12-q091": {
+  "subtopic": "Alternating steps",
+  "prompt": "What number comes next: 17, 15, 18, 16, 19, 17, ____?",
+  "correct": "20",
+  "wrong": [
+   "15",
+   "18",
+   "21"
+  ],
+  "explanation": "Subtract 2, then add 3, and repeat. 17 + 3 = 20.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v12-q095": {
+  "subtopic": "Two operations",
+  "prompt": "What number comes next: 3, 4, 12, 13, 39, 40, ____?",
+  "correct": "120",
+  "wrong": [
+   "41",
+   "80",
+   "117"
+  ],
+  "explanation": "Add 1, then multiply by 3, and repeat. 40 x 3 = 120.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v10-q097": {
+  "subtopic": "Two operations",
+  "prompt": "What number comes next: 90, 45, 50, 25, 30, ____?",
+  "correct": "15",
+  "wrong": [
+   "10",
+   "20",
+   "35"
+  ],
+  "explanation": "Divide by 2, then add 5, and repeat. 30 / 2 = 15.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v07-q095": {
+  "subtopic": "Sum of two terms",
+  "prompt": "What number comes next: 5, 6, 11, 17, 28, ____?",
+  "correct": "45",
+  "wrong": [
+   "39",
+   "44",
+   "46"
+  ],
+  "explanation": "Each term is the sum of the two before it. 17 + 28 = 45.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v14-q094": {
+  "subtopic": "Alternating increases",
+  "prompt": "What number comes next: 3, 5, 8, 10, 13, 15, ____?",
+  "correct": "18",
+  "wrong": [
+   "17",
+   "19",
+   "20"
+  ],
+  "explanation": "Add 2, then add 3, and repeat. 15 + 3 = 18.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v08-q098": {
+  "subtopic": "Interleaved sequences",
+  "prompt": "What number comes next: 2, 5, 4, 10, 8, 15, 16, ____?",
+  "correct": "20",
+  "wrong": [
+   "24",
+   "18",
+   "32"
+  ],
+  "explanation": "Two sequences alternate: 2, 4, 8, 16 doubles, while 5, 10, 15 adds 5. The next term belongs to the second one: 15 + 5 = 20.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v17-q095": {
+  "subtopic": "Growing decreases",
+  "prompt": "What number comes next: 40, 39, 36, 31, 24, ____?",
+  "correct": "15",
+  "wrong": [
+   "13",
+   "17",
+   "19"
+  ],
+  "explanation": "Subtract 1, 3, 5, and 7. Next, subtract 9: 24 - 9 = 15.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v11-q094": {
+  "subtopic": "Interleaved sequences",
+  "prompt": "What number comes next: 60, 12, 50, 14, 40, 16, ____?",
+  "correct": "30",
+  "wrong": [
+   "18",
+   "20",
+   "35"
+  ],
+  "explanation": "Two sequences alternate: 60, 50, 40 falls by 10, while 12, 14, 16 rises by 2. The next term is 40 - 10 = 30.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v06-q094": {
+  "subtopic": "Skipped numbers",
+  "prompt": "What number comes next: 1, 2, 4, 5, 7, 8, ____?",
+  "correct": "10",
+  "wrong": [
+   "9",
+   "11",
+   "12"
+  ],
+  "explanation": "Add 1, then add 2, and repeat, which skips the multiples of 3. 8 + 2 = 10.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v10-q096": {
+  "subtopic": "Constant multiplication",
+  "prompt": "What number comes next: 0.5, 1.5, 4.5, 13.5, ____?",
+  "correct": "40.5",
+  "wrong": [
+   "27",
+   "36.5",
+   "45.5"
+  ],
+  "explanation": "Multiply by 3 each time. 13.5 x 3 = 40.5.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v10-q094": {
+  "subtopic": "Two operations",
+  "prompt": "What number comes next: 3, 6, 5, 10, 9, 18, ____?",
+  "correct": "17",
+  "wrong": [
+   "36",
+   "16",
+   "19"
+  ],
+  "explanation": "Multiply by 2, then subtract 1, and repeat. 18 - 1 = 17.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v08-q102": {
+  "subtopic": "Equal groups",
+  "prompt": "Every packet holds 4 pens and 6 pencils. How many pencils are in 7 packets?",
+  "correct": "42",
+  "wrong": [
+   "28",
+   "46",
+   "70"
+  ],
+  "explanation": "Each packet has 6 pencils, so 7 packets have 7 x 6 = 42 pencils.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v15-q103": {
+  "subtopic": "Ratio",
+  "prompt": "A cook uses 5 cups of water for every 3 cups of rice. How much water is needed for 12 cups of rice?",
+  "correct": "20 cups",
+  "wrong": [
+   "14 cups",
+   "15 cups",
+   "17 cups"
+  ],
+  "explanation": "12 cups of rice is 4 groups of 3 cups. The water needed is 4 x 5 = 20 cups.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v04-q115": {
+  "subtopic": "Comparing growth",
+  "prompt": "Fund A has PHP 5,000 and grows by PHP 400 a month. Fund B has PHP 8,000 and grows by PHP 250 a month. After how many months will the two funds be equal?",
+  "correct": "20 months",
+  "wrong": [
+   "12 months",
+   "15 months",
+   "30 months"
+  ],
+  "explanation": "Fund B leads by PHP 3,000, and the gap closes by 400 - 250 = PHP 150 a month. 3,000 / 150 = 20 months.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v21-q112": {
+  "subtopic": "Net rate",
+  "prompt": "A faucet adds 25 liters a minute to an empty 300-liter tank, while a leak loses 10 liters a minute. How long will it take to fill the tank?",
+  "correct": "20 minutes",
+  "wrong": [
+   "12 minutes",
+   "25 minutes",
+   "30 minutes"
+  ],
+  "explanation": "The tank gains 25 - 10 = 15 liters a minute. 300 / 15 = 20 minutes.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v12-q103": {
+  "subtopic": "Equal parts",
+  "prompt": "A 96-page manual has 8 chapters of equal length. How many pages are in 5 chapters?",
+  "correct": "60 pages",
+  "wrong": [
+   "40 pages",
+   "48 pages",
+   "72 pages"
+  ],
+  "explanation": "Each chapter has 96 / 8 = 12 pages. Five chapters have 5 x 12 = 60 pages.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v20-q101": {
+  "subtopic": "Fixed and repeated cost",
+  "prompt": "A cooking class charges PHP 350 per session and a single PHP 500 fee for materials. How much do 4 sessions cost in all?",
+  "correct": "PHP 1,900",
+  "wrong": [
+   "PHP 1,400",
+   "PHP 1,850",
+   "PHP 3,400"
+  ],
+  "explanation": "Four sessions cost 4 x 350 = PHP 1,400. Adding the PHP 500 fee gives PHP 1,900.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v14-q116": {
+  "subtopic": "Combined work",
+  "prompt": "One pump empties half of a full tank in 3 hours. A second pump empties the whole tank in 3 hours. Working together, how long will they take to empty a full tank?",
+  "correct": "2 hours",
+  "wrong": [
+   "1 hour 30 minutes",
+   "3 hours",
+   "4 hours 30 minutes"
+  ],
+  "explanation": "The first pump needs 6 hours for the whole tank. Together they empty 1/6 + 1/3 = 1/2 of the tank each hour, so a full tank takes 2 hours.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v20-q113": {
+  "subtopic": "Combined rate",
+  "prompt": "Printer A prints 40 pages a minute, and Printer B prints 60. They start together on a 900-page job. How many pages will Printer B have printed when the job is done?",
+  "correct": "540",
+  "wrong": [
+   "360",
+   "450",
+   "600"
+  ],
+  "explanation": "Together they print 100 pages a minute, so the job takes 9 minutes. Printer B prints 9 x 60 = 540 pages.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v08-q115": {
+  "subtopic": "Finding a missing rate",
+  "prompt": "Pump A alone fills a tank in 6 hours. It runs alone for 3 hours, and then Pump B joins it. The tank is full 1 hour later. How long would Pump B take to fill the tank alone?",
+  "correct": "3 hours",
+  "wrong": [
+   "2 hours",
+   "4 hours",
+   "6 hours"
+  ],
+  "explanation": "Pump A runs for 4 hours and fills 4/6, or 2/3, of the tank. Pump B fills the other 1/3 in 1 hour, so it needs 3 hours for the whole tank.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v17-q103": {
+  "subtopic": "Ratio and difference",
+  "prompt": "A hall has 4 chairs for every table. It has 60 more chairs than tables. How many tables are there?",
+  "correct": "20",
+  "wrong": [
+   "12",
+   "15",
+   "80"
+  ],
+  "explanation": "For each table there are 3 more chairs than tables. 60 / 3 = 20 tables.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v12-q116": {
+  "subtopic": "Staggered start",
+  "prompt": "A tank holds 500 liters. Pump A removes 50 liters a minute, and Pump B removes 30 liters a minute. Pump B starts 2 minutes after Pump A. How long after Pump A starts will the tank be empty?",
+  "correct": "7 minutes",
+  "wrong": [
+   "5 minutes",
+   "8 minutes",
+   "10 minutes"
+  ],
+  "explanation": "Pump A removes 100 liters in the first 2 minutes. The remaining 400 liters go at 80 liters a minute, which takes 5 minutes. The total is 2 + 5 = 7 minutes.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v15-q115": {
+  "subtopic": "Staggered start",
+  "prompt": "Ana can sort a batch of mail in 8 hours, and Ben works twice as fast. Ana works alone for 2 hours, and then Ben joins her until the batch is done. How long does the whole job take?",
+  "correct": "4 hours",
+  "wrong": [
+   "2 hours",
+   "3 hours",
+   "5 hours"
+  ],
+  "explanation": "Ana finishes 2/8, or 1/4, alone. Together they do 1/8 + 1/4 = 3/8 of the job each hour, so the remaining 3/4 takes 2 hours. The total is 2 + 2 = 4 hours.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v16-q102": {
+  "subtopic": "Half price",
+  "prompt": "A ticket costs PHP 180, and children pay half. How much do 2 adults and 3 children pay in all?",
+  "correct": "PHP 630",
+  "wrong": [
+   "PHP 540",
+   "PHP 720",
+   "PHP 900"
+  ],
+  "explanation": "Two adults pay 2 x 180 = PHP 360. Three children pay 3 x 90 = PHP 270. The total is PHP 630.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v06-q111": {
+  "subtopic": "Probability",
+  "prompt": "A drawer has only red, blue, and green pens. The probability of picking a red pen is 1/4, and the probability of picking a blue pen is 1/3. What is the probability of picking a green pen?",
+  "correct": "5/12",
+  "wrong": [
+   "7/12",
+   "1/2",
+   "2/3"
+  ],
+  "explanation": "The three probabilities add up to 1. Red and blue make 1/4 + 1/3 = 7/12, so green is 1 - 7/12 = 5/12.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v19-q110": {
+  "subtopic": "Changing concentration",
+  "prompt": "How many liters of water must evaporate from 40 liters of a 15% salt solution to make it a 20% solution?",
+  "correct": "10 liters",
+  "wrong": [
+   "5 liters",
+   "8 liters",
+   "30 liters"
+  ],
+  "explanation": "The salt stays at 15% of 40 = 6 liters. Six liters is 20% of 30 liters, so 40 - 30 = 10 liters of water must evaporate.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v10-q113": {
+  "subtopic": "Comparing rates",
+  "prompt": "Two pipes fill a 600-liter tank in 10 minutes. Pipe A adds 3 times as much water per minute as Pipe B. How many liters does Pipe A add per minute?",
+  "correct": "45 liters",
+  "wrong": [
+   "15 liters",
+   "20 liters",
+   "60 liters"
+  ],
+  "explanation": "Together they add 600 / 10 = 60 liters a minute. Pipe A supplies 3 of every 4 parts: 60 x 3/4 = 45 liters.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v12-q110": {
+  "subtopic": "Probability",
+  "prompt": "A drawer has 4 red and 6 blue tags. Two tags are drawn without replacement. What is the probability of getting one of each color?",
+  "correct": "8/15",
+  "wrong": [
+   "4/15",
+   "12/25",
+   "2/5"
+  ],
+  "explanation": "Red then blue is 4/10 x 6/9 = 4/15. Blue then red is also 4/15. The total is 8/15.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v07-q114": {
+  "subtopic": "Two unknowns",
+  "prompt": "A parking lot has 30 vehicles, all cars with 4 wheels or motorcycles with 2 wheels. There are 84 wheels in all. How many cars are there?",
+  "correct": "12",
+  "wrong": [
+   "14",
+   "18",
+   "21"
+  ],
+  "explanation": "If all 30 were motorcycles, there would be 60 wheels. Each car adds 2 more, so there are (84 - 60) / 2 = 12 cars.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v05-q084": {
+  "subtopic": "Comparing fractions",
+  "prompt": "How much greater is 5/6 than 3/4?",
+  "correct": "1/12",
+  "wrong": [
+   "1/2",
+   "1/6",
+   "1/24"
+  ],
+  "explanation": "5/6 = 10/12 and 3/4 = 9/12. The difference is 1/12.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v13-q086": {
+  "subtopic": "Ordering fractions",
+  "prompt": "Which fraction is between 1/2 and 2/3?",
+  "correct": "3/5",
+  "wrong": [
+   "3/4",
+   "4/9",
+   "5/7"
+  ],
+  "explanation": "1/2 is 0.5 and 2/3 is about 0.67. 3/5 is 0.6, which is between them.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v08-q085": {
+  "subtopic": "Finding the percent",
+  "prompt": "₱30 is what percent of ₱750?",
+  "correct": "4%",
+  "wrong": [
+   "2.5%",
+   "25%",
+   "40%"
+  ],
+  "explanation": "30 / 750 = 0.04, which is 4%.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v09-q085": {
+  "subtopic": "Finding the whole",
+  "prompt": "Forty percent of a number is 60. What is the number?",
+  "correct": "150",
+  "wrong": [
+   "24",
+   "100",
+   "240"
+  ],
+  "explanation": "40% of the number is 60, so divide: 60 / 0.40 = 150.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v16-q088": {
+  "subtopic": "Proportion",
+  "prompt": "If 4 : 7 is equal to 20 : x, what is the value of x?",
+  "correct": "35",
+  "wrong": [
+   "23",
+   "28",
+   "80"
+  ],
+  "explanation": "20 is 5 times 4, so x is 5 times 7, which is 35.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v16-q083": {
+  "subtopic": "Multiplication order",
+  "prompt": "What is 25 x 17 x 4?",
+  "correct": "1,700",
+  "wrong": [
+   "425",
+   "1,360",
+   "1,800"
+  ],
+  "explanation": "Multiply 25 x 4 first to get 100. Then 100 x 17 = 1,700.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v20-q088": {
+  "subtopic": "Equivalent ratios",
+  "prompt": "Which ratio is equal to 9:12?",
+  "correct": "15:20",
+  "wrong": [
+   "12:15",
+   "18:21",
+   "4:3"
+  ],
+  "explanation": "9:12 is 3:4 in lowest terms. 15:20 is also 3:4.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v20-q086": {
+  "subtopic": "Fraction of a fraction",
+  "prompt": "What is 2/3 of 3/4 of 60?",
+  "correct": "30",
+  "wrong": [
+   "20",
+   "40",
+   "45"
+  ],
+  "explanation": "3/4 of 60 is 45. Then 2/3 of 45 is 30.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v20-q087": {
+  "subtopic": "Percent above 100",
+  "prompt": "What is 150% of 64?",
+  "correct": "96",
+  "wrong": [
+   "32",
+   "80",
+   "128"
+  ],
+  "explanation": "100% of 64 is 64, and 50% is 32. Together they make 96.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+ },
+ "v11-q152": {
+  "subtopic": "Seating order",
+  "prompt": "Five people sit in a row of five chairs. Ana is in the middle. Ben is immediately to the left of Ana, and Carl is in the last chair on the right. Dina is not next to Ben. Which chair does Eli have, counting from the left?",
+  "correct": "First",
+  "wrong": [
+   "Second",
+   "Fourth",
+   "Fifth"
+  ],
+  "explanation": "Ana has chair 3, Ben has chair 2, and Carl has chair 5. Dina cannot take chair 1 because it is next to Ben, so she has chair 4. Eli has the first chair.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock"
+ },
+ "v15-q152": {
+  "subtopic": "Matching",
+  "prompt": "Lito, Mara, and Noel each have one folder. The folders are red, blue, and green. Lito's folder is not red. Mara's folder is neither red nor green. Which statement must be true?",
+  "correct": "Noel has the red folder.",
+  "wrong": [
+   "Lito has the blue folder.",
+   "Mara has the green folder.",
+   "Noel has the green folder."
+  ],
+  "explanation": "Mara must have blue. Lito does not have red, so it must be green. That leaves the red folder for Noel.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock"
+ },
+ "v18-q152": {
+  "subtopic": "Conditional rule",
+  "prompt": "An office opens on exactly four of the five weekdays. If it opens on Monday, it does not open on Wednesday. This week, it opened on Wednesday. On which weekday was it closed?",
+  "correct": "Monday",
+  "wrong": [
+   "Tuesday",
+   "Thursday",
+   "Friday"
+  ],
+  "explanation": "If the office had opened on Monday, it would not have opened on Wednesday. It did open on Wednesday, so it was closed on Monday, its only closed weekday.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock"
+ },
+ "v20-q154": {
+  "subtopic": "Comparing weights",
+  "prompt": "Four boxes P, Q, R, and S have different weights. P is heavier than Q. R is lighter than Q. S is heavier than R. Which box must be the lightest?",
+  "correct": "R",
+  "wrong": [
+   "P",
+   "Q",
+   "S"
+  ],
+  "explanation": "P is heavier than Q, and Q is heavier than R, so P and Q are both heavier than R. S is also heavier than R. R is the lightest.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock"
+ },
+ "v16-q127": {
+  "subtopic": "Paired roles",
+  "prompt": "LENDER is to BORROWER as LANDLORD is to _____.",
+  "correct": "TENANT",
+  "wrong": [
+   "HOUSE",
+   "RENT",
+   "AGENT"
+  ],
+  "explanation": "A lender lets a borrower use money, and a landlord lets a tenant use a property. Rent is what the tenant pays.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock"
+ },
+ "v21-q052": {
+  "subtopic": "Commas in dates",
+  "prompt": "In which sentence is the date punctuated correctly?",
+  "correct": "She started work on June 3, 2024, in Cebu.",
+  "wrong": [
+   "She started work on June, 3 2024 in Cebu.",
+   "She started work on June 3 2024, in Cebu.",
+   "She started work, on June 3, 2024 in Cebu."
+  ],
+  "explanation": "In a full date, commas set off the year: June 3, 2024, in Cebu.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock"
+ },
+ "v07-q056": {
+  "subtopic": "English structure - logical comparison",
+  "prompt": "Which sentence makes a logically complete comparison?",
+  "correct": "The population of Davao is larger than that of Iloilo.",
+  "wrong": [
+   "The population of Davao is larger than Iloilo.",
+   "The population of Davao is more larger than that of Iloilo.",
+   "Davao is larger than the population of Iloilo."
+  ],
+  "explanation": "A population must be compared with a population, which is what that of Iloilo means. More larger is a double comparative.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock"
+ },
+ "v02-q048": {
+  "subtopic": "Pagkilala sa mali",
+  "prompt": "Sa pangungusap na 'Si Liza at Marco ay sabay na dumating sa pulong,' aling salita ang dapat palitan?",
+  "correct": "Si",
+  "wrong": [
+   "ay",
+   "na",
+   "sa"
+  ],
+  "explanation": "Dalawang tao ang paksa, kaya 'Sina' ang dapat gamitin: Sina Liza at Marco ay sabay na dumating sa pulong.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock"
+ },
+ "v12-q040": {
+  "subtopic": "Pagbuo ng pangungusap - ugnayang lohikal",
+  "prompt": "May dalang payong si Ana; _____, hindi siya nabasa nang bumuhos ang ulan.",
+  "correct": "dahil dito",
+  "wrong": [
+   "gayunman",
+   "halimbawa",
+   "sa kabilang banda"
+  ],
+  "explanation": "Ang pagdadala ng payong ang sanhi, at ang hindi pagkabasa ang bunga. Ang 'dahil dito' ang nag-uugnay ng sanhi at bunga.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock"
+ },
+ "v09-q016": {
+  "subtopic": "Motherhood and childhood",
+  "prompt": "Under UDHR Article 25, how should children born outside marriage be treated?",
+  "correct": "They have the same social protection as other children.",
+  "wrong": [
+   "They have social protection only if the father supports them.",
+   "They have social protection until they start school.",
+   "They have the social protection that each family chooses."
+  ],
+  "explanation": "Article 25(2) says that all children, whether born in or out of wedlock, shall enjoy the same social protection.",
+  "provenance": "Universal Declaration of Human Rights, Article 25(2); original item, 2026-12-22"
+ }
+}

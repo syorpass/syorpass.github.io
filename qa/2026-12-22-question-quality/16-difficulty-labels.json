@@ -1,0 +1,448 @@
+{
+ "v01-q095": {
+  "difficulty": "medium",
+  "seconds": 70
+ },
+ "v01-q151": {
+  "difficulty": "hard",
+  "seconds": 95
+ },
+ "v02-q051": {
+  "difficulty": "medium",
+  "seconds": 70
+ },
+ "v02-q052": {
+  "difficulty": "medium",
+  "seconds": 70
+ },
+ "v02-q130": {
+  "difficulty": "medium",
+  "seconds": 70
+ },
+ "v02-q161": {
+  "difficulty": "hard",
+  "seconds": 95
+ },
+ "v02-q168": {
+  "difficulty": "hard",
+  "seconds": 95
+ },
+ "v02-q169": {
+  "difficulty": "hard",
+  "seconds": 95
+ },
+ "v03-q051": {
+  "difficulty": "medium",
+  "seconds": 70
+ },
+ "v03-q052": {
+  "difficulty": "medium",
+  "seconds": 70
+ },
+ "v03-q061": {
+  "difficulty": "medium",
+  "seconds": 70
+ },
+ "v03-q161": {
+  "difficulty": "hard",
+  "seconds": 95
+ },
+ "v03-q169": {
+  "difficulty": "hard",
+  "seconds": 95
+ },
+ "v03-q170": {
+  "difficulty": "hard",
+  "seconds": 95
+ },
+ "v04-q025": {
+  "difficulty": "medium",
+  "seconds": 70
+ },
+ "v04-q040": {
+  "difficulty": "medium",
+  "seconds": 70
+ },
+ "v04-q050": {
+  "difficulty": "medium",
+  "seconds": 70
+ },
+ "v04-q157": {
+  "difficulty": "hard",
+  "seconds": 95
+ },
+ "v04-q161": {
+  "difficulty": "hard",
+  "seconds": 95
+ },
+ "v04-q170": {
+  "difficulty": "hard",
+  "seconds": 95
+ },
+ "v05-q025": {
+  "difficulty": "medium",
+  "seconds": 70
+ },
+ "v05-q050": {
+  "difficulty": "medium",
+  "seconds": 70
+ },
+ "v05-q157": {
+  "difficulty": "hard",
+  "seconds": 95
+ },
+ "v05-q161": {
+  "difficulty": "hard",
+  "seconds": 95
+ },
+ "v06-q025": {
+  "difficulty": "medium",
+  "seconds": 70
+ },
+ "v06-q040": {
+  "difficulty": "medium",
+  "seconds": 70
+ },
+ "v06-q156": {
+  "difficulty": "hard",
+  "seconds": 95
+ },
+ "v06-q170": {
+  "difficulty": "hard",
+  "seconds": 95
+ },
+ "v07-q030": {
+  "difficulty": "medium",
+  "seconds": 70
+ },
+ "v07-q046": {
+  "difficulty": "medium",
+  "seconds": 70
+ },
+ "v07-q157": {
+  "difficulty": "hard",
+  "seconds": 95
+ },
+ "v07-q170": {
+  "difficulty": "hard",
+  "seconds": 95
+ },
+ "v08-q030": {
+  "difficulty": "medium",
+  "seconds": 70
+ },
+ "v08-q097": {
+  "difficulty": "medium",
+  "seconds": 70
+ },
+ "v08-q157": {
+  "difficulty": "hard",
+  "seconds": 95
+ },
+ "v08-q161": {
+  "difficulty": "hard",
+  "seconds": 95
+ },
+ "v09-q030": {
+  "difficulty": "medium",
+  "seconds": 70
+ },
+ "v09-q098": {
+  "difficulty": "medium",
+  "seconds": 70
+ },
+ "v09-q168": {
+  "difficulty": "hard",
+  "seconds": 95
+ },
+ "v09-q169": {
+  "difficulty": "hard",
+  "seconds": 95
+ },
+ "v10-q030": {
+  "difficulty": "medium",
+  "seconds": 70
+ },
+ "v10-q090": {
+  "difficulty": "medium",
+  "seconds": 70
+ },
+ "v10-q156": {
+  "difficulty": "hard",
+  "seconds": 95
+ },
+ "v10-q167": {
+  "difficulty": "hard",
+  "seconds": 95
+ },
+ "v11-q030": {
+  "difficulty": "medium",
+  "seconds": 70
+ },
+ "v11-q090": {
+  "difficulty": "medium",
+  "seconds": 70
+ },
+ "v11-q157": {
+  "difficulty": "hard",
+  "seconds": 95
+ },
+ "v11-q160": {
+  "difficulty": "hard",
+  "seconds": 95
+ },
+ "v12-q030": {
+  "difficulty": "medium",
+  "seconds": 70
+ },
+ "v12-q040": {
+  "difficulty": "medium",
+  "seconds": 70
+ },
+ "v12-q090": {
+  "difficulty": "medium",
+  "seconds": 70
+ },
+ "v12-q130": {
+  "difficulty": "medium",
+  "seconds": 70
+ },
+ "v12-q157": {
+  "difficulty": "hard",
+  "seconds": 95
+ },
+ "v12-q161": {
+  "difficulty": "hard",
+  "seconds": 95
+ },
+ "v12-q167": {
+  "difficulty": "hard",
+  "seconds": 95
+ },
+ "v12-q169": {
+  "difficulty": "hard",
+  "seconds": 95
+ },
+ "v13-q030": {
+  "difficulty": "medium",
+  "seconds": 70
+ },
+ "v13-q090": {
+  "difficulty": "medium",
+  "seconds": 70
+ },
+ "v13-q098": {
+  "difficulty": "medium",
+  "seconds": 70
+ },
+ "v13-q156": {
+  "difficulty": "hard",
+  "seconds": 95
+ },
+ "v13-q157": {
+  "difficulty": "hard",
+  "seconds": 95
+ },
+ "v13-q161": {
+  "difficulty": "hard",
+  "seconds": 95
+ },
+ "v14-q030": {
+  "difficulty": "medium"
+ },
+ "v14-q090": {
+  "difficulty": "medium"
+ },
+ "v14-q098": {
+  "difficulty": "medium"
+ },
+ "v14-q157": {
+  "difficulty": "hard"
+ },
+ "v14-q161": {
+  "difficulty": "hard"
+ },
+ "v14-q168": {
+  "difficulty": "hard"
+ },
+ "v15-q030": {
+  "difficulty": "medium"
+ },
+ "v15-q050": {
+  "difficulty": "medium"
+ },
+ "v15-q060": {
+  "difficulty": "medium"
+ },
+ "v15-q090": {
+  "difficulty": "medium"
+ },
+ "v15-q130": {
+  "difficulty": "medium"
+ },
+ "v15-q156": {
+  "difficulty": "hard"
+ },
+ "v15-q157": {
+  "difficulty": "hard"
+ },
+ "v15-q165": {
+  "difficulty": "hard"
+ },
+ "v15-q166": {
+  "difficulty": "hard"
+ },
+ "v15-q169": {
+  "difficulty": "hard"
+ },
+ "v16-q030": {
+  "difficulty": "medium"
+ },
+ "v16-q050": {
+  "difficulty": "medium"
+ },
+ "v16-q060": {
+  "difficulty": "medium"
+ },
+ "v16-q090": {
+  "difficulty": "medium"
+ },
+ "v16-q130": {
+  "difficulty": "medium"
+ },
+ "v16-q156": {
+  "difficulty": "hard"
+ },
+ "v16-q157": {
+  "difficulty": "hard"
+ },
+ "v16-q158": {
+  "difficulty": "hard"
+ },
+ "v16-q164": {
+  "difficulty": "hard"
+ },
+ "v16-q169": {
+  "difficulty": "hard"
+ },
+ "v17-q030": {
+  "difficulty": "medium"
+ },
+ "v17-q050": {
+  "difficulty": "medium"
+ },
+ "v17-q060": {
+  "difficulty": "medium"
+ },
+ "v17-q090": {
+  "difficulty": "medium"
+ },
+ "v17-q157": {
+  "difficulty": "hard"
+ },
+ "v17-q158": {
+  "difficulty": "hard"
+ },
+ "v17-q163": {
+  "difficulty": "hard"
+ },
+ "v17-q166": {
+  "difficulty": "hard"
+ },
+ "v18-q030": {
+  "difficulty": "medium"
+ },
+ "v18-q050": {
+  "difficulty": "medium"
+ },
+ "v18-q060": {
+  "difficulty": "medium"
+ },
+ "v18-q090": {
+  "difficulty": "medium"
+ },
+ "v18-q156": {
+  "difficulty": "hard"
+ },
+ "v18-q157": {
+  "difficulty": "hard"
+ },
+ "v18-q160": {
+  "difficulty": "hard"
+ },
+ "v18-q163": {
+  "difficulty": "hard"
+ },
+ "v19-q030": {
+  "difficulty": "medium"
+ },
+ "v19-q050": {
+  "difficulty": "medium"
+ },
+ "v19-q060": {
+  "difficulty": "medium"
+ },
+ "v19-q090": {
+  "difficulty": "medium"
+ },
+ "v19-q156": {
+  "difficulty": "hard"
+ },
+ "v19-q157": {
+  "difficulty": "hard"
+ },
+ "v19-q160": {
+  "difficulty": "hard"
+ },
+ "v19-q163": {
+  "difficulty": "hard"
+ },
+ "v20-q030": {
+  "difficulty": "medium"
+ },
+ "v20-q090": {
+  "difficulty": "medium"
+ },
+ "v20-q158": {
+  "difficulty": "hard"
+ },
+ "v20-q165": {
+  "difficulty": "hard"
+ },
+ "v21-q030": {
+  "difficulty": "medium"
+ },
+ "v21-q059": {
+  "difficulty": "medium"
+ },
+ "v21-q156": {
+  "difficulty": "hard"
+ },
+ "v21-q158": {
+  "difficulty": "hard"
+ },
+ "v22-q030": {
+  "difficulty": "medium"
+ },
+ "v22-q059": {
+  "difficulty": "medium"
+ },
+ "v22-q157": {
+  "difficulty": "hard"
+ },
+ "v22-q158": {
+  "difficulty": "hard"
+ },
+ "v23-q030": {
+  "difficulty": "medium"
+ },
+ "v23-q060": {
+  "difficulty": "medium"
+ },
+ "v23-q157": {
+  "difficulty": "hard"
+ },
+ "v23-q158": {
+  "difficulty": "hard"
+ }
+}
