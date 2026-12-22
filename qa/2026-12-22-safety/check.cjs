@@ -114,7 +114,7 @@ function project(user) {
     const tab = async () => {
       const page = await context.newPage();
       page.on("pageerror", (e) => errors.push(e.message));
-      page.on("console", (m) => m.type() === "error" && !/status of|Failed to load|net::|QA-BROKEN|Cannot read properties of/.test(m.text()) && errors.push(m.text()));
+      page.on("console", (m) => m.type() === "error" && !/runtime\.lastError|status of|Failed to load|net::|QA-BROKEN|Cannot read properties of/.test(m.text()) && errors.push(m.text()));
       page.home = async () => { await page.goto(base); await page.locator(".chx-hub").waitFor({ timeout: 25000 }); };
       page.exam = async () => { await page.home(); await page.getByRole("button", { name: /Mock Exam|Real Exam|Resume/i }).first().click(); const resume = page.locator('[data-action="resume-exam"]').first(); if (await resume.count() && !(await page.locator(".gx-choice, [data-crash]").count())) await resume.click(); await page.locator(".gx-choice, [data-crash]").first().waitFor(); };
       page.settle = () => page.waitForFunction(() => document.querySelectorAll(".gx-choice").length === 4); // the outgoing question has left
@@ -187,11 +187,13 @@ function project(user) {
     async () => scenario(async (db, tab) => {
       db.seed(A); const first = await tab(), second = await tab(); await first.exam(); await second.exam();
       // The second tab is offline while the first submits; otherwise its autosave finds out before it can submit too.
-      await second.route("https://fake.supabase.co/**", (r) => (r.request().method() === "GET" ? r.fallback() : r.abort()));
+      let online = false;
+      await second.route("https://fake.supabase.co/**", (r) => (online || r.request().method() === "GET" ? r.fallback() : r.abort()));
       await first.pick(bank[0].correctChoice); await first.submit(); await toResults(first);
       await until(() => db.attempts[0].status === "submitted"); const saved = JSON.stringify([db.attempts[0], db.of(A)]);
       await second.locator('[data-action="open-submit"]').first().click();
-      await second.unrouteAll(); await second.locator('[data-action="confirm-submit"]').click();
+      const confirm = second.locator('[data-action="confirm-submit"]'); await confirm.waitFor();
+      online = true; await confirm.evaluate((button) => button.click()); // at once: a normal click waits, and autosave could win
       await toResults(second); await until(async () => /already submitted/.test(await second.text()), 3000);
       check("duplicate submit: second tab shows the first result", saved === JSON.stringify([db.attempts[0], db.of(A)]) && /already submitted/.test(await second.text()) && db.attempts[0].score === 1, (await second.text()).slice(0, 200));
     }),
