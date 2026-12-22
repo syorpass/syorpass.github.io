@@ -1,0 +1,626 @@
+{
+ "v02-q019": {
+  "subtopic": "Who collects which waste",
+  "prompt": "RA 9003 divides collection work between barangays and the city or municipality. Which waste must the city or municipality collect?",
+  "correct": "Non-recyclable materials and special wastes",
+  "wrong": [
+   "Biodegradable and compostable wastes",
+   "Reusable containers and packaging",
+   "All waste, whatever its type"
+  ],
+  "explanation": "Section 10 places segregation and collection of biodegradable, compostable, and reusable wastes at the barangay level, while the city or municipality collects non-recyclable materials and special wastes.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 10"
+  }
+ },
+ "v08-q017": {
+  "subtopic": "Leachate",
+  "prompt": "What is leachate, which sanitary landfills must collect and treat?",
+  "correct": "Contaminated liquid that comes from decomposing waste",
+  "wrong": [
+   "Gas released when buried waste breaks down",
+   "Soil spread daily over newly dumped waste",
+   "Ash left after waste has been burned"
+  ],
+  "explanation": "Section 3(q) defines leachate as the contaminated liquid produced when waste decomposes and when water percolates through it. Untreated, it can reach groundwater.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 3(q)"
+  }
+ },
+ "v10-q017": {
+  "subtopic": "Special wastes",
+  "prompt": "A family is discarding four items. Which one counts as special waste under RA 9003 and should be handled separately?",
+  "correct": "A can of leftover paint thinner",
+  "wrong": [
+   "A stack of old newspapers",
+   "A bag of vegetable peelings",
+   "A box of clean glass bottles"
+  ],
+  "explanation": "Section 3(pp) lists paints, thinners, batteries, and spray canisters among special wastes. Newspaper and glass are recyclable, and peelings are compostable.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 3(pp)"
+  }
+ },
+ "v15-q018": {
+  "subtopic": "Local waste plans",
+  "prompt": "How many years must a local government solid waste management plan cover under RA 9003?",
+  "correct": "Ten",
+  "wrong": [
+   "Three",
+   "Five",
+   "Twenty"
+  ],
+  "explanation": "Section 16 requires provinces, cities, and municipalities to prepare 10-year solid waste management plans consistent with the national framework.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 16"
+  }
+ },
+ "v05-q017": {
+  "subtopic": "What drives composting",
+  "prompt": "In composting, what breaks organic waste down into a soil-like product?",
+  "correct": "Microorganisms such as bacteria and fungi",
+  "wrong": [
+   "Chemicals added to speed up drying",
+   "High heat from a closed furnace",
+   "Pressure from layers of covering soil"
+  ],
+  "explanation": "Section 3(f) describes composting as the controlled decomposition of organic matter by microorganisms, mainly bacteria and fungi, into a humus-like product.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 3(f)"
+  }
+ },
+ "v08-q018": {
+  "subtopic": "Mixing separated waste",
+  "prompt": "Residents separate their recyclables, but the collector throws them into the same truck compartment as other garbage. How does RA 9003 treat the collector's act?",
+  "correct": "It is a prohibited act",
+  "wrong": [
+   "It is allowed if the truck goes to a sanitary landfill",
+   "It is allowed if the barangay has no recycling buyer",
+   "It is discouraged, but the Act sets no penalty for it"
+  ],
+  "explanation": "Section 48(8) prohibits mixing source-separated recyclable material with other solid waste in any vehicle or container used for collection or disposal, and Section 49 penalizes it.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 48(8)"
+  }
+ },
+ "v10-q019": {
+  "subtopic": "Taking set-out recyclables",
+  "prompt": "At dawn, a passerby takes sorted cans and cardboard that households have set out for the authorized collector. What does RA 9003 say?",
+  "correct": "It is prohibited, because the material was set out for authorized collection",
+  "wrong": [
+   "It is allowed, because the owners have thrown the material away",
+   "It is allowed, because the material will still be recycled",
+   "It is prohibited only if the passerby sells the material"
+  ],
+  "explanation": "Section 48(7) prohibits unauthorized removal of recyclable material intended for collection by authorized persons. Later resale or recycling does not change this.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 48(7)"
+  }
+ },
+ "v12-q018": {
+  "subtopic": "Provincial waste board",
+  "prompt": "Who chairs a Provincial Solid Waste Management Board under RA 9003's general rule?",
+  "correct": "The governor",
+  "wrong": [
+   "The vice governor",
+   "The provincial engineer",
+   "The DENR regional director"
+  ],
+  "explanation": "Section 11 has the governor chair the board. The Act makes special arrangements only for Palawan and Metro Manila.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 11"
+  }
+ },
+ "v15-q017": {
+  "subtopic": "Sharing a recovery facility",
+  "prompt": "Three small neighboring barangays cannot each afford a materials recovery facility. What does RA 9003 allow them to do?",
+  "correct": "Set up one facility as a cluster of barangays",
+  "wrong": [
+   "Skip the facility until their populations grow",
+   "Use an open dump until funds are released",
+   "Leave the duty to the provincial government"
+  ],
+  "explanation": "Section 32 requires a materials recovery facility in every barangay or cluster of barangays, so neighboring barangays may share one.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 32"
+  }
+ },
+ "v20-q017": {
+  "subtopic": "White goods",
+  "prompt": "Which discarded item is an example of \"white goods\" under RA 9003?",
+  "correct": "A broken refrigerator",
+  "wrong": [
+   "A pile of white bond paper",
+   "A sack of spoiled rice",
+   "A torn cotton blanket"
+  ],
+  "explanation": "Section 3(tt) uses \"white goods\" for large worn-out or broken appliances such as stoves, refrigerators, and washing machines. The color of the item has nothing to do with it.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 3(tt)"
+  }
+ },
+ "v07-q018": {
+  "subtopic": "Waste in flood-prone areas",
+  "prompt": "To save on hauling, a market buries its vegetable waste in a lot that floods every rainy season. The manager says the waste is biodegradable. Why is this still a violation of RA 9003?",
+  "correct": "Burying waste in a flood-prone area is prohibited, whatever its type",
+  "wrong": [
+   "Biodegradable waste may be buried only in a sanitary landfill cell",
+   "Market waste must always be sold to a composting company",
+   "Burying waste is prohibited everywhere in the country"
+  ],
+  "explanation": "Section 48(6) prohibits open dumping and burying of biodegradable or non-biodegradable materials in flood-prone areas. The Act does not ban backyard burial everywhere.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 48(6)"
+  }
+ },
+ "v09-q017": {
+  "subtopic": "Penalty for littering",
+  "prompt": "A person convicted of littering under RA 9003 may be fined or made to do something else for the local government. What is it?",
+  "correct": "Render community service",
+  "wrong": [
+   "Attend a seminar at the DENR",
+   "Buy trash bins for the barangay",
+   "Surrender a driver's license"
+  ],
+  "explanation": "Section 49(a) punishes littering with a fine, community service of one to fifteen days in the local government where the act was committed, or both.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 48(1)"
+  }
+ },
+ "v05-q018": {
+  "subtopic": "Landfill liners",
+  "prompt": "Which part of a sanitary landfill mainly keeps contaminated liquid from reaching groundwater?",
+  "correct": "The liner of clay or membrane beneath the waste",
+  "wrong": [
+   "The perforated pipes that draw off gas",
+   "The monitoring wells drilled around the site",
+   "The soil spread over the top of the waste"
+  ],
+  "explanation": "Section 41(a) describes liners of clay or geosynthetic membranes that contain leachate and prevent contaminants from flowing to groundwater. Monitoring wells only check whether contamination has happened.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 41"
+  }
+ },
+ "v11-q018": {
+  "subtopic": "Landfill location",
+  "prompt": "Four sites are offered for a sanitary landfill. Which site fails RA 9003's siting criteria?",
+  "correct": "A cheap lot directly above the town's underground water source",
+  "wrong": [
+   "A lot beside a major road with enough soil for daily cover",
+   "A lot big enough to serve the town for the next five years",
+   "A lot that fits the town's approved land use plan"
+  ],
+  "explanation": "Section 40 requires a site that will not harm aquifers, groundwater reservoirs, or watershed areas. Road access, enough cover soil, a five-year capacity, and fit with the land use plan are all points in favor.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 40(e)"
+  }
+ },
+ "v16-q017": {
+  "subtopic": "Source reduction in a store",
+  "prompt": "Which store practice reduces waste before it is created, instead of managing it afterward?",
+  "correct": "Selling shampoo in refillable containers",
+  "wrong": [
+   "Placing three labeled bins at the exit",
+   "Baling used cartons for a recycler",
+   "Composting unsold fruits at closing time"
+  ],
+  "explanation": "Section 3(nn) defines source reduction as cutting waste before it enters the waste stream, by product design, re-use, and packaging choices. Bins, baling, and composting handle waste that already exists.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 3(nn)"
+  }
+ },
+ "v10-q018": {
+  "subtopic": "Citizen suits",
+  "prompt": "A resident is not personally sick but wants to sue a plant that keeps violating the Clean Air Act (RA 8749). May the resident file a case?",
+  "correct": "Yes, because any citizen may sue to enforce the Act",
+  "wrong": [
+   "No, because only persons harmed by the smoke may sue",
+   "No, because only the environment department may sue",
+   "Yes, but only with the consent of the local council"
+  ],
+  "explanation": "Section 41 allows any citizen to file a civil, criminal, or administrative action to enforce the Act or its rules. Personal injury is not required.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8749",
+   "locator": "Section 41"
+  }
+ },
+ "v18-q019": {
+  "subtopic": "Emission test and registration",
+  "prompt": "A private car is well maintained but has not taken an emission test. Under the Clean Air Act (RA 8749), can its registration be issued?",
+  "correct": "No, because every vehicle must first pass the emission test",
+  "wrong": [
+   "Yes, because the test covers only public utility vehicles",
+   "Yes, because the test is needed only after a complaint",
+   "No, unless the owner pays the emission fee instead"
+  ],
+  "explanation": "Section 21 says no motor vehicle registration shall be issued unless the vehicle passes the emission testing requirement. Paying a fee does not replace the test.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8749",
+   "locator": "Section 21"
+  }
+ },
+ "v20-q018": {
+  "subtopic": "Greenhouse gases",
+  "prompt": "Which group is made up only of greenhouse gases named in the Clean Air Act (RA 8749)?",
+  "correct": "Carbon dioxide, methane, and oxides of nitrogen",
+  "wrong": [
+   "Carbon dioxide, oxygen, and helium",
+   "Methane, oxygen, and lead",
+   "Nitrogen, argon, and carbon dioxide"
+  ],
+  "explanation": "The Act names carbon dioxide, methane, oxides of nitrogen, and chlorofluorocarbons. Oxygen, argon, and ordinary nitrogen gas are normal parts of air, and lead is a metal.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8749",
+   "locator": "Section 5(i)"
+  }
+ },
+ "v08-q019": {
+  "subtopic": "Non-attainment areas",
+  "prompt": "An area already exceeds the standard for one air pollutant. A company wants to open a new plant there that emits the same pollutant. Under the Clean Air Act (RA 8749), what must happen first?",
+  "correct": "Existing sources must cut their emissions of that pollutant by a matching amount",
+  "wrong": [
+   "The company must pay the emission fee for five years in advance",
+   "The standard for the area must be raised to make room for the plant",
+   "The company must build a taller smokestack than the existing plants"
+  ],
+  "explanation": "Section 10 bars new sources of an exceeded pollutant in a non-attainment area without a corresponding reduction from existing sources.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8749",
+   "locator": "Section 10"
+  }
+ },
+ "v09-q019": {
+  "subtopic": "Limits of the incineration ban",
+  "prompt": "The Clean Air Act (RA 8749) bans incineration that emits poisonous and toxic fumes. Which activity does the Act expressly leave out of the ban?",
+  "correct": "Cremating the dead in a crematorium",
+  "wrong": [
+   "Burning hospital waste in an old furnace",
+   "Burning city garbage to make space in a dump",
+   "Burning chemical waste at a factory site"
+  ],
+  "explanation": "Section 20 does not apply the ban to crematoria, food preparation, and other traditional small-scale activities. Municipal, biomedical, and hazardous waste are exactly what the ban covers.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8749",
+   "locator": "Section 20"
+  }
+ },
+ "v11-q019": {
+  "subtopic": "Repeat offenders",
+  "prompt": "A plant is found liable a third time for exceeding the standards of the Clean Air Act (RA 8749). What consequence does the Act set for a third offense?",
+  "correct": "Permanent closure",
+  "wrong": [
+   "A one-year suspension",
+   "A doubled daily fine",
+   "Transfer to another airshed"
+  ],
+  "explanation": "Section 45 adds closure or suspension to the fines until safeguards are in place, and says an establishment liable for a third offense shall suffer permanent closure immediately.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8749",
+   "locator": "Section 45"
+  }
+ },
+ "v16-q019": {
+  "subtopic": "Leaded gasoline",
+  "prompt": "Which motor fuel did the Clean Air Act (RA 8749) ban from manufacture, import, and sale?",
+  "correct": "Leaded gasoline",
+  "wrong": [
+   "Automotive diesel",
+   "Unleaded gasoline",
+   "Liquefied petroleum gas"
+  ],
+  "explanation": "Section 29 prohibits the manufacture, import, and sale of leaded gasoline and of engines that require it. Unleaded gasoline and diesel are allowed but must meet fuel specifications.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8749",
+   "locator": "Section 29"
+  }
+ },
+ "v04-q020": {
+  "subtopic": "Non-point source",
+  "prompt": "A river is polluted by a paper mill's pipe, a hotel's drain, and rainwater that washes fertilizer off many farms. Under the Clean Water Act (RA 9275), which is a non-point source, and why?",
+  "correct": "The farm runoff, because it cannot be traced to one identifiable outlet",
+  "wrong": [
+   "The paper mill, because it discharges more than one kind of pollutant",
+   "The hotel, because it is a business and not a factory",
+   "The farm runoff, because fertilizer is not a water pollutant"
+  ],
+  "explanation": "Section 4 defines a non-point source as pollution not identifiable as a point source, such as irrigation or rainwater runoff that picks up pollutants from farms and urban areas. A pipe and a drain are identifiable outlets, and fertilizer runoff does pollute.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9275",
+   "locator": "Section 4(z)"
+  }
+ },
+ "v09-q020": {
+  "subtopic": "Revoked permit",
+  "prompt": "A plant's discharge permit was revoked for violating a condition. The plant has since fixed its equipment, and its wastewater now meets the standards, so it resumes discharging without a new permit. How does the Clean Water Act (RA 9275) treat this?",
+  "correct": "It is prohibited, because discharging after revocation violates the Act",
+  "wrong": [
+   "It is allowed, because the wastewater now meets the standards",
+   "It is allowed, as long as the plant applies within thirty days",
+   "It is prohibited only if the wastewater harms fish or residents"
+  ],
+  "explanation": "Section 27 separately prohibits operating or discharging regulated pollutants without a valid permit or after the permit was revoked. Meeting the standards does not replace the permit.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9275",
+   "locator": "Section 27(c)"
+  }
+ },
+ "v12-q020": {
+  "subtopic": "Groundwater",
+  "prompt": "A shop pours used solvent into a pit in its own yard, far from any river, and says the Clean Water Act (RA 9275) protects only rivers and seas. Why is the shop wrong?",
+  "correct": "The Act also bars letting substances seep into soil if they would pollute groundwater",
+  "wrong": [
+   "The Act bars every use of solvent by a business near homes",
+   "The Act covers private land only when it lies beside a river",
+   "The Act requires all waste liquid to be poured into public drains"
+  ],
+  "explanation": "Section 27(b) prohibits discharging, injecting, or allowing to seep into the soil or subsoil any substance that would pollute groundwater, so the distance from a river is no defense.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9275",
+   "locator": "Section 27(b)"
+  }
+ },
+ "v14-q020": {
+  "subtopic": "Refusing inspection",
+  "prompt": "A factory with a valid permit and clean wastewater refuses to let the environment department's inspectors enter. Under the Clean Water Act (RA 9275), which statement is correct?",
+  "correct": "The refusal is itself a prohibited act, even if the wastewater is clean",
+  "wrong": [
+   "The refusal is lawful, because the factory has a valid permit",
+   "The refusal is lawful, unless inspectors bring proof of pollution",
+   "The refusal matters only if a later test finds a violation"
+  ],
+  "explanation": "Section 27(k) lists refusal to allow entry, inspection, and monitoring as a prohibited act on its own. A permit does not excuse a facility from monitoring.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9275",
+   "locator": "Section 27(k)"
+  }
+ },
+ "v18-q020": {
+  "subtopic": "Water non-attainment areas",
+  "prompt": "A lake already exceeds the guideline for one pollutant, partly from nature and partly from factories. What does the Clean Water Act (RA 9275) direct the environment department to do?",
+  "correct": "Name it a non-attainment area and bar new sources unless existing ones cut back",
+  "wrong": [
+   "Name it a non-attainment area and close every factory near the lake at once",
+   "Leave it out of the program, because part of the pollution comes from nature",
+   "Raise the guideline until the lake is able to meet it without new controls"
+  ],
+  "explanation": "Section 6 covers pollutants from natural or man-made sources that already exceed guidelines. New sources of the exceeded pollutant are not allowed without a corresponding reduction from existing sources.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9275",
+   "locator": "Section 6"
+  }
+ },
+ "v20-q019": {
+  "subtopic": "Governing board",
+  "prompt": "Who chairs the governing board of a water quality management area under the Clean Water Act (RA 9275)?",
+  "correct": "The representative of the environment department",
+  "wrong": [
+   "The governor of the largest member province",
+   "The representative of the water utility sector",
+   "The mayor chosen by the member local governments"
+  ],
+  "explanation": "Section 5 lists mayors, governors, national agencies, NGOs, water utilities, and business among the members and has the department's representative chair the board.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9275",
+   "locator": "Section 5"
+  }
+ },
+ "v11-q020": {
+  "subtopic": "Factors in the wastewater charge",
+  "prompt": "Two plants release the same volume of wastewater. One pays a higher charge under the Clean Water Act (RA 9275). Which fact could properly explain the difference?",
+  "correct": "Its wastewater carries more pollutants and enters a cleaner class of river",
+  "wrong": [
+   "It has more employees and a larger annual income than the other plant",
+   "It is owned by foreign investors, while the other is owned by Filipinos",
+   "It opened later, and older plants pay only half of the charge"
+  ],
+  "explanation": "Section 13 bases the wastewater charge on factors such as the type of pollutant, the volume and strength of the discharge, and the classification of the receiving water body. Income, ownership, and age of the plant are not among them.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9275",
+   "locator": "Section 13"
+  }
+ },
+ "v16-q020": {
+  "subtopic": "Land for sewage treatment",
+  "prompt": "A national program will build a septage treatment plant for a town. Under the Clean Water Act (RA 9275), what must the town itself provide?",
+  "correct": "The land and road access for the facility",
+  "wrong": [
+   "The full cost of building the facility",
+   "The engineers who will design the facility",
+   "The laboratory that will test the river"
+  ],
+  "explanation": "Section 7 has each local government appropriate the necessary land, including rights-of-way and road access, while the national government may allot funds for construction.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9275",
+   "locator": "Section 7"
+  }
+ },
+ "v08-q020": {
+  "subtopic": "Collecting threatened wildlife",
+  "prompt": "Under the Wildlife Act (RA 9147), indigenous people may collect wildlife for traditional use. A member of a community wants to hunt a listed threatened species for a traditional feast. Is it allowed?",
+  "correct": "No, because traditional use does not extend to threatened species",
+  "wrong": [
+   "Yes, because traditional use covers every species in the area",
+   "Yes, if the animal is hunted inside an ancestral domain",
+   "No, because indigenous people may not collect any wildlife at all"
+  ],
+  "explanation": "Section 7 allows collection by indigenous people for traditional use but says it shall not cover threatened species. Under Section 23, threatened wildlife may be collected only for scientific, breeding, or propagation purposes.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9147",
+   "locator": "Section 7; Section 23"
+  }
+ },
+ "v19-q020": {
+  "subtopic": "Exotic species",
+  "prompt": "A breeder obtains clearance from the environment secretary to bring a foreign fish species into the country and wants to release some in a lake inside a protected area. What does the Wildlife Act (RA 9147) say about the release?",
+  "correct": "It is not allowed, even with the clearance",
+  "wrong": [
+   "It is allowed, because the clearance covers the whole country",
+   "It is allowed if the fish are first tested for disease",
+   "It is not allowed, unless the local council consents"
+  ],
+  "explanation": "Section 13 requires a clearance before any exotic species enters the country, and says that in no case shall exotic species be introduced into protected areas or critical habitats.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9147",
+   "locator": "Section 13"
+  }
+ },
+ "v17-q020": {
+  "subtopic": "Extended producer responsibility",
+  "prompt": "Under the Extended Producer Responsibility Act of 2022 (RA 11898), which business is generally obliged to recover its plastic packaging waste?",
+  "correct": "A large company that sells shampoo in plastic sachets",
+  "wrong": [
+   "A small bakery that sells bread in plastic bags",
+   "A large company that sells only bulk sand and gravel",
+   "A market vendor who gives out plastic bags"
+  ],
+  "explanation": "The law obliges large enterprises that generate plastic packaging waste to run recovery programs. Micro, small, and medium enterprises are generally not covered, and a firm with no plastic packaging has none to recover.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra11898",
+   "locator": "Section 44-B, as inserted in RA 9003"
+  }
+ },
+ "v13-q020": {
+  "subtopic": "Disaster council",
+  "prompt": "The National Disaster Risk Reduction and Management Council has several vice chairpersons for preparedness, response, and other areas. Who heads it as Chairperson under RA 10121?",
+  "correct": "The Secretary of National Defense",
+  "wrong": [
+   "The Secretary of the Interior and Local Government",
+   "The Secretary of Science and Technology",
+   "The Secretary of Social Welfare and Development"
+  ],
+  "explanation": "Section 5 of RA 10121 names the Defense Secretary as Chairperson. The Interior, Social Welfare, and Science secretaries serve as vice chairpersons for preparedness, response, and prevention and mitigation.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra10121",
+   "locator": "Section 5"
+  }
+ },
+ "v15-q020": {
+  "subtopic": "State of calamity",
+  "prompt": "A typhoon damages several provinces in one region. Under RA 10121, who recommends a national declaration of a state of calamity, and who makes it?",
+  "correct": "The national disaster council recommends; the President declares",
+  "wrong": [
+   "The affected governors recommend; Congress declares",
+   "The weather bureau recommends; the national disaster council declares",
+   "The President recommends; the affected governors declare"
+  ],
+  "explanation": "Section 16 has the national council recommend and the President declare. A local council may also declare a local state of calamity within its own area.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra10121",
+   "locator": "Section 16"
+  }
+ },
+ "v14-q017": {
+  "subtopic": "Local climate action",
+  "prompt": "Which bodies does the Climate Change Act (RA 9729) make the frontline agencies for local climate change action plans?",
+  "correct": "Local government units",
+  "wrong": [
+   "Regional trial courts",
+   "State universities",
+   "Regional military commands"
+  ],
+  "explanation": "Section 14 of RA 9729 makes local government units the frontline agencies in planning and carrying out climate change action plans in their areas.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9729",
+   "locator": "Section 14"
+  }
+ },
+ "v18-q018": {
+  "subtopic": "Endemic species",
+  "prompt": "What does it mean when a Philippine animal is called an \"endemic\" species under the Wildlife Act (RA 9147)?",
+  "correct": "It occurs naturally and is found only in certain areas of the country",
+  "wrong": [
+   "It was brought from another country and now breeds here",
+   "It is close to dying out in the wild in the near future",
+   "It is raised mainly for trade or for food"
+  ],
+  "explanation": "RA 9147 defines an endemic species as one that naturally occurs and is found only within specific areas in the country. An imported species is exotic, and one close to extinction is critically endangered.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9147",
+   "locator": "Section 5(i)"
+  }
+ },
+ "v09-q018": {
+  "subtopic": "Buffer zones",
+  "prompt": "Where is a \"buffer zone\" located under the NIPAS Act (RA 7586), and what is it for?",
+  "correct": "Just outside a protected area, to reduce harm to it",
+  "wrong": [
+   "At the center of a protected area, for scientific study only",
+   "Inside a protected area, for hotels and parks",
+   "Between two provinces, to settle boundary disputes"
+  ],
+  "explanation": "RA 7586 describes buffer zones as areas outside and immediately adjacent to protected areas that need special development control to avoid or minimize harm to them.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra7586",
+   "locator": "Section 4"
+  }
+ },
+ "v18-q017": {
+  "subtopic": "Environmental education",
+  "prompt": "Into which college program does RA 9512 place environmental education and awareness activities?",
+  "correct": "The National Service Training Program",
+  "wrong": [
+   "The Special Program for Employment of Students",
+   "The Reserve Officers' summer camp",
+   "The Student Loan Fund"
+  ],
+  "explanation": "Section 4 of RA 9512 has environmental education included in the National Service Training Program as part of its Civic Welfare Training Service.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9512",
+   "locator": "Section 4"
+  }
+ }
+}

@@ -1,0 +1,770 @@
+{
+ "v04-q001": {
+  "subtopic": "Composition of the Senate",
+  "prompt": "How is the Philippine Senate composed under the 1987 Constitution?",
+  "correct": "Twenty-four Senators elected at large by the qualified voters",
+  "wrong": [
+   "Twenty-four Senators, each elected from a senatorial district",
+   "Eighteen Senators elected at large by the qualified voters",
+   "Twenty-four Senators, half of them chosen through the party-list system"
+  ],
+  "explanation": "Article VI, Section 2 provides for twenty-four Senators elected at large, meaning by voters nationwide. District and party-list seats belong to the House of Representatives.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VI, Section 2"
+  }
+ },
+ "v15-q005": {
+  "subtopic": "Merit and fitness",
+  "prompt": "Appointments in the civil service generally require a competitive examination. For which positions does the Constitution itself make an exception?",
+  "correct": "Policy-determining, primarily confidential, or highly technical positions",
+  "wrong": [
+   "Temporary, casual, or contractual positions lasting less than a year",
+   "Positions in government-owned corporations with original charters",
+   "Positions in local governments that have their own personnel boards"
+  ],
+  "explanation": "Article IX-B, Section 2(2) bases appointments on merit and fitness, determined by competitive examination as far as practicable, except for policy-determining, primarily confidential, and highly technical positions.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article IX-B, Section 2(2)"
+  }
+ },
+ "v20-q005": {
+  "subtopic": "Legislative power",
+  "prompt": "Legislative power is vested in Congress, but the Constitution reserves part of it to someone else. To whom, and how?",
+  "correct": "To the people, through initiative and referendum",
+  "wrong": [
+   "To the President, through executive orders",
+   "To the Supreme Court, through judicial review",
+   "To local governments, through ordinances"
+  ],
+  "explanation": "Article VI, Section 1 vests legislative power in Congress except to the extent reserved to the people by initiative and referendum.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VI, Section 1"
+  }
+ },
+ "v04-q002": {
+  "subtopic": "Tenure of judges",
+  "prompt": "Until what age may Members of the Supreme Court and judges of lower courts hold office during good behavior?",
+  "correct": "Seventy",
+  "wrong": [
+   "Sixty",
+   "Sixty-five",
+   "Seventy-five"
+  ],
+  "explanation": "Article VIII, Section 11 lets them hold office during good behavior until they reach seventy or become incapacitated. Sixty-five is the usual compulsory retirement age for other government workers.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VIII, Section 11"
+  }
+ },
+ "v10-q001": {
+  "subtopic": "Natural-born citizenship",
+  "prompt": "Who are natural-born citizens under Article IV of the Constitution?",
+  "correct": "Citizens from birth, without having to perform any act to acquire citizenship",
+  "wrong": [
+   "Citizens born within Philippine territory, whatever their parents' citizenship",
+   "Citizens who took the oath of allegiance before reaching the age of twenty-one",
+   "Citizens whose father and mother are both natural-born Filipinos"
+  ],
+  "explanation": "Article IV, Section 2 looks at citizenship from birth without any act to acquire or perfect it. Place of birth alone does not make one a Filipino, and one Filipino parent is enough.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article IV, Section 2"
+  }
+ },
+ "v15-q003": {
+  "subtopic": "Marriage and citizenship",
+  "prompt": "Lorna, a Filipino citizen, marries a Japanese national and moves to Osaka. What happens to her Philippine citizenship because of the marriage?",
+  "correct": "She keeps it, unless by her act or omission the law deems it renounced",
+  "wrong": [
+   "It is lost, unless she registers with the embassy within one year",
+   "It is suspended for as long as she lives outside the country",
+   "It becomes dual citizenship, which the Constitution forbids"
+  ],
+  "explanation": "Article IV, Section 4 says citizens who marry aliens retain their citizenship unless, by their act or omission, the law deems them to have renounced it. Marriage alone does not take it away.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article IV, Section 4"
+  }
+ },
+ "v12-q006": {
+  "subtopic": "Exclusionary rule",
+  "prompt": "Officers search a house illegally and find real evidence of a crime. How may that evidence be used under Article III?",
+  "correct": "It is inadmissible for any purpose in any proceeding",
+  "wrong": [
+   "It may be used if the judge finds that it is truthful",
+   "It may be used in administrative cases but not in criminal cases",
+   "It may be used if the officers are punished for the search"
+  ],
+  "explanation": "Article III, Section 3(2) makes evidence obtained in violation of the search and privacy guarantees inadmissible for any purpose in any proceeding. Its truth or usefulness does not cure the illegal search.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 3(2)"
+  }
+ },
+ "v12-q003": {
+  "subtopic": "Term of the President",
+  "prompt": "Which rule applies to the term of the President of the Philippines?",
+  "correct": "Six years, with no re-election",
+  "wrong": [
+   "Six years, with one re-election allowed",
+   "Four years, with one re-election allowed",
+   "Six years, with re-election after a gap of one term"
+  ],
+  "explanation": "Article VII, Section 4 sets a six-year term and says the President shall not be eligible for any re-election, so waiting out a term does not help.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VII, Section 4"
+  }
+ },
+ "v16-q003": {
+  "subtopic": "Origin of money bills",
+  "prompt": "A senator wants to file a new tax bill that the House has never taken up. What does the Constitution say about such a bill?",
+  "correct": "It must originate in the House, though the Senate may propose amendments",
+  "wrong": [
+   "It may originate in either chamber, as long as both approve it",
+   "It must originate in the Senate, which represents the whole nation",
+   "It must come from the President as part of the proposed budget"
+  ],
+  "explanation": "Article VI, Section 24 requires appropriation, revenue, and tariff bills to originate exclusively in the House of Representatives; the Senate may propose or concur with amendments.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VI, Section 24"
+  }
+ },
+ "v03-q004": {
+  "subtopic": "National language",
+  "prompt": "What does the Constitution name as the national language of the Philippines?",
+  "correct": "Filipino",
+  "wrong": [
+   "Tagalog",
+   "Filipino and English",
+   "Tagalog and English"
+  ],
+  "explanation": "Article XIV, Section 6 names Filipino as the national language. English appears in Section 7 as an official language for communication and instruction, not as a national language.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article XIV, Section 6"
+  }
+ },
+ "v19-q004": {
+  "subtopic": "Party-list representation",
+  "prompt": "What share of the total membership of the House of Representatives is set aside for party-list representatives?",
+  "correct": "Twenty percent",
+  "wrong": [
+   "Ten percent",
+   "Twenty-five percent",
+   "Two percent"
+  ],
+  "explanation": "Article VI, Section 5(2) sets party-list seats at twenty percent of the total number of representatives, including those under the party list. Two percent is only a vote threshold found in the party-list law.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VI, Section 5(2)"
+  }
+ },
+ "v11-q005": {
+  "subtopic": "Confessions without counsel",
+  "prompt": "During custodial investigation, a suspect signs a confession without being told of the right to counsel. How does Article III treat the confession?",
+  "correct": "It is inadmissible in evidence against the suspect",
+  "wrong": [
+   "It is admissible if two witnesses saw the suspect sign it",
+   "It is admissible if the suspect later repeats it to a reporter",
+   "It is admissible unless the suspect proves that force was used"
+  ],
+  "explanation": "Article III, Section 12(3) bars any confession obtained in violation of the rights of a person under investigation. Physical force is not required for the confession to be excluded.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 12(3)"
+  }
+ },
+ "v04-q006": {
+  "subtopic": "Presidential action on bills",
+  "prompt": "Congress passes a bill and sends it to the President, who neither signs nor vetoes it. What happens after thirty days from receipt?",
+  "correct": "It becomes a law as if the President had signed it",
+  "wrong": [
+   "It is considered vetoed and returns to the House where it began",
+   "It lapses and must be filed again in the next regular session",
+   "It takes effect only if two-thirds of each House vote for it again"
+  ],
+  "explanation": "Under Article VI, Section 27(1), the President must communicate a veto within thirty days of receipt; otherwise the bill becomes a law as if signed. The two-thirds vote is needed only to override an actual veto.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VI, Section 27(1)"
+  }
+ },
+ "v15-q004": {
+  "subtopic": "Presumption of innocence",
+  "prompt": "In a criminal case, who must prove their side first, and why?",
+  "correct": "The prosecution, because the accused is presumed innocent",
+  "wrong": [
+   "The accused, because an arrest already shows probable guilt",
+   "The accused, because the charge was approved by a prosecutor",
+   "Both equally, because the court must stay neutral"
+  ],
+  "explanation": "Article III, Section 14(2) presumes the accused innocent until the contrary is proved, so the burden rests on the prosecution. A charge or arrest is not proof of guilt.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 14(2)"
+  }
+ },
+ "v05-q001": {
+  "subtopic": "Full public disclosure",
+  "prompt": "Which policy does Article II adopt for government transactions that involve public interest?",
+  "correct": "Full public disclosure, subject to reasonable conditions set by law",
+  "wrong": [
+   "Disclosure only of transactions approved by the Commission on Audit",
+   "Disclosure only when a court orders it at a citizen's request",
+   "Confidentiality until the transaction has been completed and paid"
+  ],
+  "explanation": "Article II, Section 28 adopts a policy of full public disclosure of all State transactions involving public interest, subject to reasonable conditions prescribed by law. It does not wait for an audit or a court order.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article II, Section 28"
+  }
+ },
+ "v17-q001": {
+  "subtopic": "Voting age",
+  "prompt": "What is the minimum age for exercising the right to vote under Article V of the Constitution?",
+  "correct": "Eighteen years",
+  "wrong": [
+   "Sixteen years",
+   "Twenty-one years",
+   "Twenty-five years"
+  ],
+  "explanation": "Article V, Section 1 sets the minimum at eighteen. Twenty-one was the voting age under earlier law, while younger voters take part only in Sangguniang Kabataan elections.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article V, Section 1"
+  }
+ },
+ "v05-q002": {
+  "subtopic": "National police force",
+  "prompt": "How does the Constitution describe the police force that the State must maintain?",
+  "correct": "National in scope and civilian in character",
+  "wrong": [
+   "National in scope and military in character",
+   "Local in scope and civilian in character",
+   "Regional in scope and under the armed forces"
+  ],
+  "explanation": "Article XVI, Section 6 requires one police force that is national in scope and civilian in character, administered and controlled by a national police commission.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article XVI, Section 6"
+  }
+ },
+ "v11-q001": {
+  "subtopic": "Commission on Human Rights",
+  "prompt": "Which power does the Constitution give the Commission on Human Rights?",
+  "correct": "To investigate human rights violations involving civil and political rights",
+  "wrong": [
+   "To try and punish public officers who violate human rights",
+   "To issue warrants of arrest against suspected violators",
+   "To reverse court decisions that violate human rights"
+  ],
+  "explanation": "Article XIII, Section 18 lets the Commission investigate, on its own or on complaint, violations involving civil and political rights. Trying cases, issuing arrest warrants, and reversing judgments belong to the courts.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article XIII, Section 18(1)"
+  }
+ },
+ "v07-q002": {
+  "subtopic": "Trial of impeachment cases",
+  "prompt": "Which body has the sole power to try and decide impeachment cases?",
+  "correct": "The Senate",
+  "wrong": [
+   "The House of Representatives",
+   "The Sandiganbayan",
+   "The Supreme Court"
+  ],
+  "explanation": "Article XI, Section 3(6) gives the Senate the sole power to try and decide all impeachment cases. The House only initiates them.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article XI, Section 3(6)"
+  }
+ },
+ "v11-q002": {
+  "subtopic": "Military officers in civilian posts",
+  "prompt": "A President wants to name an army general in active service as acting head of a civilian agency for three months. What does Article XVI say?",
+  "correct": "It is not allowed, because no active member may hold a civilian post in any capacity",
+  "wrong": [
+   "It is allowed, because the designation is temporary and unpaid",
+   "It is allowed if the Commission on Appointments gives its consent",
+   "It is not allowed, unless the country is under a state of emergency"
+  ],
+  "explanation": "Article XVI, Section 5(4) bars any member of the armed forces in active service from being appointed or designated in any capacity to a civilian government position, at any time. Temporary status makes no difference.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article XVI, Section 5(4)"
+  }
+ },
+ "v08-q001": {
+  "subtopic": "Commander-in-Chief",
+  "prompt": "Who is the Commander-in-Chief of all armed forces of the Philippines?",
+  "correct": "The President",
+  "wrong": [
+   "The Secretary of National Defense",
+   "The Chief of Staff of the Armed Forces",
+   "The Senate President"
+  ],
+  "explanation": "Article VII, Section 18 makes the President the Commander-in-Chief. This is one way the Constitution keeps an elected civilian above the military.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VII, Section 18"
+  }
+ },
+ "v16-q001": {
+  "subtopic": "Regular session of Congress",
+  "prompt": "When does Congress convene each year for its regular session, unless a law fixes a different date?",
+  "correct": "On the fourth Monday of July",
+  "wrong": [
+   "On the first Monday of June",
+   "On the second Monday of May",
+   "On the thirtieth day of June"
+  ],
+  "explanation": "Article VI, Section 15 opens the regular session on the fourth Monday of July. The second Monday of May is the usual election day, and June 30 is when new terms begin.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VI, Section 15"
+  }
+ },
+ "v10-q005": {
+  "subtopic": "Local share in national taxes",
+  "prompt": "A department head proposes to release the provinces' share of national taxes only to governors who support a certain program. Which constitutional rule stands in the way?",
+  "correct": "The just share of local governments must be automatically released to them",
+  "wrong": [
+   "The President's supervision over local governments covers their finances",
+   "Local governments may create their own sources of revenue",
+   "Congress must approve every release of funds to a province"
+  ],
+  "explanation": "Article X, Section 6 gives local governments a just share in national taxes that is automatically released to them, so release cannot depend on political support.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article X, Section 6"
+  }
+ },
+ "v16-q002": {
+  "subtopic": "Natural resources",
+  "prompt": "Under Article XII, which kind of public land may be transferred to private ownership?",
+  "correct": "Agricultural land",
+  "wrong": [
+   "Forest or timber land",
+   "Mineral land",
+   "National park land"
+  ],
+  "explanation": "Article XII, Sections 2 and 3 keep natural resources in State ownership; except for agricultural lands, they may not be alienated. Forest, mineral, and national park lands stay public.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article XII, Section 2"
+  }
+ },
+ "v13-q006": {
+  "subtopic": "Rights of the accused at trial",
+  "prompt": "During trial, a judge refuses to let the accused question the witness who testified against him. Which right of the accused is denied?",
+  "correct": "The right to meet the witnesses face to face",
+  "wrong": [
+   "The right to be informed of the nature of the accusation",
+   "The right to compel witnesses to attend in his favor",
+   "The right to a speedy, impartial, and public trial"
+  ],
+  "explanation": "Article III, Section 14(2) lets the accused meet the witnesses face to face, which includes testing their testimony by cross-examination. Compulsory process is a different right: it brings in the accused's own witnesses.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 14(2)"
+  }
+ },
+ "v17-q006": {
+  "subtopic": "Review of martial law",
+  "prompt": "A teacher believes there was no real rebellion or invasion behind a proclamation of martial law. What does Article VII allow her to do?",
+  "correct": "Ask the Supreme Court to review whether there was enough factual basis",
+  "wrong": [
+   "Nothing, because only a member of Congress may question it",
+   "Ask the Commission on Human Rights to cancel the proclamation",
+   "Wait sixty days, after which the courts may first look into it"
+  ],
+  "explanation": "Under Article VII, Section 18, the Supreme Court may review the sufficiency of the factual basis of martial law in a proceeding filed by any citizen, and must decide within thirty days from filing. The Commission on Human Rights has no power to cancel a proclamation.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VII, Section 18"
+  }
+ },
+ "v09-q006": {
+  "subtopic": "Passage of bills",
+  "prompt": "The House passes an ordinary bill on second and third reading on the same day, although the President has not certified it as urgent. Why is this a problem?",
+  "correct": "A bill must pass three readings on separate days unless the President certifies its urgency",
+  "wrong": [
+   "A bill must first be approved by the Senate before its third reading in the House",
+   "A bill needs a two-thirds vote on third reading when it is not certified as urgent",
+   "A bill must wait thirty days between its second and third readings"
+  ],
+  "explanation": "Article VI, Section 26(2) requires three readings on separate days, with final printed copies distributed three days before passage, unless the President certifies the need for immediate enactment to meet a public calamity or emergency.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VI, Section 26(2)"
+  }
+ },
+ "v10-q003": {
+  "subtopic": "Political beliefs",
+  "prompt": "A man is held in jail only because he supports an unpopular political cause. Which rule in the Bill of Rights does this break?",
+  "correct": "No person shall be detained solely for his political beliefs",
+  "wrong": [
+   "No person shall be imprisoned for debt",
+   "No person shall be twice put in jeopardy for the same offense",
+   "No bill of attainder shall be enacted"
+  ],
+  "explanation": "Article III, Section 18(1) bars detention solely by reason of political beliefs and aspirations. Double jeopardy needs an earlier prosecution, and a bill of attainder needs a law that names and punishes someone.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 18(1)"
+  }
+ },
+ "v12-q005": {
+  "subtopic": "Treaties",
+  "prompt": "The President signs a treaty with another country. What more does the Constitution require before it becomes valid and effective?",
+  "correct": "Concurrence of at least two-thirds of all the Members of the Senate",
+  "wrong": [
+   "Concurrence of a majority of the Members of each House of Congress",
+   "Approval by the Supreme Court sitting en banc",
+   "Ratification by a majority of the votes cast in a plebiscite"
+  ],
+  "explanation": "Article VII, Section 21 requires concurrence by at least two-thirds of all the Members of the Senate. The House has no vote on treaties, and a plebiscite is for ratifying constitutional changes.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VII, Section 21"
+  }
+ },
+ "v18-q004": {
+  "subtopic": "Losing candidates",
+  "prompt": "Danilo loses the race for governor in May. In August of the same year, a mayor offers to appoint him to a city government position. What rule applies?",
+  "correct": "He may not be appointed within one year after the election",
+  "wrong": [
+   "He may be appointed, because the ban covers only national offices",
+   "He may be appointed if he passes the civil service examination",
+   "He may not be appointed until the winner's term has ended"
+  ],
+  "explanation": "Article IX-B, Section 6 bars a candidate who lost in any election from being appointed to any office in the Government, including government-owned corporations and their subsidiaries, within one year after that election.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article IX-B, Section 6"
+  }
+ },
+ "v13-q005": {
+  "subtopic": "Tax-exempt property",
+  "prompt": "A charitable hospital leases one of its buildings to a shopping center. How does the constitutional tax exemption apply to that leased building?",
+  "correct": "It is not exempt, because it is not actually and exclusively used for charity",
+  "wrong": [
+   "It is exempt, because the owner is a charitable institution",
+   "It is exempt, as long as the rent is spent on charity patients",
+   "It is not exempt, because charities enjoy no tax exemption at all"
+  ],
+  "explanation": "Article VI, Section 28(3) exempts lands and buildings actually, directly, and exclusively used for religious, charitable, or educational purposes. The test is how the property is used, not who owns it or where the rent goes.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VI, Section 28(3)"
+  }
+ },
+ "v17-q005": {
+  "subtopic": "Cabinet members and other jobs",
+  "prompt": "While in office, a Cabinet secretary is offered a paid seat on the board of a private bank. What does Article VII say?",
+  "correct": "She may not hold any other office or employment during her tenure",
+  "wrong": [
+   "She may accept it if the bank has no business with her department",
+   "She may accept it if she reports the income in her SALN",
+   "She may accept it if she attends meetings outside office hours"
+  ],
+  "explanation": "Article VII, Section 13 bars the President, the Vice-President, Cabinet members, and their deputies from holding any other office or employment during their tenure unless the Constitution itself provides otherwise.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VII, Section 13"
+  }
+ },
+ "v13-q001": {
+  "subtopic": "Scope of the civil service",
+  "prompt": "Which workers belong to the civil service under Article IX-B?",
+  "correct": "Employees of a government corporation created by its own charter",
+  "wrong": [
+   "Employees of a private company that builds public roads",
+   "Employees of a private university that receives state scholars",
+   "Employees of a cooperative registered with the government"
+  ],
+  "explanation": "Article IX-B, Section 2(1) covers all branches and agencies of the Government, including government-owned or controlled corporations with original charters. Doing business with the government does not make a private employer part of it.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article IX-B, Section 2(1)"
+  }
+ },
+ "v17-q002": {
+  "subtopic": "Budget priority for education",
+  "prompt": "Which sector must the State give the highest budgetary priority under Article XIV of the Constitution?",
+  "correct": "Education",
+  "wrong": [
+   "National defense",
+   "Public health",
+   "Agrarian reform"
+  ],
+  "explanation": "Article XIV, Section 5(5) directs the State to assign the highest budgetary priority to education and to make teaching attract and keep its rightful share of the best available talents.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article XIV, Section 5(5)"
+  }
+ },
+ "v17-q003": {
+  "subtopic": "Creating local government units",
+  "prompt": "Congress passes a law merging two towns into one municipality. What else does Article X require before the merger takes effect?",
+  "correct": "A majority of the votes cast in a plebiscite in the units directly affected",
+  "wrong": [
+   "The written consent of the governor of the province concerned",
+   "A two-thirds vote of the councils of the two towns",
+   "A majority of the votes cast in a nationwide plebiscite"
+  ],
+  "explanation": "Article X, Section 10 requires approval by a majority of the votes cast in a plebiscite in the political units directly affected whenever a local government unit is created, divided, merged, or abolished, or its boundary is substantially altered.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article X, Section 10"
+  }
+ },
+ "v15-q006": {
+  "subtopic": "Presidential succession",
+  "prompt": "Both the President and the Vice-President die in the same accident in the second year of their term. Who acts as President first?",
+  "correct": "The Senate President, until a new President is elected and qualified",
+  "wrong": [
+   "The Speaker of the House, for the rest of the unexpired six-year term",
+   "The Chief Justice, until Congress chooses a new President",
+   "The Executive Secretary, until the next regular election"
+  ],
+  "explanation": "Article VII, Section 8 names the Senate President to act as President, with the Speaker next in line, and only until a President or Vice-President has been elected and qualified. The acting President does not serve the whole unexpired term automatically.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VII, Section 8"
+  }
+ },
+ "v20-q004": {
+  "subtopic": "Supervision over local governments",
+  "prompt": "What power does Article X give the President over local governments?",
+  "correct": "General supervision, to see that they act within their powers",
+  "wrong": [
+   "Direct control, including the power to replace their decisions",
+   "Full authority to appoint and remove their elected officials",
+   "Joint administration, shared with the Department of the Interior"
+  ],
+  "explanation": "Article X, Section 4 gives the President general supervision, not control, over local governments. Supervision checks that they act within the law; control would allow the President to substitute his own judgment for theirs.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article X, Section 4"
+  }
+ },
+ "v16-q006": {
+  "subtopic": "Deadlines for deciding cases",
+  "prompt": "Within how many months from submission must the Supreme Court decide a case, and what is the usual limit for trial courts?",
+  "correct": "Twenty-four months for the Supreme Court; three months for trial courts",
+  "wrong": [
+   "Twelve months for the Supreme Court; three months for trial courts",
+   "Twenty-four months for the Supreme Court; twelve months for trial courts",
+   "Eighteen months for the Supreme Court; six months for trial courts"
+  ],
+  "explanation": "Article VIII, Section 15(1) sets twenty-four months for the Supreme Court, twelve months for lower collegiate courts such as the Court of Appeals unless reduced, and three months for all other lower courts.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VIII, Section 15(1)"
+  }
+ },
+ "v18-q006": {
+  "subtopic": "Pardoning power",
+  "prompt": "For which person may the President validly grant a pardon under Article VII?",
+  "correct": "A person whose conviction for theft has become final",
+  "wrong": [
+   "A justice removed from office through impeachment",
+   "A businessman charged with a crime but not yet tried",
+   "A convicted man whose appeal is still pending"
+  ],
+  "explanation": "Article VII, Section 19 allows pardons only after conviction by final judgment and never in cases of impeachment. A person awaiting trial or with a pending appeal has no final conviction yet.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VII, Section 19"
+  }
+ },
+ "v18-q002": {
+  "subtopic": "Partisan political activity",
+  "prompt": "What does the Constitution say about civil service employees and election campaigns?",
+  "correct": "They may not engage, directly or indirectly, in partisan campaigns",
+  "wrong": [
+   "They may campaign, but only outside office hours",
+   "They may campaign for local candidates but not national ones",
+   "They may not vote while they hold their positions"
+  ],
+  "explanation": "Article IX-B, Section 2(4) bars civil service officers and employees from engaging, directly or indirectly, in any electioneering or partisan political campaign. They keep the right to vote.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article IX-B, Section 2(4)"
+  }
+ },
+ "v16-q005": {
+  "subtopic": "Security of tenure",
+  "prompt": "A new agency head removes a permanent civil service employee simply to give the job to a friend. Which guarantee is violated?",
+  "correct": "No removal or suspension except for cause provided by law",
+  "wrong": [
+   "No appointment except through a competitive examination",
+   "No holding of two government positions at the same time",
+   "No partisan political activity by civil service employees"
+  ],
+  "explanation": "Article IX-B, Section 2(3) protects security of tenure: a civil service employee may be removed or suspended only for cause provided by law. Making room for a friend is not such a cause.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article IX-B, Section 2(3)"
+  }
+ },
+ "v14-q005": {
+  "subtopic": "Privilege from arrest",
+  "prompt": "When is a Senator or House Member privileged from arrest?",
+  "correct": "While Congress is in session, for offenses punishable by up to six years",
+  "wrong": [
+   "At all times during the term, for any offense except treason",
+   "While Congress is in session, for any offense whatever the penalty",
+   "Only while speaking or voting inside the session hall"
+  ],
+  "explanation": "Article VI, Section 11 gives the privilege only while Congress is in session and only for offenses punishable by not more than six years of imprisonment. Protection for speeches in Congress is a separate rule in the same section.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VI, Section 11"
+  }
+ },
+ "v18-q005": {
+  "subtopic": "Habeas corpus",
+  "prompt": "When may the privilege of the writ of habeas corpus be suspended?",
+  "correct": "In cases of invasion or rebellion, when public safety requires it",
+  "wrong": [
+   "In cases of natural calamity, when public order requires it",
+   "In cases of widespread strikes, when the economy requires it",
+   "At any time, when the Supreme Court gives prior approval"
+  ],
+  "explanation": "Article III, Section 15 allows suspension only in cases of invasion or rebellion, when the public safety requires it.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 15"
+  }
+ },
+ "v13-q004": {
+  "subtopic": "Appointment of justices",
+  "prompt": "The President fills a vacancy in the Supreme Court from a list of nominees. Which body prepares the list?",
+  "correct": "The Judicial and Bar Council",
+  "wrong": [
+   "The Commission on Appointments",
+   "The Integrated Bar of the Philippines",
+   "The Senate Committee on Justice"
+  ],
+  "explanation": "Article VIII, Section 9 has the President choose from at least three nominees prepared by the Judicial and Bar Council for every vacancy. The same section says these appointments need no confirmation, so the Commission on Appointments has no part.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VIII, Section 9"
+  }
+ },
+ "v20-q006": {
+  "subtopic": "Votes needed for impeachment",
+  "prompt": "How many votes are needed in the House to send Articles of Impeachment to trial, and how many in the Senate to convict?",
+  "correct": "One-third of all House Members; two-thirds of all Senators",
+  "wrong": [
+   "A majority of all House Members; two-thirds of all Senators",
+   "One-third of all House Members; a majority of all Senators",
+   "Two-thirds of all House Members; three-fourths of all Senators"
+  ],
+  "explanation": "Under Article XI, Section 3, at least one-third of all House Members is enough to affirm the Articles of Impeachment, while conviction needs the concurrence of two-thirds of all the Members of the Senate.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article XI, Section 3(3)"
+  }
+ },
+ "v14-q002": {
+  "subtopic": "Sworn declaration of assets",
+  "prompt": "Which duty does Article XI place on a public officer upon assumption of office and as often as the law requires?",
+  "correct": "To submit a sworn declaration of assets, liabilities, and net worth",
+  "wrong": [
+   "To post a cash bond equal to six months of salary",
+   "To place all business interests in a trust managed by the State",
+   "To submit to a lifestyle check by the Commission on Audit"
+  ],
+  "explanation": "Article XI, Section 17 requires a declaration under oath of assets, liabilities, and net worth. RA 6713 later supplied the detailed filing rules.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article XI, Section 17"
+  }
+ },
+ "v19-q002": {
+  "subtopic": "Judicial power",
+  "prompt": "In which bodies does the Constitution vest judicial power?",
+  "correct": "The Supreme Court and the lower courts established by law",
+  "wrong": [
+   "The Supreme Court and the Department of Justice",
+   "The Supreme Court alone, sitting en banc or in divisions",
+   "The Supreme Court and the Office of the Ombudsman"
+  ],
+  "explanation": "Article VIII, Section 1 vests judicial power in one Supreme Court and in such lower courts as may be established by law. The Department of Justice and the Ombudsman prosecute cases but do not decide them as courts.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VIII, Section 1"
+  }
+ },
+ "v11-q003": {
+  "subtopic": "Rural development",
+  "prompt": "Which two goals does Article II, Section 21 direct the State to promote together?",
+  "correct": "Comprehensive rural development and agrarian reform",
+  "wrong": [
+   "Agricultural exports and foreign investment in farming",
+   "Rapid urban growth and industrial employment",
+   "Food price control and cooperative farming"
+  ],
+  "explanation": "Article II, Section 21 says the State shall promote comprehensive rural development and agrarian reform. The other pairs do not appear in that section.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article II, Section 21"
+  }
+ }
+}

@@ -1,0 +1,962 @@
+{
+ "v08-q007": {
+  "subtopic": "Coverage of the Act",
+  "prompt": "Whose employees are covered by RA 6713 because their employer is part of the \"Government\" as the Act defines it?",
+  "correct": "A subsidiary of a government-owned corporation",
+  "wrong": [
+   "A private bank that accepts government deposits",
+   "A private school that receives public scholars",
+   "A foundation that seeks government grants"
+  ],
+  "explanation": "Section 3(a) counts the national and local governments, their agencies, and government-owned or controlled corporations and their subsidiaries. Private bodies do not become part of the Government by dealing with it.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 3(a)"
+  }
+ },
+ "v10-q007": {
+  "subtopic": "Title of the Act",
+  "prompt": "By what title is Republic Act No. 6713 known?",
+  "correct": "Code of Conduct and Ethical Standards for Public Officials and Employees",
+  "wrong": [
+   "Anti-Graft and Corrupt Practices Act",
+   "Civil Service Decree of the Philippines",
+   "Ease of Doing Business and Efficient Government Service Delivery Act"
+  ],
+  "explanation": "Section 1 gives RA 6713 its title. The Anti-Graft and Corrupt Practices Act is RA 3019, the Civil Service Decree is PD 807, and the Ease of Doing Business Act is RA 11032.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 1"
+  }
+ },
+ "v16-q007": {
+  "subtopic": "Commitment to democracy",
+  "prompt": "Which norm of conduct calls on public servants to show by their deeds the supremacy of civilian authority over the military?",
+  "correct": "Commitment to democracy",
+  "wrong": [
+   "Nationalism and patriotism",
+   "Political neutrality",
+   "Commitment to public interest"
+  ],
+  "explanation": "Section 4(A)(g), commitment to democracy, includes the supremacy of civilian authority over the military, public accountability, and loyalty to country above persons or party.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(A)(g)"
+  }
+ },
+ "v19-q007": {
+  "subtopic": "Professionalism",
+  "prompt": "A department head tells applicants that jobs are earned by merit and that she hands out no favors. Under RA 6713, which norm tells officials to discourage the idea that they are dispensers of undue patronage?",
+  "correct": "Professionalism",
+  "wrong": [
+   "Political neutrality",
+   "Responsiveness to the public",
+   "Simple living"
+  ],
+  "explanation": "Section 4(A)(b), professionalism, asks public servants to discourage wrong perceptions of their roles as dispensers or peddlers of undue patronage. Political neutrality is about serving everyone regardless of party.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(A)(b)"
+  }
+ },
+ "v10-q008": {
+  "subtopic": "Deadlines after assumption",
+  "prompt": "Nerissa takes office on March 1. She is a vice president of a private firm and also owns many of its shares, and this creates a conflict of interest. Which deadlines does RA 6713 give her?",
+  "correct": "Thirty days to resign from the firm; sixty days to divest the shares",
+  "wrong": [
+   "Sixty days to resign from the firm; thirty days to divest the shares",
+   "Thirty days to resign from the firm; ninety days to divest the shares",
+   "Thirty days to do both, counted from her oath-taking"
+  ],
+  "explanation": "Section 9 gives thirty days from assumption of office to resign from the private position and sixty days from assumption to divest the shareholdings.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 9"
+  }
+ },
+ "v12-q007": {
+  "subtopic": "Forms of rewards",
+  "prompt": "Which reward may outstanding public servants receive under the awards system of RA 6713?",
+  "correct": "A local or foreign scholarship grant",
+  "wrong": [
+   "Exemption from paying income tax",
+   "Exemption from filing the yearly SALN",
+   "Protection from administrative cases"
+  ],
+  "explanation": "Section 6 lists bonuses, citations, directorships in government corporations, scholarship grants, paid vacations, and the like. An award never removes legal duties such as paying taxes or filing the SALN.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 6"
+  }
+ },
+ "v15-q007": {
+  "subtopic": "Family under the Act",
+  "prompt": "Who make up the \"family\" of a public official as RA 6713 defines the word?",
+  "correct": "The spouse and unmarried children under eighteen",
+  "wrong": [
+   "The spouse, parents, and all children",
+   "All relatives who live in the same household",
+   "The spouse and all children, whatever their age"
+  ],
+  "explanation": "Section 3(g) limits the family to the spouse and unmarried children under eighteen years of age. The wider term \"relatives\" is defined separately.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 3(g)"
+  }
+ },
+ "v18-q008": {
+  "subtopic": "Where to file the SALN",
+  "prompt": "With whom does a Senator file the Statement of Assets, Liabilities and Net Worth under RA 6713?",
+  "correct": "The Secretary of the Senate",
+  "wrong": [
+   "The Office of the President",
+   "The Commission on Elections",
+   "The Commission on Audit"
+  ],
+  "explanation": "Section 8(A) has Senators file with the Secretary of the Senate and House Members with the Secretary of the House. National executive officials file with the Office of the President.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(A)"
+  }
+ },
+ "v04-q008": {
+  "subtopic": "Simple living",
+  "prompt": "A mayor lives modestly, but her husband posts photos of luxury cars that the couple's income cannot explain. How does the norm of simple living apply?",
+  "correct": "It covers the official's family as well as the official",
+  "wrong": [
+   "It covers only the official, not a spouse in private life",
+   "It covers a spouse only if the spouse also works in government",
+   "It covers only property that is registered in the official's name"
+  ],
+  "explanation": "Section 4(A)(h) says public officials and employees and their families shall lead modest lives appropriate to their positions and income.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(A)(h)"
+  }
+ },
+ "v07-q009": {
+  "subtopic": "Nationalism and patriotism",
+  "prompt": "Defending Philippine sovereignty against foreign intrusion is part of which RA 6713 norm of conduct?",
+  "correct": "Nationalism and patriotism",
+  "wrong": [
+   "Commitment to democracy",
+   "Commitment to public interest",
+   "Justness and sincerity"
+  ],
+  "explanation": "Section 4(A)(f), nationalism and patriotism, covers loyalty to the Republic, promotion of local goods, and defense of Philippine sovereignty. Commitment to democracy is about accountability and civilian authority.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(A)(f)"
+  }
+ },
+ "v09-q007": {
+  "subtopic": "Who is a public official",
+  "prompt": "Which of these persons is a public official under RA 6713?",
+  "correct": "A police officer on active duty",
+  "wrong": [
+   "A retired teacher who receives a pension",
+   "A security guard employed by a private agency",
+   "A lawyer who often appears before government offices"
+  ],
+  "explanation": "Section 3(b) covers elective and appointive officials and employees, permanent or temporary, including military and police personnel. Private workers and retirees are not included.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 3(b)"
+  }
+ },
+ "v12-q008": {
+  "subtopic": "Souvenirs from foreign governments",
+  "prompt": "A visiting delegation from a foreign government gives each host official a small printed scarf as a souvenir. How does RA 6713 treat accepting it?",
+  "correct": "Allowed, as a gift of nominal value given as a mark of courtesy",
+  "wrong": [
+   "Prohibited, because every gift from a foreign government is banned",
+   "Allowed, but only if the official pays the scarf's market price",
+   "Prohibited, unless Congress approves each gift by resolution"
+  ],
+  "explanation": "In Section 7(d), Congress consents to accepting a gift of nominal value from a foreign government when it is given as a souvenir or mark of courtesy.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 7(d)(i)"
+  }
+ },
+ "v19-q009": {
+  "subtopic": "Absent signatory",
+  "prompt": "The only authorized signatory is on leave, and a finished document awaits signature. What does RA 6713 provide?",
+  "correct": "The official next in rank or the officer in charge signs instead",
+  "wrong": [
+   "The document waits until the signatory returns from leave",
+   "The document is sent to the regional office for signature",
+   "The document takes effect without any signature"
+  ],
+  "explanation": "Section 5(c) provides that in the absence of authorized signatories, the official next-in-rank or officer in charge shall sign for and in their behalf, so that papers are not delayed.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 5(c)"
+  }
+ },
+ "v14-q007": {
+  "subtopic": "Meaning of divestment",
+  "prompt": "To whom may an official transfer shares so that the transfer counts as divestment under RA 6713?",
+  "correct": "A buyer who is not a relative",
+  "wrong": [
+   "The official's spouse",
+   "The official's brother or sister",
+   "A first cousin of the official"
+  ],
+  "explanation": "Section 3(j) requires giving up title in favor of persons other than the spouse and relatives. A first cousin is related in the fourth civil degree, so that transfer would not count either.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 3(j)"
+  }
+ },
+ "v18-q007": {
+  "subtopic": "Justness and sincerity",
+  "prompt": "Which RA 6713 norm says public servants shall not discriminate against anyone, \"especially the poor and the underprivileged\"?",
+  "correct": "Justness and sincerity",
+  "wrong": [
+   "Simple living",
+   "Commitment to democracy",
+   "Commitment to public interest"
+  ],
+  "explanation": "The phrase comes from Section 4(A)(c), justness and sincerity, which also bars undue favors to relatives.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(A)(c)"
+  }
+ },
+ "v11-q008": {
+  "subtopic": "Holiday gifts",
+  "prompt": "At Christmas, a company with a pending permit sends the permit officer a gold watch. The officer argues that Christmas gifts are excused. Is the officer right under RA 6713?",
+  "correct": "No, because a gift of more than nominal value is covered even at Christmas",
+  "wrong": [
+   "Yes, because gifts during national festivities are not counted",
+   "Yes, as long as the officer declares the watch in the next SALN",
+   "No, because employees may not receive anything from anyone at Christmas"
+  ],
+  "explanation": "Section 3(d) covers gifts of more than nominal value from non-relatives even on a family celebration or a national festivity like Christmas. Gifts from family and true tokens are treated differently, so the last choice goes too far.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 3(d)"
+  }
+ },
+ "v08-q010": {
+  "subtopic": "Substantial stockholder",
+  "prompt": "When does RA 6713 treat a person as a \"substantial stockholder\" of a corporation?",
+  "correct": "When the shares owned are enough to elect a director",
+  "wrong": [
+   "When the shares owned are more than half of the total",
+   "When the shares owned are worth over one million pesos",
+   "When the shares have been owned for more than five years"
+  ],
+  "explanation": "Section 3(f) defines a substantial stockholder as one who owns, directly or indirectly, shares sufficient to elect a director. No majority or peso amount is required.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 3(f)"
+  }
+ },
+ "v17-q007": {
+  "subtopic": "Performance reports",
+  "prompt": "A resident asks to read a city office's annual performance report during office hours. How does RA 6713 treat that report?",
+  "correct": "Open and available to the public",
+  "wrong": [
+   "Confidential until it has been audited",
+   "Available only to members of the city council",
+   "Available only by order of the Ombudsman"
+  ],
+  "explanation": "Section 5(b) requires heads of offices to render an annual performance report and says it shall be open and available to the public within regular office hours.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 5(b)"
+  }
+ },
+ "v20-q007": {
+  "subtopic": "Responsiveness to the public",
+  "prompt": "Which RA 6713 norm asks public servants to simplify rules, avoid red tape, and understand conditions in depressed rural and urban areas?",
+  "correct": "Responsiveness to the public",
+  "wrong": [
+   "Simple living",
+   "Justness and sincerity",
+   "Professionalism"
+  ],
+  "explanation": "Section 4(A)(e), responsiveness to the public, lists clear information, public consultations, simpler procedures, avoiding red tape, and understanding socio-economic conditions.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(A)(e)"
+  }
+ },
+ "v09-q009": {
+  "subtopic": "Practice after leaving office",
+  "prompt": "A lawyer resigns from a licensing agency in January. In March of the same year, which work is still barred by RA 6713?",
+  "correct": "Representing a client before the agency he left",
+  "wrong": [
+   "Representing a client in a case before a trial court",
+   "Teaching law at a private university",
+   "Drafting wills and contracts for private clients"
+  ],
+  "explanation": "Section 7(b) lets a former official practice a profession, except in connection with any matter before the office he used to be with, for one year after separation. Work that does not involve the former office is allowed.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 7(b)"
+  }
+ },
+ "v13-q009": {
+  "subtopic": "Copies of the SALN",
+  "prompt": "A student requests a copy of an official's SALN. What may the office lawfully require under RA 6713?",
+  "correct": "A reasonable fee for reproduction and certification",
+  "wrong": [
+   "The official's written consent",
+   "Proof that the student lives in the same district",
+   "A court order allowing the release"
+  ],
+  "explanation": "Section 8(C)(3) lets the office charge a reasonable fee for reproduction, mailing, and certification. The statements are open to the public, so consent, residence, or a court order is not needed.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(C)(3)"
+  }
+ },
+ "v19-q012": {
+  "subtopic": "Keeping filed statements",
+  "prompt": "A SALN has been on file for more than ten years. When must the office still keep it?",
+  "correct": "When it is needed in an ongoing investigation",
+  "wrong": [
+   "When the official has not yet retired from the service",
+   "When the official's family asks that it be kept",
+   "When the official holds an elective position"
+  ],
+  "explanation": "Section 8(C)(4) keeps statements available for ten years after receipt. After that they may be destroyed unless needed in an ongoing investigation.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(C)(4)"
+  }
+ },
+ "v16-q009": {
+  "subtopic": "Recommending applicants",
+  "prompt": "A company has a pending application with a permit office. The permit officer recommends a neighbor for a job in that company. What does RA 6713 say?",
+  "correct": "It is prohibited, because the company has a pending transaction with the office",
+  "wrong": [
+   "It is allowed, because the neighbor is not a relative of the officer",
+   "It is allowed, as long as the officer receives no payment for it",
+   "It is prohibited only if the neighbor is actually hired by the company"
+  ],
+  "explanation": "Section 7(b)(3) bars officials from recommending any person to any position in a private enterprise that has a regular or pending official transaction with their office. Payment, kinship, and actual hiring do not matter.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 7(b)(3)"
+  }
+ },
+ "v20-q008": {
+  "subtopic": "Content of the reply",
+  "prompt": "A citizen's letter asks why a streetlight has not been fixed. The office replies on time but only thanks the citizen for writing. What is missing under RA 6713?",
+  "correct": "The action taken on the request",
+  "wrong": [
+   "The signature of the head of agency",
+   "An apology for the inconvenience caused",
+   "A copy of the office's citizen's charter"
+  ],
+  "explanation": "Section 5(a) sets the fifteen-working-day limit and also says the reply must contain the action taken on the request. A bare acknowledgment does not satisfy it.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 5(a)"
+  }
+ },
+ "v14-q009": {
+  "subtopic": "Disqualification from office",
+  "prompt": "Besides imprisonment or a fine, what may a court add, in its discretion, when it convicts an official of violating Section 7, 8, or 9 of RA 6713?",
+  "correct": "Disqualification to hold public office",
+  "wrong": [
+   "Forfeiture of all property listed in the SALN",
+   "Loss of the right to vote for five years",
+   "Community service in the agency affected"
+  ],
+  "explanation": "Section 11(a) allows imprisonment of up to five years, a fine of up to P5,000, or both, and, in the discretion of the court, disqualification to hold public office.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 11(a)"
+  }
+ },
+ "v20-q009": {
+  "subtopic": "Committee on Awards",
+  "prompt": "Besides the Ombudsman and the Chairman of the Civil Service Commission, who sit on the Committee on Awards created by RA 6713?",
+  "correct": "The Chairman of the Commission on Audit and two government employees",
+  "wrong": [
+   "The Chairman of the Commission on Elections and two senators",
+   "The Secretary of Budget and Management and two governors",
+   "The Chairman of the Commission on Audit and two private citizens"
+  ],
+  "explanation": "Section 6 names the Ombudsman and the CSC Chairman as co-chairmen, with the COA Chairman and two government employees appointed by the President as members.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 6"
+  }
+ },
+ "v12-q010": {
+  "subtopic": "Criteria for awards",
+  "prompt": "A quiet records clerk in a remote office is considered for an award under RA 6713. How should her low-profile post affect the evaluation?",
+  "correct": "It is one of the factors the Committee must take into account",
+  "wrong": [
+   "It disqualifies her, since awards are for managers",
+   "It must be ignored, since only length of service counts",
+   "It matters only if two nominees have the same score"
+  ],
+  "explanation": "Section 6 lists factors such as years of service, quality of performance, the obscurity of the position, the level of salary, and the risks or temptations of the work.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 6"
+  }
+ },
+ "v15-q008": {
+  "subtopic": "Where officers file the SALN",
+  "prompt": "Where does an army colonel file the Statement of Assets, Liabilities and Net Worth under RA 6713?",
+  "correct": "The Office of the President",
+  "wrong": [
+   "The Department of National Defense",
+   "The Civil Service Commission",
+   "The Commission on Audit"
+  ],
+  "explanation": "Section 8(A) sends officers from the rank of colonel or naval captain to the Office of the President; those of lower rank file with the Deputy Ombudsman in their region.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(A)"
+  }
+ },
+ "v18-q009": {
+  "subtopic": "Protection of complainants",
+  "prompt": "A citizen fears retaliation after reporting a violation of RA 6713. Which office does the Act direct to take steps to protect such citizens?",
+  "correct": "The Ombudsman",
+  "wrong": [
+   "The Commission on Elections",
+   "The Department of the Interior",
+   "The Commission on Audit"
+  ],
+  "explanation": "Section 12 gives the Civil Service Commission primary responsibility for enforcing the Act and directs the Ombudsman to take steps to protect citizens who denounce violations.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 12"
+  }
+ },
+ "v20-q010": {
+  "subtopic": "Stricter agency rules",
+  "prompt": "An agency's own regulation bans gifts that RA 6713 might allow. An employee insists that only RA 6713 applies. Which statement is correct?",
+  "correct": "The stricter agency rule still applies",
+  "wrong": [
+   "The agency rule is void because it differs from the Act",
+   "The employee may choose which of the two rules to follow",
+   "The agency rule applies only to newly hired employees"
+  ],
+  "explanation": "Section 13 says nothing in the Act derogates from any law or agency regulation that provides more stringent standards. RA 6713 sets a floor, not a ceiling.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 13"
+  }
+ },
+ "v08-q011": {
+  "subtopic": "Administrative penalties",
+  "prompt": "Under Section 11 of RA 6713, what is the longest suspension that may be imposed for an administrative violation?",
+  "correct": "One year",
+  "wrong": [
+   "Six months",
+   "Two years",
+   "Three years"
+  ],
+  "explanation": "Section 11(a) allows a fine of up to six months' salary, suspension of up to one year, or removal, depending on the gravity of the offense. Six months is the measure of the fine, not of the suspension.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 11(a)"
+  }
+ },
+ "v12-q011": {
+  "subtopic": "Heavier penalty under another law",
+  "prompt": "An official's act violates RA 6713 and also another law that carries a heavier penalty. Under which law is the official prosecuted?",
+  "correct": "The other law, because its penalty is heavier",
+  "wrong": [
+   "RA 6713, because it is the special law on conduct",
+   "Whichever of the two laws was enacted first",
+   "RA 6713 first, then the other law after serving sentence"
+  ],
+  "explanation": "Section 11(a) says that if the violation is punishable by a heavier penalty under another law, the offender shall be prosecuted under the latter statute.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 11(a)"
+  }
+ },
+ "v09-q011": {
+  "subtopic": "Meaning of loan",
+  "prompt": "A contractor does not lend money to an official but guarantees the official's bank loan so that it will be approved. How does RA 6713 view the guarantee?",
+  "correct": "It counts as a loan under the Act's definition",
+  "wrong": [
+   "It is not covered, because no money came from the contractor",
+   "It is covered only if the official fails to pay the bank",
+   "It is covered only if the contractor charges a fee for it"
+  ],
+  "explanation": "Section 3(e) defines \"loan\" to include simple loan, commodatum, guarantees, and financing arrangements intended to ensure its approval. Such a favor from a person with office business is prohibited under Section 7(d).",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 3(e)"
+  }
+ },
+ "v09-q012": {
+  "subtopic": "Opinions on the Act",
+  "prompt": "A representative asks the proper House committee whether an activity violates RA 6713, receives a written opinion approved as the Act requires, and follows it in good faith. What protection does the Act give?",
+  "correct": "No sanction under the Act for acting in accordance with the opinion",
+  "wrong": [
+   "Immunity from every law that the activity might violate",
+   "Exemption from filing statements while the opinion stands",
+   "A reduced fine if the opinion later proves mistaken"
+  ],
+  "explanation": "Section 10(b) protects a person who acts in good faith in accordance with a duly issued opinion from any sanction provided in the Act. It does not grant immunity from other laws.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 10"
+  }
+ },
+ "v16-q012": {
+  "subtopic": "Contents of the SALN",
+  "prompt": "Which values must a SALN state for real property under RA 6713?",
+  "correct": "Acquisition cost, assessed value, and current fair market value",
+  "wrong": [
+   "Acquisition cost only, as shown in the deed of sale",
+   "Assessed value only, as shown in the tax declaration",
+   "Current fair market value and expected rental income"
+  ],
+  "explanation": "Section 8(A) requires information on real property, its improvements, acquisition costs, assessed value, and current fair market value. For personal property, only the acquisition cost is required.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(A)"
+  }
+ },
+ "v17-q012": {
+  "subtopic": "Where local officials file",
+  "prompt": "With whom does a municipal councilor in Bicol file the Statement of Assets, Liabilities and Net Worth under RA 6713?",
+  "correct": "The Deputy Ombudsman for the region",
+  "wrong": [
+   "The Secretary of the House of Representatives",
+   "The Office of the President through the governor",
+   "The municipal treasurer of the councilor's town"
+  ],
+  "explanation": "Section 8(A) has regional and local officials and employees file with the Deputy Ombudsman in their respective regions.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(A)"
+  }
+ },
+ "v20-q011": {
+  "subtopic": "Inspection and copying",
+  "prompt": "A SALN was filed three working days ago. A resident asks to inspect it and to have it photocopied today. What does RA 6713 allow?",
+  "correct": "Inspection at reasonable hours now, but copying only later",
+  "wrong": [
+   "Both inspection and copying now, at reasonable hours",
+   "Neither one until fifteen working days have passed",
+   "Copying now for a fee, but inspection only later"
+  ],
+  "explanation": "Section 8(C) opens filed statements to inspection at reasonable hours, while copying or reproduction becomes available only after ten working days from filing.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(C)"
+  }
+ },
+ "v10-q010": {
+  "subtopic": "Who must file the SALN",
+  "prompt": "Which of these government personnel must file a SALN under RA 6713?",
+  "correct": "A permanent clerk with a modest salary",
+  "wrong": [
+   "A casual worker hired for a three-month project",
+   "An adviser who serves in an honorary capacity",
+   "A laborer employed in road maintenance"
+  ],
+  "explanation": "Section 8(A) exempts only those serving in an honorary capacity, laborers, and casual or temporary workers. A permanent employee must file regardless of salary.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(A)"
+  }
+ },
+ "v12-q012": {
+  "subtopic": "Jobs after government service",
+  "prompt": "Four months after retiring from an energy regulator, Mario accepts a post as consultant of a power company that the regulator supervises. No law expressly allows it. How does RA 6713 apply?",
+  "correct": "It is prohibited, because the ban continues for one year after retirement",
+  "wrong": [
+   "It is allowed, because the ban ends on the day of retirement",
+   "It is allowed, because a consultant is not an employee of the company",
+   "It is prohibited for life, because he once supervised the company"
+  ],
+  "explanation": "Section 7(b)(1) covers employment as officer, employee, or consultant in an enterprise regulated by one's office, and the prohibition continues for one year after resignation, retirement, or separation.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 7(b)"
+  }
+ },
+ "v15-q011": {
+  "subtopic": "Simulated sale",
+  "prompt": "A contractor \"sells\" a nearly new car to the engineer who inspects its projects for one thousand pesos. How does RA 6713 treat the deal?",
+  "correct": "As a gift, because the token price only hides it",
+  "wrong": [
+   "As a normal sale, because the engineer paid a price",
+   "As a loan, because the car may be returned later",
+   "As a private matter, because no office funds were used"
+  ],
+  "explanation": "Section 3(c) includes in \"gift\" a simulated sale or an ostensibly onerous disposition. A token price does not turn a gift into a sale, and Section 7(d) bars gifts from persons with office business.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 3(c)"
+  }
+ },
+ "v18-q012": {
+  "subtopic": "Partners in a partnership",
+  "prompt": "A new city official is not a stockholder of any corporation but is a partner in a partnership whose business conflicts with official duty. Does the rule on divestment in RA 6713 apply?",
+  "correct": "Yes, because the same rule covers partners in a partnership",
+  "wrong": [
+   "No, because only shares of stock can be divested",
+   "No, because a partnership is a private agreement",
+   "Yes, but only if the partnership has more than ten partners"
+  ],
+  "explanation": "Section 9 states that the same rule shall apply where the public official or employee is a partner in a partnership.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 9"
+  }
+ },
+ "v05-q010": {
+  "subtopic": "Gifts from family",
+  "prompt": "A municipal nurse receives a new phone from her sister as a birthday present. The sister has no business with the municipality. How does RA 6713 treat it?",
+  "correct": "It is not a prohibited gift, because it comes from a relative and seeks no favor",
+  "wrong": [
+   "It is a prohibited gift, because its value is more than nominal",
+   "It is a prohibited gift, unless it is reported within thirty days",
+   "It is allowed only if the nurse gives a present of equal value in return"
+  ],
+  "explanation": "Section 3(d) defines \"receiving any gift\" as accepting one from a person other than a member of the family or a relative. A birthday present from a sister, with no favor expected, is outside the ban.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 3(d)"
+  }
+ },
+ "v11-q011": {
+  "subtopic": "Conflict of interest",
+  "prompt": "An agency employee sits on the board of a private corporation but owns none of its shares. Can this position create a conflict of interest under RA 6713?",
+  "correct": "Yes, if the corporation's interest may affect the faithful performance of duty",
+  "wrong": [
+   "No, because a conflict requires ownership of shares",
+   "Yes, even if the corporation has nothing to do with official duty",
+   "No, because board members are not employees of a corporation"
+  ],
+  "explanation": "Section 3(i) covers a member of a board, an officer, or a substantial stockholder whose interest, or whose rights or duties there, may be opposed to or affected by the faithful performance of official duty. Shares are not required, but a link to official duty is.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 3(i)"
+  }
+ },
+ "v15-q010": {
+  "subtopic": "Outside employment",
+  "prompt": "A transport regulator is offered weekend work as a consultant of a bus company that the regulator's office licenses. No law expressly allows it. How does RA 6713 apply?",
+  "correct": "It is prohibited, because the company is licensed by the regulator's office",
+  "wrong": [
+   "It is allowed, because the work is done outside office hours",
+   "It is allowed, because a consultant is not a regular employee",
+   "It is prohibited only if the regulator signs the company's license"
+  ],
+  "explanation": "Section 7(b)(1) bars officials from owning, managing, or accepting employment, even as consultant, in any private enterprise regulated, supervised, or licensed by their office unless expressly allowed by law.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 7(b)(1)"
+  }
+ },
+ "v13-q012": {
+  "subtopic": "Exempt from divestment",
+  "prompt": "Four persons in one agency own shares in a company that the agency regulates. Who is exempt from the divestment requirement of RA 6713?",
+  "correct": "The adviser who serves in an honorary capacity",
+  "wrong": [
+   "The bureau director appointed by the President",
+   "The permanent accountant with a small salary",
+   "The division chief appointed two weeks ago"
+  ],
+  "explanation": "Section 9 exempts those who serve in an honorary capacity, laborers, and casual or temporary workers. Rank, salary, and length of service are not grounds for exemption.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 9"
+  }
+ },
+ "v16-q010": {
+  "subtopic": "Where executive officials file",
+  "prompt": "A department undersecretary asks where to file her SALN. Which office does RA 6713 name for national executive officials?",
+  "correct": "The Office of the President",
+  "wrong": [
+   "The Civil Service Commission",
+   "The Office of the Ombudsman",
+   "The Commission on Audit"
+  ],
+  "explanation": "Section 8(A) has all national executive officials file with the Office of the President. Constitutional and national elective officials file with the national office of the Ombudsman.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(A)"
+  }
+ },
+ "v10-q011": {
+  "subtopic": "Exchange programs",
+  "prompt": "An agency scientist is invited to a scientific exchange program between two countries. A colleague says RA 6713 forbids it. What does the Act provide?",
+  "correct": "It does not restrict such programs, subject to national security requirements",
+  "wrong": [
+   "It allows such programs only for employees about to retire",
+   "It forbids such programs whenever a foreign government pays",
+   "It allows such programs only if Congress passes a special law"
+  ],
+  "explanation": "Section 7(d) ends by stating that nothing in the Act restricts or prohibits educational, scientific, or cultural exchange programs, subject to national security requirements.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 7"
+  }
+ },
+ "v07-q012": {
+  "subtopic": "Misuse of filed statements",
+  "prompt": "A lender uses a city employee's SALN to market loans. Under Section 11 of RA 6713, what may the employee do about this prohibited use?",
+  "correct": "Bring a court action, where the lender may be penalized up to P25,000",
+  "wrong": [
+   "Demand that the office destroy the statement at once",
+   "Bring a court action, where the lender may be jailed up to one year",
+   "Stop filing the SALN until the lender pays damages"
+  ],
+  "explanation": "Section 11(d) lets the official or employee bring an action against a person who uses a statement for a prohibited purpose, and the court may assess a penalty of up to P25,000.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 11(d)"
+  }
+ },
+ "v18-q011": {
+  "subtopic": "Confidential information",
+  "prompt": "An employee is accused of misusing confidential information. Which fact, if true, would show that Section 7(c) of RA 6713 was NOT violated?",
+  "correct": "The information had already been released to the public",
+  "wrong": [
+   "The employee earned no money from sharing it",
+   "The employee shared it with only one friend",
+   "The employee learned it while on official duty"
+  ],
+  "explanation": "Section 7(c) covers confidential information officially known by reason of office and not made available to the public. Giving undue advantage to anyone or harming the public interest is enough, so lack of profit is no defense, and learning it on duty is part of the violation.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 7(c)"
+  }
+ },
+ "v14-q011": {
+  "subtopic": "Commitment to public interest",
+  "prompt": "An office director lawfully buys more printers than the staff can ever use. No one profits and no gift is involved. Which RA 6713 norm is most directly breached?",
+  "correct": "Commitment to public interest, which requires avoiding waste of public funds",
+  "wrong": [
+   "Simple living, which bars extravagant display of wealth in any form",
+   "Responsiveness to the public, which requires simple and prompt procedures",
+   "Justness and sincerity, which bars undue favors to relatives of an official"
+  ],
+  "explanation": "Section 4(A)(a) requires that government resources be used efficiently, effectively, honestly, and economically, particularly to avoid wastage in public funds. Simple living concerns the official's personal lifestyle.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(A)(a)"
+  }
+ },
+ "v13-q011": {
+  "subtopic": "Opinions by agency heads",
+  "prompt": "Heads of executive offices may review SALNs and issue opinions interpreting RA 6713 for their own offices. Whose approval do they need?",
+  "correct": "The Secretary of Justice",
+  "wrong": [
+   "The Chairman of the Civil Service Commission",
+   "The Chairman of the Commission on Audit",
+   "The Solicitor General"
+  ],
+  "explanation": "Section 10(c) makes these duties subject to the approval of the Secretary of Justice in the Executive Department and of the Chief Justice in the Judicial Department.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 10"
+  }
+ },
+ "v16-q011": {
+  "subtopic": "Casual workers and penalties",
+  "prompt": "A casual employee who accepted a prohibited gift says RA 6713 cannot punish him because casual workers need not file a SALN. Which reply is correct?",
+  "correct": "He is exempt from filing, but he can still be penalized for the violation",
+  "wrong": [
+   "He is right, because the Act exempts casual workers from all its rules",
+   "He can be penalized only if he later becomes a permanent employee",
+   "He must first file a SALN before he can be charged with a violation"
+  ],
+  "explanation": "Section 11(a) punishes violations whether the offender is casual, temporary, holdover, permanent, or regular. The exemption for casual workers covers only the filing of statements and divestment.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 11(a)"
+  }
+ },
+ "v17-q010": {
+  "subtopic": "Discipline of legislators",
+  "prompt": "The Civil Service Commission has primary responsibility for enforcing RA 6713. Which power does the Act expressly leave to each House of Congress?",
+  "correct": "To discipline its own Members for disorderly behavior",
+  "wrong": [
+   "To approve every case the Commission wants to prosecute",
+   "To exempt its own Members from filing their statements",
+   "To review the Commission's rules before they take effect"
+  ],
+  "explanation": "Section 12 says that nothing in the grant to the Commission deprives each House of Congress of the right to discipline its Members for disorderly behavior.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 12"
+  }
+ },
+ "v11-q012": {
+  "subtopic": "Promotion of awardees",
+  "prompt": "An outstanding employee named under RA 6713's awards system is due for promotion, but the next higher position is not vacant. What does Section 6 provide?",
+  "correct": "The position is included in the office's budget in the next appropriations act",
+  "wrong": [
+   "The promotion is cancelled and replaced with a cash bonus",
+   "The person in the higher position is transferred to another office",
+   "The awardee waits until the next higher position becomes vacant"
+  ],
+  "explanation": "Section 6 provides that if there is no next higher position or it is not vacant, the position shall be included in the budget of the office in the next General Appropriations Act.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 6"
+  }
+ },
+ "v10-q012": {
+  "subtopic": "Filing offices matched",
+  "prompt": "Which official is correctly matched with the place where RA 6713 requires the SALN to be filed?",
+  "correct": "Supreme Court Justice: Clerk of Court of the Supreme Court",
+  "wrong": [
+   "Regional Trial Court judge: Clerk of Court of the Supreme Court",
+   "Army captain: Office of the President",
+   "House Member: national office of the Ombudsman"
+  ],
+  "explanation": "Under Section 8(A), Justices file with the Clerk of Court of the Supreme Court, while judges file with the Court Administrator, officers below colonel with the Deputy Ombudsman, and House Members with the Secretary of the House.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(A)"
+  }
+ },
+ "v17-q009": {
+  "subtopic": "Whose interests are disclosed",
+  "prompt": "Whose business interests must an official disclose together with the official's own under RA 6713?",
+  "correct": "The spouse and unmarried minor children living in the household",
+  "wrong": [
+   "The spouse only, even if the couple live in separate homes",
+   "All children, including those who are married or employed",
+   "Parents and siblings who share the same household"
+  ],
+  "explanation": "Section 8 covers the official, the spouse, and unmarried children under eighteen living in the household. Married or adult children and parents are not included.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8"
+  }
+ },
+ "v13-q008": {
+  "subtopic": "Personal transactions",
+  "prompt": "A resident walks in without an appointment to ask about a clearance the office issues. What does Section 5 of RA 6713 require of the staff?",
+  "correct": "Attend to the resident and act promptly",
+  "wrong": [
+   "Ask the resident to write a letter first",
+   "Serve the resident after all appointments end",
+   "Refer the resident to the office's website"
+  ],
+  "explanation": "Section 5(d) says officials and employees must attend to anyone who wants to avail of the services of their offices and must act promptly and expeditiously. No appointment or letter is required by the Act.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 5(d)"
+  }
+ },
+ "v15-q009": {
+  "subtopic": "Nominal gifts",
+  "prompt": "After getting her certificate the usual way, a farmer hands the clerk three bananas from her basket as thanks. The clerk did not ask for them. Under RA 6713's definition, what is this?",
+  "correct": "Not a \"gift\", since it is nominal, unsolicited, and not given for a favor",
+  "wrong": [
+   "A prohibited gift, since the clerk was on duty when it was given",
+   "A prohibited gift, since anything of value counts regardless of amount",
+   "Not a \"gift\", since the transaction was already finished"
+  ],
+  "explanation": "Section 3(c) excludes an unsolicited gift of nominal or insignificant value not given in anticipation of, or in exchange for, a favor. Finishing the transaction does not by itself excuse a gift: an expensive one could still be in exchange for a favor.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 3(c)"
+  }
+ },
+ "v08-q012": {
+  "subtopic": "Indirect gifts",
+  "prompt": "A bidder pays the tuition of a procurement officer's son instead of giving anything to the officer. The officer knows and says nothing. How does RA 6713 view this?",
+  "correct": "As an indirect acceptance of a gift by the officer",
+  "wrong": [
+   "As a private matter, since the son is not a public employee",
+   "As lawful, since scholarships are exempt from the gift rule",
+   "As a violation by the bidder only, since the officer did not ask"
+  ],
+  "explanation": "Section 7(d) bars accepting gifts directly or indirectly in connection with official transactions. The scholarship exception covers grants from foreign governments, and a benefit need not be requested to be prohibited.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 7"
+  }
+ },
+ "v17-q008": {
+  "subtopic": "Commitment to democracy",
+  "prompt": "A mayor who appointed Celso asks him to ignore a constitutional rule. Celso refuses, saying his loyalty is to the country, not to any person. Which norm does he follow?",
+  "correct": "Commitment to democracy",
+  "wrong": [
+   "Political neutrality",
+   "Responsiveness to the public",
+   "Justness and sincerity"
+  ],
+  "explanation": "Section 4(A)(g), commitment to democracy, requires officials to uphold the Constitution at all times and put loyalty to country above loyalty to persons or party. Political neutrality is about serving clients of any party.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(A)(g)"
+  }
+ }
+}

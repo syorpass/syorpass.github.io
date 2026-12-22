@@ -1,0 +1,6 @@
+{
+"v19-q017":{"wrong":{"D":"To let collectors finish their routes sooner by using open trucks"}},
+"v02-q018":{"wrong":["Torture or cruel, inhuman, or degrading punishment","Slavery, servitude, and the slave trade","Arbitrary interference with privacy or correspondence"]},
+"v08-q015":{"correct":"Reading an employee's personal letters at home without legal basis","wrong":["Searching a house under a valid warrant from a court","Asking permission before publishing a private letter","Requiring a password to open patients' medical records"],"explanation":"Article 12 bars arbitrary interference with privacy, family, home, or correspondence. A search under a valid warrant has a legal basis, and the other two actions protect privacy."},
+"v04-q018":{"wrong":["Burying residual waste in a sanitary landfill","Composting market waste in a shared facility","Shredding plastic scraps for recycling"]}
+}

@@ -1,0 +1,50 @@
+{
+ "v03-q011": {
+  "wrong": [
+   "Schedule of Assets, Loans and Net Income",
+   "Statement of Accounts, Liabilities and Net Income",
+   "Sworn Affidavit of Liabilities and Net Worth"
+  ]
+ },
+ "v03-q012": {
+  "wrong": [
+   "Business interests and financial connections of the official alone, excluding those of the spouse and of any children living in the household",
+   "Business interests of all relatives up to the fourth degree of consanguinity, whether or not they live in the official's household",
+   "Business interests of the spouse only, since those of the official already appear in the list of assets"
+  ]
+ },
+ "v14-q012": {
+  "wrong": [
+   "Their interests are treated by law as owned by the official and must be taxed under the official's name",
+   "Their consent is needed before the official's own statement can be opened to the public",
+   "Their interests become subject to forfeiture unless they are declared by the official"
+  ]
+ },
+ "v18-q010": {
+  "wrong": {
+   "D": "To make sure that at least one signatory comes from outside the office"
+  }
+ },
+ "v20-q012": {
+  "wrong": {
+   "D": "The transaction would become public only after the official's term ends."
+  }
+ },
+ "v15-q012": {
+  "wrong": {
+   "C": "It is allowed for professionals such as lawyers and doctors, but prohibited for all other employees."
+  }
+ },
+ "v03-q002": {
+  "wrong": [
+   "It allows war only when two-thirds of Congress finds it useful to national policy.",
+   "It reserves war as a means of settling disputes not resolved by treaty or trade.",
+   "It adopts neutrality and forbids the State from joining any defense alliance."
+  ]
+ },
+ "v03-q003": {
+  "wrong": {
+   "D": "Only when both the sender and the receiver have consented to the intrusion in writing"
+  }
+ }
+}

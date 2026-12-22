@@ -1,0 +1,546 @@
+{
+ "v04-q016": {
+  "subtopic": "No heavier later penalty",
+  "prompt": "Ruben commits an offense punishable by two years in prison. Before his trial, a new law raises the penalty to ten years. Under the UDHR, which penalty may apply to him?",
+  "correct": "No more than the penalty in force when he committed the offense",
+  "wrong": [
+   "The penalty in force on the day the court hears his case",
+   "The heavier penalty, since the act was already an offense before",
+   "The heavier penalty, if the new law was published before his trial"
+  ],
+  "explanation": "Article 11(2) bars a heavier penalty than the one applicable when the offense was committed. The date of trial does not matter, even if the act was already a crime.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 11(2)"
+  }
+ },
+ "v11-q016": {
+  "subtopic": "Limits of asylum",
+  "prompt": "A man flees abroad after a genuine charge of ordinary bank fraud and asks for asylum. How does the UDHR treat his claim?",
+  "correct": "Asylum may not be invoked against a genuine charge for a non-political crime",
+  "wrong": [
+   "Asylum must be granted to any person who leaves his own country",
+   "Asylum may be invoked only by persons who have already been convicted",
+   "Asylum may not be invoked by any person who faces a criminal charge"
+  ],
+  "explanation": "Article 14 recognizes asylum from persecution but not for prosecutions genuinely arising from non-political crimes. A charge used as a cover for persecution is different, so the last choice is too broad.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 14"
+  }
+ },
+ "v12-q015": {
+  "subtopic": "No right to destroy rights",
+  "prompt": "A group claims that its freedom of association lets it work to strip another group of all its rights. Which UDHR rule best answers the claim?",
+  "correct": "Nothing in the Declaration gives a right to destroy the rights in it",
+  "wrong": [
+   "Freedom of association belongs only to groups the State recognizes",
+   "Rights of association may be used only for economic purposes",
+   "The rights of a larger group prevail over those of a smaller one"
+  ],
+  "explanation": "Article 30 says nothing in the Declaration implies for any State, group, or person a right to do anything aimed at destroying the rights and freedoms set forth in it.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 30"
+  }
+ },
+ "v15-q014": {
+  "subtopic": "Genuine elections",
+  "prompt": "A town requires voters to announce their choices aloud before election officers. Which UDHR requirement for elections does this break?",
+  "correct": "Voting by secret vote or an equivalent free procedure",
+  "wrong": [
+   "Voting by all adults on the same day",
+   "Voting through representatives of each family",
+   "Voting only after a public debate"
+  ],
+  "explanation": "Article 21(3) calls for periodic and genuine elections by universal and equal suffrage, held by secret vote or by equivalent free voting procedures.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 21(3)"
+  }
+ },
+ "v09-q013": {
+  "subtopic": "Adoption of the UDHR",
+  "prompt": "Which international body adopted the Universal Declaration of Human Rights in 1948?",
+  "correct": "The United Nations General Assembly",
+  "wrong": [
+   "The International Court of Justice",
+   "The Association of Southeast Asian Nations",
+   "The International Labour Organization"
+  ],
+  "explanation": "The General Assembly of the United Nations proclaimed the Declaration on December 10, 1948, the date now marked as Human Rights Day.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Preamble; proclaimed 10 December 1948"
+  }
+ },
+ "v04-q013": {
+  "subtopic": "Parents and education",
+  "prompt": "Under the UDHR, who has the prior right to choose the kind of education given to children?",
+  "correct": "Their parents",
+  "wrong": [
+   "The State",
+   "The school they attend",
+   "The community where they live"
+  ],
+  "explanation": "Article 26(3) gives parents a prior right to choose the kind of education given to their children.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 26(3)"
+  }
+ },
+ "v08-q013": {
+  "subtopic": "Protection of children",
+  "prompt": "What does the UDHR say about children born outside marriage?",
+  "correct": "They enjoy the same social protection as other children",
+  "wrong": [
+   "They are protected once their parents marry",
+   "They are protected only through their mother's family",
+   "They are protected according to each country's custom"
+  ],
+  "explanation": "Article 25(2) says all children, whether born in or out of wedlock, shall enjoy the same social protection.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 25(2)"
+  }
+ },
+ "v11-q013": {
+  "subtopic": "Access to education",
+  "prompt": "Which level of education does the UDHR say shall be compulsory?",
+  "correct": "Elementary education",
+  "wrong": [
+   "Secondary education",
+   "Technical education",
+   "Higher education"
+  ],
+  "explanation": "Article 26(1) makes elementary education compulsory. Technical education is to be generally available, and higher education equally accessible on the basis of merit.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 26(1)"
+  }
+ },
+ "v20-q013": {
+  "subtopic": "The family",
+  "prompt": "What does the UDHR call \"the natural and fundamental group unit of society\"?",
+  "correct": "The family",
+  "wrong": [
+   "The nation",
+   "The community",
+   "The individual"
+  ],
+  "explanation": "Article 16(3) gives this description to the family and says it is entitled to protection by society and the State.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 16(3)"
+  }
+ },
+ "v08-q014": {
+  "subtopic": "Bangsamoro government",
+  "prompt": "What form of government does the Bangsamoro Organic Law (RA 11054) set for the Bangsamoro Autonomous Region?",
+  "correct": "Parliamentary",
+  "wrong": [
+   "Presidential",
+   "Federal",
+   "Commission"
+  ],
+  "explanation": "RA 11054 gives the region a parliamentary form of government, unlike the presidential form of the national government. The region remains part of the Republic.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra11054",
+   "locator": "Article IV, Section 3"
+  }
+ },
+ "v17-q013": {
+  "subtopic": "Public crime",
+  "prompt": "A neighbor personally saw a man beat his wife, who is afraid to complain. Under RA 9262, who may file the complaint?",
+  "correct": "Any citizen who has personal knowledge of the facts",
+  "wrong": [
+   "The wife only, because the offense is a private matter",
+   "The wife's parents only, when she is unable to complain",
+   "The barangay captain only, after trying to settle the case"
+  ],
+  "explanation": "Section 25 treats violence against women and their children as a public offense that may be prosecuted on the complaint of any citizen having personal knowledge of the circumstances.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9262",
+   "locator": "Section 25"
+  }
+ },
+ "v10-q014": {
+  "subtopic": "Statements taken by torture",
+  "prompt": "Under the Anti-Torture Act (RA 9745), against whom may a statement obtained through torture be used as evidence?",
+  "correct": "The person accused of committing the torture",
+  "wrong": [
+   "The person who was tortured into giving it",
+   "Any person who is named in the statement",
+   "No one, in any proceeding at all"
+  ],
+  "explanation": "Section 8 makes such statements inadmissible in any proceeding, except as evidence against a person accused of committing torture.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9745",
+   "locator": "Section 8"
+  }
+ },
+ "v17-q014": {
+  "subtopic": "Superior officers",
+  "prompt": "A commanding officer knew that his men were torturing a detainee and did nothing to stop it. How may he be held liable under the Anti-Torture Act (RA 9745)?",
+  "correct": "As a principal to the crime of torture",
+  "wrong": [
+   "As a witness only, since he did not take part",
+   "For an administrative offense only, such as neglect",
+   "As an accessory only, since he gave no order"
+  ],
+  "explanation": "Section 13 makes the immediate commanding officer liable as a principal when an act, omission, or negligence of his led, assisted, or allowed the torture to happen.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9745",
+   "locator": "Section 13"
+  }
+ },
+ "v10-q013": {
+  "subtopic": "Barangay Protection Order",
+  "prompt": "Who issues a Barangay Protection Order under RA 9262?",
+  "correct": "The Punong Barangay",
+  "wrong": [
+   "The barangay secretary",
+   "The chief of police",
+   "The municipal mayor"
+  ],
+  "explanation": "Section 14 gives this power to the Punong Barangay. If the Punong Barangay is unavailable, an available Barangay Kagawad may act on the application.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9262",
+   "locator": "Section 14"
+  }
+ },
+ "v18-q013": {
+  "subtopic": "Indigenous peoples' consent",
+  "prompt": "A company wants to start a project inside an ancestral domain. What does the Indigenous Peoples' Rights Act (RA 8371) mean by \"free and prior informed consent\"?",
+  "correct": "A consensus of community members, reached freely after full disclosure",
+  "wrong": [
+   "A permit signed by the mayor after a public hearing",
+   "A payment accepted by the community's leader",
+   "A majority vote of all residents of the municipality"
+  ],
+  "explanation": "Section 3(g) describes a consensus of all members of the indigenous community, determined under their customary laws, free from manipulation and coercion, after the project's intent and scope are fully disclosed.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8371",
+   "locator": "Section 3(g)"
+  }
+ },
+ "v07-q014": {
+  "subtopic": "Temporary Protection Order",
+  "prompt": "A mother applies in court for protection from an abusive partner under RA 9262. Can a Temporary Protection Order be issued before the partner is heard?",
+  "correct": "Yes, on the date of filing, if the court finds a basis for it",
+  "wrong": [
+   "No, because the partner must first be given time to answer",
+   "Yes, but only if the barangay captain also signs the order",
+   "No, because only a permanent order may be issued by a court"
+  ],
+  "explanation": "Section 15 lets the court issue a Temporary Protection Order on the date of filing after an ex parte determination, meaning without first hearing the other side. A permanent order comes after notice and hearing.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9262",
+   "locator": "Section 15"
+  }
+ },
+ "v11-q015": {
+  "subtopic": "Right to communicate",
+  "prompt": "A detained woman is not allowed to tell anyone where she is being held. Which right under the Anti-Enforced or Involuntary Disappearance Act (RA 10353) is denied?",
+  "correct": "The absolute right to tell family or a lawyer where she is",
+  "wrong": [
+   "The right to be released within twelve hours of arrest",
+   "The right to choose the place where she will be held",
+   "The right to be visited daily by a government doctor"
+  ],
+  "explanation": "Section 6 gives any person deprived of liberty the absolute right to immediate access to any available form of communication to tell family, a friend, a lawyer, or a human rights group where and how he or she is.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra10353",
+   "locator": "Section 6"
+  }
+ },
+ "v09-q014": {
+  "subtopic": "Native title",
+  "prompt": "What does \"native title\" mean under the Indigenous Peoples' Rights Act (RA 8371)?",
+  "correct": "Pre-conquest rights to land that indigenous communities have always held",
+  "wrong": [
+   "Land titles issued by the Spanish crown to native chiefs",
+   "Public land awarded to indigenous farmers under agrarian reform",
+   "The right of every natural-born Filipino to own land"
+  ],
+  "explanation": "Section 3(l) says native title covers pre-conquest rights to lands held under a claim of private ownership as far back as memory reaches, which were never public land.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8371",
+   "locator": "Section 3(l)"
+  }
+ },
+ "v18-q014": {
+  "subtopic": "Enforced disappearance",
+  "prompt": "When may the State suspend the right against enforced or involuntary disappearance under RA 10353?",
+  "correct": "Under no circumstance",
+  "wrong": [
+   "During a state of war declared by Congress",
+   "During martial law approved by Congress",
+   "During a public emergency, for sixty days"
+  ],
+  "explanation": "Section 4 says the right shall not be suspended under any circumstance, including political instability, threat of war, state of war, or other public emergencies.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra10353",
+   "locator": "Section 4"
+  }
+ },
+ "v10-q015": {
+  "subtopic": "Authors' interests",
+  "prompt": "A company prints a poet's work under another person's name and pays the poet nothing. Which UDHR right is most directly involved?",
+  "correct": "Protection of an author's moral and material interests",
+  "wrong": [
+   "Freedom to seek and receive information through any media",
+   "Protection of one's correspondence from interference",
+   "Free participation in the cultural life of the community"
+  ],
+  "explanation": "Article 27(2) protects the moral and material interests resulting from any scientific, literary, or artistic production of which one is the author.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 27(2)"
+  }
+ },
+ "v13-q015": {
+  "subtopic": "Command responsibility",
+  "prompt": "Troops under a general's effective control commit war crimes. He knew, had the power to stop them, and did nothing. How does RA 9851 on crimes against international humanitarian law treat him?",
+  "correct": "He is criminally responsible as a principal",
+  "wrong": [
+   "He is not liable, since he did not commit the acts himself",
+   "He is liable only if he gave a written order",
+   "He faces administrative charges only, within the armed forces"
+  ],
+  "explanation": "Section 10 makes a superior criminally responsible as a principal for crimes of subordinates under effective command when he knew or should have known of them and failed to prevent, repress, or report them.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9851",
+   "locator": "Section 10"
+  }
+ },
+ "v16-q013": {
+  "subtopic": "Just pay",
+  "prompt": "Under the UDHR, a worker's pay should ensure an existence worthy of human dignity for whom?",
+  "correct": "The worker and the worker's family",
+  "wrong": [
+   "The worker alone, whatever the family's size",
+   "The worker, but only during the years of service",
+   "The worker and all relatives in the same house"
+  ],
+  "explanation": "Article 23(3) calls for just and favorable remuneration ensuring for the worker and the worker's family an existence worthy of human dignity.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 23(3)"
+  }
+ },
+ "v20-q014": {
+  "subtopic": "Meaning of enforced disappearance",
+  "prompt": "Under RA 10353, what makes an abduction an \"enforced or involuntary disappearance\" and not an ordinary kidnapping?",
+  "correct": "Agents of the State took part in it or allowed it, then concealed or denied it",
+  "wrong": [
+   "The victim was held for more than thirty days without contact",
+   "The abductors demanded a ransom from the victim's family",
+   "The victim was brought from one province to another"
+  ],
+  "explanation": "Section 3(b) requires a deprivation of liberty by agents of the State, or by persons acting with its authorization, support, or acquiescence, followed by a refusal to acknowledge it or by concealment.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra10353",
+   "locator": "Section 3(b)"
+  }
+ },
+ "v16-q014": {
+  "subtopic": "Armed conflict",
+  "prompt": "During an armed conflict, a commander wants to move an indigenous community to a guarded camp for military purposes. What does the Indigenous Peoples' Rights Act (RA 8371) say?",
+  "correct": "Such forced relocation for military purposes is not allowed",
+  "wrong": [
+   "It is allowed, because safety comes before land rights",
+   "It is allowed for up to sixty days without consent",
+   "It is allowed if the municipal council approves it"
+  ],
+  "explanation": "Section 22 gives indigenous peoples special protection during armed conflict and bars the State from forcing them to abandon their lands or relocating them in special centers for military purposes.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8371",
+   "locator": "Section 22"
+  }
+ },
+ "v15-q013": {
+  "subtopic": "Freedom not to join",
+  "prompt": "A factory fires a worker for refusing to join a certain civic club. Which UDHR rule is most relevant?",
+  "correct": "No one may be compelled to belong to an association",
+  "wrong": [
+   "Everyone has the right to rest and leisure",
+   "Everyone has the right to a nationality",
+   "No one may be arbitrarily deprived of property"
+  ],
+  "explanation": "Article 20(2) says no one may be compelled to belong to an association. Freedom of association includes the freedom not to join.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 20(2)"
+  }
+ },
+ "v16-q015": {
+  "subtopic": "Equal rights in marriage",
+  "prompt": "Under the Magna Carta of Women (RA 9710), who decides on the number and spacing of a couple's children?",
+  "correct": "The husband and the wife, by joint decision",
+  "wrong": [
+   "The husband, as administrator of the family",
+   "The wife alone, whatever the husband thinks",
+   "The couple's parents, when both spouses are minors"
+  ],
+  "explanation": "Section 19 of RA 9710 lists the joint decision on the number and spacing of children among the equal rights of women and men in marriage and family relations.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9710",
+   "locator": "Section 19"
+  }
+ },
+ "v20-q015": {
+  "subtopic": "Women in protective services",
+  "prompt": "The Magna Carta of Women (RA 9710) sets a target for women among police, medico-legal, legal, and social work personnel who serve women victims of gender-related offenses. What is the target?",
+  "correct": "Fifty percent",
+  "wrong": [
+   "Twenty percent",
+   "Thirty percent",
+   "Seventy-five percent"
+  ],
+  "explanation": "Section 9 of RA 9710 calls for increasing the recruitment and training of women in these services until half of the personnel are women.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9710",
+   "locator": "Section 9"
+  }
+ },
+ "v17-q015": {
+  "subtopic": "Genocide",
+  "prompt": "Under RA 9851, what intent separates genocide from other mass killings?",
+  "correct": "Intent to destroy, in whole or in part, a stable group such as an ethnic group",
+  "wrong": [
+   "Intent to take over the territory where the victims live",
+   "Intent to overthrow the government that the victims support",
+   "Intent to frighten the public into obeying a demand"
+  ],
+  "explanation": "Section 5 defines genocide by the intent to destroy, in whole or in part, a national, ethnic, racial, religious, social, or similar stable and permanent group as such.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9851",
+   "locator": "Section 5"
+  }
+ },
+ "v14-q014": {
+  "subtopic": "Information across borders",
+  "prompt": "A government blocks all foreign news sites only because they are foreign. Which words of UDHR Article 19 speak most directly against this?",
+  "correct": "\"Regardless of frontiers\"",
+  "wrong": [
+   "\"Without interference\"",
+   "\"Hold opinions\"",
+   "\"Through any media\""
+  ],
+  "explanation": "Article 19 protects the freedom to seek, receive, and impart information and ideas through any media and regardless of frontiers, so a foreign source is not a reason by itself to block it.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 19"
+  }
+ },
+ "v12-q014": {
+  "subtopic": "Register of detainees",
+  "prompt": "What must every recognized place of detention maintain under RA 10353 so that detained persons can be traced?",
+  "correct": "An official up-to-date register of all persons held there",
+  "wrong": [
+   "A public list of all persons with pending cases in the area",
+   "A daily report to the Commission on Human Rights in Manila",
+   "A guest book signed by lawyers and relatives who visit"
+  ],
+  "explanation": "Section 10 requires detained persons to be held only in officially recognized places where an official up-to-date register is kept, open to relatives, lawyers, judges, and others with a legitimate interest.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra10353",
+   "locator": "Section 10"
+  }
+ },
+ "v10-q016": {
+  "subtopic": "Indigenous justice systems",
+  "prompt": "Two families in an indigenous community want their council of elders to settle a dispute by custom. What does the Indigenous Peoples' Rights Act (RA 8371) provide?",
+  "correct": "They may use their own systems, if compatible with national law and human rights",
+  "wrong": [
+   "They may use their own systems, and national law has no effect on the result",
+   "They must bring the dispute to a barangay captain from outside the community",
+   "They must first ask a trial court to approve the use of customary law"
+  ],
+  "explanation": "Section 15 recognizes the right to use commonly accepted justice systems and peace-building processes as may be compatible with the national legal system and with internationally recognized human rights.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8371",
+   "locator": "Section 15"
+  }
+ },
+ "v12-q016": {
+  "subtopic": "Security in hard times",
+  "prompt": "The UDHR speaks of security for people who lose their livelihood. Which situation is covered?",
+  "correct": "A driver who can no longer work because of a disability",
+  "wrong": [
+   "A trader who loses his savings in a risky bet",
+   "An employee who resigns to take a long vacation",
+   "A shop owner who earns less than a competitor"
+  ],
+  "explanation": "Article 25(1) covers unemployment, sickness, disability, widowhood, old age, or other lack of livelihood in circumstances beyond a person's control. The other situations come from the person's own choice or are not a loss of livelihood.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 25(1)"
+  }
+ },
+ "v15-q015": {
+  "subtopic": "Medical examination",
+  "prompt": "A person is arrested and will be questioned. What does the Anti-Torture Act (RA 9745) allow the person to demand before and after the interrogation?",
+  "correct": "A physical examination by an independent doctor of the person's choice",
+  "wrong": [
+   "A physical examination by the police doctor on duty only",
+   "The presence of a television crew during the questioning",
+   "A transfer to a hospital for the whole investigation"
+  ],
+  "explanation": "Section 12 gives every person arrested, detained, or under custodial investigation the right to be informed of the right to demand a physical examination by an independent and competent doctor of his or her own choice.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9745",
+   "locator": "Section 12"
+  }
+ },
+ "v17-q016": {
+  "subtopic": "Valid limits on rights",
+  "prompt": "Which limit on peaceful street concerts best fits the UDHR's test for limiting rights?",
+  "correct": "A law setting quiet hours so that residents nearby can sleep",
+  "wrong": [
+   "An officer's verbal order against songs that he dislikes",
+   "A law banning concerts by groups that criticize the mayor",
+   "A policy allowing concerts only for registered party members"
+  ],
+  "explanation": "Article 29(2) allows only limits determined by law for purposes such as respecting the rights of others and meeting public order and general welfare in a democratic society. A personal order is not law, and silencing critics is not a valid purpose.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 29"
+  }
+ }
+}
