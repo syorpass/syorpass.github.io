@@ -1,0 +1,9 @@
+{
+ "v02-q051": { "prompt": "Sa pangungusap na 'Ang mga kagamitan na binili ay nakatala sa report,' aling pang-angkop ang dapat gamitin kapalit ng na pagkatapos ng kagamitan?" },
+ "v06-q040": { "prompt": "Kung hindi nasira ang tulay, mas maaga sanang _____ ang relief truck sa bayan." },
+ "v14-q060": { "prompt": "May pagbabago sa mapa, pero walang ginalaw sa mga karatula. Alin ang malinaw na nagsasabi nito?" },
+ "v15-q060": { "prompt": "Daan-daang kahon ang ibiniyahe, at dalawa ang nasira. Alin ang tumpak at malinaw na ulat?" },
+ "v18-q060": { "prompt": "Dalawa sa apatnapung site ang kasama sa pilot. Alin ang tumpak at malinaw na pahayag?" },
+ "v18-q049": { "prompt": "Tukuyin ang kongklusyong hindi sinusuportahan ng datos: Mas maraming dumalo kaya tiyak na kinakatawan nila ang bawat residente." },
+ "v19-q049": { "prompt": "Tukuyin ang kongklusyong hindi sinusuportahan ng datos: Mataas ang germination kaya tiyak na mataas ang ani sa lahat ng bukid." }
+}

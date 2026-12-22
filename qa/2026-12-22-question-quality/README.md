@@ -1,54 +1,51 @@
 # Question quality pass, 2026-12-22
 
-835 questions had their prompt, choices, answer or explanation changed. The numbered JSON files are the exact edits, in the order they were applied.
+888 questions had their prompt, choices, answer or explanation changed. The numbered JSON files are the exact edits, in the order they were applied.
 All changed questions stay `needs_review`.
 
-## For a native Filipino speaker (189)
+There is no human reviewer (owner's decision, 2026-12-22), so the legal and Filipino questions were checked against published sources on the web instead. This is not a human sign-off.
 
-Please check that the wording sounds natural and that only one choice is right.
+## Source check, 2026-12-22
 
-- Mock 1: 29, 30, 44, 63, 64, 65, 66
-- Mock 2: 26, 27, 28, 29, 30, 37, 38, 40, 48, 59, 60, 61
-- Mock 3: 26, 27, 28, 29, 30, 37, 39, 40, 59, 60, 61
-- Mock 4: 26, 27, 28, 29, 30, 39, 56, 58
-- Mock 5: 26, 27, 28, 30, 38, 47, 56, 58, 59, 60
-- Mock 6: 26, 27, 28, 29, 30, 47, 48, 49, 57, 58, 59
-- Mock 7: 26, 27, 28, 30, 58, 60
-- Mock 8: 26, 27, 28, 29, 37, 49, 57, 58, 59, 60
-- Mock 9: 26, 27, 28, 29, 46, 49, 57, 58, 59, 60
-- Mock 10: 26, 27, 28, 29, 30, 56, 57, 59
-- Mock 11: 26, 27, 28, 29, 30, 39, 49, 50, 56, 57, 58, 60
-- Mock 12: 26, 27, 28, 29, 30, 39, 40, 57
-- Mock 13: 26, 27, 28, 29, 30, 39, 40, 58
-- Mock 14: 26, 27, 28, 29, 30, 37, 40, 47, 58, 59
-- Mock 15: 26, 27, 28, 29, 30, 36, 49, 50, 56, 57, 58
-- Mock 16: 26, 27, 28, 29, 30, 47, 50, 56, 58
-- Mock 17: 26, 27, 28, 29, 30, 56, 57, 58
-- Mock 18: 26, 27, 28, 29, 30, 56, 57, 58
-- Mock 19: 26, 27, 28, 29, 30, 46, 56, 57, 58
-- Mock 20: 26, 27, 28, 29, 30, 37, 38, 39, 40, 50, 56, 58, 60
+`21-source-check-fixes.json` holds the 63 corrected questions, `22-source-check-records.json` the source records, `23-after-blind-solve.json` seven prompts made clearer after a fresh solver answered the changed questions.
+A checked question carries `checkedOn` and `checkedAgainst` (the page used) in its provenance.
 
-## For a legal reader (194)
+- **General Information: all 460 checked.** Compared with the law texts on lawphil.net and the UDHR on un.org. News and official pages were searched for amendments; none was found that changes an answer. A search finding nothing is not proof that no amendment exists.
+- **Filipino: 143 of 579 have a source.** All 101 vocabulary questions (UP dictionary, KWF dictionary, and Wiktionary for agam-agam, udlot, busisi, matalas and maselan) and 42 grammar questions (ng/nang, din/rin, daw/raw, may/mayroon, si/sina, kay/kina, linkers). The rin/din, daw/raw, may/mayroon, kina and -g rules rest on Wiktionary, not on KWF.
+- **Not possible:** the KWF manual and spelling guide refused automated download, and the KWF dictionary stopped answering after about 30 lookups.
 
-Checked against the law texts on lawphil.net and the UDHR text, but not by a lawyer. Start with these, where the wording needs the closest look:
-Mock 18 item 19 (emission test), Mock 20 item 15, Mock 17 item 20 (producer responsibility), Mock 11 item 20, Mock 17 item 14.
-The law items in Mocks 21-23 that cite RA 11596, 11313, 9344, 10368, 11038, 9513, 8550, 7942, 7610, 11188, 11862 and 10771 were also compared with the law text and match.
+## Filipino questions with no outside source (436)
 
-- Mock 2: 18, 19
-- Mock 3: 2, 3, 4, 11, 12
-- Mock 4: 1, 2, 6, 8, 13, 16, 18, 20
-- Mock 5: 1, 2, 10, 17, 18
-- Mock 7: 2, 9, 12, 14, 18
-- Mock 8: 1, 7, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20
-- Mock 9: 6, 7, 9, 11, 12, 13, 14, 16, 17, 18, 19, 20
-- Mock 10: 1, 3, 5, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19
-- Mock 11: 1, 2, 3, 5, 8, 11, 12, 13, 15, 16, 18, 19, 20
-- Mock 12: 3, 5, 6, 7, 8, 10, 11, 12, 14, 15, 16, 18, 20
-- Mock 13: 1, 4, 5, 6, 8, 9, 11, 12, 15, 20
-- Mock 14: 2, 5, 7, 9, 11, 12, 14, 17, 20
-- Mock 15: 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 20
-- Mock 16: 1, 2, 3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 17, 19, 20
-- Mock 17: 1, 2, 3, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 16, 20
-- Mock 18: 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17, 18, 19, 20
-- Mock 19: 2, 4, 7, 9, 12, 17, 20
-- Mock 20: 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19
+Read once for spelling, grammar and a single right answer, but not checked against a source. They test logic, sentence structure, completion, paragraph order or a passage.
+
+- Mock 1: 31, 33, 34, 35, 36, 44, 45, 46, 47, 48, 49, 50, 55, 57, 58, 63, 64, 65, 66, 70, 71, 72, 77, 78, 79, 80
+- Mock 2: 37, 38, 39, 40, 41, 42, 50, 52, 58, 59, 60, 61, 62, 68, 69, 70, 71, 72, 77, 78, 79, 80
+- Mock 3: 37, 38, 39, 40, 41, 42, 49, 51, 52, 58, 59, 60, 61, 62, 68, 69, 70, 71, 72, 77, 78, 79, 80
+- Mock 4: 36, 37, 38, 39, 40, 47, 48, 49, 50, 56, 57, 58, 59, 60, 65, 66, 67, 68, 73, 74, 75, 76
+- Mock 5: 36, 37, 38, 39, 40, 47, 48, 49, 50, 56, 57, 58, 59, 60, 65, 66, 67, 68, 73, 74, 75, 76
+- Mock 6: 36, 37, 38, 39, 40, 48, 49, 50, 56, 57, 58, 59, 60, 65, 66, 67, 68, 73, 74, 75, 76
+- Mock 7: 36, 37, 38, 39, 40, 47, 48, 49, 50, 57, 58, 60, 65, 66, 67, 68, 73, 74, 75, 76
+- Mock 8: 36, 37, 38, 47, 48, 49, 50, 57, 58, 59, 60, 65, 66, 67, 68, 73, 74, 75, 76
+- Mock 9: 36, 37, 38, 49, 50, 57, 58, 59, 60, 65, 66, 67, 68, 73, 74, 75, 76
+- Mock 10: 36, 37, 38, 39, 40, 49, 50, 56, 57, 58, 59, 60, 63, 65, 68, 73, 74, 75, 76
+- Mock 11: 36, 37, 38, 39, 40, 50, 56, 57, 58, 59, 60, 63, 65, 68, 73, 74, 75, 76
+- Mock 12: 36, 37, 38, 39, 40, 46, 50, 56, 57, 58, 59, 60, 65, 66, 67, 68, 73, 74, 75, 76
+- Mock 13: 36, 37, 38, 39, 40, 49, 50, 56, 57, 58, 59, 60, 65, 66, 67, 68, 73, 74, 75, 76
+- Mock 14: 36, 37, 38, 39, 40, 47, 49, 50, 56, 57, 58, 59, 60, 65, 66, 67, 68, 69, 71, 73, 74, 75, 76
+- Mock 15: 36, 37, 38, 39, 40, 47, 48, 49, 50, 56, 57, 58, 59, 60, 65, 66, 68, 73, 74, 75, 76
+- Mock 16: 36, 37, 38, 39, 40, 47, 48, 50, 56, 57, 58, 59, 60, 65, 66, 68, 73, 74, 75, 76
+- Mock 17: 36, 37, 38, 39, 40, 47, 48, 49, 50, 56, 57, 58, 59, 60, 65, 66, 68, 73, 74, 75, 76
+- Mock 18: 36, 37, 38, 39, 40, 47, 48, 49, 50, 56, 57, 58, 59, 60, 65, 66, 68, 73, 74, 75, 76
+- Mock 19: 36, 37, 38, 39, 40, 47, 48, 49, 50, 56, 57, 58, 59, 60, 65, 66, 68, 73, 74, 75, 76
+- Mock 20: 37, 38, 39, 40, 46, 47, 48, 49, 50, 56, 57, 58, 59, 60, 65, 66, 68, 73, 74, 75, 76
+- Mock 21: 73, 74, 75, 76, 122, 126
+- Mock 22: 47, 73, 74, 75, 76, 122, 126
+- Mock 23: 73, 74, 75, 76, 122, 126
+
+Spelling left as is, because sources differ or could not be reached: kumpleto (UP lists only kompleto), kanya (kaniya), natutunan (natutuhan) in three passages.
+
+## Laws to watch
+
+- Mock 18 item 19 and the RA 8749 and RA 9003 burning questions: a waste-to-energy bill passed the House in May 2026.
+- RA 9344 (minimum age 15): bills to lower it are pending.
+- RA 8550 (15-km municipal waters): removed, because the 2024 Supreme Court ruling was still being contested.

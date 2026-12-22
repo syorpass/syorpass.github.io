@@ -1,0 +1,355 @@
+{
+ "v11-q010": {
+  "subtopic": "Meaning of person",
+  "prompt": "A gift offered to a permit officer comes from a corporation, not from an individual. Does the gift ban in RA 6713 cover it?",
+  "correct": "Yes, because \"person\" in the Act includes corporations",
+  "wrong": [
+   "No, because the Act covers gifts from individuals only",
+   "Yes, but only if the corporation is owned by the government",
+   "No, unless the officer personally knows the owner"
+  ],
+  "explanation": "Section 3(h) says \"person\" includes natural and juridical persons, so the ban in Section 7(d) on gifts from any person also covers corporations.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Sections 3(h) and 7(d)"
+  }
+ },
+ "v05-q007": {
+  "explanation": "Section 4(A)(f) calls on public officials and employees to remain loyal to the Republic, promote locally produced goods, and protect national interests.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(A)(f)"
+  }
+ },
+ "v04-q010": {
+  "explanation": "Section 4(A)(e) requires prompt, courteous, and adequate service and encourages openness of information and understandable procedures.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(A)(e)"
+  }
+ },
+ "v03-q010": {
+  "explanation": "Section 5(d) requires immediate action on requests and petitions presented personally when the matter can be acted upon promptly.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 5(d)"
+  }
+ },
+ "v03-q009": {
+  "explanation": "Section 5(c) requires prompt processing of documents and completion within a reasonable time.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 5(c)"
+  }
+ },
+ "v06-q011": {
+  "explanation": "Section 5(c) directs heads and responsible officers to limit signatories to not more than three, as far as practicable, to facilitate prompt action.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 5(c)"
+  }
+ },
+ "v08-q005": {
+  "explanation": "Article II, Section 18 affirms labor as a primary social economic force and protects workers' rights. Article XIII, Section 3 adds that the State shall promote full employment and equality of employment opportunities for all.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article II, Section 18; Article XIII, Section 3"
+  }
+ },
+ "v09-q003": {
+  "explanation": "Article XV, Section 1 recognizes the Filipino family as the foundation of the nation. Article II, Section 12 also protects the family as a basic autonomous social institution.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article XV, Section 1; Article II, Section 12"
+  }
+ },
+ "v12-q001": {
+  "prompt": "Which constitutional direction calls on Congress to give the highest priority to measures that reduce social, economic, and political inequalities?",
+  "explanation": "Article XIII, Section 1 tells Congress to give highest priority to measures that reduce social, economic, and political inequalities. This carries out the social justice policy in Article II, Section 10.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article XIII, Section 1; Article II, Section 10"
+  }
+ },
+ "v18-q019": {
+  "prompt": "A private car is well maintained but has not taken an emission test. Under the Clean Air Act (RA 8749), can its registration be renewed?",
+  "explanation": "Section 22 says no motor vehicle registration shall be issued unless the vehicle passes the emission testing requirement. Paying a fee does not replace the test.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8749",
+   "locator": "Section 22"
+  }
+ },
+ "v21-q016": {
+  "explanation": "Section 2 of EO 70 creates the National Task Force to End Local Communist Armed Conflict. Section 3 names the President as Chair and the National Security Adviser as Vice-Chair. The National Security Council was not created by EO 70.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "eo70",
+   "locator": "Sections 2 and 3"
+  }
+ },
+ "v22-q019": {
+  "subtopic": "Plastic neutrality",
+  "prompt": "Under the Extended Producer Responsibility Act (RA 11898), what does plastic neutrality mean?",
+  "correct": "Recovering as much plastic waste as the plastic footprint a producer creates",
+  "wrong": [
+   "Replacing every plastic package with a paper or glass package",
+   "Banning the sale of single-use plastic products in all cities",
+   "Paying a tax equal to the value of the plastic a producer sells"
+  ],
+  "explanation": "RA 11898 defines plastic neutrality as a system where, for every amount of plastic product footprint created, an equivalent amount is recovered or removed from the environment by the producers.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra11898",
+   "locator": "Definition (v-2), added to RA 9003"
+  }
+ },
+ "v09-q016": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 25(2)"
+  }
+ },
+ "v02-q051": {
+  "correct": "-g",
+  "wrong": [
+   "-ng",
+   "nang",
+   "ng"
+  ],
+  "explanation": "Nagtatapos sa n ang kagamitan, kaya -g ang ikinakabit: 'mga kagamitang binili.' Ang -ng ay para sa mga salitang nagtatapos sa patinig."
+ },
+ "v08-q047": {
+  "subtopic": "Kalabisan",
+  "prompt": "Aling pangungusap ang may kalabisan sa paggamit ng panghalip?"
+ },
+ "v09-q048": {
+  "explanation": "Nagtatapos sa patinig ang 'kundi,' kaya 'rin' ang kasunod nito, hindi 'din': 'kundi madali rin itong sundin.'"
+ },
+ "v09-q047": {
+  "wrong": {
+   "D": "Mabilis daw umaksiyon ang yunit."
+  }
+ },
+ "v09-q067": {
+  "prompt": "Ayusin ang mga pangungusap upang malinaw ang pangangatwiran. (1) Ipinahihiwatig nito na mahalaga ang lokasyon ng anunsiyo, hindi lamang ang nilalaman nito. (2) Pareho ang mensaheng inilagay sa dalawang pasukan. (3) Mas maraming nakapansin sa anunsiyong nasa antas ng mata kaysa sa nakapaskil sa itaas ng pinto. (4) Sinubok ng tanggapan ang dalawang puwesto sa loob ng isang linggo."
+ },
+ "v10-q046": {
+  "wrong": {
+   "B": "Isinara nang maingat ng kawani ang kabinet."
+  },
+  "explanation": "Tagaganap ang 'inhinyero,' kaya dapat 'sinuri ng inhinyero.' Ginagamit ang 'nang' sa paraan at tagal ng kilos, gaya ng 'nang maingat' at 'nang dalawang oras.'"
+ },
+ "v11-q046": {
+  "wrong": {
+   "D": "Dumating nang maaga ang sasakyan."
+  }
+ },
+ "v10-q047": {
+  "explanation": "Kapag tuwirang sinusundan ng pangngalan, 'may' ang ginagamit: 'May mesa' o 'Mayroong mesa.' Ang 'mayroon' ay maaaring tumayong mag-isa o sundan ng panghalip gaya ng 'mayroon siyang.'"
+ },
+ "v11-q047": {
+  "explanation": "Kapag tuwirang sinusundan ng pangngalang 'bagong abiso,' ginagamit ang 'may': 'May bagong abiso.' Kung mananatili ang mayroon, kailangan nito ng pang-angkop: 'Mayroong bagong abiso.' Wasto ang 'mayroon akong' dahil may kasunod na panghalip."
+ },
+ "v12-q049": {
+  "explanation": "May ang ginagamit kapag tuwirang sinusundan ng pangngalan o pariralang pangngalan: May sapat na upuan (o Mayroong sapat na upuan)."
+ },
+ "v13-q048": {
+  "explanation": "Kapag tuwirang sinusundan ng pangngalan, may ang ginagamit: May tatlong bakanteng upuan (o Mayroong tatlong bakanteng upuan)."
+ },
+ "v10-q048": {
+  "explanation": "Nagtatapos sa katinig na l ang 'mabagal,' kaya 'mabagal daw' ang karaniwang wastong anyo. Wasto ang 'raw' kasunod ng patinig gaya ng 'mahaba raw' at 'bago raw'."
+ },
+ "v10-q049": {
+  "explanation": "Ang 'kung' ang pangatnig na ginagamit sa di-tiyak na tanong: 'Hindi ko alam kung kailan.' Ang 'kong' ay panghalip na 'ko' na may pang-angkop na -ng, gaya ng 'mungkahi kong isinumite' at 'nais kong linawin'."
+ },
+ "v07-q057": {
+  "explanation": "Inuulit man ang pangalan, malinaw sa tamang sagot na si Nena ang kumausap at siya rin ang nagbalik ng susi; walang malabong panghalip."
+ },
+ "v09-q060": {
+  "explanation": "Inihahambing ng tamang sagot ang magkatulad na bagay—ang pila sa isang pasukan at ang pila sa isa pa."
+ },
+ "v10-q058": {
+  "explanation": "Sa tamang sagot, ang 'ito' ay pinakamalinaw na tumutukoy sa malapit at isahang pangngalang 'susi,' at tahasang pinangalanan si Liza bilang gumawa ng sumunod na kilos."
+ },
+ "v11-q059": {
+  "explanation": "Sa tamang sagot, nakadikit ang 'lamang' sa pariralang 'natanggap noong Biyernes,' kaya malinaw kung aling pangkat ng aplikasyon ang saklaw."
+ },
+ "v07-q050": {
+  "explanation": "Kalabisan ang pagsasama ng kung bakit at dahil. Sapat na ang 'kung bakit naantala.'"
+ },
+ "v10-q029": {
+  "subtopic": "Kahulugan ng salita",
+  "prompt": "Kailangan ng mga batang naulila sa bagyo ang LINGAP ng komunidad. Ano ang kahulugan ng LINGAP?",
+  "correct": "Pag-aaruga at pagtangkilik",
+  "wrong": [
+   "Papuri at pagkilala",
+   "Payo at paalala",
+   "Pagsubaybay at pag-uulat"
+  ],
+  "explanation": "Ang lingap ay pag-uukol ng pagtangkilik, pag-aaruga, o pagsasaalang-alang sa kalagayan ng iba.",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; replaced 2026-12-22 because the UP dictionary gives busisi a different main sense"
+  }
+ },
+ "v19-q029": {
+  "prompt": "Halaghag ang dating tagapag-ingat ng talaan kaya maraming dokumento ang nawala. Ang halaghag ay _____.",
+  "correct": "pabaya",
+  "wrong": [
+   "baguhan",
+   "matanda na",
+   "palaging abala"
+  ],
+  "explanation": "Ang halaghag ay pabaya o walang ingat sa gawain, kaya nawala ang mga dokumento.",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; replaced 2026-12-22 because the old sense of masinsin was not confirmed in a dictionary"
+  }
+ },
+ "v12-q047": {
+  "prompt": "Tukuyin ang bahaging may mali: Ibinigay (A) kay Liza at Marco (B) ang talaan (C) para sa pulong (D).",
+  "answer": "B",
+  "correct": "kay Liza at Marco",
+  "wrong": [
+   "Ibinigay",
+   "ang talaan",
+   "para sa pulong"
+  ],
+  "explanation": "Dalawang tao ang tumanggap, kaya kina ang dapat gamitin: kina Liza at Marco. Ang kay ay para sa pangalan ng iisang tao.",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original error item; replaced 2026-12-22 because 'Sina Liza ang naghanda' can be correct (Liza and companions)"
+  }
+ },
+ "v13-q047": {
+  "explanation": "Pagkatapos ng salitang nagtatapos sa patinig o sa w at y, raw ang karaniwang anyo: malinaw raw."
+ },
+ "v15-q046": {
+  "explanation": "Mali ang ng sa pagitan ng pang-abay at pandiwa. Dapat ay maingat na isinara o isinara nang maingat."
+ },
+ "v19-q046": {
+  "explanation": "Mali ang ng sa pagitan ng pang-abay at pandiwa. Dapat ay maingat na kinuha o kinuha nang maingat."
+ },
+ "v16-q049": {
+  "prompt": "Tukuyin ang mali: Humiram siya ang aklat mula sa silid-aklatan.",
+  "correct": "ang aklat",
+  "wrong": [
+   "Humiram",
+   "siya",
+   "mula sa silid-aklatan"
+  ],
+  "explanation": "Layon ng pandiwang humiram ang aklat, kaya ng ang pananda: Humiram siya ng aklat.",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original error item; replaced 2026-12-22 because the old sentence could be read as correct"
+  }
+ },
+ "v22-q047": {
+  "prompt": "Tukuyin ang bahaging may mali: Pagpasok ng huling bisita, / tumayo ang guwardiya / at maingat niyang isinara / ng pinto ng bulwagan na yari sa narra.",
+  "correct": "ng pinto ng bulwagan na yari sa narra.",
+  "explanation": "Ang pinto ang paksa ng pandiwang isinara, kaya dapat isinara ang pinto. Gagamitin lamang ang ng kung iba ang pandiwa, gaya ng nagsara ng pinto.",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original error item; rewritten 2026-12-22 because the UP dictionary accepts pintuan for pinto"
+  }
+ },
+ "v19-q047": {
+  "prompt": "Tukuyin ang mali: Kami ni Liza ay nagpasa ng kanilang ulat sa tagapamahala.",
+  "wrong": {
+   "B": "Kami ni Liza"
+  },
+  "explanation": "Kasama ang nagsasalita sa 'Kami ni Liza,' kaya ang wastong panghalip ay 'aming,' hindi 'kanilang.'"
+ },
+ "v18-q049": {
+  "correct": "tiyak na kinakatawan nila"
+ },
+ "v19-q049": {
+  "correct": "tiyak na mataas ang ani"
+ },
+ "v14-q060": {
+  "wrong": {
+   "D": "Binago ang mapa at pati ang mga karatula."
+  }
+ },
+ "v13-q060": {
+  "wrong": {
+   "B": "Kahapon lamang pumirma si Pia sa sertipiko."
+  }
+ },
+ "v15-q060": {
+  "wrong": {
+   "A": "Nasira ang lahat ng kahon maliban sa iilan."
+  }
+ },
+ "v18-q060": {
+  "wrong": {
+   "A": "Halos lahat ng site ay isinama sa pilot."
+  }
+ },
+ "v06-q040": {
+  "wrong": {
+   "B": "paparating"
+  }
+ },
+ "v10-q037": {
+  "prompt": "Umulan nang malakas buong magdamag, _____ nabaha ang ilang kalye sa bayan."
+ },
+ "v13-q036": {
+  "prompt": "Nasira ang pangunahing linya, _____ pansamantalang inilipat ang tawag sa ibang sentro."
+ },
+ "v16-q038": {
+  "prompt": "Hindi nabasa ng scanner ang kupas na code, _____ manu-manong hinanap ang tala."
+ },
+ "v10-q039": {
+  "prompt": "Hindi matatapos ang pagsusuri _____ naisusumite ang nawawalang pahina ng ulat."
+ },
+ "v15-q066": {
+  "explanation": "Ang obserbasyon ang sanhi ng pagbabago, ang pagtatala ang sumusubaybay rito, at ang resulta ang lohikal na pangwakas."
+ },
+ "v02-q038": {
+  "explanation": "Ang datos ay sumusuporta o nagbibigay ng batayan sa mga pahayag at kongklusyon ng ulat."
+ },
+ "v07-q040": {
+  "explanation": "Ang sa kondisyon na ay nagtatakda ng kinakailangang kondisyon bago maaaring buksan ang tulay."
+ },
+ "v09-q028": {
+  "explanation": "Ang hinuha ay palagay o kongklusyon mula sa ebidensiya."
+ },
+ "v15-q039": {
+  "explanation": "Kapag ang nagtatakda ng kondisyong kailangang matupad bago magpatuloy."
+ },
+ "v16-q040": {
+  "explanation": "Kung ang nagtatakda ng kondisyong kailangan para sa makatarungang paghahambing."
+ },
+ "v16-q050": {
+  "explanation": "Magkakapareho ang diwa ng pangwakas, kongklusyon, at sa dulo. Sapat na ang kongklusyon ng ulat.",
+  "prompt": "Tukuyin ang mali: Ang pangwakas na kongklusyon sa dulo ng ulat ay naglalaman ng dalawang mungkahi.",
+  "correct": "pangwakas na kongklusyon sa dulo"
+ },
+ "v17-q037": {
+  "explanation": "Kapag ang nagtatakda ng kondisyon para maibalik ang deposito."
+ },
+ "v18-q038": {
+  "explanation": "Kung ang nagtatakda ng kondisyon bago palawakin ang programa."
+ },
+ "v18-q040": {
+  "explanation": "Kapag ang nagtatakda ng magkakatulad na kondisyon para sa wastong paghahambing."
+ },
+ "v19-q037": {
+  "explanation": "Kapag ang nagtatakda ng mga kondisyon bago ilabas ang batch."
+ },
+ "v20-q040": {
+  "explanation": "Ang kawalan ng ulat ay maaaring bunga ng reporting gap, kaya kailangan pa rin ang inspeksiyon bago magkongklusyon."
+ }
+}

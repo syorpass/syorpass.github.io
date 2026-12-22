@@ -1,0 +1,5784 @@
+{
+ "v01-q001": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article XI, Section 1",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v01-q002": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 1",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v01-q003": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 2",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v01-q004": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 4",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v01-q005": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article IX",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v01-q006": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article XI, Section 3",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v01-q007": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(A)(a)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v01-q008": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 7(d)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v01-q009": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 5(a)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v01-q010": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(A)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v01-q011": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Sections 3(j) and 9",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v01-q012": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(A)(e)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v01-q013": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "UDHR principles and Article 2",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v01-q014": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 11",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v01-q015": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Articles 1 and 2",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v01-q016": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "UDHR framework; Article 29",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v01-q017": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Segregation at source provisions",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v01-q018": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8749",
+   "locator": "Section 2",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1999/ra_8749_1999.html"
+  }
+ },
+ "v01-q019": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9275",
+   "locator": "Water quality management and discharge-control framework",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2004/ra_9275_2004.html"
+  }
+ },
+ "v01-q020": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Materials recovery facility provisions",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v02-q001": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article II, Section 1",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v02-q002": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article II, Section 6",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v02-q003": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 17",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v02-q004": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 20",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v02-q005": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 7",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v02-q006": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 11",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v02-q007": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(A)(b)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v02-q008": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(A)(c)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v02-q009": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(A)(e)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v02-q010": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(A)(f)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v02-q011": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(A)(a)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v02-q012": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(A)(h)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v02-q013": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Sections 21, 32, and 37",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v02-q014": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Sections 21 and 32",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v02-q015": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 26",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v02-q016": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 18",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v02-q017": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 23",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v02-q018": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 9",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v02-q019": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 10",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v02-q020": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8749",
+   "locator": "Sections 2 and 4",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1999/ra_8749_1999.html"
+  }
+ },
+ "v03-q001": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article II, Section 3",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v03-q002": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article II, Section 2",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v03-q003": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 3",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v03-q004": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article XIV, Section 6",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v03-q005": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 10",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v03-q006": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 22",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v03-q007": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 5(e)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v03-q008": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 5(a)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v03-q009": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 5(c)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v03-q010": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 5(d)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v03-q011": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(A)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v03-q012": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(A)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v03-q013": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9275",
+   "locator": "Sections 14 and 27",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2004/ra_9275_2004.html"
+  }
+ },
+ "v03-q014": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 32",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v03-q015": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 1",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v03-q016": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 10",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v03-q017": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 12",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v03-q018": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 24",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v03-q019": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9275",
+   "locator": "Sections 2, 14, and 27",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2004/ra_9275_2004.html"
+  }
+ },
+ "v03-q020": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Sections 10 and 37",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v04-q001": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VI, Section 2",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v04-q002": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VIII, Section 11",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v04-q003": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 1",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v04-q004": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article XI, Section 2",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v04-q005": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article X, Section 2",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v04-q006": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VI, Section 27(1)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v04-q007": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(a)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v04-q008": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(A)(h)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v04-q009": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(b)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v04-q010": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(A)(e)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v04-q011": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 7(a)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v04-q012": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 7(b)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v04-q013": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 26(3)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v04-q014": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 2",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v04-q015": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 3",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v04-q016": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 11(2)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v04-q017": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Sections 2 and 21",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v04-q018": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 48",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v04-q019": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8749",
+   "locator": "Title II, stationary-source provisions",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1999/ra_8749_1999.html"
+  }
+ },
+ "v04-q020": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9275",
+   "locator": "Section 4(z)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2004/ra_9275_2004.html"
+  }
+ },
+ "v05-q001": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article II, Section 28",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v05-q002": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article XVI, Section 6",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v05-q003": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 17",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v05-q004": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 13",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v05-q005": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 16",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v05-q006": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article XIV, Section 5(2)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v05-q007": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(A)(f)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v05-q008": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(c)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v05-q009": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(h)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v05-q010": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 3(d)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v05-q011": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 7(c)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v05-q012": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 7(b)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v05-q013": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 4",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v05-q014": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 5",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v05-q015": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 6",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v05-q016": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 8",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v05-q017": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 3(f)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v05-q018": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 41",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v05-q019": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8749",
+   "locator": "Title II, mobile-source provisions",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1999/ra_8749_1999.html"
+  }
+ },
+ "v05-q020": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9275",
+   "locator": "Section 13",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2004/ra_9275_2004.html"
+  }
+ },
+ "v06-q001": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article II, Section 9",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v06-q002": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article II, Section 11",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v06-q003": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article II, Section 12",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v06-q004": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article II, Section 14",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v06-q005": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article II, Section 15",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v06-q006": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article II, Section 16",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v06-q007": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(g)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v06-q008": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(a)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v06-q009": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(b)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v06-q010": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 5(a)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v06-q011": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 5(c)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v06-q012": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 7(d)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v06-q013": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 15",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v06-q014": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 16",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v06-q015": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 17",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v06-q016": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 18",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v06-q017": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Sections 2 and 3",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v06-q018": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8749",
+   "locator": "Section 9",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1999/ra_8749_1999.html"
+  }
+ },
+ "v06-q019": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9275",
+   "locator": "Section 5",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2004/ra_9275_2004.html"
+  }
+ },
+ "v06-q020": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9275",
+   "locator": "Sections 7 and 8",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2004/ra_9275_2004.html"
+  }
+ },
+ "v07-q001": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article II, Section 1",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v07-q002": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article XI, Section 3(6)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v07-q003": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article II, Section 6 and Article III, Section 5",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v07-q004": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 7",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v07-q005": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article V, Section 1",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v07-q006": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article II, Section 28",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v07-q007": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 3(b)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v07-q008": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 3(c)-(d)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v07-q009": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(A)(f)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v07-q010": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(c)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v07-q011": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 5(b)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v07-q012": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 11(d)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v07-q013": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 2",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v07-q014": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9262",
+   "locator": "Section 15",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2004/ra_9262_2004.html"
+  }
+ },
+ "v07-q015": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 11",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v07-q016": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 21",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v07-q017": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 3(nn)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v07-q018": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 48(6)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v07-q019": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8749",
+   "locator": "Section 20",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1999/ra_8749_1999.html"
+  }
+ },
+ "v07-q020": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9275",
+   "locator": "Section 14",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2004/ra_9275_2004.html"
+  }
+ },
+ "v08-q001": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VII, Section 18",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v08-q002": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article II, Section 4",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v08-q003": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article II, Section 10",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v08-q004": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article II, Section 13",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v08-q005": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article II, Section 18; Article XIII, Section 3",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v08-q006": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article II, Section 25",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v08-q007": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 3(a)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v08-q008": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(b)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v08-q009": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(c)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v08-q010": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 3(f)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v08-q011": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 11(a)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v08-q012": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 7",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v08-q013": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 25(2)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v08-q014": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra11054",
+   "locator": "Article IV, Section 3",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2018/ra_11054_2018.html"
+  }
+ },
+ "v08-q015": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 12",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v08-q016": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 26",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v08-q017": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 3(q)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v08-q018": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 48(8)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v08-q019": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8749",
+   "locator": "Section 10",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1999/ra_8749_1999.html"
+  }
+ },
+ "v08-q020": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9147",
+   "locator": "Section 7; Section 23",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9147_2001.html"
+  }
+ },
+ "v09-q001": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article II, Section 7",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v09-q002": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article II, Section 8",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v09-q003": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article XV, Section 1; Article II, Section 12",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v09-q004": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article II, Section 15",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v09-q005": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article II, Section 17",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v09-q006": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VI, Section 26(2)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v09-q007": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 3(b)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v09-q008": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(f)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v09-q009": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 7(b)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v09-q010": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 5(a)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v09-q011": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 3(e)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v09-q012": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 10",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v09-q013": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Preamble; proclaimed 10 December 1948",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v09-q014": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8371",
+   "locator": "Section 3(l)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1997/ra_8371_1997.html"
+  }
+ },
+ "v09-q015": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 13",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v09-q016": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 25(2)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v09-q017": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 48(1)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v09-q018": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra7586",
+   "locator": "Section 4",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1992/ra_7586_1992.html"
+  }
+ },
+ "v09-q019": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8749",
+   "locator": "Section 20",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1999/ra_8749_1999.html"
+  }
+ },
+ "v09-q020": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9275",
+   "locator": "Section 27(c)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2004/ra_9275_2004.html"
+  }
+ },
+ "v10-q001": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article IV, Section 2",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v10-q002": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 9",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v10-q003": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 18(1)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v10-q004": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 8",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v10-q005": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article X, Section 6",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v10-q006": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 22",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v10-q007": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 1",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v10-q008": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 9",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v10-q009": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 5(c)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v10-q010": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(A)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v10-q011": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 7",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v10-q012": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(A)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v10-q013": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9262",
+   "locator": "Section 14",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2004/ra_9262_2004.html"
+  }
+ },
+ "v10-q014": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9745",
+   "locator": "Section 8",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2009/ra_9745_2009.html"
+  }
+ },
+ "v10-q015": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 27(2)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v10-q016": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8371",
+   "locator": "Section 15",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1997/ra_8371_1997.html"
+  }
+ },
+ "v10-q017": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 3(pp)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v10-q018": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8749",
+   "locator": "Section 41",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1999/ra_8749_1999.html"
+  }
+ },
+ "v10-q019": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 48(7)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v10-q020": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9275",
+   "locator": "Prohibited acts and penalty provisions",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2004/ra_9275_2004.html"
+  }
+ },
+ "v11-q001": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article XIII, Section 18(1)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v11-q002": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article XVI, Section 5(4)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v11-q003": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article II, Section 21",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v11-q004": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 1",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v11-q005": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 12(3)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v11-q006": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 12",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v11-q007": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(e)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v11-q008": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 3(d)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v11-q009": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(g)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v11-q010": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Sections 3(h) and 7(d)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v11-q011": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 3(i)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v11-q012": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 6",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v11-q013": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 26(1)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v11-q014": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 4",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v11-q015": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra10353",
+   "locator": "Section 6",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2012/ra_10353_2012.html"
+  }
+ },
+ "v11-q016": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 14",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v11-q017": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Local solid-waste management board provisions",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v11-q018": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 40(e)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v11-q019": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8749",
+   "locator": "Section 45",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1999/ra_8749_1999.html"
+  }
+ },
+ "v11-q020": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9275",
+   "locator": "Section 13",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2004/ra_9275_2004.html"
+  }
+ },
+ "v12-q001": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article XIII, Section 1; Article II, Section 10",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v12-q002": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article XI, Section 1",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v12-q003": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VII, Section 4",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v12-q004": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 4",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v12-q005": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VII, Section 21",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v12-q006": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 3(2)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v12-q007": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 6",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v12-q008": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 7(d)(i)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v12-q009": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(f)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v12-q010": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 6",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v12-q011": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 11(a)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v12-q012": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 7(b)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v12-q013": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 15",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v12-q014": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra10353",
+   "locator": "Section 10",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2012/ra_10353_2012.html"
+  }
+ },
+ "v12-q015": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 30",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v12-q016": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 25(1)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v12-q017": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Sections 21-22",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v12-q018": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 11",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v12-q019": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8749",
+   "locator": "Title IV, mobile sources",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1999/ra_8749_1999.html"
+  }
+ },
+ "v12-q020": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9275",
+   "locator": "Section 27(b)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2004/ra_9275_2004.html"
+  }
+ },
+ "v13-q001": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article IX-B, Section 2(1)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v13-q002": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article II, Section 19",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v13-q003": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 2",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v13-q004": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VIII, Section 9",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v13-q005": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VI, Section 28(3)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v13-q006": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 14(2)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v13-q007": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(a)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v13-q008": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 5(d)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v13-q009": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(C)(3)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v13-q010": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 5(e)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v13-q011": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 10",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v13-q012": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 9",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v13-q013": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 13",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v13-q014": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 17",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v13-q015": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9851",
+   "locator": "Section 10",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2009/ra_9851_2009.html"
+  }
+ },
+ "v13-q016": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 21",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v13-q017": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 48",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v13-q018": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Segregation and collection provisions",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v13-q019": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8749",
+   "locator": "Air quality guideline and emission standard provisions",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1999/ra_8749_1999.html"
+  }
+ },
+ "v13-q020": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra10121",
+   "locator": "Section 5",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2010/ra_10121_2010.html"
+  }
+ },
+ "v14-q001": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article II, Section 12",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v14-q002": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article XI, Section 17",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v14-q003": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article II, Section 14",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v14-q004": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article II, Section 18",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v14-q005": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VI, Section 11",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v14-q006": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 22",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v14-q007": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 3(j)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v14-q008": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(e)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v14-q009": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 11(a)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v14-q010": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v14-q011": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(A)(a)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v14-q012": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v14-q013": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 1",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v14-q014": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 19",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v14-q015": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 20",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v14-q016": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 22",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v14-q017": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9729",
+   "locator": "Section 14",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2009/ra_9729_2009.html"
+  }
+ },
+ "v14-q018": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Sanitary landfill provisions",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v14-q019": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8749",
+   "locator": "Stationary source provisions",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1999/ra_8749_1999.html"
+  }
+ },
+ "v14-q020": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9275",
+   "locator": "Section 27(k)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2004/ra_9275_2004.html"
+  }
+ },
+ "v15-q001": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article II, Section 3",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v15-q002": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article II, Section 6",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v15-q003": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article IV, Section 4",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v15-q004": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 14(2)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v15-q005": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article IX-B, Section 2(2)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v15-q006": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VII, Section 8",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v15-q007": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 3(g)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v15-q008": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(A)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v15-q009": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 3(c)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v15-q010": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 7(b)(1)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v15-q011": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 3(c)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v15-q012": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(h)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v15-q013": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 20(2)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v15-q014": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 21(3)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v15-q015": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9745",
+   "locator": "Section 12",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2009/ra_9745_2009.html"
+  }
+ },
+ "v15-q016": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 23",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v15-q017": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 32",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v15-q018": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 16",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v15-q019": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8749",
+   "locator": "Ambient air quality standards and monitoring",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1999/ra_8749_1999.html"
+  }
+ },
+ "v15-q020": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra10121",
+   "locator": "Section 16",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2010/ra_10121_2010.html"
+  }
+ },
+ "v16-q001": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VI, Section 15",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v16-q002": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article XII, Section 2",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v16-q003": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VI, Section 24",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v16-q004": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 4",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v16-q005": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article IX-B, Section 2(3)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v16-q006": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VIII, Section 15(1)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v16-q007": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(A)(g)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v16-q008": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(d)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v16-q009": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 7(b)(3)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v16-q010": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(A)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v16-q011": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 11(a)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v16-q012": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(A)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v16-q013": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 23(3)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v16-q014": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8371",
+   "locator": "Section 22",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1997/ra_8371_1997.html"
+  }
+ },
+ "v16-q015": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9710",
+   "locator": "Section 19",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2009/ra_9710_2009.html"
+  }
+ },
+ "v16-q016": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 27",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v16-q017": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 3(nn)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v16-q018": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Local solid waste management plans",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v16-q019": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8749",
+   "locator": "Section 29",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1999/ra_8749_1999.html"
+  }
+ },
+ "v16-q020": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9275",
+   "locator": "Section 7",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2004/ra_9275_2004.html"
+  }
+ },
+ "v17-q001": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article V, Section 1",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v17-q002": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article XIV, Section 5(5)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v17-q003": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article X, Section 10",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v17-q004": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 6",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v17-q005": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VII, Section 13",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v17-q006": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VII, Section 18",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v17-q007": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 5(b)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v17-q008": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(A)(g)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v17-q009": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v17-q010": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 12",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v17-q011": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Sections 7(a) and 7(d)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v17-q012": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(A)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v17-q013": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9262",
+   "locator": "Section 25",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2004/ra_9262_2004.html"
+  }
+ },
+ "v17-q014": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9745",
+   "locator": "Section 13",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2009/ra_9745_2009.html"
+  }
+ },
+ "v17-q015": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9851",
+   "locator": "Section 5",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2009/ra_9851_2009.html"
+  }
+ },
+ "v17-q016": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 29",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v17-q017": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Collection and transport of segregated waste",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v17-q018": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Waste diversion",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v17-q019": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8749",
+   "locator": "Fuels and additives",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1999/ra_8749_1999.html"
+  }
+ },
+ "v17-q020": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra11898",
+   "locator": "Section 44-B, as inserted in RA 9003",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2022/ra_11898_2022.html"
+  }
+ },
+ "v18-q001": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article II, Section 4",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v18-q002": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article IX-B, Section 2(4)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v18-q003": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 5",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v18-q004": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article IX-B, Section 6",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v18-q005": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 15",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v18-q006": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VII, Section 19",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v18-q007": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(A)(c)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v18-q008": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(A)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v18-q009": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 12",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v18-q010": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 5(c)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v18-q011": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 7(c)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v18-q012": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 9",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v18-q013": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8371",
+   "locator": "Section 3(g)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1997/ra_8371_1997.html"
+  }
+ },
+ "v18-q014": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra10353",
+   "locator": "Section 4",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2012/ra_10353_2012.html"
+  }
+ },
+ "v18-q015": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 28",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v18-q016": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 25",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v18-q017": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9512",
+   "locator": "Section 4",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2008/ra_9512_2008.html"
+  }
+ },
+ "v18-q018": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9147",
+   "locator": "Section 5(i)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9147_2001.html"
+  }
+ },
+ "v18-q019": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8749",
+   "locator": "Section 22",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1999/ra_8749_1999.html"
+  }
+ },
+ "v18-q020": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9275",
+   "locator": "Section 6",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2004/ra_9275_2004.html"
+  }
+ },
+ "v19-q001": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article II, Section 26",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v19-q002": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VIII, Section 1",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v19-q003": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 3",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v19-q004": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VI, Section 5(2)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v19-q005": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 21",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v19-q006": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 18(2)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v19-q007": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(A)(b)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v19-q008": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(b)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v19-q009": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 5(c)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v19-q010": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Sections 7(a), 8, and 9",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v19-q011": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 9",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v19-q012": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(C)(4)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v19-q013": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 19",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v19-q014": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 21",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v19-q015": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 23",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v19-q016": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 29",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v19-q017": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Collection and transport requirements",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v19-q018": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Special wastes and segregation",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v19-q019": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8749",
+   "locator": "Ambient air quality guideline values and standards",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1999/ra_8749_1999.html"
+  }
+ },
+ "v19-q020": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9147",
+   "locator": "Section 13",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9147_2001.html"
+  }
+ },
+ "v20-q001": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 2",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v20-q002": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 5",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v20-q003": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 22",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v20-q004": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article X, Section 4",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v20-q005": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VI, Section 1",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v20-q006": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article XI, Section 3(3)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v20-q007": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(A)(e)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v20-q008": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 5(a)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v20-q009": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 6",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v20-q010": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 13",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v20-q011": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(C)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v20-q012": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 7(a)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v20-q013": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 16(3)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v20-q014": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra10353",
+   "locator": "Section 3(b)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2012/ra_10353_2012.html"
+  }
+ },
+ "v20-q015": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9710",
+   "locator": "Section 9",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2009/ra_9710_2009.html"
+  }
+ },
+ "v20-q016": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 27",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v20-q017": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 3(tt)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v20-q018": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8749",
+   "locator": "Section 5(i)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1999/ra_8749_1999.html"
+  }
+ },
+ "v20-q019": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9275",
+   "locator": "Section 5",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2004/ra_9275_2004.html"
+  }
+ },
+ "v20-q020": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6969",
+   "locator": "Hazardous-waste controls",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1990/ra_6969_1990.html"
+  }
+ },
+ "v21-q001": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VIII, Section 4(1)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v21-q002": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article IX-A, Section 1",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v21-q003": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VI, Section 4",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v21-q004": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article V, Section 1",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v21-q005": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article XVII, Section 2",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v21-q006": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article XVII, Sections 1 and 3",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v21-q007": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 12",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v21-q008": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(C)(4)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v21-q009": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(D)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v21-q010": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 11(a)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v21-q011": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(C)(2)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v21-q012": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 11(b)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v21-q013": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra11596",
+   "locator": "Section 3(a) and (b)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2021/ra_11596_2021.html"
+  }
+ },
+ "v21-q014": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra11313",
+   "locator": "Section 17(c)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2019/ra_11313_2019.html"
+  }
+ },
+ "v21-q015": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9710",
+   "locator": "Section 18",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2009/ra_9710_2009.html"
+  }
+ },
+ "v21-q016": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "eo70",
+   "locator": "Sections 2 and 3",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/executive/execord/eo2018/eo_70_2018.html"
+  }
+ },
+ "v21-q017": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "pd1586",
+   "locator": "Section 4",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/presdecs/pd1978/pd_1586_1978.html"
+  }
+ },
+ "v21-q018": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9512",
+   "locator": "Section 5",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2008/ra_9512_2008.html"
+  }
+ },
+ "v21-q019": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6969",
+   "locator": "Section 13(d)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1990/ra_6969_1990.html"
+  }
+ },
+ "v21-q020": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9729",
+   "locator": "Sections 4 and 5",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2009/ra_9729_2009.html"
+  }
+ },
+ "v22-q001": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VII, Section 2",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v22-q002": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article X",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v22-q003": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VI, Section 3",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v22-q004": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article IX-D, Section 1(1)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v22-q005": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VII, Section 18",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v22-q006": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article X, Section 8",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v22-q007": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(A)(c)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v22-q008": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(A)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v22-q009": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 3(k)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v22-q010": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 10(a)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v22-q011": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 6",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v22-q012": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 11(c)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v22-q013": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9262",
+   "locator": "Section 14",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2004/ra_9262_2004.html"
+  }
+ },
+ "v22-q014": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9344",
+   "locator": "Section 6, as amended by RA 10630",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2006/ra_9344_2006.html"
+  }
+ },
+ "v22-q015": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9745",
+   "locator": "Section 6",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2009/ra_9745_2009.html"
+  }
+ },
+ "v22-q016": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra10368",
+   "locator": "Section 3(c)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2013/ra_10368_2013.html"
+  }
+ },
+ "v22-q017": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra11038",
+   "locator": "Section 9, amending Section 11 of RA 7586",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2018/ra_11038_2018.html"
+  }
+ },
+ "v22-q018": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9513",
+   "locator": "Sections 6 and 27",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2008/ra_9513_2008.html"
+  }
+ },
+ "v22-q019": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra11898",
+   "locator": "Definition (v-2), added to RA 9003",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2022/ra_11898_2022.html"
+  }
+ },
+ "v22-q020": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra7942",
+   "locator": "Section 32",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1995/ra_7942_1995.html"
+  }
+ },
+ "v23-q001": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article XI, Sections 2, 3 and 5",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v23-q002": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VI, Section 6",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v23-q003": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article IX-B, Section 1(1)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v23-q004": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VII, Section 4",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v23-q005": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article IX-C, Section 1(1)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v23-q006": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article III, Section 14(2)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v23-q007": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 9",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v23-q008": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(B)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v23-q009": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(A)(2)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v23-q010": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(A)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v23-q011": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(B)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v23-q012": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 7(d)(iii)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v23-q013": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra7610",
+   "locator": "Section 3(a)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1992/ra_7610_1992.html"
+  }
+ },
+ "v23-q014": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra11188",
+   "locator": "Section 6",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2019/ra_11188_2019.html"
+  }
+ },
+ "v23-q015": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra11862",
+   "locator": "Section 13, amending Section 20 of RA 9208",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2022/ra_11862_2022.html"
+  }
+ },
+ "v23-q016": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article XIII, Section 18",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v23-q017": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra10771",
+   "locator": "Section 6(a)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2016/ra_10771_2016.html"
+  }
+ },
+ "v23-q018": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8749",
+   "locator": "Section 24",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1999/ra_8749_1999.html"
+  }
+ },
+ "v23-q019": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 37",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v23-q020": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9147",
+   "locator": "Section 4",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9147_2001.html"
+  }
+ },
+ "v01-q029": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Filipino vocabulary in context",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://kwfdiksiyonaryo.ph/?query=masinop"
+  }
+ },
+ "v01-q030": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Filipino vocabulary in context",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://kwfdiksiyonaryo.ph/?query=maagap"
+  }
+ },
+ "v02-q026": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://kwfdiksiyonaryo.ph/?query=dalisay"
+  }
+ },
+ "v02-q027": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/tumpak"
+  }
+ },
+ "v02-q028": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Filipino vocabulary in context; wrong choices rewritten 2026-11-21 as plausible, similar-length misreadings",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://kwfdiksiyonaryo.ph/?query=matibay"
+  }
+ },
+ "v02-q029": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Filipino vocabulary in context",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://kwfdiksiyonaryo.ph/?query=lantad"
+  }
+ },
+ "v02-q030": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Filipino vocabulary in context",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/salat"
+  }
+ },
+ "v03-q026": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Filipino vocabulary in context; wrong choices rewritten 2026-11-21 as plausible, similar-length misreadings",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/masalimuot"
+  }
+ },
+ "v03-q027": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Filipino vocabulary in context",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://kwfdiksiyonaryo.ph/?query=masigasig"
+  }
+ },
+ "v03-q028": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Filipino vocabulary in context",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/saklaw"
+  }
+ },
+ "v03-q029": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Filipino vocabulary in context; wrong choices rewritten 2026-11-21 as plausible, similar-length misreadings",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://kwfdiksiyonaryo.ph/?query=panatag"
+  }
+ },
+ "v03-q030": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Filipino vocabulary in context",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/kait"
+  }
+ },
+ "v04-q026": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na tanong sa kahulugan sa Filipino",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://en.wiktionary.org/wiki/matalas#Tagalog"
+  }
+ },
+ "v04-q027": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na tanong sa kahulugan sa Filipino",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/tatag"
+  }
+ },
+ "v04-q028": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na tanong sa kahulugan sa Filipino",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/masusi"
+  }
+ },
+ "v04-q029": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://en.wiktionary.org/wiki/udlot#Tagalog"
+  }
+ },
+ "v04-q030": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/karampot"
+  }
+ },
+ "v05-q026": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na tanong sa kahulugan sa Filipino",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/salungat"
+  }
+ },
+ "v05-q027": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/sigla"
+  }
+ },
+ "v05-q028": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/bulagsak"
+  }
+ },
+ "v05-q029": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na tanong sa kahulugan sa Filipino",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/alinsunod"
+  }
+ },
+ "v05-q030": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/lumbay"
+  }
+ },
+ "v06-q026": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/hambog"
+  }
+ },
+ "v06-q027": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na tanong sa kahulugan sa Filipino",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/tahas"
+  }
+ },
+ "v06-q028": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://en.wiktionary.org/wiki/agam-agam#Tagalog"
+  }
+ },
+ "v06-q029": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na tanong sa kahulugan sa Filipino; wrong choices rewritten 2026-11-21 as plausible, similar-length misreadings",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/sapat"
+  }
+ },
+ "v06-q030": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na tanong sa kahulugan sa Filipino",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/marapat"
+  }
+ },
+ "v07-q026": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na kontekstuwal na talasalitaang Filipino; wrong choices rewritten 2026-11-21 as plausible, similar-length misreadings",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/hinahon"
+  }
+ },
+ "v07-q027": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/maramot"
+  }
+ },
+ "v07-q028": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/sinop"
+  }
+ },
+ "v07-q029": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/lagom"
+  }
+ },
+ "v07-q030": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na kontekstuwal na talasalitaang Filipino",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/mapanuri"
+  }
+ },
+ "v08-q026": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/tagubilin"
+  }
+ },
+ "v08-q027": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/dungis"
+  }
+ },
+ "v08-q028": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/lipos"
+  }
+ },
+ "v08-q029": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/lakip"
+  }
+ },
+ "v09-q026": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/pagal"
+  }
+ },
+ "v09-q027": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/gunita"
+  }
+ },
+ "v09-q028": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/hinuha"
+  }
+ },
+ "v09-q029": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/pakundangan"
+  }
+ },
+ "v10-q026": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/siil"
+  }
+ },
+ "v10-q027": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/hinuhod"
+  }
+ },
+ "v10-q028": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na bokabularyong Filipino; wrong choices rewritten 2026-11-21 as plausible, similar-length misreadings",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/alanganin"
+  }
+ },
+ "v10-q029": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; replaced 2026-12-22 because the UP dictionary gives busisi a different main sense",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/lingap"
+  }
+ },
+ "v10-q030": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na bokabularyong Filipino; wrong choices rewritten 2026-11-21 as plausible, similar-length misreadings",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/masalimuot"
+  }
+ },
+ "v11-q026": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na bokabularyong Filipino",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://kwfdiksiyonaryo.ph/?query=banayad"
+  }
+ },
+ "v11-q027": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na bokabularyong Filipino",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://kwfdiksiyonaryo.ph/?query=masikhay"
+  }
+ },
+ "v11-q028": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na bokabularyong Filipino",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://kwfdiksiyonaryo.ph/?query=hungkag"
+  }
+ },
+ "v11-q029": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na bokabularyong Filipino",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/pihikan"
+  }
+ },
+ "v11-q030": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/alintana"
+  }
+ },
+ "v12-q026": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://kwfdiksiyonaryo.ph/?query=tiwalag"
+  }
+ },
+ "v12-q027": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na aytem sa talasalitaan; rewritten 2026-11-22 to replace a near-identical copy of an item in another mock; wrong choices rewritten 2026-11-21 as plausible, similar-length misreadings",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/kumbaba"
+  }
+ },
+ "v12-q028": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na aytem sa talasalitaan",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://kwfdiksiyonaryo.ph/?query=maalab"
+  }
+ },
+ "v12-q029": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/ilap"
+  }
+ },
+ "v12-q030": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/dalumat"
+  }
+ },
+ "v13-q026": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/adhika"
+  }
+ },
+ "v13-q027": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/sigalot"
+  }
+ },
+ "v13-q028": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/dilag"
+  }
+ },
+ "v13-q029": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na aytem sa talasalitaan",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/saligan"
+  }
+ },
+ "v13-q030": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na aytem sa talasalitaan; wrong choices rewritten 2026-11-21 as plausible, similar-length misreadings",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/pasubali"
+  }
+ },
+ "v14-q026": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/himutok"
+  }
+ },
+ "v14-q027": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na talasalitaan; wrong choices rewritten 2026-11-21 as plausible, similar-length misreadings",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/payak"
+  }
+ },
+ "v14-q028": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na talasalitaan",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/marahan"
+  }
+ },
+ "v14-q029": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na talasalitaan",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/kapos"
+  }
+ },
+ "v14-q030": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na talasalitaan; wrong choices rewritten 2026-11-21 as plausible, similar-length misreadings",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/tatag"
+  }
+ },
+ "v15-q026": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/paraya"
+  }
+ },
+ "v15-q027": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/kagisnan"
+  }
+ },
+ "v15-q028": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/masalapi"
+  }
+ },
+ "v15-q029": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/atubili"
+  }
+ },
+ "v15-q030": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na talasalitaan; wrong choices rewritten 2026-11-21 as plausible, similar-length misreadings",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/himok"
+  }
+ },
+ "v16-q026": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na talasalitaan",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/tiyaga"
+  }
+ },
+ "v16-q027": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na talasalitaan",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/hayag"
+  }
+ },
+ "v16-q028": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na talasalitaan; wrong choices rewritten 2026-11-21 as plausible, similar-length misreadings",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/sugid"
+  }
+ },
+ "v16-q029": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/sukab"
+  }
+ },
+ "v16-q030": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/tampalasan"
+  }
+ },
+ "v17-q026": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na talasalitaan",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://kwfdiksiyonaryo.ph/?query=maalab"
+  }
+ },
+ "v17-q027": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://kwfdiksiyonaryo.ph/?query=samo"
+  }
+ },
+ "v17-q028": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://kwfdiksiyonaryo.ph/?query=talima"
+  }
+ },
+ "v17-q029": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/hamak"
+  }
+ },
+ "v17-q030": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/hilahil"
+  }
+ },
+ "v18-q026": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na talasalitaan; wrong choices rewritten 2026-11-21 as plausible, similar-length misreadings",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/bisa"
+  }
+ },
+ "v18-q027": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na talasalitaan; wrong choices rewritten 2026-11-21 as plausible, similar-length misreadings",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://en.wiktionary.org/wiki/maselan#Tagalog"
+  }
+ },
+ "v18-q028": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na talasalitaan",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/mariin"
+  }
+ },
+ "v18-q029": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na talasalitaan",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/alwan"
+  }
+ },
+ "v18-q030": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na talasalitaan",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/sagot"
+  }
+ },
+ "v19-q026": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na talasalitaan",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/masagana"
+  }
+ },
+ "v19-q027": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na talasalitaan",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/tahas"
+  }
+ },
+ "v19-q028": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na talasalitaan",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://en.wiktionary.org/wiki/busisi#Tagalog"
+  }
+ },
+ "v19-q029": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; replaced 2026-12-22 because the old sense of masinsin was not confirmed in a dictionary",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/halaghag"
+  }
+ },
+ "v19-q030": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na talasalitaan; wrong choices rewritten 2026-11-21 as plausible, similar-length misreadings",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/matyag"
+  }
+ },
+ "v20-q026": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/daglian"
+  }
+ },
+ "v20-q027": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/dalubhasa"
+  }
+ },
+ "v20-q028": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/bunga"
+  }
+ },
+ "v20-q029": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/taimtim"
+  }
+ },
+ "v20-q030": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original contextual vocabulary item; new word 2026-11-28 replaced a word already tested in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/balatkayo"
+  }
+ },
+ "v21-q023": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original Filipino antonym item",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/duwag"
+  }
+ },
+ "v21-q024": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original Filipino antonym item",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/kupad"
+  }
+ },
+ "v22-q022": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original Filipino antonym item",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/balisa"
+  }
+ },
+ "v22-q024": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original Filipino antonym item",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/maralita"
+  }
+ },
+ "v23-q022": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original Filipino antonym item",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/madalang"
+  }
+ },
+ "v23-q024": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original Filipino antonym item",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/gaslaw"
+  }
+ },
+ "v01-q032": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Filipino ng and nang usage",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/nang"
+  }
+ },
+ "v01-q056": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Filipino ng/nang usage",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/nang"
+  }
+ },
+ "v02-q049": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Filipino ng/nang usage",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/nang"
+  }
+ },
+ "v03-q050": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Filipino ng/nang usage",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/nang"
+  }
+ },
+ "v04-q046": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na pagkilala sa kamalian sa Filipino",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/nang"
+  }
+ },
+ "v05-q046": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na pagkilala sa kamalian sa Filipino",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/nang"
+  }
+ },
+ "v06-q046": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na pagkilala sa kamalian sa Filipino",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/nang"
+  }
+ },
+ "v08-q046": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino ng/nang item",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/nang"
+  }
+ },
+ "v10-q046": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino nang/ng item",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/nang"
+  }
+ },
+ "v11-q046": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino ng/nang item",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/nang"
+  }
+ },
+ "v12-q048": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na aytem sa pagkilala ng kamalian",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/nang"
+  }
+ },
+ "v13-q046": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na aytem sa pagkilala ng kamalian",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/nang"
+  }
+ },
+ "v14-q046": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na error item",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/nang"
+  }
+ },
+ "v16-q046": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na error item",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/nang"
+  }
+ },
+ "v21-q047": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original Filipino error-recognition item",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/nang"
+  }
+ },
+ "v23-q047": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original Filipino error-recognition item",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/nang"
+  }
+ },
+ "v07-q059": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino ng-nang structure item",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/nang"
+  }
+ },
+ "v15-q046": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na error item",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/na"
+  }
+ },
+ "v17-q046": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na error item",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/na"
+  }
+ },
+ "v18-q046": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na error item",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/na"
+  }
+ },
+ "v19-q046": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na error item",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/na"
+  }
+ },
+ "v03-q048": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Filipino pronoun agreement; rewritten 2026-11-22 to replace a near-identical copy of an item in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://en.wiktionary.org/wiki/din#Tagalog"
+  }
+ },
+ "v09-q046": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino din/rin item",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://en.wiktionary.org/wiki/din#Tagalog"
+  }
+ },
+ "v11-q048": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino din/rin item",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://en.wiktionary.org/wiki/din#Tagalog"
+  }
+ },
+ "v22-q045": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original Filipino error-recognition item with a Walang mali option",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://en.wiktionary.org/wiki/din#Tagalog"
+  }
+ },
+ "v09-q048": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino correlative item",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://en.wiktionary.org/wiki/din#Tagalog"
+  }
+ },
+ "v09-q047": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino daw/raw item",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://en.wiktionary.org/wiki/daw#Tagalog"
+  }
+ },
+ "v10-q048": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino daw/raw item",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://en.wiktionary.org/wiki/daw#Tagalog"
+  }
+ },
+ "v11-q049": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino daw/raw item",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://en.wiktionary.org/wiki/daw#Tagalog"
+  }
+ },
+ "v13-q047": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na aytem sa pagkilala ng kamalian",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://en.wiktionary.org/wiki/daw#Tagalog"
+  }
+ },
+ "v21-q045": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original Filipino error-recognition item with a Walang mali option",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://en.wiktionary.org/wiki/daw#Tagalog"
+  }
+ },
+ "v14-q048": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na error item",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://en.wiktionary.org/wiki/dito#Tagalog"
+  }
+ },
+ "v10-q047": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino may/mayroon item",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://en.wiktionary.org/wiki/may#Tagalog"
+  }
+ },
+ "v11-q047": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino may/mayroon item",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://en.wiktionary.org/wiki/may#Tagalog"
+  }
+ },
+ "v12-q049": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na aytem sa pagkilala ng kamalian",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://en.wiktionary.org/wiki/may#Tagalog"
+  }
+ },
+ "v13-q048": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na aytem sa pagkilala ng kamalian",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://en.wiktionary.org/wiki/may#Tagalog"
+  }
+ },
+ "v23-q045": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original Filipino error-recognition item with a Walang mali option",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://en.wiktionary.org/wiki/may#Tagalog"
+  }
+ },
+ "v02-q051": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Filipino linker usage",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://en.wiktionary.org/wiki/-g#Tagalog"
+  }
+ },
+ "v02-q048": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/sina"
+  }
+ },
+ "v12-q047": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original error item; replaced 2026-12-22 because 'Sina Liza ang naghanda' can be correct (Liza and companions)",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://en.wiktionary.org/wiki/kina#Tagalog"
+  }
+ },
+ "v06-q047": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na pagkilala sa pagtutugma",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/kay"
+  }
+ },
+ "v16-q049": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original error item; replaced 2026-12-22 because the old sentence could be read as correct",
+   "checkedOn": "2026-12-22",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/ng"
+  }
+ },
+ "v02-q091": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock"
+  }
+ },
+ "v04-q115": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v04-q132": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a repeated pattern"
+  }
+ },
+ "v04-q135": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a repeated pattern"
+  }
+ },
+ "v05-q084": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v06-q091": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v06-q094": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v06-q111": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v06-q133": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a repeated pattern"
+  }
+ },
+ "v06-q137": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a repeated pattern"
+  }
+ },
+ "v07-q056": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock"
+  }
+ },
+ "v07-q095": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v07-q114": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v07-q133": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a repeated pattern"
+  }
+ },
+ "v07-q135": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a repeated pattern"
+  }
+ },
+ "v08-q085": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v08-q098": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v08-q102": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v08-q115": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v08-q131": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a repeated pattern"
+  }
+ },
+ "v08-q136": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a repeated pattern"
+  }
+ },
+ "v09-q085": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v09-q093": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v09-q135": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a repeated pattern"
+  }
+ },
+ "v09-q136": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a repeated pattern"
+  }
+ },
+ "v10-q092": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v10-q094": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v10-q096": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v10-q097": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v10-q113": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v10-q134": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a repeated pattern"
+  }
+ },
+ "v11-q092": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v11-q094": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v11-q131": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a repeated pattern"
+  }
+ },
+ "v11-q133": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a repeated pattern"
+  }
+ },
+ "v11-q152": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock"
+  }
+ },
+ "v12-q040": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock"
+  }
+ },
+ "v12-q091": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v12-q092": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v12-q095": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v12-q103": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v12-q110": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v12-q116": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v13-q086": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v13-q131": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a repeated pattern"
+  }
+ },
+ "v13-q132": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a repeated pattern"
+  }
+ },
+ "v13-q133": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a repeated pattern"
+  }
+ },
+ "v14-q094": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v14-q116": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v14-q131": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a repeated pattern"
+  }
+ },
+ "v14-q132": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a repeated pattern"
+  }
+ },
+ "v15-q091": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v15-q092": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v15-q103": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v15-q115": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v15-q131": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a repeated pattern"
+  }
+ },
+ "v15-q132": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a repeated pattern"
+  }
+ },
+ "v15-q152": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock"
+  }
+ },
+ "v16-q083": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v16-q088": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v16-q092": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v16-q093": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v16-q102": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v16-q127": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock"
+  }
+ },
+ "v16-q131": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a repeated pattern"
+  }
+ },
+ "v16-q134": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a repeated pattern"
+  }
+ },
+ "v17-q095": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v17-q103": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v18-q092": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v18-q131": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a repeated pattern"
+  }
+ },
+ "v18-q152": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock"
+  }
+ },
+ "v19-q110": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v19-q131": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a repeated pattern"
+  }
+ },
+ "v20-q086": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v20-q087": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v20-q088": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v20-q092": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v20-q101": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v20-q113": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ },
+ "v20-q131": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a repeated pattern"
+  }
+ },
+ "v20-q154": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock"
+  }
+ },
+ "v21-q052": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock"
+  }
+ },
+ "v21-q112": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock; arithmetic recomputed"
+  }
+ }
+}
