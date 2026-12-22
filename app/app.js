@@ -3149,7 +3149,7 @@
     return `<div class="gx-unlock"><b>${escapeHtml(title)}</b><p class="gx-muted">${escapeHtml(body)}</p><div class="gx-unlockdots" role="img" aria-label="${done} of ${need}">${Array.from({ length: need }, (_, index) => `<i class="${index < done ? "is-on" : ""}"></i>`).join("")}</div></div>`;
   }
 
-  function gxLineChart(values, label, mark = null) {
+  function gxTrendChart(values, label, mark = null) {
     const width = 640;
     const height = 240;
     // Labels render at 22px on phones (viewBox scaled ~0.5), so the padding leaves room for "100%" and top values.
@@ -3178,7 +3178,7 @@
       return `${mocks.length ? `<div class="gx-bigscores">${mocks.map((attempt) => `<span><b class="${resultPercent(attempt) >= PASSING_PERCENT ? "is-good" : ""}">${Math.round(resultPercent(attempt))}%</b><small>${escapeHtml(examTitle(attempt))}</small></span>`).join("")}</div>` : ""}${gxUnlock("Score line locked", body, Math.min(mocks.length, PROGRESS_MIN.mocks), PROGRESS_MIN.mocks)}`;
     }
     const runs = mocks.slice(-12);
-    return `${gxLineChart(runs.map(resultPercent), `Scores for your last ${runs.length} mocks`, PASSING_PERCENT)}<p class="gx-muted">Your last ${runs.length} mock exams. The dashed line is the 80% pass mark.</p>`;
+    return `${gxTrendChart(runs.map(resultPercent), `Scores for your last ${runs.length} mocks`, PASSING_PERCENT)}<p class="gx-muted">Your last ${runs.length} mock exams. The dashed line is the 80% pass mark.</p>`;
   }
 
   // Practice accuracy per day (Quick Play, practice sets, Fix), counted only on days with enough answers to mean something.
@@ -3199,7 +3199,7 @@
       return gxUnlock("Daily accuracy locked", `Answer ${PROGRESS_MIN.dayAnswers}+ practice questions on ${PROGRESS_MIN.practiceDays - days.length} more ${PROGRESS_MIN.practiceDays - days.length === 1 ? "day" : "days"} to see it.`, days.length, PROGRESS_MIN.practiceDays);
     }
     const shown = days.slice(-14);
-    return `${gxLineChart(shown.map((day) => (day.right / day.answered) * 100), `Practice accuracy on your last ${shown.length} play days`)}<p class="gx-muted">Right answers in practice, per day. Last ${shown.length} days you played.</p>`;
+    return `${gxTrendChart(shown.map((day) => (day.right / day.answered) * 100), `Practice accuracy on your last ${shown.length} play days`)}<p class="gx-muted">Right answers in practice, per day. Last ${shown.length} days you played.</p>`;
   }
 
   // One sentence that answers "am I ready?".
