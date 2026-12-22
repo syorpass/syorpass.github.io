@@ -1,0 +1,266 @@
+{
+ "v17-q158": {
+  "wrong": [
+   "64.5%",
+   "78.2%",
+   "81.6%"
+  ]
+ },
+ "v17-q169": {
+  "wrong": [
+   "1.53 kg",
+   "1.94 kg",
+   "2.27 kg"
+  ]
+ },
+ "v17-q170": {
+  "wrong": [
+   "PHP 45.62",
+   "PHP 50.17",
+   "PHP 53.28"
+  ]
+ },
+ "v18-q170": {
+  "wrong": [
+   "PHP 58.36",
+   "PHP 60.48",
+   "PHP 66.67"
+  ]
+ },
+ "v19-q166": {
+  "wrong": [
+   "28.6%",
+   "30.4%",
+   "50.0%"
+  ]
+ },
+ "v21-q166": {
+  "wrong": [
+   "14.3%",
+   "25.0%",
+   "57.1%"
+  ]
+ },
+ "v23-q161": {
+  "wrong": [
+   "20%",
+   "26%",
+   "29%"
+  ]
+ },
+ "v02-q157": {
+  "wrong": [
+   "13.8%",
+   "20.0%",
+   "24.2%"
+  ]
+ },
+ "v02-q112": {
+  "wrong": [
+   "15%",
+   "22%",
+   "45%"
+  ]
+ },
+ "v02-q113": {
+  "wrong": [
+   "1.5 hours",
+   "3 hours",
+   "4.5 hours"
+  ]
+ },
+ "v02-q115": {
+  "wrong": [
+   "6.2 minutes",
+   "6.5 minutes",
+   "7.4 minutes"
+  ]
+ },
+ "v03-q110": {
+  "wrong": [
+   "66.7 km/h",
+   "70.0 km/h",
+   "71.4 km/h"
+  ]
+ },
+ "v04-q116": {
+  "wrong": [
+   "20",
+   "48",
+   "120"
+  ]
+ },
+ "v05-q112": {
+  "wrong": [
+   "10",
+   "14",
+   "25"
+  ]
+ },
+ "v06-q116": {
+  "wrong": [
+   "PHP 4,872",
+   "PHP 5,000",
+   "PHP 5,016"
+  ]
+ },
+ "v08-q110": {
+  "wrong": [
+   "84 m²",
+   "100 m²",
+   "112 m²"
+  ]
+ },
+ "v09-q114": {
+  "wrong": [
+   "₱2,720",
+   "₱2,880",
+   "₱2,584"
+  ]
+ },
+ "v16-q112": {
+  "wrong": [
+   "PHP 7,256",
+   "PHP 7,440",
+   "PHP 7,488"
+  ]
+ },
+ "v16-q116": {
+  "wrong": [
+   "PHP 0",
+   "PHP 324",
+   "PHP 2,700"
+  ]
+ },
+ "v20-q103": {
+  "wrong": [
+   "140",
+   "168",
+   "224"
+  ]
+ },
+ "v21-q101": {
+  "wrong": [
+   "15",
+   "30",
+   "38"
+  ]
+ },
+ "v03-q037": {
+  "prompt": "Kailangang _____ ang dahilan ng bawat halagang binago upang masundan ng susunod na reviewer.",
+  "wrong": [
+   "burahin",
+   "hulaan",
+   "itago"
+  ],
+  "explanation": "Ang dahilan ng pagbabago ay dapat idokumento upang may malinaw na audit trail."
+ },
+ "v04-q026": {
+  "prompt": "MATALAS ang puna ng tagasuri: agad niyang napansin ang maling kuwenta sa ulat. Ano ang kahulugan ng MATALAS sa pangungusap?"
+ },
+ "v05-q052": {
+  "prompt": "Which revision correctly shows that Dina was the one walking into the records room?"
+ },
+ "v05-q058": {
+  "wrong": [
+   "Mas mabilis ang bagong scanner kaysa sa lumang kawani.",
+   "Mas mabilis ang bagong scanner gaya ng lumang kagamitan.",
+   "Pinakamabilis ang bagong scanner kaysa sa lumang kagamitan."
+  ]
+ },
+ "v06-q048": {
+  "prompt": "Naganap na ang inspeksiyon. Hanapin ang bahaging dapat itama: [A] Kahapon ng umaga, [B] darating ang opisyal [C] sa tanggapan [D] para sa inspeksiyon."
+ },
+ "v08-q055": {
+  "correct": "The permit was released once the missing document had arrived.",
+  "prompt": "The office was waiting for a missing document before it could release a permit. Which sentence correctly shows what happened?",
+  "wrong": [
+   "The permit was released, the missing document arrived.",
+   "The permit was released although the missing document had arrived.",
+   "The missing document arrived because the permit was released."
+  ],
+  "explanation": "The words once the missing document had arrived show that the arrival came first and allowed the release. The other choices join the ideas wrongly or reverse the cause."
+ },
+ "v08-q057": {
+  "prompt": "Ang hepe ang nagpadala, at ang mga yunit ang tumanggap ng binagong gabay. Alin ang malinaw na nagsasabi nito?"
+ },
+ "v09-q035": {
+  "prompt": "The review panel asked the proponent to _____ the projected savings by showing the records behind them."
+ },
+ "v10-q029": {
+  "prompt": "Dumaan sa BUSISI ng mga abogado ang kontrata bago ito nilagdaan. Ano ang kahulugan ng BUSISI?"
+ },
+ "v10-q030": {
+  "correct": "Pagiging magulo dahil sa dami ng magkakaugnay na bahagi"
+ },
+ "v11-q011": {
+  "correct": "Yes, if the corporation's interest may be affected by the faithful performance of duty"
+ },
+ "v12-q125": {
+  "prompt": "STATUTE is to LAWYER as FORMULA is to _____",
+  "correct": "CHEMIST",
+  "wrong": [
+   "NUMBER",
+   "LABORATORY",
+   "CALCULATION"
+  ],
+  "explanation": "A lawyer uses statutes at work, and a chemist uses formulas at work. A laboratory is the place, not the person.",
+  "subtopic": "Analogy - tool and professional"
+ },
+ "v12-q127": {
+  "wrong": [
+   "BANDAGE",
+   "DOCTOR",
+   "INJURY"
+  ]
+ },
+ "v12-q143": {
+  "wrong": [
+   "Every verified user uploaded a file.",
+   "Kira is the only verified user.",
+   "Kira was verified shortly before the upload."
+  ]
+ },
+ "v13-q131": {
+  "wrong": [
+   "14",
+   "28",
+   "42"
+  ],
+  "explanation": "14, 28, and 42 are multiples of 7. The number 34 is not."
+ },
+ "v14-q054": {
+  "prompt": "A capacity test found crowding, so officials changed the shelter assignment. Which sentence correctly shows this cause and effect?"
+ },
+ "v15-q049": {
+  "prompt": "Tama ang simula ng pangungusap na ito. Aling bahagi ang may kalabisan? Dahil kulang ang papeles, kaya hindi ito tinanggap ng kahera kahapon."
+ },
+ "v15-q045": {
+  "prompt": "Which part is a dangling modifier? While driving to the airport, a flat tire delayed the delegates for an hour."
+ },
+ "v17-q045": {
+  "prompt": "Which part is a dangling modifier? While reviewing the portal, several duplicate suppliers were noticed in the records."
+ },
+ "v16-q047": {
+  "prompt": "Tukuyin ang mali: Ibinalik namin ang mga susi sa guwardiya bago tayo umuwi, at iniwan namin siyang nagbabantay.",
+  "wrong": [
+   "Ibinalik namin",
+   "ang mga susi",
+   "iniwan namin siyang nagbabantay"
+  ],
+  "explanation": "Nagsimula ang pangungusap sa namin, na hindi kasama ang kausap, kaya dapat ay kami at hindi tayo: bago kami umuwi."
+ },
+ "v16-q056": {
+  "correct": "Pagkatapos bilangin ni Ana ang mga sobre, inilagay niya ang mga ito sa kaha."
+ },
+ "v18-q029": {
+  "prompt": "Naging maalwan ang pagpasok matapos lagyan ng malapad na rampa ang pasukan. Ang maalwan ay _____."
+ },
+ "v19-q017": {
+  "wrong": [
+   "To keep collection schedules on time so that residents need not store waste longer",
+   "To avoid fines that the national government imposes on drivers of collection trucks",
+   "To let collectors carry mixed waste from several barangays in a single trip"
+  ]
+ }
+}

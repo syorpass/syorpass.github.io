@@ -43,7 +43,7 @@ Each question has:
 - CSV answer and JSON answer key must match.
 - Section counts must be 20/60/40/50.
 - Every item must point to an existing source image.
-- The authored bank must contain exactly 20 versions and 3,400 stable question IDs.
+- The authored bank must contain exactly 23 versions and 3,910 stable question IDs.
 - Each version must contain exactly 170 questions with section counts of 20/60/40/50.
 - Every version must satisfy the documented CSC skill matrix and a 50 easy / 90 medium / 30 hard split.
 - Prompts must have no exact, normalized-template, or shuffled-choice duplicates.
@@ -54,4 +54,4 @@ Each question has:
 
 ## Variant Support
 
-The app stores 20 authored version IDs, each with its own 170 questions. It tracks seen question IDs per account and chooses the next least-repeated version for returning users. The original source-image set remains available for audit and fallback but is not the primary runtime bank.
+The app stores 23 authored version IDs, each with its own 170 questions. It tracks seen question IDs per account and chooses the next least-repeated version for returning users. The original source-image set remains available for audit and fallback but is not the primary runtime bank.

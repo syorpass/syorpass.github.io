@@ -1,0 +1,176 @@
+{
+ "v03-q039": {
+  "correct": "tinanggihan"
+ },
+ "v06-q029": {
+  "correct": "kasya sa kailangan"
+ },
+ "v07-q021": {
+  "correct": "Careful and dutiful"
+ },
+ "v07-q028": {
+  "correct": "Tipunin at ayusin"
+ },
+ "v07-q030": {
+  "correct": "Maingat magsuri"
+ },
+ "v08-q029": {
+  "correct": "Kasamang nakalakip"
+ },
+ "v09-q029": {
+  "correct": "Paggalang sa iba"
+ },
+ "v09-q030": {
+  "correct": "Careful about possible risks"
+ },
+ "v10-q021": {
+  "correct": "Aggressive and hostile"
+ },
+ "v10-q025": {
+  "correct": "Worried"
+ },
+ "v11-q021": {
+  "correct": "Plain and simple"
+ },
+ "v11-q028": {
+  "correct": "Walang tunay na laman"
+ },
+ "v11-q030": {
+  "correct": "pinapansin"
+ },
+ "v12-q025": {
+  "correct": "having mixed feelings",
+  "wrong": [
+   "opposed to any transfer",
+   "not yet informed",
+   "quietly hopeful"
+  ]
+ },
+ "v12-q027": {
+  "correct": "Hindi mapagmataas sa kapwa"
+ },
+ "v13-q025": {
+  "correct": "sluggish and tired"
+ },
+ "v13-q029": {
+  "correct": "Batayan"
+ },
+ "v14-q021": {
+  "correct": "reduce"
+ },
+ "v14-q026": {
+  "correct": "hinaing"
+ },
+ "v14-q027": {
+  "correct": "simple at malinaw"
+ },
+ "v16-q025": {
+  "correct": "fair to those affected"
+ },
+ "v16-q027": {
+  "correct": "bukas sa kaalaman ng lahat"
+ },
+ "v17-q023": {
+  "correct": "an inconsistency"
+ },
+ "v17-q024": {
+  "correct": "formally support"
+ },
+ "v17-q029": {
+  "correct": "hamakin"
+ },
+ "v18-q022": {
+  "correct": "brief"
+ },
+ "v18-q023": {
+  "correct": "support"
+ },
+ "v18-q025": {
+  "correct": "open to more than one meaning",
+  "wrong": [
+   "hard to read from a distance",
+   "written without a date",
+   "given by an untrained guard"
+  ]
+ },
+ "v18-q029": {
+  "correct": "maginhawa"
+ },
+ "v19-q024": {
+  "correct": "keep"
+ },
+ "v20-q028": {
+  "correct": "may magandang bunga",
+  "wrong": [
+   "masyadong mahaba",
+   "puno ng tawanan",
+   "maayos ang daloy"
+  ]
+ },
+ "v19-q127": {
+  "correct": "arbitrator"
+ },
+ "v19-q121": {
+  "correct": "water usage"
+ },
+ "v20-q126": {
+  "correct": "floodplain"
+ },
+ "v14-q148": {
+  "correct": "Walking the route",
+  "wrong": [
+   "Printing the map",
+   "Checking the map",
+   "Drawing the map"
+  ]
+ },
+ "v17-q148": {
+  "correct": "Verifying the identifier",
+  "wrong": [
+   "Comparing the totals",
+   "Merging the records",
+   "Publishing the report"
+  ]
+ },
+ "v12-q020": {
+  "correct": "The Act also bars letting substances seep into soil and pollute groundwater",
+  "wrong": [
+   "The Act bars every use of solvent by a business that is close to homes",
+   "The Act covers private land only when it lies beside a river or a sea",
+   "The Act requires all waste liquid to be poured into public drains"
+  ]
+ },
+ "v17-q015": {
+  "correct": "Intent to destroy, in whole or in part, a stable group such as an ethnic group",
+  "wrong": [
+   "Intent to take over the territory where the victims and their families live",
+   "Intent to overthrow the government that the victims openly support",
+   "Intent to frighten the public into obeying a political demand"
+  ]
+ },
+ "v18-q013": {
+  "correct": "A consensus of community members, reached freely after full disclosure",
+  "wrong": [
+   "A permit signed by the mayor after a public hearing in the town hall",
+   "A payment accepted by the community's leader before the project starts",
+   "A majority vote of all registered residents of the municipality"
+  ]
+ },
+ "v15-q012": {
+  "correct": "It is prohibited unless authorized by the Constitution or law and free of conflict with official functions."
+ },
+ "v20-q018": {
+  "correct": "Carbon dioxide, methane, and oxides of nitrogen",
+  "wrong": [
+   "Carbon dioxide, oxygen, and particles of lead",
+   "Methane, oxygen, and helium",
+   "Nitrogen, argon, and carbon dioxide"
+  ]
+ },
+ "v20-q039": {
+  "correct": "pinaghiwalay"
+ },
+ "v20-q040": {
+  "correct": "maaaring kaunti lang ang nag-uulat doon"
+ }
+}

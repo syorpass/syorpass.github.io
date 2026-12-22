@@ -78,6 +78,7 @@ Reject an item when it:
 - includes `Practice set`, `item #`, a version number, or other fake uniqueness
 - depends on unstated assumptions, regional slang, trivia, or changing facts
 - uses duplicate, overlapping, joke, generic filler, or obviously weak choices
+- gives the answer away by its format, length, exactness or wording (for example, one exact number among three round ones)
 - asks `how many more` in the wrong direction
 - has more than one valid logic arrangement or conclusion
 - requires a calculator, specialist knowledge, or memorizing a non-scope fact

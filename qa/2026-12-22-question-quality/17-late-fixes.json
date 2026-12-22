@@ -1,0 +1,26 @@
+{
+ "v16-q127": {
+  "subtopic": "Forced removal and place",
+  "prompt": "EVICT is to HOUSE as EXPEL is to _____.",
+  "correct": "SCHOOL",
+  "wrong": [
+   "STUDENT",
+   "TEACHER",
+   "RULE"
+  ],
+  "explanation": "A person is evicted from a house and expelled from a school. A student is the person removed, not the place.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock"
+ },
+ "v02-q091": {
+  "subtopic": "Constant decrease",
+  "prompt": "Continue the sequence: 30, 26, 22, 18, ____.",
+  "correct": "14",
+  "wrong": [
+   "12",
+   "15",
+   "16"
+  ],
+  "explanation": "Subtract 4 each time. 18 - 4 = 14.",
+  "provenance": "Original item, 2026-12-22; replaces a question repeated in another mock"
+ }
+}
