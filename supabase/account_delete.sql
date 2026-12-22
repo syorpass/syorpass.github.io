@@ -1,4 +1,4 @@
--- "Delete my account". NOT yet applied to the live project.
+-- "Delete my account". Applied to the live project on 2026-12-22.
 -- Run after schema.sql, admin_console.sql, admin_attempt_delete.sql, challenges.sql and guests.sql. Additive: it only adds
 -- two functions; nothing is deleted until a signed-in person types DELETE. Rollback is at the bottom.
 -- Check it afterwards with account_delete_check.sql.

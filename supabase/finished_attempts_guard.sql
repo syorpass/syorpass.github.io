@@ -1,4 +1,4 @@
--- Submitted exams stay submitted. NOT yet applied to the live project.
+-- Submitted exams stay submitted. Applied to the live project on 2026-12-22.
 -- Run after schema.sql, admin_console.sql and guests.sql. Additive: no row or table is changed or removed; two policies
 -- are replaced by stricter ones and one unused grant is withdrawn. Rollback is at the bottom.
 -- Check it afterwards with finished_attempts_guard_check.sql.

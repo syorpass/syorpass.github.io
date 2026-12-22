@@ -1,6 +1,6 @@
 # Public Launch Review (2026-12-22)
 
-What to settle before Syorpass is opened to the public. "Ready" means built and tested on the branch, not live.
+What to settle before Syorpass is opened to the public. "Ready" means built and tested on the branch, not live. Steps 1 to 3 of the order below were done on 2026-12-22.
 Supabase numbers were read from its pricing page and docs on 2026-12-22; check them again before paying.
 
 ## Findings
@@ -8,15 +8,15 @@ Supabase numbers were read from its pricing page and docs on 2026-12-22; check t
 | # | Finding | Risk | Recommendation | State |
 |---|---|---|---|---|
 | 1 | The free plan makes no backups. | One mistake or a lost project loses everyone's data. | Run `scripts/backup-database.ps1` weekly. Pro adds daily backups. | First one made 2026-12-22 |
-| 2 | Any signed-in account can write without limit by calling the database directly. | One script can fill the 500 MB in minutes. | Apply `supabase/usage_limits.sql`: per account and day 5,000 questions started (29 full mocks; the busiest real day so far was 2,040), 100 runs, 30 challenges hosted; a largest size for each row. | Ready, needs a live SQL run |
+| 2 | Any signed-in account can write without limit by calling the database directly. | One script can fill the 500 MB in minutes. | Apply `supabase/usage_limits.sql`: per account and day 5,000 questions started (29 full mocks; the busiest real day so far was 2,040), 100 runs, 30 challenges hosted; a largest size for each row. | Live 2026-12-22 |
 | 3 | Storage: a finished mock takes about 205 KB on disk (measured in a local copy). | 500 MB is about 2,000 to 2,400 mocks in total, for all users together. | Move to Pro before advertising (from $25 a month: 8 GB, daily backups, no pausing). | Owner's decision |
 | 4 | Every time the app opens, it downloads the person's whole history, about 29 KB compressed per mock. | The free 5 GB a month may run out before storage does. With 10 mocks each, roughly 2,700 to 17,000 opens a month, depending on whether Supabase counts compressed size (not confirmed). | Later change: load the run list first and a run's answers only when it is opened. | Follow-up |
 | 5 | The free project pauses after about a week of low activity. Over quota, requests can be refused. | The site is down until someone acts. | Pro. | Owner's decision |
 | 6 | Guest sign-ups are limited to 30 an hour per internet address (default). | Too low for a classroom or a shared mobile network: the 31st friend is refused. | Raise it to about 150 under Authentication > Rate Limits. Turnstile already stops scripts. | Needs the owner |
 | 7 | Old guest accounts are never deleted. Their own rows are small. | Data about people is kept without a reason. | Run the clean-up below each month. | Query ready |
 | 8 | Email goes through a personal Gmail (about 500 a day). Supabase's own limit is 30 an hour until raised. | Only password resets and confirmations use it, since new accounts use Google. Enough for launch. | Keep it. Move to a real mail service with its own domain if resets fail or land in spam. | No action now |
-| 9 | The invite code's hash was in the public `supabase/schema.sql`. A short code can be guessed from its hash, and the old text stays in the git history. | Someone could open email accounts directly, skipping Google. They get no extra access. | Keep the hook: it is what closes email sign-up to strangers, and the app has no screen that uses a code. Switch the old code off (below). Hash removed from the file. | One line of live SQL |
-| 10 | Guests could not delete their data; nobody could download theirs. | Expected for a public app, and by the Data Privacy Act. | Account has "Download my data"; Save my progress has "Delete my guest data". | Ready, deletion needs `account_delete.sql` live |
+| 9 | The invite code's hash was in the public `supabase/schema.sql`. A short code can be guessed from its hash, and the old text stays in the git history. | Someone could open email accounts directly, skipping Google. They get no extra access. | Keep the hook: it is what closes email sign-up to strangers, and the app has no screen that uses a code. Switch the old code off (below). Hash removed from the file. | Done 2026-12-22 |
+| 10 | Guests could not delete their data; nobody could download theirs. | Expected for a public app, and by the Data Privacy Act. | Account has "Download my data"; Save my progress has "Delete my guest data". | Ready, goes live with the deploy |
 | 11 | The privacy page left out that Gmail sends the emails, that the profile holds the email, and where backups are. | Inaccurate promise. | Corrected. | Ready |
 | 12 | The privacy page names nobody as responsible for the data ("one person"), and guests who join with a code never see the 13+ rule. | The Data Privacy Act expects a named contact. | Decide which name to show; add one line under the guest nickname box. Consider asking someone who knows the Act. | Owner's decision |
 | 13 | The free plan allows 200 live connections at once. | About 200 people in live games at the same time. | Enough for launch; Pro raises it. | No action now |
@@ -47,4 +47,4 @@ To count them first, replace the first line with `select count(*) from auth.user
 
 ## Tested
 
-Local Postgres only: all six check files, and the clean-up query on made-up accounts. The first live backup was also restored into a throwaway local database on 2026-12-22: all rows came back, the three new files changed no run or answer, and all six checks passed on it. The app side runs against a fake server in `npm run qa:safety`. Nothing here has been run against the live project.
+Local Postgres only: all six check files, and the clean-up query on made-up accounts. The first live backup was also restored into a throwaway local database on 2026-12-22: all rows came back, the three new files changed no run or answer, and all six checks passed on it. The app side runs against a fake server in `npm run qa:safety`. On the live project the three new check files passed on 2026-12-22 (25, 13 and 12), and the account, run and answer counts matched the backup.

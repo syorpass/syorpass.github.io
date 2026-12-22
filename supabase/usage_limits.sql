@@ -1,4 +1,4 @@
--- Limits for public use. NOT yet applied to the live project.
+-- Limits for public use. Applied to the live project on 2026-12-22.
 -- Run after schema.sql, challenges.sql, guests.sql and finished_attempts_guard.sql (it extends one of its policies).
 -- Additive: no row is changed or removed, and old rows are not re-checked. Rollback is at the bottom.
 -- Check it afterwards with usage_limits_check.sql.

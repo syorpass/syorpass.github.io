@@ -20,7 +20,7 @@
 
 - Backups are defined (`docs/Backup_And_Restore.md`, 2026-12-22) but only happen when the owner runs the script. First live backup: 2026-12-22.
 - Public launch: open decisions and limits are in `docs/Public_Launch_Review.md` (2026-12-22).
-- `supabase/finished_attempts_guard.sql`, `supabase/account_delete.sql` and `supabase/usage_limits.sql` are written and tested locally but not applied to the live project. Until then a stale tab can still overwrite a submitted run on the server, and Delete account says it did not work.
+- The three SQL files of T0051 are live since 2026-12-22 (checks passed on the live project). Until the branch is deployed, the live site still has the old app: Delete account there does not remove the sign-in account.
 - Two tabs on the same unfinished run still overwrite each other (last save wins). Only submitted runs are protected.
 - The answer key has been captured from images but needs a second manual verification pass before scoring is considered final.
 - The source booklet is missing or weak on Filipino verbal items, data interpretation, and symbolic reasoning. The manually authored bank now covers every official domain with no detected duplicates, but legal nuance, Filipino usage, distractor quality, and pedagogy still need an independent human second review before the bank should be treated as high-confidence study material.
