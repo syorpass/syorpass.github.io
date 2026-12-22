@@ -1,6 +1,6 @@
 // Friends' challenge checks in Microsoft Edge. Screens use the app's own fixtures; the save tests run the real code path
 // against a fake Supabase that enforces the same rules as supabase/challenges.sql.
-//   node qa/2026-11-24-challenges/check.cjs [d|t|m|saves]      screenshots: qa/2026-11-24-challenges/shots (not committed)
+//   node qa/2026-11-24-challenges/check.cjs [d|t|m|saves|room|fit|draw] [d|t|m: one size, for fit]      screenshots: qa/2026-11-24-challenges/shots (not committed)
 const path = require("path"), fs = require("fs"), http = require("http"), os = require("os"), cp = require("child_process");
 const { chromium } = require(path.join(process.env.LOCALAPPDATA, "csc-reviewer/qa-deps/node_modules/playwright"));
 const APP = path.join(__dirname, "../../app");
@@ -99,7 +99,9 @@ function measure() {
 (async () => {
   const port = 9700 + Math.floor(Math.random() * 200);
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), "csc-ch-"));
-  const edge = cp.spawn("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", ["--headless=new", "--mute-audio", `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, "--no-first-run", "--hide-scrollbars", "--autoplay-policy=document-user-activation-required", "about:blank"], { stdio: "ignore" });
+  cp.spawn("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", ["--headless=new", "--mute-audio", `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, "--no-first-run", "--hide-scrollbars", "--autoplay-policy=document-user-activation-required", "about:blank"], { stdio: "ignore" });
+  // The spawned msedge.exe hands off to another process, so kill() leaves the browser running; stop it by profile folder.
+  process.on("exit", () => { try { cp.execFileSync("powershell", ["-NoProfile", "-Command", `Get-CimInstance Win32_Process -Filter "Name='msedge.exe'" | Where-Object { $_.CommandLine -like '*${path.basename(profile)}*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }`], { stdio: "ignore" }); } catch { /* already gone */ } });
   let browser;
   for (let i = 0; i < 60 && !browser; i += 1) { try { browser = await chromium.connectOverCDP(`http://127.0.0.1:${port}`); } catch { await new Promise((r) => setTimeout(r, 250)); } }
   const page = browser.contexts()[0].pages()[0], errors = [];
@@ -142,7 +144,7 @@ function measure() {
     await shot(`${tag}-friends`);
     await page.locator('[data-action="ch-new"]').click();
     await shot(`${tag}-new`);
-    await button("5").click();
+    await page.getByLabel(/^Custom, 5 to/).fill("5");
     await button("CREATE CHALLENGE").click();
     await page.locator(".chx-code").waitFor();
     await shot(`${tag}-ready`);
@@ -209,7 +211,7 @@ function measure() {
     check(`${tag} three on the podium`, (await page.locator(".chx-win").count()) === 3);
     await page.locator(".chx-after .chx-btn", { hasText: "REPLAY" }).click();
     await page.locator(".chx-road").waitFor();
-    await button("Back").click();
+    await button("Back to challenges").click();
     await page.locator(".chx-item").first().waitFor();
     await page.waitForTimeout(300);
     check(`${tag} leaving stops the music`, (await peak(300)) < 0.005);
@@ -217,7 +219,7 @@ function measure() {
 
   if (!only || only === "saves") {
     await page.setViewportSize({ width: 1536, height: 736 });
-    const enter = async () => { await page.goto(`${BASE}?view=join`); await page.locator("#chx-code").waitFor({ timeout: 15000 }); await button("Back").click(); await page.locator(".chx-item").waitFor(); };
+    const enter = async () => { await page.goto(`${BASE}?view=join`); await page.locator("#chx-code").waitFor({ timeout: 15000 }); await button("Back to challenges").click(); await page.locator(".chx-item").waitFor(); };
     const fresh = async () => { seed(); await page.evaluate(() => { try { localStorage.clear(); } catch { /* first page is blank */ } }); await enter(); };
     const next = () => page.locator('[data-action="ch-next"]').click();
     const tile = () => page.locator(".chx-tile:not(:disabled)").first();
@@ -306,7 +308,7 @@ function measure() {
     await page.evaluate(() => localStorage.clear());
     await page.goto(`${BASE}?view=join`);
     await page.locator("#chx-code").waitFor({ timeout: 15000 });
-    await button("Back").click();
+    await button("Back to challenges").click();
     await shot(`${tag}-room-list`);
     await button("WATCH").click();
     await button("WATCH THE RACE").click();
@@ -334,11 +336,11 @@ function measure() {
       top(list.filter((q) => q.stimulus?.kind === "figures"), (q) => q.stimulus.cells?.length || 0, 2); top(list.filter((q) => /Row 1:|\[/.test(q.prompt)), (q) => q.prompt.length);
     }
     console.log(`fit sweep: ${ids.size} questions`);
-    for (const [tag, w, h] of SIZES) {
+    for (const [tag, w, h] of SIZES.filter(([size]) => !process.argv[3] || size === process.argv[3])) {
       await page.setViewportSize({ width: w, height: h });
       seed(); db.challenges[0].question_ids = [...ids]; db.challenges[0].question_timers = [...ids].map(() => 180);
       await page.goto(`${BASE}?fixture=challenges`); await page.evaluate(() => localStorage.clear());
-      await page.goto(`${BASE}?view=join`); await page.locator("#chx-code").waitFor({ timeout: 15000 }); await button("Back").click(); await button("PLAY").click(); await button("START").click();
+      await page.goto(`${BASE}?view=join`); await page.locator("#chx-code").waitFor({ timeout: 15000 }); await button("Back to challenges").click(); await button("PLAY").click(); await button("START").click();
       const list = [...ids];
       for (let i = 0; i < list.length; i += 1) {
         const tile = page.locator(".chx-tile:not(:disabled)").first();
@@ -358,7 +360,7 @@ function measure() {
     const eligible = ctx.window.CSC_EXAM_VERSIONS.flatMap((v) => v.questions).filter((q) => ["Word meaning", "Word analogy", "Number sequence"].includes(q.cscSkill) && (!q.stimulus || q.stimulus.kind === "figures") && q.choices.length >= 4).map((q) => q.id);
     const create = async (seenIds) => {
       seed(); db.created = null; db.challenges[0].question_ids = seenIds;
-      await page.goto(`${BASE}?view=join`); await page.locator("#chx-code").waitFor({ timeout: 15000 }); await button("Back").click(); await page.locator(".chx-item").waitFor();
+      await page.goto(`${BASE}?view=join`); await page.locator("#chx-code").waitFor({ timeout: 15000 }); await button("Back to challenges").click(); await page.locator(".chx-item").waitFor();
       await page.locator('[data-action="ch-new"]').first().click(); await button("CREATE CHALLENGE").click();
       for (let i = 0; i < 40 && !db.created; i += 1) await page.waitForTimeout(100);
       return db.created?.p_question_ids || [];
@@ -372,6 +374,5 @@ function measure() {
   check("no page errors", !errors.length, [...new Set(errors)].slice(0, 4).join(" | "));
   check("no missing files", !missing.size, [...missing].join(" "));
   console.log(`passed ${passed.length}, failed ${failed.length}`);
-  edge.kill();
   process.exit(failed.length ? 1 : 0);
 })().catch((error) => { console.error("STOPPED", error.message.slice(0, 700)); console.log(`passed ${passed.length}, failed ${failed.length}`); process.exit(1); });

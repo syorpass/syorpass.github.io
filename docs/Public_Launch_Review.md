@@ -1,6 +1,6 @@
 # Public Launch Review (2026-12-22)
 
-What to settle before Syorpass is opened to the public. "Ready" means built and tested on the branch, not live. Steps 1 to 3 of the order below were done on 2026-12-22.
+What to settle before Syorpass is opened to the public. "Ready" means built and tested on the branch, not live. Steps 1 to 4 of the order below were done on 2026-12-22.
 Supabase numbers were read from its pricing page and docs on 2026-12-22; check them again before paying.
 
 ## Findings
@@ -16,7 +16,7 @@ Supabase numbers were read from its pricing page and docs on 2026-12-22; check t
 | 7 | Old guest accounts are never deleted. Their own rows are small. | Data about people is kept without a reason. | Run the clean-up below each month. | Query ready |
 | 8 | Email goes through a personal Gmail (about 500 a day). Supabase's own limit is 30 an hour until raised. | Only password resets and confirmations use it, since new accounts use Google. Enough for launch. | Keep it. Move to a real mail service with its own domain if resets fail or land in spam. | No action now |
 | 9 | The invite code's hash was in the public `supabase/schema.sql`. A short code can be guessed from its hash, and the old text stays in the git history. | Someone could open email accounts directly, skipping Google. They get no extra access. | Keep the hook: it is what closes email sign-up to strangers, and the app has no screen that uses a code. Switch the old code off (below). Hash removed from the file. | Done 2026-12-22 |
-| 10 | Guests could not delete their data; nobody could download theirs. | Expected for a public app, and by the Data Privacy Act. | Account has "Download my data"; Save my progress has "Delete my guest data". | Ready, goes live with the deploy |
+| 10 | Guests could not delete their data; nobody could download theirs. | Expected for a public app, and by the Data Privacy Act. | Account has "Download my data"; Save my progress has "Delete my guest data". | Live 2026-12-22 |
 | 11 | The privacy page left out that Gmail sends the emails, that the profile holds the email, and where backups are. | Inaccurate promise. | Corrected. | Ready |
 | 12 | The privacy page names nobody as responsible for the data ("one person"), and guests who join with a code never see the 13+ rule. | The Data Privacy Act expects a named contact. | Decide which name to show; add one line under the guest nickname box. Consider asking someone who knows the Act. | Owner's decision |
 | 13 | The free plan allows 200 live connections at once. | About 200 people in live games at the same time. | Enough for launch; Pro raises it. | No action now |

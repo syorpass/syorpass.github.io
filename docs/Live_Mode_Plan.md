@@ -63,7 +63,7 @@ Same as today: `1000 x (1 - time / timer / 2)` for a right answer, 0 for a wrong
 - **Realtime:**
   - the `challenges` row is added to the `supabase_realtime` publication, so phones hear the host move on
   - a private Realtime channel per challenge, limited to its players by a `realtime.messages` policy, carries the lobby list and the "answered" count
-- **Joining:** joining a live challenge closes once it has started.
+- **Joining:** joining a live challenge closes once it has started. **Changed 2026-12-17 (user request):** players may join until the game ends; see `docs/Friends_Games_Release_Guide.md`.
 - **Rollback:** drop the new columns, functions and policy. The async data is not touched.
 - **Verification:** before going live, extend `supabase/challenges_rls_check.sql`. It must prove that:
   - a non-host cannot advance the game
@@ -76,7 +76,7 @@ Same as today: `1000 x (1 - time / timer / 2)` for a right answer, 0 for a wrong
 
 Today a host can pick only 5, 10 or 15 questions. The user asked for a custom number, because there are now plenty of questions for each type. Every challenge type has 92 to 506 questions that can be used in a challenge, and all 12 types together have 2,254.
 
-- **Range:** 5 to 30. Thirty questions at about a minute each is roughly a half-hour game. Longer than that is better done as a mock exam.
+- **Range:** 5 to 30. Thirty questions at about a minute each is roughly a half-hour game. Longer than that is better done as a mock exam. **Changed 2026-12-17 (user request):** 5 to 200, a live game at most 100; see `supabase/challenges_late_join_and_counts.sql`.
 - **App:** the 5/10/15 buttons ([app.js:3674](../app/app.js)) become a − / number / + stepper, with quick picks for 5, 10, 20 and 30. `chDraw` already handles any count.
   - If the chosen types have fewer unseen questions than the count, the draw tops up with ones the player has seen, as it does now.
   - If they have fewer questions in total, the stepper stops at that number.

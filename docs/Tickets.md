@@ -2,7 +2,7 @@
 
 ## T0051 - Safety And Reliability
 
-Status: built and tested on a branch; backup made and three SQL files applied live 2026-12-22; waiting for the owner to approve the deploy
+Status: built and tested on a branch; done: backup made, SQL applied and app released 2026-12-22
 
 - Submitted runs cannot be overwritten; the app shows the saved result instead.
 - A drawing error shows an error screen with ways out, never a blank page.

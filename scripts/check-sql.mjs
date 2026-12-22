@@ -17,8 +17,8 @@ const apply = (name, text = file(name)) => {
   if (!result.ok) throw new Error(`${name}: ${result.text.split("\n").filter((line) => !line.includes("NOTICE")).join("\n")}`);
 };
 
-const MIGRATIONS = ["schema", "admin_console", "admin_attempt_reset", "admin_attempt_delete", "challenges", "guests", "live_challenges", "finished_attempts_guard", "account_delete", "usage_limits"];
-const CHECKS = ["challenges_rls_check", "guests_rls_check", "live_challenges_rls_check", "finished_attempts_guard_check", "account_delete_check", "usage_limits_check"];
+const MIGRATIONS = ["schema", "admin_console", "admin_attempt_reset", "admin_attempt_delete", "challenges", "guests", "live_challenges", "challenges_late_join_and_counts", "finished_attempts_guard", "account_delete", "usage_limits"];
+const CHECKS = ["challenges_rls_check", "guests_rls_check", "live_challenges_rls_check", "challenges_late_join_and_counts_check", "finished_attempts_guard_check", "account_delete_check", "usage_limits_check"];
 
 let failed = false;
 try {

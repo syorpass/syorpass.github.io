@@ -100,6 +100,7 @@
     "challenge-live-ask",
     "challenge-live-verdict",
     "challenge-live-board",
+    "challenge-live-late",
     "review",
     "review-empty",
     "practice",
@@ -3461,10 +3462,38 @@
   const CH_CAST = ["chick", "cat", "fox", "owl", "hamster", "panda", "frog", "penguin", "koala"];
   const CH_COLORS = ["#ffc93c", "#5eddb0", "#ff8a78", "#8fb2ff", "#c9a2ff", "#ffb35c", "#8fe07a", "#7fd8ea", "#d9c7b0"];
   const CH_PLACES = ["1st", "2nd", "3rd"];
-  // A challenge has 5 to 30 questions (supabase/live_challenges.sql); these are the quick picks.
-  const CH_COUNTS = [5, 10, 20, 30];
+  // A challenge has 5 to 200 questions, a live one at most 100 (supabase/challenges_late_join_and_counts.sql);
+  // these are the quick picks, and the Custom field takes any count in range.
+  const CH_COUNTS = [10, 20, 50, 100];
   const CH_MIN = 5;
-  const CH_MAX = 30;
+  const CH_MAX = 200;
+  const CH_MAX_LIVE = 100;
+
+  // Marks the quick pick that matches the count, and says how long it takes.
+  function chCountShown(draft) {
+    root.querySelectorAll("[data-ch-count]").forEach((button) => button.setAttribute("aria-pressed", String(Number(button.dataset.chCount) === draft.count)));
+    root.querySelector("[data-ch-custom]")?.setAttribute("aria-invalid", String(!chCountOk(draft)));
+    const length = root.querySelector("[data-ch-length]");
+    if (length) length.textContent = chLength(draft);
+  }
+
+  function chMaxCount(draft) {
+    return draft.mode === "live" ? CH_MAX_LIVE : CH_MAX;
+  }
+
+  function chCountOk(draft) {
+    return Number.isInteger(draft.count) && draft.count >= CH_MIN && draft.count <= chMaxCount(draft);
+  }
+
+  // Game timers are 20 to 45 s (CH_GAME_RULES). About 30 s a question on your own; about 45 s live, with the 3-2-1,
+  // answer and board screens (59 s at the very most, so 100 questions fit the 3 hours a live game stays open).
+  function chLength(draft) {
+    if (!chCountOk(draft)) return `Type a number from ${CH_MIN} to ${chMaxCount(draft)}.`;
+    const live = draft.mode === "live";
+    const minutes = Math.max(1, Math.round((draft.count * (live ? 45 : 30)) / 60));
+    const time = minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)} h${minutes % 60 ? ` ${minutes % 60} min` : ""}`;
+    return `About ${time} ${live ? "for the whole game" : "to play"}.`;
+  }
 
   function chState() {
     app.ch ||= { list: [], loaded: false, loading: null, error: "", draft: { skills: new Set(CH_DEFAULT_SKILLS), count: 10, hours: 24, title: "", mode: "async" }, created: null, joinCode: "", confirmEnd: null, busy: "", feedback: null, play: null, finishError: "" };
@@ -3586,17 +3615,22 @@
   }
 
   function chScore(challenge, userId) {
-    return chTally((index) => challenge.answers.find((row) => row.user_id === userId && row.question_index === index), challenge.question_ids.length);
+    const rows = new Map(challenge.answers.filter((row) => row.user_id === userId).map((row) => [row.question_index, row]));
+    return chTally((index) => rows.get(index), challenge.question_ids.length);
   }
 
-  // rowAt(index) is the answer to that question ({ correct, points }) or nothing yet.
+  // rowAt(index) is the answer to that question ({ correct, points }) or nothing: not reached yet, or missed in a live
+  // game. A missed question breaks the streak, the same as in chRounds().
   function chTally(rowAt, count) {
     let streak = 0;
     let bestStreak = 0;
     let total = 0;
     let right = 0;
+    let last = -1;
     for (let index = 0; index < count; index += 1) {
       const answer = rowAt(index);
+      if (answer && index > last + 1) streak = 0;
+      if (answer) last = index;
       if (answer?.correct) {
         streak += 1;
         right += 1;
@@ -3637,6 +3671,18 @@
     return { key: "waiting", label: `Waiting for ${waiting}` };
   }
 
+  // Supabase returns at most 1,000 rows per request, and one big game has up to 4,000 answers. makeQuery() builds the same
+  // ordered query again for each further page.
+  async function chRows(makeQuery) {
+    const rows = [];
+    for (;;) {
+      const { data, error } = await (rows.length ? makeQuery().range(rows.length, rows.length + 999) : makeQuery());
+      if (error) throw error;
+      rows.push(...(data || []));
+      if ((data || []).length < 1000) return rows;
+    }
+  }
+
   async function chLoad(force = false) {
     const state = chState();
     if (state.loading) return state.loading;
@@ -3649,19 +3695,17 @@
     state.loading = (async () => {
       try {
         const [challenges, players, answers] = await Promise.all([
-          app.client.from("challenges").select("*").order("created_at", { ascending: false }),
-          app.client.from("challenge_players").select("*"),
-          app.client.from("challenge_answers").select("*")
+          chRows(() => app.client.from("challenges").select("*").order("created_at", { ascending: false }).order("id")),
+          chRows(() => app.client.from("challenge_players").select("*").order("challenge_id").order("user_id")),
+          chRows(() => app.client.from("challenge_answers").select("*").order("challenge_id").order("user_id").order("question_index"))
         ]);
-        const error = challenges.error || players.error || answers.error;
-        if (error) throw error;
-        state.list = (challenges.data || []).map((challenge) => {
-          const saved = (answers.data || []).filter((answer) => answer.challenge_id === challenge.id);
+        state.list = challenges.map((challenge) => {
+          const saved = answers.filter((answer) => answer.challenge_id === challenge.id);
           // Answers still waiting to be saved count as given, so a refresh never asks the same question twice.
           const waiting = chOutbox().pending(challenge.id).filter((row) => !saved.some((answer) => answer.user_id === row.user_id && answer.question_index === row.question_index));
           return {
             ...challenge,
-            players: (players.data || []).filter((player) => player.challenge_id === challenge.id).sort((a, b) => String(a.joined_at).localeCompare(String(b.joined_at))),
+            players: players.filter((player) => player.challenge_id === challenge.id).sort((a, b) => String(a.joined_at).localeCompare(String(b.joined_at))),
             answers: [...saved, ...waiting]
           };
         });
@@ -3740,9 +3784,10 @@
     const state = chState();
     const skills = [...state.draft.skills];
     if (!skills.length) return showToast("Pick at least one question type.");
+    if (!chCountOk(state.draft)) return showToast(chLength(state.draft));
     await chLoad();
     const draw = chDraw(skills, state.draft.count);
-    if (draw.ids.length < state.draft.count) return showToast("Not enough questions in those types. Add another type.");
+    if (draw.ids.length < state.draft.count) return showToast(`Not enough questions in those types (${draw.ids.length}). Add another type or pick fewer.`);
     const title = String(state.draft.title || "").trim() || "Speed round";
     const live = state.draft.mode === "live";
     // A live game has 3 hours to start and finish; an abandoned one then shows its results like any other.
@@ -3882,7 +3927,9 @@
               <div class="chx-seg" role="group" aria-label="How to play">${[["async", "Anytime"], ["live", "Live"]].map(([mode, label]) => `<button data-ch-mode="${mode}" aria-pressed="${draft.mode === mode}" type="button">${label}</button>`).join("")}</div>
               <p class="chx-hint">${live ? "Everyone plays together, right now. You start the game when your friends are in." : "Everyone plays when they like. Results unlock when all finish."}</p>
               <h2 id="chx-count-label">How many questions?</h2>
-              <div class="chx-seg" role="group" aria-labelledby="chx-count-label">${CH_COUNTS.map((count) => `<button data-ch-count="${count}" aria-pressed="${draft.count === count}" type="button">${count}</button>`).join("")}</div>
+              <div class="chx-seg" role="group" aria-labelledby="chx-count-label">${CH_COUNTS.filter((count) => count <= chMaxCount(draft)).map((count) => `<button data-ch-count="${count}" aria-pressed="${draft.count === count}" type="button">${count}</button>`).join("")}</div>
+              <label class="chx-label">Custom, ${CH_MIN} to ${chMaxCount(draft)}<input class="chx-input" data-ch-custom type="number" inputmode="numeric" min="${CH_MIN}" max="${chMaxCount(draft)}" step="1" placeholder="e.g. 35" aria-describedby="chx-length" aria-invalid="${!chCountOk(draft)}" value="${CH_COUNTS.includes(draft.count) || Number.isNaN(draft.count) ? "" : escapeAttr(String(draft.count))}" /></label>
+              <p class="chx-hint" id="chx-length" data-ch-length aria-live="polite">${chLength(draft)}</p>
               ${live ? "" : `<h2>Results unlock in</h2>
               <div class="chx-seg" role="group" aria-label="Deadline">${[[6, "6 h"], [24, "24 h"], [48, "2 days"], [72, "3 days"]].map(([hours, label]) => `<button data-ch-hours="${hours}" aria-pressed="${draft.hours === hours}" type="button">${label}</button>`).join("")}</div>`}
               <label class="chx-label">Name it<input class="chx-input" data-ch-title maxlength="60" placeholder="Speed round" value="${escapeAttr(draft.title)}" /></label>
@@ -4289,56 +4336,81 @@
   function chLiveStart(challenge) {
     if (app.chLive?.id === challenge.id) return app.chLive;
     chLiveStop();
-    const sync = app.chLive = { id: challenge.id, offset: 0, busy: false, pressed: "", pressedAt: 0, screen: "", picked: null };
+    // offset stays null until the server's clock is known: a phone whose own clock is wrong must not call time.
+    // from is the first question whose answers may still change; earlier ones are closed and already here.
+    const sync = app.chLive = { id: challenge.id, offset: app.fixtureMode ? 0 : null, from: 0, busy: 0, pressed: "", pressedAt: 0, screen: "", picked: null };
     if (!app.fixtureMode) {
-      const sentAt = Date.now();
-      chRpc("challenge_clock").then((now) => chLiveClock(sentAt, now)).catch(() => {});
-      const refresh = () => chLiveFetch(challenge.id);
+      const refresh = () => {
+        const sentAt = Date.now();
+        if (sync.offset === null) chRpc("challenge_clock").then((now) => app.chLive === sync && chLiveClock(sentAt, now)).catch(() => {});
+        return chLiveFetch(challenge.id);
+      };
       sync.channel = app.client.channel?.(`live-${challenge.id}`)
         .on("postgres_changes", { event: "UPDATE", schema: "public", table: "challenges", filter: `id=eq.${challenge.id}` }, refresh)
         .on("postgres_changes", { event: "INSERT", schema: "public", table: "challenge_players", filter: `challenge_id=eq.${challenge.id}` }, refresh)
         .subscribe();
       sync.poll = setInterval(refresh, 2000);
+      refresh();
     }
     sync.tick = setInterval(chLiveTick, 250);
     return sync;
   }
 
-  // One game's row, players and the answers this player may see.
+  // Counts the steps of a game, so an answer from the server that arrives late never moves the screen backwards.
+  function chLiveStep(row) {
+    if (row.ended_at || row.live_phase === "done") return Infinity;
+    return row.live_phase === "question" ? row.live_index * 2 + 1 : row.live_phase === "answer" ? row.live_index * 2 + 2 : 0;
+  }
+
+  // One game's step, players and the answers that may be new. This runs every 2 seconds on every phone, so it leaves out
+  // the question list and the answers to questions that already closed.
   async function chLiveFetch(id) {
     const sync = app.chLive;
-    if (!sync || sync.id !== id || sync.busy) return;
-    sync.busy = true;
+    const known = chFind(id);
+    // A request that hangs (a phone changing networks) stops blocking the next check after 8 seconds.
+    if (!sync || sync.id !== id || !known || Date.now() - sync.busy < 8000) return;
+    const began = sync.busy = Date.now();
+    const from = sync.from;
+    const closed = known.live_index ?? 0;
     let fresh = null;
     let players = [];
-    let answers = [];
+    let rows = [];
     try {
-      const [row, people, rows] = await Promise.all([
-        app.client.from("challenges").select("*").eq("id", id),
+      const [row, people, answers] = await Promise.all([
+        app.client.from("challenges").select("id,live_index,live_phase,live_phase_at,live_answered,ended_at,deadline").eq("id", id),
         app.client.from("challenge_players").select("*").eq("challenge_id", id),
-        app.client.from("challenge_answers").select("*").eq("challenge_id", id)
+        chRows(() => app.client.from("challenge_answers").select("*").eq("challenge_id", id).gte("question_index", from).order("question_index").order("user_id"))
       ]);
-      if (row.error || people.error || rows.error) throw row.error || people.error || rows.error;
+      if (row.error || people.error) throw row.error || people.error;
       fresh = (row.data || []).find((item) => item.id === id);
       players = (people.data || []).filter((player) => player.challenge_id === id).sort((a, b) => String(a.joined_at).localeCompare(String(b.joined_at)));
-      answers = (rows.data || []).filter((answer) => answer.challenge_id === id);
+      rows = answers.filter((answer) => answer.challenge_id === id && answer.question_index >= from);
     } catch {
       // The next check tries again; the screen keeps the last step it knew.
-    } finally {
-      sync.busy = false;
     }
+    if (sync.busy !== began) return;
+    sync.busy = 0;
     const challenge = chFind(id);
-    if (!fresh || !challenge || app.chLive !== sync) return;
+    if (!fresh || !challenge || app.chLive !== sync || chLiveStep(fresh) < chLiveStep(challenge)) return;
     // An answer this phone just sent may not be in a read that started before it was saved.
-    const mine = challenge.answers.filter((answer) => answer.user_id === chUserId() && !answers.some((row) => row.user_id === answer.user_id && row.question_index === answer.question_index));
-    Object.assign(challenge, fresh, { players, answers: [...answers, ...mine] });
+    const kept = challenge.answers.filter((answer) => answer.question_index < from || (answer.user_id === chUserId() && !rows.some((row) => row.user_id === answer.user_id && row.question_index === answer.question_index)));
+    Object.assign(challenge, fresh, { players, answers: [...kept, ...rows] });
+    // Every question before the one that was on when the request left had closed by then, so its answers are complete.
+    sync.from = closed;
     if (app.view.name === "challenge-play" && app.view.challengeId === id) render();
+  }
+
+  function chLiveMine(challenge, index) {
+    return challenge.answers.find((answer) => answer.user_id === chUserId() && answer.question_index === index);
   }
 
   // What this phone should show now.
   function chLiveScreen(challenge) {
+    if (app.chLive?.offset === null && ["question", "answer"].includes(challenge.live_phase)) return "sync";
     const now = chServerNow();
     const at = chLiveAt(challenge);
+    // Joined after this question closed: straight to the leaderboard, not "time's up" for a question they never saw.
+    if (challenge.live_phase === "answer" && new Date(chMine(challenge)?.joined_at || 0) >= at && !chLiveMine(challenge, challenge.live_index)) return `board-${challenge.live_index}`;
     if (challenge.live_phase === "question") return `${now < at ? "count" : "ask"}-${challenge.live_index}`;
     if (challenge.live_phase === "answer") return `${now < at + CH_LIVE_VERDICT_MS ? "verdict" : "board"}-${challenge.live_index}`;
     return challenge.live_phase || "lobby";
@@ -4356,7 +4428,9 @@
     const now = chServerNow();
     const at = chLiveAt(challenge);
     const host = challenge.host_id === chUserId();
-    if (challenge.live_phase === "question") {
+    if (sync.offset === null) {
+      // Not in step yet: never move the game on by this phone's own clock.
+    } else if (challenge.live_phase === "question") {
       const timer = challenge.question_timers[challenge.live_index] * 1000;
       const everyone = challenge.live_answered >= challenge.players.length;
       // The host's phone closes the question; the others wait a moment longer in case it has dropped.
@@ -4384,7 +4458,7 @@
     try {
       const next = await chRpc("live_advance", { p_challenge: challenge.id, p_index: challenge.live_index, p_phase: challenge.live_phase });
       chLiveClock(sentAt, next.server_now);
-      if (next.live_phase === challenge.live_phase && next.live_index === challenge.live_index) return;
+      if (chLiveStep(next) <= chLiveStep(challenge)) return;
       Object.assign(challenge, { live_phase: next.live_phase, live_index: next.live_index, live_phase_at: next.live_phase_at, live_answered: next.live_answered, ended_at: next.ended_at });
       render();
       chLiveFetch(challenge.id);
@@ -4405,7 +4479,7 @@
   async function chLiveAnswer(challenge, choice) {
     const sync = app.chLive;
     const index = challenge.live_index;
-    if (!sync || challenge.live_phase !== "question" || chServerNow() < chLiveAt(challenge) || sync.picked?.index === index) return;
+    if (!sync || challenge.live_phase !== "question" || chServerNow() < chLiveAt(challenge) || sync.picked?.index === index || chLiveMine(challenge, index)) return;
     clearInterval(app.chTimer);
     const question = chQuestion(challenge, index);
     const timer = challenge.question_timers[index];
@@ -4430,6 +4504,12 @@
       keep(saved.points, saved.answer_ms ?? ms);
       chLiveFetch(challenge.id);
     } catch (error) {
+      // No code means it never reached the database: unlock the choices while the question is still open.
+      if (choice && !error?.code && app.chLive === sync && challenge.live_phase === "question" && challenge.live_index === index) {
+        sync.picked = null;
+        render();
+        return showToast("That answer didn't send. Tap it again.");
+      }
       showToast(`That answer didn't count. ${readableError(error)}`);
     }
   }
@@ -4462,7 +4542,7 @@
               <h2>Invite friends</h2>
               ${chCodeBlocks(challenge.code)}
               <div class="chx-row"><button class="chx-btn is-sky" data-ch-copy="${escapeAttr(challenge.code)}" type="button">Copy code</button><button class="chx-btn is-sky" data-ch-copy="${escapeAttr(chShareLink(challenge))}" type="button">Copy link</button></div>
-              <p>Up to 20 players. Joining closes when the game starts.</p>
+              <p>Up to 20 players. Friends can still join after you start; they come in at the current question.</p>
             </div>
           </div>
         </section>${CH_NOTE}</main>`
@@ -4479,11 +4559,19 @@
       return;
     }
 
+    if (screen === "sync") {
+      chWorld(`live-sync-${challenge.id}`, { top: chTop(challenge.title, "ch-list", "", true), body: `<main class="chx-main"><section class="chx-sheet is-small chx-center" role="status"><img class="chx-face is-large" src="assets/challenge/owl.webp" alt="" /><h1>Catching up…</h1><p>Getting you to the question everyone is on.</p></section></main>` });
+      return;
+    }
+
     const question = chQuestion(challenge, index);
     const timer = challenge.question_timers[index];
     const leave = { leave: "ch-list", leaveLabel: "Leave the game for now. It goes on without you." };
 
     if (screen.startsWith("ask")) {
+      // Back after a refresh: an answer given before it still stands.
+      const given = chLiveMine(challenge, index);
+      if (given && sync.picked?.index !== index) sync.picked = { index, choice: given.choice, ms: given.answer_ms };
       const picked = sync.picked?.index === index ? sync.picked : null;
       const fresh = chWorld(`live-ask-${challenge.id}-${index}-${picked ? "locked" : "open"}`, chPlayScreen({
         index, total, question, feedback: null, timer, score: chScore(challenge, chUserId()).total, ...leave,
@@ -4507,9 +4595,9 @@
     }
 
     const last = index >= total - 1;
-    const mine = challenge.answers.find((answer) => answer.user_id === chUserId() && answer.question_index === index);
-    const before = chTally((n) => challenge.answers.find((answer) => answer.user_id === chUserId() && answer.question_index === n), index).total;
-    const score = chTally((n) => challenge.answers.find((answer) => answer.user_id === chUserId() && answer.question_index === n), index + 1);
+    const mine = chLiveMine(challenge, index);
+    const before = chTally((n) => chLiveMine(challenge, n), index).total;
+    const score = chTally((n) => chLiveMine(challenge, n), index + 1);
 
     if (screen.startsWith("verdict")) {
       const feedback = { index, choice: mine?.choice ?? null, correct: Boolean(mine?.correct), points: mine?.points || 0, ms: mine?.answer_ms || 0, before, streak: score.streak, bonus: mine?.correct && score.streak >= 3 ? 100 : 0 };
@@ -4543,7 +4631,7 @@
       const climbed = round.was.indexOf(id) - position;
       return `<li class="chx-lb ${id === me ? "is-me" : ""}"><span class="chx-lb-rank">${chOrdinal(position)}</span>${chFace(challenge, id)}<span class="chx-what"><b>${escapeHtml(chName(challenge, id))}${id === me ? " (you)" : ""}</b><small>+${round.gains[id].toLocaleString()}${climbed > 0 ? ` · up ${climbed}` : ""}</small></span><em>${round.totals[id].toLocaleString()}</em></li>`;
     };
-    if (chWorld(`live-board-${challenge.id}-${index}-${confirm}-${challenge.answers.length}`, {
+    if (chWorld(`live-board-${challenge.id}-${index}-${confirm}-${challenge.answers.length}-${challenge.players.length}`, {
       top: chTop(`After question ${index + 1} of ${total}`, "ch-list", "", true),
       body: `<main class="chx-main"><section class="chx-sheet is-small">
         <h1 class="chx-center">${escapeHtml(chCall(challenge, round, last))}</h1>
@@ -4632,13 +4720,14 @@
     const streaks = zero();
     const best = zero();
     const rankOf = (table) => ids.slice().sort((a, b) => table[b] - table[a]);
+    const given = new Map(challenge.answers.map((answer) => [`${answer.question_index} ${answer.user_id}`, answer]));
     let previous = rankOf(totals);
     const rounds = challenge.question_ids.map((questionId, index) => {
       const before = { ...totals };
       const picks = {};
       const gains = {};
       for (const id of ids) {
-        const row = challenge.answers.find((answer) => answer.user_id === id && answer.question_index === index);
+        const row = given.get(`${index} ${id}`);
         picks[id] = row ? { choice: row.choice, ms: row.answer_ms, correct: row.correct } : null;
         streaks[id] = row?.correct ? streaks[id] + 1 : 0;
         best[id] = Math.max(best[id], streaks[id]);
@@ -4702,14 +4791,17 @@
 
   function chRace(challenge, toPodium = false) {
     app.chReplay?.stop();
-    const { rounds, best } = chRounds(challenge);
+    const all = chRounds(challenge);
+    const best = all.best;
+    // A game that ended early, by the host or the clock, races only up to the last question anyone answered.
+    const rounds = all.rounds.slice(0, Math.max(0, ...challenge.answers.map((answer) => answer.question_index + 1)));
     const ids = challenge.players.map((player) => player.user_id);
     const topScore = Math.max(1, ...Object.values(rounds.at(-1)?.totals || {}));
     // Up to 20 players: a full room reveals its picks faster, so a round stays short.
     const beat = Math.min(520, 3600 / ids.length);
     const steps = [1500, 800 + ids.length * beat, 2300, 2100];
     const timers = new Set();
-    const race = app.chReplay = { id: challenge.id, live: true, playing: true, speed: 1, round: 0, step: 0 };
+    const race = app.chReplay = { id: challenge.id, live: true, playing: true, speed: rounds.length > 30 ? 2 : 1, round: 0, step: 0 };
     let nextTimer = 0;
     const later = (fn, ms) => { const id = setTimeout(() => { timers.delete(id); if (app.chReplay === race && race.live) fn(); }, ms); timers.add(id); return id; };
     const hush = () => { timers.forEach(clearTimeout); timers.clear(); };
@@ -4721,7 +4813,7 @@
     const build = () => {
       chWorld(`race-${challenge.id}-${Date.now()}`, {
         kind: "is-race",
-        top: chTop(challenge.title, "ch-list", `<div class="chx-dots" role="group" aria-label="Jump to a question">${rounds.map((round, index) => `<button class="chx-dot" data-ch-jump="${index}" type="button" aria-label="Question ${index + 1}">${index + 1}</button>`).join("")}</div>${chIconButton('data-ch-replay="play" data-chx-play', "Pause", "")}${chIconButton('data-ch-replay="speed" data-chx-speed aria-pressed="false"', "Double speed", "2×")}${chIconButton('data-ch-replay="end"', "Skip to the podium", `<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4l9 8-9 8zM12 4l9 8-9 8z" fill="currentColor"/></svg>`)}`),
+        top: chTop(challenge.title, "ch-list", `<div class="chx-dots ${rounds.length > 15 ? "is-long" : ""}" role="group" aria-label="Jump to a question">${rounds.map((round, index) => `<button class="chx-dot" data-ch-jump="${index}" type="button" aria-label="Question ${index + 1}">${index + 1}</button>`).join("")}</div>${chIconButton('data-ch-replay="play" data-chx-play', "Pause", "")}${chIconButton('data-ch-replay="speed" data-chx-speed aria-pressed="false"', "Double speed", "2×")}${chIconButton('data-ch-replay="end"', "Skip to the podium", `<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4l9 8-9 8zM12 4l9 8-9 8z" fill="currentColor"/></svg>`)}`),
         body: `<div class="chx-callbox"><div class="chx-call" data-chx-call role="status" hidden></div></div>
           <main class="chx-road" aria-label="Race standings">${ids.map((id) => `<div class="chx-lane" data-p="${id}" style="--c: ${chColor(challenge, id)}"><span class="chx-rank"></span><div class="chx-track"><i class="chx-trail" aria-hidden="true"></i><div class="chx-run">${chFace(challenge, id)}<span class="chx-tag"><b>${escapeHtml(chName(challenge, id))}</b><i data-score>0</i><em data-gain hidden></em></span></div></div></div>`).join("")}</main>
           <section class="chx-board" aria-label="This question"><div class="chx-qbox"><p data-chx-q></p><span class="chx-ans" data-chx-a></span></div><div class="chx-picks">${ids.map((id) => `<div class="chx-pick" data-pick="${id}">${chFace(challenge, id)}<b>${escapeHtml(chName(challenge, id))}</b><span></span></div>`).join("")}</div></section>`
@@ -4809,6 +4901,8 @@
       race.step = step;
       if (!$(".chx-road")) build();
       root.querySelectorAll(".chx-dot").forEach((dot, n) => { dot.classList.toggle("is-on", n === index); dot.classList.toggle("is-past", n < index); if (n === index) dot.setAttribute("aria-current", "step"); else dot.removeAttribute("aria-current"); });
+      const dots = $(".chx-dots.is-long");
+      if (dots) dots.scrollLeft = dots.children[index].offsetLeft - dots.clientWidth / 2;
       $("[data-chx-q]").textContent = `${index + 1}. ${round.question?.prompt || "Question unavailable"}`;
       $("[data-chx-a]").innerHTML = step && round.question ? `${"ABCD"[right]}. ${gxChoiceText(round.question.choices[right].text, round.question.stimulus)}` : "Who got it?";
       const call = $("[data-chx-call]");
@@ -4828,7 +4922,8 @@
       const last = rounds.at(-1);
       const order = last ? last.rank : ids;
       const total = (id) => (last?.totals[id] || 0).toLocaleString();
-      const unfinished = (id) => !challenge.players.find((player) => player.user_id === id)?.finished_at;
+      // Nobody finishes a live game on their own, so one that ran out of time has no "didn't finish".
+      const unfinished = (id) => challenge.mode !== "live" && !challenge.players.find((player) => player.user_id === id)?.finished_at;
       const solo = ids.length === 1;
       const right = challenge.answers.filter((answer) => answer.correct);
       const fast = right.slice().sort((a, b) => a.answer_ms - b.answer_ms)[0];
@@ -4965,8 +5060,10 @@
     }
     for (const challenge of app.ch?.loaded ? app.ch.list : []) {
       const mine = chMine(challenge);
-      if (!mine?.finished_at) continue;
-      days.add(new Date(mine.finished_at).toDateString());
+      // A live game that ran out of its 3 hours has no finish time, but the answers given in it still count.
+      const done = mine?.finished_at || (challenge.mode === "live" && chRevealed(challenge) && chAnswersOf(challenge, chUserId()).length && challenge.deadline);
+      if (!done) continue;
+      days.add(new Date(done).toDateString());
       const me = chScore(challenge, chUserId());
       const best = Math.max(...challenge.players.map((player) => chScore(challenge, player.user_id).total));
       parts.friends += xp.challenge(me.right, chRevealed(challenge) && me.total > 0 && me.total >= best);
@@ -5637,8 +5734,10 @@
       return true;
     }
     if (target.dataset.chCount) {
-      state.draft.count = Math.max(CH_MIN, Math.min(CH_MAX, Number(target.dataset.chCount)));
-      root.querySelectorAll("[data-ch-count]").forEach((button) => button.setAttribute("aria-pressed", String(Number(button.dataset.chCount) === state.draft.count)));
+      state.draft.count = Math.max(CH_MIN, Math.min(chMaxCount(state.draft), Number(target.dataset.chCount)));
+      const custom = root.querySelector("[data-ch-custom]");
+      if (custom) custom.value = "";
+      chCountShown(state.draft);
       return true;
     }
     if (target.dataset.chHours) {
@@ -5649,6 +5748,7 @@
     if (target.dataset.chMode) {
       state.draft.title = root.querySelector("[data-ch-title]")?.value || state.draft.title;
       state.draft.mode = target.dataset.chMode;
+      if (state.draft.mode === "live" && state.draft.count > CH_MAX_LIVE) state.draft.count = CH_MAX_LIVE;
       render();
       return true;
     }
@@ -5789,7 +5889,7 @@
     const waiting = { ...base("fx-waiting", "Weeknight sprint", false), players: [{ challenge_id: "fx-waiting", user_id: me, display_name: "John", badge: 5, joined_at: nowIso(), finished_at: nowIso() }, { challenge_id: "fx-waiting", user_id: "fx-mara", display_name: "Mara", badge: 2, joined_at: nowIso(), finished_at: null }], answers: [] };
     ids.forEach((id, index) => waiting.answers.push({ challenge_id: "fx-waiting", user_id: me, question_index: index, choice: "A", answer_ms: 5000, correct: index % 3 !== 0, points: index % 3 !== 0 ? chPoints(true, 5000, timers[index]) : 0 }));
     const play = { ...base("fx-play", "Lunch break round", false), players: [{ challenge_id: "fx-play", user_id: "fx-ana", display_name: "Ana", badge: 4, joined_at: nowIso(), finished_at: nowIso() }, { challenge_id: "fx-play", user_id: me, display_name: "John", badge: 5, joined_at: nowIso(), finished_at: null }], answers: [], host_id: "fx-ana" };
-    // A live game: the lobby by default; ?fixture=challenge-live-<ask|verdict|board|guest> shows its other steps.
+    // A live game: the lobby by default; ?fixture=challenge-live-<ask|verdict|board|guest|late> shows its other steps.
     const live = { ...base("fx-live", "Friday night live", false), mode: "live", live_phase: "lobby", live_index: null, live_phase_at: null, live_answered: 0, players: people.map(([userId, name, badge]) => ({ challenge_id: "fx-live", user_id: userId, display_name: name, badge, joined_at: nowIso(), finished_at: null })), answers: [] };
     state.list = [live, revealed, waiting, play];
     state.loaded = true;
@@ -5798,14 +5898,16 @@
   function chLiveFixture(step) {
     const live = chFind("fx-live");
     const ago = (seconds) => new Date(Date.now() - seconds * 1000).toISOString();
-    if (step === "guest") live.host_id = "fx-mara";
+    if (step === "guest" || step === "late") live.host_id = "fx-mara";
     if (step === "ask") Object.assign(live, { live_phase: "question", live_index: 2, live_phase_at: ago(6), live_answered: 2 });
-    if (step === "verdict" || step === "board") {
-      Object.assign(live, { live_phase: "answer", live_index: 2, live_phase_at: ago(step === "board" ? 6 : 0.5), live_answered: 4 });
+    if (step === "verdict" || step === "board" || step === "late") {
+      Object.assign(live, { live_phase: "answer", live_index: 2, live_phase_at: ago(step === "verdict" ? 0.5 : 6), live_answered: 4 });
       // Three questions answered by everyone, the same way the race fixture does it.
       for (const [userId, speed, misses] of [["fixture-user", 6, [1]], ["fx-mara", 4, []], ["fx-jun", 9, [0, 2]], ["fx-ana", 7, [2]]]) {
         for (let index = 0; index <= 2; index += 1) {
           const question = chQuestion(live, index);
+          // late: you joined during question 3, so questions 1 and 2 stay unanswered.
+          if (step === "late" && userId === "fixture-user" && index < 2) continue;
           const right = !misses.includes(index);
           const ms = (speed + index) * 1000;
           live.answers.push({ challenge_id: "fx-live", user_id: userId, question_index: index, choice: right ? question.correct : question.choices.find((choice) => choice.id !== question.correct).id, answer_ms: ms, correct: right, points: chPoints(right, ms, live.question_timers[index]) });
@@ -7342,6 +7444,13 @@
   }
 
   function handleInput(event) {
+    const custom = event.target.closest("[data-ch-custom]");
+    if (custom) {
+      const draft = chState().draft;
+      draft.count = custom.value.trim() === "" ? NaN : Number(custom.value);
+      chCountShown(draft);
+      return;
+    }
     const audioInput = event.target.closest("[data-audio-volume]");
     if (audioInput) {
       app.audio[audioInput.dataset.audioVolume] = Number(audioInput.value);
