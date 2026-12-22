@@ -15,13 +15,7 @@ create table if not exists public.invite_codes (
   expires_at timestamptz
 );
 
-insert into public.invite_codes (code_hash, label, active)
-values (
-  '7e38bba1e812c851cd73feb3fc7917f19e688cd3d76e6b46438f55e4c9ee7b00',
-  'Initial shared friend-group invite',
-  true
-)
-on conflict (code_hash) do nothing;
+-- No invite code is set here: this file is public. See docs/Public_Launch_Review.md.
 
 create or replace function public.hook_validate_invite_code(event jsonb)
 returns jsonb

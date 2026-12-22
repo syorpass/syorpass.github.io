@@ -19,7 +19,8 @@
 - Optional music and sound effects are now present as explicitly user-controlled, disabled-by-default CC0 assets. No audible autoplay occurs before interaction.
 
 - Backups are defined (`docs/Backup_And_Restore.md`, 2026-12-22) but only happen when the owner runs the script; no live backup has been made yet.
-- `supabase/finished_attempts_guard.sql` and `supabase/account_delete.sql` are written and tested locally but not applied to the live project. Until then a stale tab can still overwrite a submitted run on the server, and Delete account says it did not work.
+- Public launch: open decisions and limits are in `docs/Public_Launch_Review.md` (2026-12-22).
+- `supabase/finished_attempts_guard.sql`, `supabase/account_delete.sql` and `supabase/usage_limits.sql` are written and tested locally but not applied to the live project. Until then a stale tab can still overwrite a submitted run on the server, and Delete account says it did not work.
 - Two tabs on the same unfinished run still overwrite each other (last save wins). Only submitted runs are protected.
 - The answer key has been captured from images but needs a second manual verification pass before scoring is considered final.
 - The source booklet is missing or weak on Filipino verbal items, data interpretation, and symbolic reasoning. The manually authored bank now covers every official domain with no detected duplicates, but legal nuance, Filipino usage, distractor quality, and pedagogy still need an independent human second review before the bank should be treated as high-confidence study material.

@@ -50,7 +50,7 @@ Never restore over the live project. Restore into a new one, check it, then swit
    ```
 
    It is all or nothing: an error leaves the new project empty.
-3. Compare the number of users with `counts.txt`. In the SQL editor, run `supabase/guests_rls_check.sql`, `supabase/finished_attempts_guard_check.sql` and `supabase/account_delete_check.sql`; each must say everything passed.
+3. Compare the number of users with `counts.txt`. In the SQL editor, run `supabase/guests_rls_check.sql`, `supabase/finished_attempts_guard_check.sql`, `supabase/account_delete_check.sql` and `supabase/usage_limits_check.sql`; each must say everything passed.
 4. Set again in the dashboard: the Before User Created hook, anonymous and Google sign-in, Turnstile, redirect addresses and email templates (`docs/Supabase_Online_Setup.md`, the notes in `supabase/guests.sql`). Then add the tables back to live updates: `alter publication supabase_realtime add table public.challenges, public.challenge_players;`
 5. Change the `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` secrets in GitHub and run the deploy. Everyone signs in again; passwords still work.
 
@@ -58,4 +58,4 @@ To get back one person's data, restore into a new project the same way and copy 
 
 ## Tested
 
-2026-12-22: backup and restore between two throwaway local Postgres 16 databases with every SQL file applied. Accounts, profiles, runs, answers, invite codes, policies, triggers and permissions came back identical, and the three checks above passed on the copy. Not yet run against the live project, and no restore into a real Supabase project has been tried.
+2026-12-22: backup and restore between two throwaway local Postgres 16 databases with every SQL file applied. Accounts, profiles, runs, answers, invite codes, policies, triggers and permissions came back identical, and the guest, finished-run and account-delete checks passed on the copy. Not yet run against the live project, and no restore into a real Supabase project has been tried.

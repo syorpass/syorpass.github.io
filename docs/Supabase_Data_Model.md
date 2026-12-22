@@ -26,11 +26,11 @@ Question content is not imported into Supabase as a shared bank. Each attempt st
 
 ## Privacy
 
-The schema enables Row Level Security on user/private tables and grants authenticated users only the table privileges needed for their own rows. Policies use `auth.uid() = user_id`. `app_updates` is read-only for authenticated users. Invite codes are not readable by app users. `finished_attempts_guard.sql` makes submitted and timed-out attempts read-only to their owner (whole-run delete stays allowed) and requires answers and pauses to belong to the caller's own attempt. `account_delete.sql` lets a signed-in person delete only their own account.
+The schema enables Row Level Security on user/private tables and grants authenticated users only the table privileges needed for their own rows. Policies use `auth.uid() = user_id`. `app_updates` is read-only for authenticated users. Invite codes are not readable by app users. `finished_attempts_guard.sql` makes submitted and timed-out attempts read-only to their owner (whole-run delete stays allowed) and requires answers and pauses to belong to the caller's own attempt. `account_delete.sql` lets a signed-in person delete only their own account. `usage_limits.sql` limits row sizes, runs, questions and hosted challenges per account and day (codes PT413 and PT429).
 
 ## Free-Tier Notes
 
-For fewer than 10 users, the important risks are not monthly active users. The practical concerns are:
+Limits for public use are in `docs/Public_Launch_Review.md`. The practical concerns are:
 
 - inactive project pausing
 - database size if large media is stored

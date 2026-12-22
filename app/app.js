@@ -1211,7 +1211,7 @@
       body: `<div class="chx-sky" aria-hidden="true"><img class="chx-plane" src="assets/challenge/plane.webp" alt="" /><img src="assets/challenge/star.webp" alt="" style="left: 27%; top: 13%" /><img src="assets/challenge/star.webp" alt="" style="right: 4%; top: 22%" /></div>
         <main class="chx-main chx-authmain">${card}</main>
         <div class="chx-crowd" aria-hidden="true"><div>${pet("cat", "is-extra")}${pet("owl")}${pet("fox", "is-extra")}</div><div>${pet("chick")}${pet("penguin")}${pet("panda", "is-extra")}</div></div>
-        ${CH_NOTE}`
+        ${CH_NOTE}${confirmationModal()}`
     });
   }
 
@@ -1261,9 +1261,10 @@
         <p class="chx-authnote">Already playing? <button class="chx-link" data-action="show-signin" type="button">Log in</button></p>`);
     }
     if (step === "save") {
-      return auPanel("save", "Save my progress", `<p class="chx-authnote is-left">Sign in once and your challenges move to your account. You can also start your own.</p>${AU_ERROR}${auGoogleButton()}
+      return auPanel(`save-${app.modal}-${app.busyAction}`, "Save my progress", `<p class="chx-authnote is-left">Sign in once and your challenges move to your account. You can also start your own.</p>${AU_ERROR}${auGoogleButton()}
         <button class="chx-btn is-violet" data-action="show-signin" type="button">LOG IN WITH EMAIL</button>
-        <p class="chx-authnote">Not you? <button class="chx-link" data-action="au-leave" type="button">Leave guest mode</button></p>`, "ch-list");
+        <p class="chx-authnote">Not you? <button class="chx-link" data-action="au-leave" type="button">Leave guest mode</button></p>
+        <p class="chx-authnote"><button class="chx-link" data-action="delete-profile" type="button">Delete my guest data</button></p>`, "ch-list");
     }
     auPage(`welcome-${app.authNotice}`, `<section class="chx-auth" aria-labelledby="au-title">
       <form class="chx-authform" data-form="au-join" novalidate>
@@ -6067,6 +6068,7 @@
               <button class="gx-btn is-quiet" data-action="signout" type="button">Log out</button>
               <button class="gx-btn is-primary" data-action="profile-submit" type="button" ${app.busyAction === "profile" ? "disabled" : ""}>${app.busyAction === "profile" ? "SAVING…" : "SAVE CHANGES"}</button>
             </div>
+            <button class="gx-btn" data-action="download-data" type="button" ${app.busyAction === "download-data" ? "disabled" : ""}>${app.busyAction === "download-data" ? "GATHERING…" : "Download my data"}</button>
             <button class="gx-btn is-danger-link" data-action="delete-profile" type="button">Delete account</button>
           </form>
         </section>
@@ -6196,10 +6198,10 @@
       <div class="gx-backdrop">
         <section class="gx-modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" tabindex="-1">
           <span class="gx-modal-badge is-danger">${gxIcon("x", 30)}</span>
-          <h2 id="confirm-title">${deletingAccount ? "Delete your account?" : "Delete this run?"}</h2>
+          <h2 id="confirm-title">${deletingAccount ? (isGuest() ? "Delete your guest data?" : "Delete your account?") : "Delete this run?"}</h2>
           <p><strong>${escapeHtml(target)}</strong> ${deletingAccount ? "and every saved run, answer and result" : "and its answers"} will be permanently removed. This can't be undone.${deletingAccount ? " Challenges you hosted stay for the friends who joined them, without you." : ""}</p>
           ${deletingAccount ? `<label class="gx-field"><span>Type <b>DELETE</b> to confirm</span><input data-delete-confirm name="deleteConfirmation" autocomplete="off" spellcheck="false" placeholder="DELETE" /></label>` : ""}
-          <div class="gx-modal-actions"><button class="gx-btn is-quiet" data-action="close-modal" type="button">Cancel</button><button class="gx-btn is-danger" data-action="${deletingAccount ? "confirm-delete-account" : "confirm-delete-attempt"}" type="button" ${deletingAccount ? "disabled" : ""}>${deletingAccount ? (app.busyAction === "delete-account" ? "DELETING…" : "DELETE ACCOUNT") : "DELETE RUN"}</button></div>
+          <div class="gx-modal-actions"><button class="gx-btn is-quiet" data-action="close-modal" type="button">Cancel</button><button class="gx-btn is-danger" data-action="${deletingAccount ? "confirm-delete-account" : "confirm-delete-attempt"}" type="button" ${deletingAccount ? "disabled" : ""}>${deletingAccount ? (app.busyAction === "delete-account" ? "DELETING…" : isGuest() ? "DELETE MY DATA" : "DELETE ACCOUNT") : "DELETE RUN"}</button></div>
         </section>
       </div>`;
   }
@@ -7263,6 +7265,7 @@
       if (action === "review-prev") return moveReview(-1);
       if (action === "review-next") return moveReview(1);
       if (action === "toggle-updates") return openModal(app.modal === "updates" ? null : "updates");
+      if (action === "download-data") return await runBusy("download-data", downloadMyData);
       if (action === "delete-profile") return await deleteProfile();
       if (action === "confirm-delete-account") return await confirmDeleteProfile();
       if (action === "confirm-delete-attempt") return await confirmDeleteAttempt();
@@ -7565,6 +7568,43 @@
     app.profile = { ...data, nickname, avatar_preset: Number(metadata.avatar_preset || 0) };
     closeModal();
     showToast("Account settings saved.");
+  }
+
+  // Everything the database holds about this person, read again from the server, as one file.
+  async function downloadMyData() {
+    if (app.fixtureMode) return showToast("Fixture mode: there is no data to download.");
+    await flushDirty({ immediate: true, throwOnError: true });
+    const user = app.session.user;
+    // The server returns at most 1,000 rows at a time.
+    const rows = async (table, order, owner = "user_id", columns = "*", size = 1000) => {
+      const all = [];
+      for (;;) {
+        let query = app.client.from(table).select(columns).eq(owner, user.id);
+        order.forEach((column) => { query = query.order(column); });
+        const { data, error } = await query.range(all.length, all.length + size - 1);
+        if (error) throw new Error("Your data couldn't be gathered. Check your connection and try again.");
+        all.push(...data);
+        if (data.length < size) return all;
+      }
+    };
+    const file = {
+      about: "Your Syorpass data. Times are in UTC.",
+      made_at: nowIso(),
+      sign_in: { id: user.id, email: user.email, created_at: user.created_at, last_sign_in_at: user.last_sign_in_at, details: user.user_metadata, identities: user.identities },
+      profile: await rows("profiles", ["user_id"]),
+      setup_draft: await rows("setup_drafts", ["user_id"]),
+      runs: await rows("attempts", ["started_at", "id"], "user_id", "*, attempt_answers(*)", 20),
+      pauses: await rows("pause_events", ["paused_at", "id"]),
+      challenges_hosted: await rows("challenges", ["created_at", "id"], "host_id"),
+      challenges_played: await rows("challenge_players", ["joined_at", "challenge_id"]),
+      challenge_answers: await rows("challenge_answers", ["challenge_id", "question_index"])
+    };
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([JSON.stringify(file, null, 2)], { type: "application/json" }));
+    link.download = `syorpass-my-data-${file.made_at.slice(0, 10)}.json`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+    showToast("Your data was downloaded.");
   }
 
   async function deleteProfile() {
@@ -8633,7 +8673,7 @@
       answer_changes: answer.answer_changes,
       changed_wrong_to_correct: answer.changed_wrong_to_correct,
       changed_correct_to_wrong: answer.changed_correct_to_wrong,
-      answer_history: answer.answer_history || [],
+      answer_history: toArray(answer.answer_history).slice(-100), // the database limits the size of a row
       updated_at: nowIso()
     };
   }

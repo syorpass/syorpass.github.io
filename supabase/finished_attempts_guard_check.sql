@@ -19,7 +19,7 @@ begin
   perform set_config('request.jwt.claims', as_b, true);
   insert into public.attempts (id, user_id, mode, title, exam_version_id, status, total_questions) values (other, b, 'practice', 'check', 'v01', 'in_progress', 2);
   perform set_config('request.jwt.claims', as_a, true);
-  insert into public.attempts (id, user_id, mode, title, exam_version_id, status, total_questions) values (mine, a, 'practice', 'check', 'v01', 'in_progress', 2);
+  insert into public.attempts (id, user_id, mode, title, exam_version_id, status, total_questions) values (mine, a, 'practice', 'check', 'v01', 'in_progress', 3);
   insert into public.attempt_answers (attempt_id, user_id, question_id, position, display_number, section, subtopic, prompt, correct_choice)
   values (mine, a, 'q1', 0, 1, 's', 't', 'p', 'A'), (mine, a, 'q2', 1, 2, 's', 't', 'p', 'B');
 

@@ -14,6 +14,8 @@ const EXPECTED = [
   "broken question: error screen, no blank page", "broken question: no technical text", "broken question: next question works", "broken question: progress kept", "broken question: Home works",
   "broken page: error screen with Home", "broken page: try again works once it is fixed", "error screen m: fits a phone",
   "delete account: reached from Account", "delete account: needs DELETE typed", "delete account: a failure says nothing was deleted", "delete account: signs out, says so, clears the device",
+  "my data: the file holds the sign-in, runs and answers", "my data: a failure says so and makes no file", "my data m: buttons fit a phone",
+  "guest: can delete their data", "daily limit: says so in plain words",
   "no page errors"
 ];
 const results = new Map();
@@ -23,7 +25,7 @@ const ME = "bbbbbbbb-0000-4000-8000-000000000001";
 const b64 = (value) => Buffer.from(JSON.stringify(value)).toString("base64url");
 const user = { id: ME, aud: "authenticated", email: "chi@example.test", is_anonymous: false, app_metadata: { provider: "email", providers: ["email"] }, user_metadata: { nickname: "Chi" } };
 const exp = Math.floor(Date.now() / 1000) + 3600;
-const session = { access_token: `${b64({ alg: "HS256" })}.${b64({ sub: ME, role: "authenticated", exp })}.${b64("x")}`, token_type: "bearer", expires_in: 3600, expires_at: exp, refresh_token: "r", user };
+const sessionOf = (user) => ({ access_token: `${b64({ alg: "HS256" })}.${b64({ sub: ME, role: "authenticated", exp })}.${b64("x")}`, token_type: "bearer", expires_in: 3600, expires_at: exp, refresh_token: "r", user });
 const CORS = { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "*" };
 
 const w = { CSC_EXAM_VERSIONS: [] }; w.window = w; vm.createContext(w);
@@ -34,7 +36,7 @@ const FINISHED = ["submitted", "timed_out"];
 const same = (a, b) => ["status", "score", "percent", "timed_out"].every((key) => a[key] === b[key]) && Date.parse(a.submitted_at) === Date.parse(b.submitted_at);
 
 // One fake project per scenario, so scenarios can run side by side.
-function project() {
+function project(user) {
   const db = { attempts: [], answers: [], down: false, writes: [], slow: 0, dropReply: false, deleteFails: false, deleted: false };
   db.seed = (id, options = {}) => {
     const at = new Date(Date.now() - 60000).toISOString();
@@ -54,7 +56,7 @@ function project() {
     const reply = (status, body) => route.fulfill({ status, headers: { ...CORS, "content-type": "application/json" }, body: JSON.stringify(body) });
     if (method === "OPTIONS") return route.fulfill({ status: 200, headers: CORS });
     if (url.pathname.startsWith("/auth/v1/logout")) return reply(403, { code: 403, error_code: "user_not_found", msg: "User from sub claim in JWT does not exist" });
-    if (url.pathname.startsWith("/auth/")) return reply(200, url.pathname.includes("token") ? session : user);
+    if (url.pathname.startsWith("/auth/")) return reply(200, url.pathname.includes("token") ? sessionOf(user) : user);
     if (db.down && method !== "GET") return route.abort();
     const body = JSON.parse(request.postData() || "null"), one = /vnd\.pgrst\.object/.test(request.headers().accept || "");
     const refuse = () => reply(409, { code: "PT409", message: "This attempt was already submitted." });
@@ -63,6 +65,8 @@ function project() {
       db.deleted = body.p_confirmation === "DELETE";
       return reply(200, null);
     }
+    if (db.readFails && url.searchParams.has("offset")) return reply(500, { code: "XX000", message: "internal detail" });
+    if (table === "attempts" && method === "POST" && db.limit) return reply(429, { code: "PT429", message: "That is a lot of practice for one day! Take a break and start a new run later. Your saved runs are safe." });
     if (table === "attempts") {
       const id = (url.searchParams.get("id") || "").replace(/^eq\./, "");
       if (method === "PATCH") {
@@ -98,13 +102,15 @@ function project() {
 (async () => {
   const { browser, base, stop } = await start();
   const errors = [];
-  const scenario = async (run, viewport = { width: 1536, height: 736 }) => {
-    const db = project();
+  // A download makes Edge open its own blank page; closing the context before that page loads rejects inside Playwright.
+  process.on("unhandledRejection", (error) => { if (error?.name !== "TargetClosedError" && !/has been closed/.test(error?.message)) throw error; });
+  const scenario = async (run, viewport = { width: 1536, height: 736 }, who = user) => {
+    const db = project(who);
     const context = await browser.newContext({ viewport });
     await context.route("**/supabase-config.js*", (r) => r.fulfill({ contentType: "text/javascript", body: 'window.CSC_SUPABASE_CONFIG={url:"https://fake.supabase.co",publishableKey:"fake"};' }));
     await context.route("https://fake.supabase.co/**", (r) => db.handle(r).catch(() => {}));
     await context.route("https://challenges.cloudflare.com/**", (r) => r.abort());
-    await context.addInitScript((s) => { if (!localStorage.getItem("qa-in")) { localStorage.setItem("qa-in", "1"); localStorage.setItem("sb-fake-auth-token", JSON.stringify(s)); } }, session);
+    await context.addInitScript((s) => { if (!localStorage.getItem("qa-in")) { localStorage.setItem("qa-in", "1"); localStorage.setItem("sb-fake-auth-token", JSON.stringify(s)); } }, sessionOf(who));
     const tab = async () => {
       const page = await context.newPage();
       page.on("pageerror", (e) => errors.push(e.message));
@@ -245,11 +251,34 @@ function project() {
       const said = await until(async () => /account and its data were deleted/i.test(await page.text()), 5000); await page.shot("deleted");
       const left = await page.evaluate(() => Object.keys(localStorage).filter((key) => /attempt-recovery|auth-token/.test(key)));
       check("delete account: signs out, says so, clears the device", db.deleted && said && !left.length, `${said} ${left}`);
+    }),
+    async () => scenario(async (db, tab) => {
+      db.seed(A); const page = await tab(); await page.home(); await page.setViewportSize({ width: 390, height: 844 });
+      let files = 0; page.on("download", () => { files += 1; });
+      await page.locator('[data-action="me-open"]').first().click(); await page.getByRole("button", { name: "Account and settings" }).click();
+      const get = page.getByRole("button", { name: "Download my data" });
+      db.readFails = true; await get.click();
+      check("my data: a failure says so and makes no file", await until(async () => /couldn't be gathered/.test(await page.text()), 4000) && !files);
+      db.readFails = false; await get.scrollIntoViewIfNeeded(); await page.shot("account-m");
+      check("my data m: buttons fit a phone", await page.evaluate(() => [...document.querySelectorAll(".gx-modal.is-drawer button")].every((e) => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth; })));
+      const [download] = await Promise.all([page.waitForEvent("download", { timeout: 9000 }), get.click()]);
+      const file = JSON.parse(fs.readFileSync(await download.path(), "utf8"));
+      check("my data: the file holds the sign-in, runs and answers", /^syorpass-my-data-.*\.json$/.test(download.suggestedFilename()) && file.sign_in?.email === "chi@example.test" && file.runs?.length === 1 && file.runs[0].attempt_answers.length === 4 && file.profile.length === 1 && Array.isArray(file.challenge_answers), JSON.stringify(file).slice(0, 200));
+    }),
+    async () => scenario(async (db, tab) => {
+      const page = await tab(); await page.goto(base); await page.locator('[data-action="au-save"]').first().click({ timeout: 25000 });
+      await page.getByRole("button", { name: "Delete my guest data" }).click(); await page.locator("[data-delete-confirm]").fill("DELETE"); await page.waitForTimeout(700); await page.shot("guest-delete");
+      await page.getByRole("button", { name: "DELETE MY DATA" }).click();
+      check("guest: can delete their data", await until(async () => /data were deleted/i.test(await page.text()), 5000) && db.deleted);
+    }, undefined, { ...user, email: "", is_anonymous: true, app_metadata: {}, user_metadata: { nickname: "Guest Kid" } }),
+    async () => scenario(async (db, tab) => {
+      const page = await tab(); await page.home(); db.limit = true; await page.getByRole("button", { name: "PLAY", exact: true }).click();
+      check("daily limit: says so in plain words", await until(async () => /a lot of practice for one day/.test(await page.text()), 5000), (await page.text()).slice(0, 200));
     })
   ];
-  // Three at a time keeps the run short without starving the page clocks.
+  // Four at a time keeps the run short without starving the page clocks.
   const queue = [...scenarios];
-  await Promise.all(Array.from({ length: 3 }, async () => { for (let run = queue.shift(); run; run = queue.shift()) await run().catch((error) => console.log("FAIL scenario:", error.message.split("\n").slice(0, 4).join(" "))); }));
+  await Promise.all(Array.from({ length: 4 }, async () => { for (let run = queue.shift(); run; run = queue.shift()) await run().catch((error) => console.log("FAIL scenario:", error.message.split("\n").slice(0, 4).join(" "))); }));
   check("no page errors", !errors.length, errors.join(" | "));
   const missing = EXPECTED.filter((name) => !results.has(name)), extra = [...results.keys()].filter((name) => !EXPECTED.includes(name));
   if (missing.length || extra.length) console.log("missing:", missing, "unexpected:", extra);
