@@ -1,4 +1,4 @@
--- Late joiners in live games, and up to 200 questions. Written 2026-12-17; NOT applied until the project owner approves.
+-- Late joiners in live games, and up to 200 questions. Written 2026-12-17; applied to the live project 2026-12-22 (check: 23/23 passed).
 -- Run after live_challenges.sql. Safe to rerun, also while games are being played. Undo:
 -- supabase/challenges_late_join_and_counts_undo.sql (deletes nothing).
 --

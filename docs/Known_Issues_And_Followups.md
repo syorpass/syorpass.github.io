@@ -63,7 +63,7 @@
 
 - 2026-12-09: replace the remaining Microsoft Fluent Emoji art (Quick Play bolt `quick.webp`, `pencil.webp` on the paper and fix screens, the hub characters and the locker) with original icons in the approved mode-icon style (see `qa/2026-12-09-icon-concepts/` and the hub mode icons entry in `Repo_Current_State.md`).
 
-- Friends' games, late join and 200 questions (2026-12-22): not released; waiting for the user (`docs/Friends_Games_Release_Guide.md`). Never tried with two real accounts on two phones, or with real Realtime delivery. Known limits: a full 20-player, 100-question live game may use a few hundred MB of the Supabase free plan's 5 GB monthly traffic (estimate, not measured); `chLoad` reads every answer of every challenge you are in, so someone with many 200-question games will see Friends load slower; a 200-question replay takes about 15 minutes at double speed, with Skip to the podium.
+- Friends' games, late join and 200 questions (2026-12-22): released 2026-12-22 (undo and phone test: `docs/Friends_Games_Release_Guide.md`). Never tried with two real accounts on two phones, or with real Realtime delivery. Known limits: a full 20-player, 100-question live game may use a few hundred MB of the Supabase free plan's 5 GB monthly traffic (estimate, not measured); `chLoad` reads every answer of every challenge you are in, so someone with many 200-question games will see Friends load slower; a 200-question replay takes about 15 minutes at double speed, with Skip to the podium.
 
 ## Friends' challenge (built on branch `challenges`, not merged)
 

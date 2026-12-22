@@ -1,6 +1,6 @@
 # Release guide: late joining and up to 200 questions
 
-Written 2026-12-22. **Nothing here has been done yet.** It takes about 15 minutes. Do the steps in order.
+Written 2026-12-22. **Steps 1 to 3 were done on 2026-12-22** (check: 23/23 passed). Still to do: step 4, the phone test. Step 5 is there if you need to undo it.
 
 What your friends get:
 
