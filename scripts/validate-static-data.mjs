@@ -4,9 +4,6 @@ import vm from "node:vm";
 
 const root = process.cwd();
 const bankDir = path.join(root, "app", "question-bank");
-const sourceImagesDir = path.join(root, "app", "images");
-const sourceIndexPath = path.join(root, "data", "source_question_index.csv");
-const answerKeyPath = path.join(root, "data", "answer_key_set_h_v3_2026.json");
 const problems = [];
 const VERSION_COUNT = 23;
 
@@ -66,30 +63,11 @@ function loadAuthoredBank() {
   return context.window.CSC_EXAM_VERSIONS || [];
 }
 
-function validateSourceFallback() {
-  if (!fs.existsSync(sourceIndexPath) || !fs.existsSync(answerKeyPath)) {
-    problems.push("Missing source image index or answer-key fallback.");
-    return;
-  }
-  const csv = fs.readFileSync(sourceIndexPath, "utf8").trim();
-  const answerKey = JSON.parse(fs.readFileSync(answerKeyPath, "utf8"));
-  const [headerLine, ...lines] = csv.split(/\r?\n/);
-  const headers = headerLine.split(",");
-  const rows = lines.map((line) => {
-    const values = line.split(",");
-    return Object.fromEntries(headers.map((header, index) => [header, values[index] ?? ""]));
-  });
-  if (rows.length !== 170) problems.push(`Source fallback expected 170 rows, found ${rows.length}.`);
-  if (Object.keys(answerKey.answers || {}).length !== 170) problems.push("Source fallback answer key must contain 170 answers.");
-  for (let item = 1; item <= 170; item += 1) {
-    const row = rows.find((candidate) => Number(candidate.item) === item);
-    if (!row) {
-      problems.push(`Source fallback is missing item ${item}.`);
-      continue;
-    }
-    if (answerKey.answers[String(item)] !== row.answer) problems.push(`Source fallback answer mismatch for item ${item}.`);
-    if (!row.source_image || !fs.existsSync(path.join(sourceImagesDir, row.source_image))) problems.push(`Missing source image for item ${item}: ${row.source_image}.`);
-  }
+// The scanned booklet and its answer key belong to another publisher and were removed on 2026-12-22.
+function validateNoThirdPartyBooklet() {
+  const banned = ["app/question-data.js", "app/images", "data/answer_key_set_h_v3_2026.json", "data/source_question_index.csv"];
+  banned.filter((file) => fs.existsSync(path.join(root, file))).forEach((file) => problems.push(`${file} is third-party material and must not be in the repo.`));
+  fs.readdirSync(root).filter((file) => /^image_\d+\.(jpe?g|png)$/i.test(file)).forEach((file) => problems.push(`${file} looks like a scanned booklet page and must not be in the repo.`));
 }
 
 function validateVersion(version, allIds, allPrompts) {
@@ -183,7 +161,7 @@ function validateVersion(version, allIds, allPrompts) {
   }
 }
 
-validateSourceFallback();
+validateNoThirdPartyBooklet();
 const versions = loadAuthoredBank();
 if (versions.length !== VERSION_COUNT) problems.push(`Expected ${VERSION_COUNT} authored versions, found ${versions.length}.`);
 const versionIds = new Set();

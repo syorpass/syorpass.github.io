@@ -98,22 +98,18 @@ Path:
 
 ## Existing Files
 
-- `image_01.jpg` through `image_29.jpg`
 - `desktop.ini`
 - Documentation files created by T0000
 - `docs/Completion_Reports.md`
 - `docs/Generated_Bank_Audit.md`
 - `docs/Stitch_Prompts.md`
 - `DESIGN.md`
-- `data/source_question_index.csv`
-- `data/answer_key_set_h_v3_2026.json`
 - `data/generated_bank_audit.json`
 - `app/index.html`
 - `app/app.js`
 - `app/styles.css`
 - `app/cockpit-theme.css`
 - `app/v5-production.css`
-- `app/question-data.js`
 - `app/question-bank/manifest.js`
 - `app/question-bank/version-01.js` through `version-20.js`
 - `app/assets/brand-shield.svg`
@@ -121,7 +117,6 @@ Path:
 - `app/assets/fonts/rajdhani-*-latin.ttf`
 - `app/assets/icons/*.svg`
 - `app/assets/create_profile_background.png`
-- `app/images/image_01.jpg` through `app/images/image_29.jpg`
 - `scripts/audit-question-bank.mjs`
 - `docs/Question_Bank_Authoring_Standard.md`
 - `data/question_bank_quality_audit.json`
@@ -135,13 +130,9 @@ Path:
 
 ## Source Images
 
-Observed page roles from initial inspection:
+Removed 2026-12-22: the scanned booklet, its answer key and index belonged to another publisher and must never be committed again. The app and its questions do not use them.
 
-- `image_01.jpg`: cover page
-- `image_02.jpg`: table of specifications / examinee notice
-- `image_03.jpg` onward: exam question pages begin
-- `image_24.jpg` and `image_25.jpg`: answer sheet pages
-- `image_29.jpg`: disclaimer page
+
 
 Detailed page inventory is tracked in `docs/Content_Audit.md`.
 
@@ -160,7 +151,6 @@ Current source item boundaries:
 - The app loads `app/question-bank/manifest.js` plus 20 hand-authored version files containing 3,400 questions total.
 - The authored questions include CSC skill metadata, provenance, review and quality status, explanations, and optional shared stimulus data.
 - Strict static and quality audits enforce exact coverage and difficulty, four data groups per version, answer balance, accessible stimuli, and zero exact, normalized-template, or shuffled-choice duplicates.
-- The original image-backed `app/question-data.js` remains available as source fallback and audit trail.
 - Impeccable CLI detection has been run against `app/` and currently returns no findings.
 - Browser fixture QA has been run for `create`, `select`, `dashboard`, `setup`, `exam`, `exam-collapsed`, `graph`, `pause`, `submit`, `results`, `review`, `practice`, `recent`, and `profile-modal` at `1904x913` and `1536x816`; document/body scrollbars and sampled container overflow are clean after T0014.
 - Microsoft Edge-channel desktop QA exposed and repaired the T0013 forced-fit visual regression: dashboard cards now keep proportional row spacing, exam question groups use bounded internal sidebar scrolling, result/fun-fact cards fit without clipping, and the profile modal is compact without giant blank zones. Static assets are cache-busted through `v=20260705-3`.

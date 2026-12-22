@@ -27,9 +27,7 @@
   const AVATAR_SPRITE_COLUMNS = [75.1, 80.6, 86.2, 91.7, 97.1];
   const AVATAR_SPRITE_ROWS = [30.9, 40.7, 50.5, 60.4];
   const generatedVersions = window.CSC_EXAM_VERSIONS || [];
-  const generatedQuestions = generatedVersions.flatMap((version) => version.questions || []);
-  const sourceQuestions = window.CSC_QUESTIONS || [];
-  const questionBank = generatedQuestions.length > 0 ? generatedQuestions : sourceQuestions;
+  const questionBank = generatedVersions.flatMap((version) => version.questions || []);
   const questionsById = new Map(questionBank.map((question) => [question.id, question]));
   const examVersions = generatedVersions.map((version, index) => ({
     id: version.id,

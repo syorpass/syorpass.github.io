@@ -1,22 +1,18 @@
-# CSC Reviewer
+# Syorpass
 
-Digitized mock Career Service Examination Professional reviewer app for a small group of examinees.
+Independent Philippine Civil Service Exam (Professional) practice app, live at https://syorpass.github.io/. Not affiliated with or endorsed by the Civil Service Commission.
 
-This project is documentation-first. Start with the docs in `docs/`, then implement one ticket at a time.
+Start with the docs in `docs/`, then implement one ticket at a time.
 
 ## Current State
 
-The workspace currently contains 29 scanned/mock exam images:
-
-- `image_01.jpg` through `image_29.jpg`
-
-The runnable app is in `app/`. It is a static browser app backed by Supabase for authenticated data, with browser storage used for recovery. It includes the original source booklet audit trail plus 20 manually authored 170-item exam versions, grouped navigation, and shared passage/table/chart stimulus questions.
+The runnable app is in `app/`: a static browser app backed by Supabase for sign-in and data, with browser storage used for recovery. It has 23 authored 170-item mock exams (3,910 questions).
 
 ## Product Direction
 
 - Professional-level mock exam.
 - 170 items.
-- 20 manually authored versions, 3,400 unique questions total.
+- 23 authored versions, 3,910 questions total.
 - CSC coverage-matrix audit for every version.
 - Grouped section navigator and compact typed-question view.
 - 3 hours and 10 minutes.
