@@ -22,8 +22,8 @@ begin
   total := total + 1; begin insert into public.attempts (user_id, mode, title, exam_version_id, status, total_questions) values (a, 'full', 'x', 'v01', 'in_progress', 100000); failures := failures || ' | endless run'; exception when invalid_parameter_value then passed := passed + 1; end;
   total := total + 1; begin insert into public.profiles (user_id, name, email, notes) values (a, 'x', 'x', repeat('x', 20000)); failures := failures || ' | huge profile'; exception when sqlstate 'PT413' then passed := passed + 1; end;
 
-  -- 10 more mocks fit (1,870 questions); the next does not, even with a made-up old date.
-  for i in 1..10 loop insert into public.attempts (user_id, mode, title, exam_version_id, status, total_questions) values (a, 'full', 'check', 'v01', 'in_progress', 170); end loop;
+  -- 28 more mocks fit (4,930 questions); the next does not, even with a made-up old date.
+  for i in 1..28 loop insert into public.attempts (user_id, mode, title, exam_version_id, status, total_questions) values (a, 'full', 'check', 'v01', 'in_progress', 170); end loop;
   total := total + 1; begin insert into public.attempts (user_id, mode, title, exam_version_id, status, total_questions, created_at) values (a, 'full', 'x', 'v01', 'in_progress', 170, now() - interval '9 days'); failures := failures || ' | no daily limit'; exception when sqlstate 'PT429' then passed := passed + 1; end;
 
   for i in 1..30 loop perform public.create_challenge('check', array['v01-q001','v01-q002','v01-q003','v01-q004','v01-q005'], array[50,50,50,50,50], array['test'], 1); end loop;

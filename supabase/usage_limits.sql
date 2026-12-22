@@ -4,7 +4,7 @@
 -- Check it afterwards with usage_limits_check.sql.
 --
 -- Why: anyone with a Google account can call the database directly. Without limits one script could fill the free plan's
--- 500 MB in minutes. Per account, in any 24 hours: 2,000 questions started (11 full mocks), 100 runs, 30 challenges
+-- 500 MB in minutes. Per account, in any 24 hours: 5,000 questions started (29 full mocks; the busiest real day by 2026-12-22 was 2,040), 100 runs, 30 challenges
 -- hosted. Rows also have a largest size, well above anything the app writes (measured 2026-12-22: largest answer 2.7 KB).
 
 create or replace function private.limit_row_size()
@@ -55,7 +55,7 @@ begin
   perform pg_advisory_xact_lock(hashtextextended(new.user_id::text, 1));
   select count(*), coalesce(sum(a.total_questions), 0) into runs, questions
     from public.attempts a where a.user_id = new.user_id and a.created_at > now() - interval '24 hours';
-  if runs >= 100 or questions + new.total_questions > 2000 then
+  if runs >= 100 or questions + new.total_questions > 5000 then
     raise exception 'That is a lot of practice for one day! Take a break and start a new run later. Your saved runs are safe.' using errcode = 'PT429';
   end if;
   return new;

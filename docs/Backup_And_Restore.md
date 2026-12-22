@@ -58,4 +58,4 @@ To get back one person's data, restore into a new project the same way and copy 
 
 ## Tested
 
-2026-12-22: backup and restore between two throwaway local Postgres 16 databases with every SQL file applied. Accounts, profiles, runs, answers, invite codes, policies, triggers and permissions came back identical, and the guest, finished-run and account-delete checks passed on the copy. Not yet run against the live project, and no restore into a real Supabase project has been tried.
+2026-12-22: backup and restore between two throwaway local Postgres 16 databases with every SQL file applied. Accounts, profiles, runs, answers, invite codes, policies, triggers and permissions came back identical, and the guest, finished-run and account-delete checks passed on the copy. The first live backup, made the same day, also restored fully into a throwaway local Postgres 17. No restore into a real Supabase project has been tried.

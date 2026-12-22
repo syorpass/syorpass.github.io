@@ -18,7 +18,7 @@
 - T0028 repaired the Study Hub ring legend, Review Mistakes/Your Records collision, Mock Exam Setup density, and Results score/insight geometry; the final fixture and external-Edge sweeps passed without sampled overflow.
 - Optional music and sound effects are now present as explicitly user-controlled, disabled-by-default CC0 assets. No audible autoplay occurs before interaction.
 
-- Backups are defined (`docs/Backup_And_Restore.md`, 2026-12-22) but only happen when the owner runs the script; no live backup has been made yet.
+- Backups are defined (`docs/Backup_And_Restore.md`, 2026-12-22) but only happen when the owner runs the script. First live backup: 2026-12-22.
 - Public launch: open decisions and limits are in `docs/Public_Launch_Review.md` (2026-12-22).
 - `supabase/finished_attempts_guard.sql`, `supabase/account_delete.sql` and `supabase/usage_limits.sql` are written and tested locally but not applied to the live project. Until then a stale tab can still overwrite a submitted run on the server, and Delete account says it did not work.
 - Two tabs on the same unfinished run still overwrite each other (last save wins). Only submitted runs are protected.

@@ -7,8 +7,8 @@ Supabase numbers were read from its pricing page and docs on 2026-12-22; check t
 
 | # | Finding | Risk | Recommendation | State |
 |---|---|---|---|---|
-| 1 | No backup of live data exists. The free plan makes none. | One mistake or a lost project loses everyone's data. | Run `scripts/backup-database.ps1` now, then weekly. Pro adds daily backups. | Needs the owner |
-| 2 | Any signed-in account can write without limit by calling the database directly. | One script can fill the 500 MB in minutes. | Apply `supabase/usage_limits.sql`: per account and day 2,000 questions started (11 full mocks), 100 runs, 30 challenges hosted; a largest size for each row. | Ready, needs a live SQL run |
+| 1 | The free plan makes no backups. | One mistake or a lost project loses everyone's data. | Run `scripts/backup-database.ps1` weekly. Pro adds daily backups. | First one made 2026-12-22 |
+| 2 | Any signed-in account can write without limit by calling the database directly. | One script can fill the 500 MB in minutes. | Apply `supabase/usage_limits.sql`: per account and day 5,000 questions started (29 full mocks; the busiest real day so far was 2,040), 100 runs, 30 challenges hosted; a largest size for each row. | Ready, needs a live SQL run |
 | 3 | Storage: a finished mock takes about 205 KB on disk (measured in a local copy). | 500 MB is about 2,000 to 2,400 mocks in total, for all users together. | Move to Pro before advertising (from $25 a month: 8 GB, daily backups, no pausing). | Owner's decision |
 | 4 | Every time the app opens, it downloads the person's whole history, about 29 KB compressed per mock. | The free 5 GB a month may run out before storage does. With 10 mocks each, roughly 2,700 to 17,000 opens a month, depending on whether Supabase counts compressed size (not confirmed). | Later change: load the run list first and a run's answers only when it is opened. | Follow-up |
 | 5 | The free project pauses after about a week of low activity. Over quota, requests can be refused. | The site is down until someone acts. | Pro. | Owner's decision |
@@ -47,4 +47,4 @@ To count them first, replace the first line with `select count(*) from auth.user
 
 ## Tested
 
-Local Postgres only: all six check files, and the clean-up query on made-up accounts. The app side runs against a fake server in `npm run qa:safety`. Nothing here has been run against the live project.
+Local Postgres only: all six check files, and the clean-up query on made-up accounts. The first live backup was also restored into a throwaway local database on 2026-12-22: all rows came back, the three new files changed no run or answer, and all six checks passed on it. The app side runs against a fake server in `npm run qa:safety`. Nothing here has been run against the live project.
