@@ -98,26 +98,37 @@
     return data;
   }
 
+  // The server returns at most 1,000 rows at a time and says nothing about the rest, so lists are read in pages.
+  async function readAll(query, size = 1000) {
+    const all = [];
+    for (;;) {
+      const { data, error } = await query().range(all.length, all.length + size - 1);
+      if (error) throw error;
+      all.push(...data);
+      if (data.length < size) return all;
+    }
+  }
+
   async function loadAdminData() {
     state.loading = true;
     state.error = "";
     renderLoading();
     try {
       await verifyAdmin();
-      const [profilesResult, attemptsResult] = await Promise.all([
-        state.client
+      const [profiles, attempts] = await Promise.all([
+        readAll(() => state.client
           .from("profiles")
           .select("user_id,name,email,created_at,updated_at,last_active_at")
-          .order("last_active_at", { ascending: false }),
-        state.client
+          .order("last_active_at", { ascending: false })
+          .order("user_id")),
+        readAll(() => state.client
           .from("attempts")
           .select("id,user_id,mode,title,practice_category,exam_version_id,status,started_at,submitted_at,elapsed_seconds,current_question_index,total_questions,total_time_seconds,score,percent,timed_out,options,updated_at")
           .order("started_at", { ascending: false })
+          .order("id"))
       ]);
-      if (profilesResult.error) throw profilesResult.error;
-      if (attemptsResult.error) throw attemptsResult.error;
-      state.profiles = profilesResult.data || [];
-      state.attempts = attemptsResult.data || [];
+      state.profiles = profiles;
+      state.attempts = attempts;
       if (state.selectedUserId && !state.profiles.some((profile) => profile.user_id === state.selectedUserId)) {
         state.selectedUserId = "";
       }

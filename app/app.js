@@ -556,18 +556,43 @@
     return setView({ name: "dashboard" });
   }
 
+  // What every screen needs from every run: no question text, choices, explanations or activity log. A run read this
+  // way is marked lean: it is never saved, and its full copy is read when it is opened (loadRun).
+  const RUN_COLUMNS = "id,user_id,mode,title,practice_category,exam_version_id,status,started_at,submitted_at,paused_at,updated_at,elapsed_seconds,current_question_index,total_questions,total_time_seconds,score,percent,timed_out,options->solo,options->paperMode,options->paperPhase,options->timerClock,options->showTimer,options->enablePause,options->shuffleQuestions,options->shuffleAnswers,options->difficulty,options->count";
+  const ANSWER_COLUMNS = "question_id,position,display_number,section,subtopic,selected_choice,correct_choice,skipped,flagged,time_spent_seconds,answer_history->-1->ms";
+  const LEAN_OPTIONS = [...RUN_COLUMNS.matchAll(/options->(\w+)/g)].map((match) => match[1]);
+  const RUN_TEXT_VIEWS = ["exam", "review", "solo", "solo-end"];
+
+  // The server returns at most 1,000 rows at a time and says nothing about the rest, so long lists are read in pages
+  // (one big friends' game has up to 4,000 answers).
+  // query() builds the same ordered query each time.
+  async function readAll(query, size = 1000) {
+    const all = [];
+    for (;;) {
+      const { data, error } = await query().range(all.length, all.length + size - 1);
+      if (error) throw error;
+      all.push(...data);
+      if (data.length < size) return all;
+    }
+  }
+
+  async function readFullRuns(ids) {
+    const { data, error } = await app.client.from("attempts").select("*, attempt_answers(*)").eq("user_id", app.session.user.id).in("id", ids);
+    if (error) throw error;
+    return data;
+  }
+
   async function loadUserData() {
     if (!app.session) return;
     const user = app.session.user;
-    const [profileResult, attemptsResult, draftResult, updatesResult] = await Promise.all([
+    const [profileResult, runs, draftResult, updatesResult] = await Promise.all([
       app.client.from("profiles").select("*").eq("user_id", user.id).maybeSingle(),
-      app.client.from("attempts").select("*, attempt_answers(*)").eq("user_id", user.id).order("started_at", { ascending: false }),
+      readAll(() => app.client.from("attempts").select(`${RUN_COLUMNS},attempt_answers(${ANSWER_COLUMNS})`).eq("user_id", user.id).order("started_at", { ascending: false }).order("id"), 200),
       app.client.from("setup_drafts").select("*").eq("user_id", user.id).maybeSingle(),
       app.client.from("app_updates").select("*").eq("active", true).order("published_at", { ascending: false }).limit(5)
     ]);
 
     if (profileResult.error && profileResult.error.code !== "PGRST116") throw profileResult.error;
-    if (attemptsResult.error) throw attemptsResult.error;
     if (draftResult.error && draftResult.error.code !== "PGRST116") throw draftResult.error;
     if (updatesResult.error) throw updatesResult.error;
 
@@ -576,8 +601,18 @@
     app.profile = profileResult.data || await createProfileFromSession();
     app.profile.nickname = app.profile.nickname || user.user_metadata?.nickname || "";
     app.profile.avatar_preset = Number(app.profile.avatar_preset || user.user_metadata?.avatar_preset || 0);
-    app.attempts = (attemptsResult.data || []).map(normalizeAttempt);
-    const recoveredAttempts = app.attempts.filter(applyAttemptRecovery);
+    const lean = runs.map((row) => normalizeAttempt(row, true));
+    // Read in full now: the run on screen, and any run this device has unsaved progress for.
+    const needed = new Set(lean.filter((attempt) => attempt.id === app.view.attemptId || newerRecovery(attempt)).map((attempt) => attempt.id));
+    const full = needed.size ? (await readFullRuns([...needed])).map((row) => normalizeAttempt(row)) : [];
+    app.attempts = lean.filter((attempt) => !needed.has(attempt.id) || full.some((run) => run.id === attempt.id)).map((attempt) => full.find((run) => run.id === attempt.id) || attempt);
+    recoverRuns(full);
+    app.draft = draftResult.data;
+    app.updates = updatesResult.data || [];
+  }
+
+  function recoverRuns(attempts) {
+    const recoveredAttempts = attempts.filter(applyAttemptRecovery);
     recoveredAttempts.forEach((attempt) => {
       app.dirtyAttempts.add(attempt.id);
       Object.keys(attempt.answers).forEach((questionId) => app.dirtyAnswers.add(`${attempt.id}|${questionId}`));
@@ -586,12 +621,53 @@
       dismissToastLater(app.toast = `Recovered unsynced progress for ${recoveredAttempts.length === 1 ? "your active exam" : `${recoveredAttempts.length} active exams`} from this device.`);
       scheduleFlush();
     }
-    app.attempts.filter((attempt) => attempt._clockMigrated).forEach((attempt) => {
+    attempts.filter((attempt) => attempt._clockMigrated).forEach((attempt) => {
       delete attempt._clockMigrated;
       touchAttempt(attempt);
     });
-    app.draft = draftResult.data;
-    app.updates = updatesResult.data || [];
+  }
+
+  // Replaces a lean run with its full copy, then draws the screen that is waiting for it.
+  async function loadRun(id) {
+    if (app.loadingRun === id) return;
+    app.loadingRun = id;
+    const userId = app.session?.user?.id;
+    let row = null;
+    let failed = false;
+    try {
+      [row] = await readFullRuns([id]);
+    } catch {
+      failed = true;
+    }
+    if (app.loadingRun === id) app.loadingRun = "";
+    if (app.session?.user?.id !== userId) return;
+    if (!failed && getAttempt(id)?.lean) {
+      app.attempts = row ? app.attempts.map((attempt) => (attempt.id === id ? normalizeAttempt(row) : attempt)) : app.attempts.filter((attempt) => attempt.id !== id);
+      if (row) recoverRuns([getAttempt(id)]);
+    }
+    if (app.view.attemptId !== id || !RUN_TEXT_VIEWS.includes(app.view.name)) return;
+    if (failed) return drawRunWait(true);
+    if (row) return render();
+    setView({ name: "dashboard" });
+    showToast("This run was deleted in another tab or device.");
+  }
+
+  function drawRunWait(failed) {
+    root.innerHTML = gxPublicPage(failed ? `
+      <section class="gx-system gx-card" role="alert">
+        <span class="gx-modal-badge is-danger" aria-hidden="true">!</span>
+        <h1>This run didn't open</h1>
+        <p>Check your connection and try again. Your saved progress is not affected.</p>
+        <div class="gx-modal-actions is-wrap">
+          <button class="gx-btn is-quiet" data-action="dashboard" type="button">Go to Home</button>
+          <button class="gx-btn is-primary" data-action="crash-retry" type="button">Try again</button>
+        </div>
+      </section>` : `
+      <section class="gx-system" aria-live="polite">
+        <img class="gx-mark is-large" src="assets/icon.png" alt="" />
+        <h1>Opening your run</h1>
+        <div class="gx-dots" role="progressbar" aria-label="Loading"><i></i><i></i><i></i></div>
+      </section>`, { bare: true });
   }
 
   async function createProfileFromSession() {
@@ -911,25 +987,26 @@
     return source.itemNumber - 1;
   }
 
-  function normalizeAttempt(row) {
+  function normalizeAttempt(row, lean = false) {
     const answers = {};
     for (const answer of row.attempt_answers || []) {
       answers[answer.question_id] = {
         ...answer,
         choices: toArray(answer.choices),
         stimulus: answer.stimulus || null,
-        answer_history: toArray(answer.answer_history)
+        answer_history: lean ? [{ ms: answer.ms }] : toArray(answer.answer_history)
       };
     }
     const attempt = {
       ...row,
       question_order: toArray(row.question_order),
-      options: row.options || {},
-      answers
+      options: lean ? Object.fromEntries(LEAN_OPTIONS.filter((key) => row[key] != null).map((key) => [key, row[key]])) : row.options || {},
+      answers,
+      lean
     };
     if (attempt.total_time_seconds && !attempt.options?.timerClock) {
       ensureAttemptClock(attempt);
-      attempt._clockMigrated = true;
+      attempt._clockMigrated = !lean;
     }
     return attempt;
   }
@@ -946,7 +1023,7 @@
 
   function persistAttemptRecovery(attempt) {
     const key = attemptRecoveryKey(attempt?.id);
-    if (!key || app.fixtureMode || !["in_progress", "paused"].includes(attempt.status)) return;
+    if (!key || app.fixtureMode || attempt.lean || !["in_progress", "paused"].includes(attempt.status)) return;
     const answers = {};
     Object.values(attempt.answers || {}).forEach((answer) => {
       answers[answer.question_id] = {
@@ -978,15 +1055,25 @@
     }
   }
 
-  function applyAttemptRecovery(attempt) {
+  // This device's unsaved copy of an open run, when it is newer than the saved one.
+  function newerRecovery(attempt) {
     const key = attemptRecoveryKey(attempt?.id);
-    if (!key || !["in_progress", "paused"].includes(attempt.status)) return false;
+    if (!key || !["in_progress", "paused"].includes(attempt.status)) return null;
     try {
       const recovery = JSON.parse(localStorage.getItem(key) || "null");
-      if (!recovery || recovery.version !== 1 || recovery.attemptId !== attempt.id) return false;
+      if (!recovery || recovery.version !== 1 || recovery.attemptId !== attempt.id) return null;
       const recoveryTime = Date.parse(recovery.savedAt || "");
       const cloudTime = Date.parse(attempt.updated_at || "");
-      if (!Number.isFinite(recoveryTime) || (Number.isFinite(cloudTime) && recoveryTime <= cloudTime)) return false;
+      return Number.isFinite(recoveryTime) && !(Number.isFinite(cloudTime) && recoveryTime <= cloudTime) ? recovery : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function applyAttemptRecovery(attempt) {
+    const recovery = newerRecovery(attempt);
+    if (!recovery) return false;
+    try {
       attempt.current_question_index = Math.min(
         Math.max(0, Number(recovery.current_question_index) || 0),
         Math.max(0, attempt.total_questions - 1)
@@ -1036,7 +1123,7 @@
   }
 
   function renderExam() {
-    drawSafely(drawExam);
+    drawSafely(getAttempt(app.view.attemptId)?.lean ? drawView : drawExam);
   }
 
   // Every screen draws through here, so a mistake in one question or page shows a way out instead of a blank page.
@@ -1080,6 +1167,12 @@
     root.dataset.fixture = app.fixtureMode ? app.fixtureState : "";
     root.dataset.view = app.view.name;
     root.classList.toggle("fixture-mode", app.fixtureMode);
+
+    if (RUN_TEXT_VIEWS.includes(app.view.name) && getAttempt(app.view.attemptId)?.lean) {
+      drawRunWait(false);
+      loadRun(app.view.attemptId);
+      return;
+    }
 
     if (app.view.name === "boot") return renderLoading();
     if (app.view.name === "fatal") return renderFatal(app.fatal?.title || "Application unavailable", app.fatal?.message || "Syorpass could not start.");
@@ -3671,18 +3764,6 @@
     return { key: "waiting", label: `Waiting for ${waiting}` };
   }
 
-  // Supabase returns at most 1,000 rows per request, and one big game has up to 4,000 answers. makeQuery() builds the same
-  // ordered query again for each further page.
-  async function chRows(makeQuery) {
-    const rows = [];
-    for (;;) {
-      const { data, error } = await (rows.length ? makeQuery().range(rows.length, rows.length + 999) : makeQuery());
-      if (error) throw error;
-      rows.push(...(data || []));
-      if ((data || []).length < 1000) return rows;
-    }
-  }
-
   async function chLoad(force = false) {
     const state = chState();
     if (state.loading) return state.loading;
@@ -3695,9 +3776,9 @@
     state.loading = (async () => {
       try {
         const [challenges, players, answers] = await Promise.all([
-          chRows(() => app.client.from("challenges").select("*").order("created_at", { ascending: false }).order("id")),
-          chRows(() => app.client.from("challenge_players").select("*").order("challenge_id").order("user_id")),
-          chRows(() => app.client.from("challenge_answers").select("*").order("challenge_id").order("user_id").order("question_index"))
+          readAll(() => app.client.from("challenges").select("*").order("created_at", { ascending: false }).order("id")),
+          readAll(() => app.client.from("challenge_players").select("*").order("challenge_id").order("user_id")),
+          readAll(() => app.client.from("challenge_answers").select("*").order("challenge_id").order("user_id").order("question_index"))
         ]);
         state.list = challenges.map((challenge) => {
           const saved = answers.filter((answer) => answer.challenge_id === challenge.id);
@@ -4379,7 +4460,7 @@
       const [row, people, answers] = await Promise.all([
         app.client.from("challenges").select("id,live_index,live_phase,live_phase_at,live_answered,ended_at,deadline").eq("id", id),
         app.client.from("challenge_players").select("*").eq("challenge_id", id),
-        chRows(() => app.client.from("challenge_answers").select("*").eq("challenge_id", id).gte("question_index", from).order("question_index").order("user_id"))
+        readAll(() => app.client.from("challenge_answers").select("*").eq("challenge_id", id).gte("question_index", from).order("question_index").order("user_id"))
       ]);
       if (row.error || people.error) throw row.error || people.error;
       fresh = (row.data || []).find((item) => item.id === id);
@@ -5435,13 +5516,13 @@
       const at = Date.parse(attempt.submitted_at || attempt.updated_at || attempt.started_at) || 0;
       for (const answer of Object.values(attempt.answers)) {
         const row = rows.get(answer.question_id) || { last: -1, right: false, flagAt: -1 };
-        if (at >= row.last) Object.assign(row, { last: at, right: answer.selected_choice === answer.correct_choice, answer, attempt });
+        if (at >= row.last) Object.assign(row, { last: at, right: answer.selected_choice === answer.correct_choice, attempt });
         if (answer.flagged) row.flagAt = Math.max(row.flagAt, at);
         rows.set(answer.question_id, row);
       }
     }
     return [...rows].filter(([id, row]) => questionsById.has(id) && (!row.right || row.last <= row.flagAt))
-      .map(([id, row]) => ({ id, flagged: row.right, at: row.last, section: questionsById.get(id).section, prompt: row.answer.prompt, from: fxFrom(row.attempt) }))
+      .map(([id, row]) => ({ id, flagged: row.right, at: row.last, section: questionsById.get(id).section, prompt: questionsById.get(id).prompt, from: fxFrom(row.attempt) }))
       .sort((a, b) => a.at - b.at);
   }
 
@@ -7684,18 +7765,8 @@
     if (app.fixtureMode) return showToast("Fixture mode: there is no data to download.");
     await flushDirty({ immediate: true, throwOnError: true });
     const user = app.session.user;
-    // The server returns at most 1,000 rows at a time.
-    const rows = async (table, order, owner = "user_id", columns = "*", size = 1000) => {
-      const all = [];
-      for (;;) {
-        let query = app.client.from(table).select(columns).eq(owner, user.id);
-        order.forEach((column) => { query = query.order(column); });
-        const { data, error } = await query.range(all.length, all.length + size - 1);
-        if (error) throw new Error("Your data couldn't be gathered. Check your connection and try again.");
-        all.push(...data);
-        if (data.length < size) return all;
-      }
-    };
+    const rows = (table, order, owner = "user_id", columns = "*", size = 1000) => readAll(() => order.reduce((query, column) => query.order(column), app.client.from(table).select(columns).eq(owner, user.id)), size)
+      .catch(() => { throw new Error("Your data couldn't be gathered. Check your connection and try again."); });
     const file = {
       about: "Your Syorpass data. Times are in UTC.",
       made_at: nowIso(),
@@ -8656,8 +8727,9 @@
     let syncSucceeded = false;
     let settled = false;
     try {
-      attemptsToSync = Array.from(app.dirtyAttempts).map(getAttempt).filter(Boolean);
-      answerKeys = Array.from(app.dirtyAnswers);
+      attemptsToSync = Array.from(app.dirtyAttempts).map(getAttempt).filter((attempt) => attempt && !attempt.lean);
+      // A lean run has no question text or activity log: saving it would blank the saved ones.
+      answerKeys = Array.from(app.dirtyAnswers).filter((key) => !getAttempt(key.split("|")[0])?.lean);
       const answersToSync = answerKeys.map((key) => {
         const [attemptId, questionId] = key.split("|");
         const attempt = getAttempt(attemptId);
@@ -8727,9 +8799,9 @@
     const userId = app.session?.user?.id;
     let saved;
     try {
-      const result = await app.client.from("attempts").select("*, attempt_answers(*)").eq("user_id", userId).in("id", [...attemptIds]);
-      if (result.error || app.session?.user?.id !== userId) return false;
-      saved = new Map(result.data.map((row) => [row.id, row]));
+      const rows = await readFullRuns([...attemptIds]);
+      if (app.session?.user?.id !== userId) return false;
+      saved = new Map(rows.map((row) => [row.id, row]));
     } catch {
       return false;
     }
@@ -8792,7 +8864,7 @@
   }
 
   function currentAnswer(attempt) {
-    if (!attempt?.answers) return null;
+    if (!attempt?.answers || attempt.lean) return null;
     return Object.values(attempt.answers).find((answer) => answer.position === attempt.current_question_index);
   }
 

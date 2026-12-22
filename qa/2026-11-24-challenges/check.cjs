@@ -64,7 +64,7 @@ const FAKE = `window.supabase = { createClient() {
   const session = { user, access_token: "x" };
   const table = (name) => {
     const q = {};
-    for (const m of ["select", "eq", "is", "order", "limit", "in", "insert", "update", "upsert", "delete"]) q[m] = () => q;
+    for (const m of ["select", "eq", "is", "order", "limit", "range", "in", "insert", "update", "upsert", "delete"]) q[m] = () => q;
     q.single = q.maybeSingle = async () => ({ data: name === "profiles" ? { user_id: user.id, name: "Chi", email: user.email, avatar_preset: 1 } : null, error: null });
     q.then = (a, b) => window.__select(name).then(a, b);
     return q;

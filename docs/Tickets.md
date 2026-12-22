@@ -10,6 +10,7 @@ Status: built and tested on a branch; done: backup made, SQL applied and app rel
 - Delete account removes the sign-in account and all linked data.
 - Backup script and restore steps: `docs/Backup_And_Restore.md`.
 - The Supabase browser library is pinned with an integrity hash.
+- Opening the app downloads run summaries only; question text is read when a run is opened (separate branch, not released yet; needs no SQL).
 - Public use: daily limits per account (`supabase/usage_limits.sql`), Download my data, Delete my guest data, corrected privacy page, findings in `docs/Public_Launch_Review.md`.
 
 ## T0050 - Archive Before Administrator Attempt Deletion

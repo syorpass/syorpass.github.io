@@ -2,6 +2,7 @@
 //   node qa/2026-11-30-hub/check.cjs        screenshots: qa/2026-11-30-hub/shots (not committed)
 const path = require("path"), fs = require("fs"), http = require("http"), os = require("os"), cp = require("child_process");
 const { chromium } = require(path.join(process.env.LOCALAPPDATA, "csc-reviewer/qa-deps/node_modules/playwright"));
+const select = require("../../scripts/pgrst-select.cjs");
 const APP = path.join(__dirname, "../../app");
 const SHOTS = path.join(__dirname, "shots");
 fs.mkdirSync(SHOTS, { recursive: true });
@@ -72,8 +73,8 @@ async function supabase(route) {
     if (method === "POST") { const row = [body].flat()[0]; db.attempts.push({ ...row }); return reply(201, one ? row : [row]); }
     if (method === "PATCH") { const row = db.attempts.find((a) => a.id === eq(url, "id")); Object.assign(row, body); return reply(200, one ? row : [row]); }
     if (method === "DELETE") { db.attempts = db.attempts.filter((a) => a.id !== eq(url, "id")); return reply(204, null); }
-    const rows = db.attempts.map((a) => ({ ...a, attempt_answers: db.answers.filter((x) => x.attempt_id === a.id) }));
-    return reply(200, rows);
+    const rows = db.attempts.map((a) => ({ ...a, attempt_answers: db.answers.filter((x) => x.attempt_id === a.id) })).filter((a) => !url.searchParams.has("id") || url.searchParams.get("id").includes(a.id));
+    return reply(200, select(rows, url.searchParams.get("select")));
   }
   if (table === "attempt_answers") {
     for (const row of [body].flat()) {

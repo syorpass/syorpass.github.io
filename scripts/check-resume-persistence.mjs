@@ -29,8 +29,7 @@ if (!touchAnswer.includes("persistAttemptRecovery(attempt)")) {
   throw new Error("Answer changes must create a synchronous local recovery checkpoint.");
 }
 
-const loadUserData = functionBody("loadUserData");
-if (!loadUserData.includes("filter(applyAttemptRecovery)")) {
+if (!functionBody("loadUserData").includes("recoverRuns(full)") || !functionBody("recoverRuns").includes("filter(applyAttemptRecovery)")) {
   throw new Error("Startup must reconcile newer device recovery checkpoints.");
 }
 

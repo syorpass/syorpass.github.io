@@ -2,7 +2,7 @@
 // supabase/finished_attempts_guard.sql and account_delete.sql.
 //   npm run qa:safety        screenshots: qa/2026-12-22-safety/shots (not committed)
 const path = require("path"), fs = require("fs"), vm = require("vm");
-const start = require("../../scripts/qa-edge.cjs");
+const start = require("../../scripts/qa-edge.cjs"), select = require("../../scripts/pgrst-select.cjs");
 const SHOTS = path.join(__dirname, "shots");
 fs.mkdirSync(SHOTS, { recursive: true });
 
@@ -16,6 +16,9 @@ const EXPECTED = [
   "delete account: reached from Account", "delete account: needs DELETE typed", "delete account: a failure says nothing was deleted", "delete account: signs out, says so, clears the device",
   "my data: the file holds the sign-in, runs and answers", "my data: a failure says so and makes no file", "my data m: buttons fit a phone",
   "guest: can delete their data", "daily limit: says so in plain words",
+  "lean open: no question text or activity log is downloaded", "lean open: Home and Progress as before", "lean open: more than one page of runs is read whole",
+  "lean open: a closed run is never saved", "lean open: Review reads one run and shows its own saved text", "lean open: a failed read says so, then opens",
+  "lean open: resuming keeps the text and activity log",
   "no page errors"
 ];
 const results = new Map();
@@ -37,7 +40,7 @@ const same = (a, b) => ["status", "score", "percent", "timed_out"].every((key) =
 
 // One fake project per scenario, so scenarios can run side by side.
 function project(user) {
-  const db = { attempts: [], answers: [], down: false, writes: [], slow: 0, dropReply: false, deleteFails: false, deleted: false };
+  const db = { attempts: [], answers: [], down: false, writes: [], reads: [], slow: 0, dropReply: false, deleteFails: false, deleted: false };
   db.seed = (id, options = {}) => {
     const at = new Date(Date.now() - 60000).toISOString();
     db.attempts.push({ id, user_id: ME, mode: "full", title: "Mock 01", exam_version_id: w.CSC_EXAM_VERSIONS[0].id, status: "in_progress", started_at: at, submitted_at: null, updated_at: at, elapsed_seconds: 10, current_question_index: 0, total_questions: 4, total_time_seconds: 11400, score: null, percent: null, timed_out: false, options: {}, question_order: bank.map((q) => q.id), ...options });
@@ -78,7 +81,11 @@ function project(user) {
         return reply(204, null);
       }
       const ids = id.startsWith("in.(") ? id.slice(4, -1).split(",") : null;
-      return reply(200, db.attempts.filter((row) => !ids || ids.includes(row.id)).map((row) => ({ ...row, attempt_answers: db.of(row.id) })));
+      const rows = db.attempts.filter((row) => !ids || ids.includes(row.id)).map((row) => ({ ...row, attempt_answers: db.of(row.id) }));
+      const from = Number(url.searchParams.get("offset") || 0), sent = select(rows.slice(from, from + Number(url.searchParams.get("limit") || 1000)), url.searchParams.get("select"));
+      if (ids && db.openFails) return reply(500, { code: "XX000", message: "internal detail" });
+      db.reads.push({ ids, body: JSON.stringify(sent) });
+      return reply(200, sent);
     }
     if (table === "attempt_answers") {
       if (db.slow) await new Promise((resolve) => setTimeout(resolve, db.slow));
@@ -273,6 +280,44 @@ function project(user) {
       await page.getByRole("button", { name: "DELETE MY DATA" }).click();
       check("guest: can delete their data", await until(async () => /data were deleted/i.test(await page.text()), 5000) && db.deleted);
     }, undefined, { ...user, email: "", is_anonymous: true, app_metadata: {}, user_metadata: { nickname: "Guest Kid" } }),
+    async () => scenario(async (db, tab) => {
+      const log = [{ action: "select", choice: "A", at: "2026-12-01T00:00:00.000Z" }];
+      const old = db.seed(B, { status: "submitted", submitted_at: new Date(Date.now() - 50000).toISOString(), score: 3, percent: 75 });
+      db.of(B).forEach((row, i) => Object.assign(row, { selected_choice: i ? row.correct_choice : "ABCD".replace(row.correct_choice, "")[0], prompt: `Old wording ${i}`, answer_history: log }));
+      db.seed(A); db.of(A).forEach((row) => Object.assign(row, { prompt: `Open wording ${row.position}`, answer_history: log, first_seen_at: log[0].at }));
+      db.attempts[1].options = { telemetry: { version: 1, eventCount: 7, actionCounts: {}, visibility: {}, events: [{ type: "kept" }] } };
+      const saved = JSON.stringify([old, db.of(B)]);
+      const page = await tab(); await page.home();
+      check("lean open: no question text or activity log is downloaded", db.reads.length === 1 && !/prompt|wording|choices|explanation|stimulus|telemetry|2026-12-01/.test(db.reads[0].body), db.reads[0].body.slice(0, 300));
+      const home = await page.text(); await page.locator('[data-action="recent-page"]').first().click();
+      const text = await page.text();
+      check("lean open: Home and Progress as before", /1 to fix/.test(home) && /75%/.test(text) && /308 XP/.test(text), text.slice(0, 500));
+      // Leaving the page and changing tabs must not write a run that was never opened.
+      await page.evaluate(() => { dispatchEvent(new Event("pagehide")); dispatchEvent(new Event("beforeunload")); }); await page.waitForTimeout(3500);
+      check("lean open: a closed run is never saved", !db.writes.length && await page.evaluate(() => !Object.keys(localStorage).some((key) => key.includes("attempt-recovery"))), JSON.stringify(db.writes));
+      db.openFails = true;
+      await page.locator(`[data-attempt-open="${B}"]`).click(); await toResults(page); await page.locator('[data-action="review-answers"]').first().click();
+      const said = await page.getByText("This run didn't open").waitFor({ timeout: 9000 }).then(() => true, () => false); await page.shot("run-failed");
+      db.openFails = false; db.reads.length = 0; await page.locator('[data-action="crash-retry"]').click();
+      const opened = await until(async () => /Old wording 0/.test(await page.text()));
+      check("lean open: a failed read says so, then opens", said && opened);
+      check("lean open: Review reads one run and shows its own saved text", opened && db.reads.length === 1 && db.reads[0].ids.join() === B && JSON.stringify([old, db.of(B)]) === saved, await page.text());
+      // A slow open: closing the page while it loads must not leave a blank recovery copy behind.
+      await page.home(); db.writes.length = 0; let hold = true; await page.route(/\/attempts\?.*id=in\./, async (r) => { while (hold) await new Promise((f) => setTimeout(f, 50)); return r.fallback(); });
+      await page.locator('[data-action="resume-exam"]').first().click(); await page.getByText("Opening your run").waitFor(); await page.keyboard.press("a");
+      await page.evaluate(() => { document.dispatchEvent(new Event("visibilitychange")); dispatchEvent(new Event("pagehide")); }); await page.waitForTimeout(3500);
+      const quiet = !db.writes.length && await page.evaluate(() => !Object.keys(localStorage).some((key) => key.includes("attempt-recovery")));
+      hold = false; await page.settle(); await page.pick("B"); await until(() => db.of(A)[0].selected_choice === "B" && db.attempts[1].options.telemetry?.eventCount > 7);
+      const row = db.of(A)[0], options = db.attempts[1].options;
+      check("lean open: resuming keeps the text and activity log", quiet && row.prompt === "Open wording 0" && row.choices.length === 4 && row.explanation && row.answer_history.length === 2 && row.first_seen_at === log[0].at && options.telemetry.events[0].type === "kept", JSON.stringify([quiet, db.writes, options, row]).slice(0, 900));
+    }),
+    async () => scenario(async (db, tab) => {
+      const at = (i) => new Date(Date.UTC(2026, 0, 1) + i * 60000).toISOString();
+      const run = (i) => `cccccccc-0000-4000-8000-${String(i).padStart(12, "0")}`;
+      for (let i = 0; i < 205; i += 1) db.seed(run(i), { mode: "practice", total_time_seconds: null, status: "submitted", started_at: at(i), submitted_at: at(i), updated_at: at(i) });
+      const page = await tab(); await page.home(); await page.locator('[data-action="recent-page"]').first().click();
+      check("lean open: more than one page of runs is read whole", await until(async () => /205\s*finished runs/.test(await page.text())) && db.reads.length === 2, `${db.reads.length} reads`);
+    }),
     async () => scenario(async (db, tab) => {
       const page = await tab(); await page.home(); db.limit = true; await page.getByRole("button", { name: "PLAY", exact: true }).click();
       check("daily limit: says so in plain words", await until(async () => /a lot of practice for one day/.test(await page.text()), 5000), (await page.text()).slice(0, 200));

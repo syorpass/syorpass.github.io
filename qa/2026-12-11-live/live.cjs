@@ -443,7 +443,7 @@ const fake = (uid, name) => `window.supabase = { createClient() {
       await page.locator(".chx-tile").first().waitFor({ timeout: 8000 });
       await snap("ask");
       await page.waitForTimeout(6500);
-      check(`${tag} play reads the history once, page by page, then only new answers`, asked.some((read) => read.range?.[0] === 1000) && asked.length >= 4 && asked.slice(-2).every((read) => read.gte === 60 && !read.range), JSON.stringify(asked.slice(0, 4)));
+      check(`${tag} play reads the history once, page by page, then only new answers`, asked.some((read) => read.range?.[0] === 1000) && asked.length >= 4 && asked.slice(-2).every((read) => read.gte === 60 && !read.range?.[0]), JSON.stringify(asked));
       answered(60);
       Object.assign(game, { live_phase: "answer", live_phase_at: now(), live_answered: 20 });
       await page.locator(".chx-verdict").waitFor({ timeout: 8000 });
