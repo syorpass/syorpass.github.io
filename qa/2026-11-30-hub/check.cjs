@@ -24,7 +24,7 @@ const EXPECTED = [
   "quick: finish saves a submitted attempt", "end: score, XP and level shown", "end: answers list reachable by wheel", "end: explanation opens",
   "end: XP gain matches the rule", "hub: XP went up by the gain", "setup: fits without scrolling", "study: no clock, no points",
   "study: explanation after each answer", "offline finish: says not saved, keeps trying", "offline finish: saved after retry",
-  "progress: level and XP by source", "setup: passages and charts offered, old Practice link gone", "passages: a set comes whole and shows beside the question", "me: locker opens from the top bar", "me: avatars animate, top bar still", "me: back arrow to the page it came from", "me: borders preview without your avatar", "me: wear saves to the account", "me: top bar wears it after a reload", "hub m: tab bar at the bottom", "hub m: nothing sideways", "fix m: passage scrolls in its own panel", "fix m: answers reachable by wheel", "phone: every page fits sideways", "no page errors"
+  "progress: level and XP by source", "setup: passages and charts offered, old Practice link gone", "passages: a set comes whole and shows beside the question", "me: locker opens from the top bar", "me: avatars animate, top bar still", "me: back arrow to the page it came from", "me: borders preview without your avatar", "me: wear saves to the account", "me: top bar wears it after a reload", "hub m: tab bar at the bottom", "hub m: nothing sideways", "fix m: passage scrolls in its own panel", "fix m: answers reachable by wheel", "charts m: chart and table show whole", "phone: every page fits sideways", "no page errors"
 ];
 const results = new Map();
 const check = (name, ok, detail = "") => { if (results.has(name)) throw new Error(`duplicate check ${name}`); results.set(name, Boolean(ok)); if (!ok) console.log("FAIL", name, detail); };
@@ -357,6 +357,32 @@ function fits() {
     await page.getByRole("button", { name: /Practice a topic/ }).click();
     await page.locator(".chx-kind").first().waitFor();
     await phonePage("setup");
+    // Charts and tables in Practice a topic on a phone (2026-12-24): each one shows whole, and Table swaps the chart out.
+    while (await page.locator('[data-so-skill][aria-pressed="true"]').count()) await page.locator('[data-so-skill][aria-pressed="true"]').first().click();
+    await page.locator('[data-so-skill="Data interpretation"]').click();
+    await page.locator('[data-so-kind="study"]').click();
+    await page.locator('[data-so-count="10"]').click();
+    await button("START").click();
+    await page.locator(".chx-stimbox").waitFor({ timeout: 8000 });
+    const chartBad = [];
+    const whole = async (name) => chartBad.push(...await page.locator(".chx-stimbox").evaluate((box, label) => {
+      const table = box.querySelector(".gx-tablewrap"), bad = [];
+      if (box.scrollHeight > box.clientHeight + 2 || box.scrollWidth > box.clientWidth + 1) bad.push(`${label}: panel hides ${box.scrollHeight - box.clientHeight}px`);
+      if (table.getClientRects().length && table.scrollWidth > table.clientWidth + 1) bad.push(`${label}: table sideways`);
+      return bad;
+    }, name));
+    for (let i = 0; i < 10; i += 1) {
+      if (i) { await button("NEXT").click(); await page.locator("[data-ch-choice]:not([disabled])").first().waitFor(); }
+      await whole(`q${i + 1}`);
+      const swap = page.locator('.chx-stimbox [data-series="table"]');
+      if (await swap.count()) { await swap.click(); await whole(`q${i + 1} table`); if (!(await page.locator(".chx-stimbox .gx-tablewrap").isVisible())) chartBad.push(`q${i + 1}: no table`); }
+      if (!i) await shot("chart-m");
+      await answerTile(i % 4);
+      if (!i) await shot("chart-verdict-m");
+    }
+    await button("FINISH").click();
+    await page.locator(".chx-endsheet").waitFor();
+    check("charts m: chart and table show whole", !chartBad.length, chartBad.join("; "));
     await open();
     await button("PLAY").click();
     await page.locator("[data-ch-choice]").first().waitFor({ timeout: 8000 });

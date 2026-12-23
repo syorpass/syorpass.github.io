@@ -1925,9 +1925,12 @@
   }
 
   function gxLineChart(stimulus, series, rows) {
-    const width = 640;
-    const height = 300;
-    const pad = { left: 48, right: 30, top: 26, bottom: 40 };
+    // Phones get their own drawing at about real size; shrinking the wide one made its text tiny or crowded.
+    const narrow = window.innerWidth <= 600;
+    const width = narrow ? 340 : 640;
+    const height = narrow ? 250 : 300;
+    const pad = narrow ? { left: 30, right: 4, top: 26, bottom: 34 } : { left: 48, right: 30, top: 26, bottom: 40 };
+    const shortLabel = (label) => narrow ? String(label).replace(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*(day|uary|ch|il|ne|ly|st|ber)$/, "$1").replace(/^Week (?=\d)/, rows.length > 5 ? "Wk " : "Week ") : label;
     const values = series.flatMap((entry) => entry.values);
     // Fit the axis to the data with a round step, so small differences (97.5 vs 99.2) stay visible.
     const lo = Math.min(...values);
@@ -1938,13 +1941,13 @@
     const min = lo >= 0 && lo - step * 1.5 <= 0 ? 0 : Math.floor(lo / step) * step - (lo % step === 0 ? step : 0);
     const max = Math.ceil(hi / step) * step + (hi % step === 0 ? step : 0);
     // Points sit in from both ends so their value labels never collide with the tick labels or clip at the edge.
-    const inset = 34;
+    const inset = narrow ? 22 : 34;
     const x = (index) => rows.length === 1 ? width / 2 : pad.left + inset + (index * (width - pad.left - pad.right - inset * 2)) / (rows.length - 1);
     const y = (value) => pad.top + ((max - value) / (max - min || 1)) * (height - pad.top - pad.bottom);
     const ticks = [];
     for (let tick = min; tick <= max + step / 2; tick += step) ticks.push(Number(tick.toFixed(6)));
     const fmt = (value) => Number.isInteger(value) ? String(value) : String(Number(value.toFixed(2)));
-    pad.left = Math.max(pad.left, 22 + Math.max(...ticks.map((tick) => fmt(tick).length)) * 13);
+    pad.left = Math.max(pad.left, narrow ? 12 + Math.max(...ticks.map((tick) => fmt(tick).length)) * 9 : 22 + Math.max(...ticks.map((tick) => fmt(tick).length)) * 13);
     return `<svg class="gx-line" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeAttr(stimulus.alt || stimulus.altText || stimulus.title || "Line graph")}">
       ${ticks.map((tick) => `<line class="gx-line-grid" x1="${pad.left}" x2="${width - pad.right}" y1="${y(tick)}" y2="${y(tick)}"/><text x="${pad.left - 8}" y="${y(tick) + 4}" text-anchor="end">${fmt(tick)}</text>`).join("")}
       ${series.map((entry, seriesIndex) => `<polyline class="gx-draw" pathLength="1" fill="none" stroke="${entry.color}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" points="${entry.values.map((value, index) => `${x(index)},${y(value)}`).join(" ")}"/>
@@ -1956,7 +1959,7 @@
           if (series.length > 2) return dot;
           return `${dot}<text class="gx-line-value" x="${x(index)}" y="${y(value) + (below ? 20 : -11)}" text-anchor="middle" fill="${entry.color}">${escapeHtml(entry.rawValues?.[index] ?? fmt(value))}</text>`;
         }).join("")}`).join("")}
-      ${rows.map((row, index) => `<text x="${x(index)}" y="${height - 12}" text-anchor="middle">${escapeHtml(row[0])}</text>`).join("")}
+      ${rows.map((row, index) => `<text x="${x(index)}" y="${height - 12}" text-anchor="middle">${escapeHtml(shortLabel(row[0]))}</text>`).join("")}
     </svg>`;
   }
 
@@ -1966,7 +1969,12 @@
     const presentation = stimulusPresentation(stimulus);
     const tableData = stimulusTableData(stimulus);
     const description = String(stimulus.description || stimulus.altText || stimulus.alt || "");
-    const palette = ["var(--numerical)", "var(--verbal)", "var(--analytical)", "var(--general)", "var(--primary)"];
+    const palette = ["var(--numerical)", "var(--verbal)", "var(--analytical)", "var(--general)", "#9aa7c4"];
+    // Where the chart and its table do not fit together (see game.css), one of them shows and these buttons swap them.
+    const pick = app.gxSeries?.[stimulus.id];
+    const asTable = pick === "table";
+    const viewButton = (label, value, on, color, only = "") => `<button aria-pressed="${on}" class="${only}${on ? " is-current" : ""}" style="--tone: ${color}; --tone-ink: var(--text)" data-action="gx-series" data-stimulus="${escapeAttr(stimulus.id)}" data-series="${value}" type="button">${escapeHtml(label)}</button>`;
+    const viewSwitch = (label) => `<div class="gx-linked gx-stacked-only" role="group" aria-label="Show as">${viewButton(label, "0", !asTable, "var(--numerical)")}${viewButton("Table", "table", asTable, "var(--text)")}</div>`;
     let visual = "";
     if (presentation.visual === "passage") {
       visual = `<div class="gx-passage">${description.split(/\n{2,}/).map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}</div>`;
@@ -1974,7 +1982,7 @@
       // A donut from the first value column: each slice is a stroked circle of circumference 100, so its dash is its percent.
       const rows = toArray(stimulus.rows).map((row) => [row[0], Math.max(0, Number(row[1]) || 0)]);
       const total = rows.reduce((sum, [, value]) => sum + value, 0) || 1;
-      const colors = [...palette, "#ffb35c", "#7fd8ea"];
+      const colors = [...palette, "#e77fb3", "#a9c94a"];
       let start = 0;
       const slices = rows.map(([, value], index) => {
         const share = (value / total) * 100;
@@ -1982,18 +1990,18 @@
         start += share;
         return slice;
       }).join("");
-      visual = `<figure class="gx-pie"><svg viewBox="0 0 42 42" role="img" aria-label="${escapeAttr(stimulus.alt || stimulus.title || "Pie chart")}">${slices}</svg>
-        <figcaption class="gx-legend">${rows.map(([label, value], index) => `<span><i style="background: ${colors[index % colors.length]}"></i>${escapeHtml(label)} · ${escapeHtml(String(value))}</span>`).join("")}</figcaption></figure>`;
+      visual = `${viewSwitch("Chart")}<figure class="gx-pie"><svg viewBox="0 0 42 42" role="img" aria-label="${escapeAttr(stimulus.alt || stimulus.title || "Pie chart")}">${slices}</svg>
+        <figcaption class="gx-legend">${rows.map(([label, value], index) => `<span><i style="background: ${colors[index % colors.length]}"></i>${escapeHtml(label)}&nbsp;·&nbsp;${escapeHtml(String(value))}</span>`).join("")}</figcaption></figure>`;
     } else if (["bars", "grouped-bars", "line"].includes(presentation.visual)) {
       const series = stimulusSeries(stimulus).map((entry, index) => ({ ...entry, color: palette[index % palette.length] }));
       const rows = toArray(stimulus.rows);
       if (series.length && presentation.visual === "line") {
-        visual = `<div class="gx-legend">${series.map((entry) => `<span><i style="background: ${entry.color}"></i>${escapeHtml(entry.label)}</span>`).join("")}</div>${gxLineChart(stimulus, series, rows)}`;
+        visual = `${viewSwitch("Graph")}<div class="gx-legend">${series.map((entry) => `<span><i style="background: ${entry.color}"></i>${escapeHtml(entry.label)}</span>`).join("")}</div>${gxLineChart(stimulus, series, rows)}`;
       } else if (series.length) {
-        const active = Math.min(Number(app.gxSeries?.[stimulus.id] || 0), series.length - 1);
+        const active = Math.min(Number(pick) || 0, series.length - 1);
         const entry = series[active];
         const max = Math.max(1, ...entry.values.map((value) => Math.abs(value)));
-        visual = `${series.length > 1 ? `<div class="gx-linked" role="group" aria-label="Chart measure">${series.map((item, index) => `<button aria-pressed="${index === active}" class="${index === active ? "is-current" : ""}" style="--tone: ${item.color}; --tone-ink: var(--text)" data-action="gx-series" data-stimulus="${escapeAttr(stimulus.id)}" data-series="${index}" type="button">${escapeHtml(item.label)}</button>`).join("")}</div>` : ""}
+        visual = `${series.length > 1 ? `<div class="gx-linked is-measures" role="group" aria-label="Chart measure">${series.map((item, index) => viewButton(item.label, index, index === active && !asTable, item.color)).join("")}${viewButton("Table", "table", asTable, "var(--text)", "gx-stacked-only")}</div>` : viewSwitch("Chart")}
           <figure class="gx-bars" style="margin: 0"><figcaption>${escapeHtml(entry.label)}</figcaption>
             ${entry.values.map((value, index) => `<div class="gx-bar"><span>${escapeHtml(rows[index]?.[0] ?? "")}</span><div><i style="width: ${Math.max(2, (Math.abs(value) / max) * 100)}%; background: ${entry.color}"></i></div><strong>${escapeHtml(entry.rawValues[index])}</strong></div>`).join("")}
           </figure>`;
@@ -2002,10 +2010,11 @@
     const table = presentation.visual !== "passage" && tableData.headers.length
       ? `<div class="gx-tablewrap"><table class="gx-table"><thead><tr>${tableData.headers.map((header) => `<th scope="col">${escapeHtml(header)}</th>`).join("")}</tr></thead><tbody>${tableData.rows.map((row) => `<tr>${toArray(row).map((cell, index) => index === 0 ? `<th scope="row">${escapeHtml(cell)}</th>` : `<td>${escapeHtml(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`
       : "";
+    const [labelNoun, labelRest = ""] = String(linked.label).split(/(?= for )/);
     return `
-      <section class="gx-stim" style="${gxToneStyle(current.section)}" aria-label="${escapeAttr(linked.label)}">
+      <section class="gx-stim ${presentation.visual === "passage" ? "" : "is-data"} ${visual && table ? asTable ? "is-table" : "is-chart" : ""}" style="${gxToneStyle(current.section)}" aria-label="${escapeAttr(linked.label)}">
         <div class="gx-stim-head">
-          <span class="gx-pill">${escapeHtml(linked.label)}</span>
+          <span class="gx-pill">${escapeHtml(labelNoun)}<span class="gx-pill-rest">${escapeHtml(labelRest)}</span></span>
           <div class="gx-linked" aria-label="Questions using this ${presentation.noun}">${linked.items.map((item) => `<button class="${item.position === attempt.current_question_index ? "is-current" : item.selected_choice ? "is-done" : ""}" data-goto="${item.position}" type="button">${item.display_number}</button>`).join("")}</div>
         </div>
         <h2>${escapeHtml(stimulus.title || "Shared data")}</h2>
@@ -2924,9 +2933,29 @@
     panel.classList.toggle("has-more", panel.scrollHeight - panel.scrollTop - panel.clientHeight > 4);
   }
 
+  // Marks where a long word may break ("partici-pating"), as near its middle as a syllable allows.
+  function gxSoftHyphen(word) {
+    let at = 0;
+    for (let index = 3; index <= word.length - 4; index += 1) {
+      const syllable = /^[^aeiou][aeiou]/i.test(word.slice(index)) && !/[cpst]/i.test(word[index - 1]);
+      if (syllable && Math.abs(index - word.length / 2) < Math.abs(at - word.length / 2)) at = index;
+    }
+    return at ? `${word.slice(0, at)}\u00ad${word.slice(at)}` : word;
+  }
+
+  // Only a table too wide for the screen gets broken words; one that still does not fit scrolls, also by keyboard.
+  function gxFitTable(wrap) {
+    const wide = () => wrap.scrollWidth > wrap.clientWidth + 1;
+    if (!wide()) return;
+    wrap.classList.add("is-tight");
+    wrap.querySelectorAll("th").forEach((cell) => { cell.textContent = cell.textContent.replace(/[a-z]{8,}/gi, gxSoftHyphen); });
+    if (wide()) Object.entries({ tabindex: "0", role: "region", "aria-label": "Table, scrolls sideways" }).forEach(([name, value]) => wrap.setAttribute(name, value));
+  }
+
   function gxAfterRender() {
     const gx = root.querySelector(".gx");
     if (!gx) return;
+    gx.querySelectorAll(".gx-tablewrap").forEach(gxFitTable);
     gx.querySelectorAll(".gx-stim").forEach(gxStimMore);
     const view = app.view || {};
     const attempt = view.attemptId ? getAttempt(view.attemptId) : null;
@@ -5158,7 +5187,7 @@
     const now = window.CSC_XP.level(total);
     const was = window.CSC_XP.level(before);
     return `<div class="gx-levelrow">
-      <div class="gx-levelhead"><b>${escapeHtml(now.title)} · Level ${now.level}</b>${total > before ? `<span class="gx-xpgain">+${total - before} XP${now.level > was.level ? `, level ${now.level} reached` : ""}</span>` : ""}<span class="gx-muted">${now.into} / ${now.need} XP</span></div>
+      <div class="gx-levelhead"><b>${escapeHtml(now.title)} · <span>Level ${now.level}</span></b>${total > before ? `<span class="gx-xpgain">+${total - before} XP${now.level > was.level ? `, level ${now.level} reached` : ""}</span>` : ""}<span class="gx-muted">${now.into} / ${now.need} XP</span></div>
       <div class="gx-levelbar" role="progressbar" aria-label="XP to level ${now.level + 1}" aria-valuemin="0" aria-valuemax="${now.need}" aria-valuenow="${now.into}"><i style="width: ${Math.round((now.into / now.need) * 100)}%"></i></div>
     </div>`;
   }
@@ -7440,7 +7469,7 @@
         return renderExam();
       }
       if (action === "gx-series") {
-        app.gxSeries = { ...(app.gxSeries || {}), [target.dataset.stimulus]: Number(target.dataset.series) || 0 };
+        app.gxSeries = { ...(app.gxSeries || {}), [target.dataset.stimulus]: target.dataset.series };
         return render();
       }
       if (action === "review-answers") return setView({ name: "review", attemptId: app.view.attemptId, index: 0 });

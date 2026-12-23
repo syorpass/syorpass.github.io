@@ -6,7 +6,7 @@
 
 .gx {
   /* The town at midnight: warm plum night instead of the old graphite cockpit, calm enough for three hours. */
-  --bg: #111827; --surface: #1d2940; --surface-2: #35273a; --track: #2a3754; --line: #33456a; --line-strong: #5a4760;
+  --bg: #111827; --surface: #1d2940; --surface-2: #24324f; --track: #2a3754; --line: #33456a; --line-strong: #46598a;
   --text: #fff7ea; --text-2: #ecdfd2; --muted: #b9c2d6;
   --primary: #ffc93c; --primary-edge: #d99b00; --on-primary: #1f2433;
   --select: #2bbfa4; --select-tint: rgba(43, 191, 164, .16); --on-select: #1f2433;
@@ -115,6 +115,8 @@ html body #app .gx .exam-time-value, html body #app .gx .exam-answered-value { d
 /* Stimulus (passage, chart, table) */
 /* clip-path keeps the scrollbar inside the rounded corners; overscroll stops the page scrolling at the passage end. */
 .gx-stim { flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px; padding: 24px 28px; border: 2px solid var(--line); border-radius: 24px; background: var(--surface); position: sticky; top: 104px; max-height: calc(100dvh - 128px); overflow-y: auto; overscroll-behavior: contain; clip-path: inset(0 round 24px); }
+/* Without this the panel squashes a table to a sliver instead of scrolling. */
+.gx-stim > * { flex: none; }
 .gx-stim-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .gx-stim h2 { font-size: 24px; font-weight: 900; line-height: 1.25; }
 .gx-stim-desc { font-size: 15px; color: var(--muted); }
@@ -185,10 +187,16 @@ html body #app .gx .exam-time-value, html body #app .gx .exam-answered-value { d
 /* Side by side, the capped question column sits centred in the free space. Stacked it must not get auto margins:
    they cancel the stretch and the column would grow to its widest line. */
 @media (min-width: 1181px) { .gx-qcol { margin-inline: auto; } }
+/* The exam footer covers the bottom 84px, so the side panel ends above it. */
+@media (min-width: 1181px) { .gx .gx-stacked-only { display: none; } .gx-exam .gx-stim { max-height: calc(100dvh - 204px); } }
 @media (max-width: 1180px) {
   .gx-main { flex-direction: column; align-items: stretch; }
-  /* Stacked: the passage/chart scrolls inside a fixed-height panel so the question below starts at a steady spot. */
+  /* Stacked: a passage scrolls inside a fixed-height panel so the question below starts at a steady spot. */
   .gx-stim { position: static; max-height: 46dvh; flex-basis: auto; }
+  /* A chart or table shows whole, one at a time. overflow: visible, or the panel would swallow the page scroll. */
+  .gx-stim.is-data { max-height: none; overflow: visible; }
+  .gx-stim.is-chart > .gx-tablewrap, .gx-stim.is-table > :is(.gx-line, .gx-legend, .gx-bars, .gx-pie), .gx-linked.is-measures + .gx-bars figcaption { display: none; }
+  .gx-line { max-width: 640px; }
   /* Set by gxStimMore while content continues below the panel edge. */
   .gx-stim.has-more { -webkit-mask-image: linear-gradient(#000 calc(100% - 56px), transparent); mask-image: linear-gradient(#000 calc(100% - 56px), transparent); }
 }
@@ -213,7 +221,15 @@ html body #app .gx .exam-time-value, html body #app .gx .exam-answered-value { d
   .gx-table th:last-child, .gx-table td:last-child { padding-right: 8px; }
   .gx-table thead th { font-size: 11.5px; line-height: 1.25; hyphens: auto; }
   .gx-table tbody th { white-space: normal; font-size: 13px; }
-  .gx-stim { max-height: 40dvh; }
+  .gx-tablewrap.is-tight :is(th, td) { padding-inline: 3px; }
+  .gx-tablewrap.is-tight :is(th, td):first-child { padding-left: 8px; }
+  .gx-tablewrap.is-tight :is(th, td):last-child { padding-right: 8px; }
+  .gx-stim { max-height: 40dvh; gap: 12px; }
+  .gx-stim-head { flex-wrap: nowrap; }
+  .gx-pill-rest { display: none; }
+  .gx-stim h2 { font-size: 21px; }
+  .gx-stim-desc { font-size: 14px; line-height: 1.4; }
+  .gx-linked button { height: 38px; }
   .gx-bar { grid-template-columns: minmax(64px, 96px) minmax(0, 1fr) 52px; gap: 8px; }
   .gx-bar > strong { font-size: 16px; }
   .gx-analogy { gap: 10px; }
@@ -266,7 +282,7 @@ html body #app .gx .exam-time-value, html body #app .gx .exam-answered-value { d
 .gx[data-theme="light"] .gx-backdrop { background: rgba(23, 26, 33, .45); }
 .gx-modal { position: relative; width: min(560px, 100%); max-height: calc(100vh - 40px); overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 32px; border: 2px solid var(--line); border-radius: 28px; background: var(--surface); text-align: center; box-shadow: 0 30px 80px rgba(0, 0, 0, .45); }
 .gx-modal.is-wide { width: min(1100px, 100%); align-items: stretch; text-align: left; padding: 24px; }
-.gx-modal.is-wide .gx-stim { position: static; max-height: none; border: 0; padding: 0; }
+.gx-modal.is-wide .gx-stim { position: static; max-height: none; clip-path: none; border: 0; padding: 0; }
 .gx-modal h2 { font-size: 30px; font-weight: 900; line-height: 1.15; }
 .gx-modal p { font-size: 17px; color: var(--text-2); line-height: 1.5; max-width: 44ch; }
 .gx-modal p strong { color: var(--text); }
@@ -547,7 +563,7 @@ a.gx-btn { text-decoration: none; }
 }
 
 .gx-modal .gx-field { width: 100%; text-align: left; }
-@media (max-width: 900px) { .gx-line text { font-size: 22px; } }
+@media (max-width: 900px) { .gx-line text { font-size: 14px; } }
 
 /* Audio pop-over and account audio panel */
 #app .gx .gx-pop { position: absolute; top: calc(100% + 10px); right: 0; z-index: 12; width: 300px; display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 2px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: 0 24px 60px rgba(0, 0, 0, .45); color: var(--text); font: 700 15px/1.4 Nunito, sans-serif; text-align: left; }

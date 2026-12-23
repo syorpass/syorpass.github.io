@@ -647,7 +647,7 @@
 /* A passage or chart beside the question: the stimulus scrolls in its own paper, the question keeps its place. */
 #app .chx.is-split .chx-split { position: relative; z-index: 1; flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; width: 100%; max-width: 1240px; margin: 0 auto; padding: 12px var(--pad) 24px; box-sizing: border-box; }
 #app .chx .chx-stimbox { --text: #2b2a3a; --text-2: #2b2a3a; --muted: #4a4658; --surface: transparent; --surface-2: #e2cd9f; --line: #d2bb88; --line-strong: #b9a06b; min-height: 0; overflow-y: auto; padding: 22px 26px 26px; border-radius: 30px; background: var(--paper); color: var(--ink); box-shadow: inset 0 -9px 0 rgba(120, 84, 40, .2), 0 18px 40px rgba(2, 6, 18, .45); }
-#app .chx .chx-stimbox .gx-stim { position: static; max-height: none; flex: none; gap: 12px; padding: 0; border: 0; background: none; }
+#app .chx .chx-stimbox .gx-stim { position: static; max-height: none; clip-path: none; flex: none; gap: 12px; padding: 0; border: 0; background: none; }
 #app .chx .chx-stimbox .gx-stim-head { display: none; }
 #app .chx .chx-stimbox .gx-stim h2 { font-size: 26px; font-weight: 700; color: var(--ink); }
 #app .chx .chx-stimbox .gx-passage p { max-width: none; font: 400 17px/1.6 Literata, Georgia, serif; color: var(--ink); }
@@ -664,6 +664,8 @@
 @media (max-width: 900px) {
   #app .chx .chx-fix { grid-template-columns: minmax(0, 1fr); }
   #app .chx.is-split .chx-split { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(200px, 1fr) auto; gap: 10px; padding: 6px 16px 16px; }
+  /* A chart or table shows whole and the page scrolls; only a passage scrolls in its own panel. */
+  #app .chx.is-split .chx-split:has(.is-data) { flex: none; grid-template-rows: auto auto; }
   #app .chx .chx-ask { overflow: visible; }
 }
 @media (max-width: 720px) {
@@ -694,6 +696,7 @@
 #app .gx.chx.is-shell .gx-levelrow { display: flex; flex-direction: column; gap: 8px; }
 #app .gx.chx.is-shell .gx-levelhead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
 #app .gx.chx.is-shell .gx-levelhead b { font-size: 20px; }
+#app .gx.chx.is-shell .gx-levelhead b span { white-space: nowrap; }
 #app .gx.chx.is-shell .gx-levelhead .gx-muted { margin-left: auto; font-variant-numeric: tabular-nums; }
 #app .gx.chx.is-shell .gx-xpgain { padding: 2px 12px 4px; border-radius: 999px; background: #3ee0a8; color: #1f2433; font-size: 15px; }
 #app .gx.chx.is-shell .gx-levelbar { height: 16px; border-radius: 999px; background: var(--track); overflow: hidden; }
@@ -1013,10 +1016,14 @@
   #app .gx .pg-secs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 700px) {
-  #app .gx .pg-hero { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 18px; padding: 20px 18px 24px; border-radius: 26px; }
-  #app .gx .pg-ring { width: 104px; height: 104px; }
-  #app .gx .pg-ring .lk-av { width: 86px; height: 86px; }
-  #app .gx .pg-who { width: 100%; }
+  /* Face beside the level, the rest full width below. The frame is drawn wider than the face, so it sits inside the ring. */
+  #app .gx .pg-hero { gap: 18px 16px; padding: 20px 18px 24px; border-radius: 26px; }
+  #app .gx .pg-ring { width: 116px; height: 116px; }
+  #app .gx .pg-ring .lk-av { width: 72px; height: 72px; margin: 0; }
+  #app .gx .pg-who { display: contents; }
+  #app .gx .pg-hero .gx-xpparts { grid-column: 1 / -1; }
+  #app .gx .pg-hero .gx-xpparts > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  #app .gx .pg-hero .gx-levelhead b { font-size: 20px; }
   #app .gx .pg-hero .gx-xpparts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #app .gx .pg-stats { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #app .gx .pg-secs { gap: 12px; }

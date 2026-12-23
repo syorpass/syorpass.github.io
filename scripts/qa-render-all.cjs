@@ -1,5 +1,6 @@
 // Opens one question for every distinct stimulus (passage, table, chart, figure) and one without, and checks that each
-// draws with 4 choices and no page error. Local only (needs Microsoft Edge): npm run qa:render
+// draws with 4 choices and no page error on a small phone, and that every chart and table there shows whole.
+// Local only (needs Microsoft Edge): npm run qa:render
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const start = require("./qa-edge.cjs");
 
@@ -14,11 +15,23 @@ for (const question of w.CSC_EXAM_VERSIONS.flatMap((version) => version.question
 const VERSIONS = w.CSC_EXAM_VERSIONS.map((_, index) => String(index + 1).padStart(2, "0"));
 const ids = [...seen.values()];
 
+// Runs in the page: what is cut off or squashed in the chart/table panel. Passages scroll in their panel on purpose.
+const cutOff = () => {
+  const panel = document.querySelector(".gx-stim.is-data"), out = [];
+  if (!panel) return out;
+  const edge = panel.getBoundingClientRect().right;
+  if (panel.scrollHeight > panel.clientHeight + 2) out.push("panel cut off");
+  for (const el of panel.querySelectorAll("*")) if (el.getClientRects().length && el.getBoundingClientRect().right > edge + 1) { out.push(`${el.tagName} sticks out`); break; }
+  const table = panel.querySelector(".gx-tablewrap");
+  if (table?.getClientRects().length && (table.scrollWidth > table.clientWidth + 1 || table.scrollHeight > table.clientHeight + 1)) out.push("table cut off");
+  return out;
+};
+
 (async () => {
   const { browser, base, stop } = await start();
   const queue = [...ids], bad = [];
   await Promise.all(Array.from({ length: 6 }, async () => {
-    const page = await (await browser.newContext({ reducedMotion: "reduce" })).newPage(); // own window: background tabs are throttled
+    const page = await (await browser.newContext({ viewport: { width: 360, height: 740 }, reducedMotion: "reduce" })).newPage(); // own window: background tabs are throttled
     let errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
     page.on("console", (message) => message.type() === "error" && !/Failed to load|net::|runtime\.lastError/.test(message.text()) && errors.push(message.text()));
@@ -31,13 +44,21 @@ const ids = [...seen.values()];
       errors = [];
       if (id.slice(1, 3) !== version) {
         version = id.slice(1, 3);
-        await cdp.send("Network.setBlockedURLs", { urls: ["*jsdelivr.net*", "*cloudflare.com*", "*.webp*", "*.png*", "*.woff2*", ...VERSIONS.filter((name) => name !== version).map((name) => `*version-${name}.js*`)] });
+        await cdp.send("Network.setBlockedURLs", { urls: ["*jsdelivr.net*", "*cloudflare.com*", "*.webp*", "*.png*", ...VERSIONS.filter((name) => name !== version).map((name) => `*version-${name}.js*`)] });
       }
       try {
         await page.goto(`${base}?fixture=exam&question=${id}`, { waitUntil: "domcontentloaded" });
         await page.locator(".gx-choice, [data-crash]").first().waitFor({ timeout: 10000 });
         const choices = await page.locator(".gx-choice[data-choice]").count();
         if (choices !== 4) errors.push(`${choices} choices`);
+        await page.evaluate(() => document.fonts.ready);
+        errors.push(...await page.evaluate(cutOff));
+        const table = page.locator('.gx-stim [data-series="table"]');
+        if (await table.count()) {
+          await table.click();
+          if (!(await page.locator(".gx-tablewrap").isVisible())) errors.push("Table button shows no table");
+          errors.push(...await page.evaluate(cutOff));
+        }
       } catch (error) { errors.push(error.message.split("\n")[0]); }
       if (!errors.length) continue;
       bad.push(id);
