@@ -379,11 +379,15 @@ const fake = (uid, name) => `window.supabase = { createClient() {
     await Promise.all(pages().map((page) => page.getByText("Results are in!").waitFor({ timeout: 25000 })));
     check("after the last question everyone gets the results", db.challenges[0].ended_at && db.challenges[0].live_phase === "done");
     await ana.getByRole("button", { name: "WATCH THE RACE" }).click();
-    await ana.locator(`[data-pick="${USERS.ana[0]}"] span`).filter({ hasText: "No answer" }).waitFor({ timeout: 8000 })
-      .then(() => check("results show the late joiner's missed question as No answer", true), async () => check("results show the late joiner's missed question as No answer", false, await ana.locator(`[data-pick="${USERS.ana[0]}"]`).innerText().catch(() => "no pick box")));
+    await ana.locator('.rc[data-on="race"]').waitFor({ timeout: 12000 });
+    await ana.waitForTimeout(3500);
     await ana.screenshot({ path: path.join(SHOTS, "flow-race-ana.png") });
+    await ana.getByRole("button", { name: "Skip to the podium" }).click();
+    await ana.locator(".rc-more .chx-qa").first().locator("summary").click();
+    const missed = await ana.locator(".rc-more .chx-qa").first().locator("li", { hasText: "You" }).innerText();
+    check("results show the late joiner's missed question as No answer", missed.includes("No answer"), missed);
     await people.mara.page.getByRole("button", { name: "Skip to the podium" }).click();
-    await people.mara.page.locator(".chx-win").first().waitFor({ timeout: 8000 });
+    await people.mara.page.locator(".rc-win").first().waitFor({ timeout: 8000 });
     check("the podium shows", true);
     await people.mara.page.screenshot({ path: path.join(SHOTS, "flow-podium-mara.png") });
 
@@ -462,16 +466,12 @@ const fake = (uid, name) => `window.supabase = { createClient() {
       check(`${tag} a game that runs out of time shows its results`, true);
       await snap("ready");
       await page.getByRole("button", { name: "WATCH THE RACE" }).click();
-      await page.locator(".chx-pick.is-in").first().waitFor({ timeout: 8000 });
-      check(`${tag} the race stops at the last question played`, (await page.locator(".chx-dot").count()) === 61);
+      await page.locator('.rc[data-on="race"]').waitFor({ timeout: 12000 });
+      await page.locator(".rc-step", { hasText: "Question" }).waitFor({ timeout: 20000 }).catch(() => {});
+      check(`${tag} the race stops at the last question played`, /of 61$/.test(await page.locator(".rc-step").innerText()), await page.locator(".rc-step").innerText());
       await snap("race");
-      await page.locator('[data-ch-jump="60"]').click();
-      await page.waitForTimeout(500);
-      const seen = await page.locator(".chx-dot.is-on").evaluate((dot) => { const a = dot.getBoundingClientRect(), b = dot.parentElement.getBoundingClientRect(); return a.left >= b.left - 1 && a.right <= b.right + 1 && b.height < 60 && b.width > 150; });
-      check(`${tag} 61 question buttons stay on one row, the current one in view`, seen);
-      await snap("race-last");
       await page.getByRole("button", { name: "Skip to the podium" }).click();
-      await page.locator(".chx-win.is-first").waitFor({ timeout: 8000 });
+      await page.locator(".rc-win.is-first").waitFor({ timeout: 8000 });
       await page.waitForTimeout(1200);
       await snap("podium");
       check(`${tag} nobody is marked "didn't finish" in a live game`, (await page.getByText(/didn't finish/).count()) === 0);

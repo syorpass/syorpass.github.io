@@ -3532,9 +3532,11 @@
   const CH_SECTIONS = [["General Information", "General"], ["Verbal Ability", "Verbal"], ["Numerical Ability", "Numerical"], ["Analytical Ability", "Analytical"]];
   // One colour per section across the app: gold, coral, teal, sky blue (no purple, no red).
   const CH_SECTION_TONE = { "General Information": "#ffc93c", "Verbal Ability": "#ff9a7a", "Numerical Ability": "#2bbfa4", "Analytical Ability": "#7fc4ff" };
-  // Each player gets an animal by join order, the same one for everybody watching.
-  const CH_CAST = ["chick", "cat", "fox", "owl", "hamster", "panda", "frog", "penguin", "koala"];
+  // Each player gets an animal by join order, the same one for everybody watching. Every one has its three sack-race
+  // drawings in assets/race.
+  const CH_CAST = ["chick", "cat", "fox", "owl", "hamster", "carabao", "sloth", "tarsier", "octopus", "pufferfish", "phoenix", "eagle"];
   const CH_COLORS = ["#ffc93c", "#5eddb0", "#ff8a78", "#8fb2ff", "#c9a2ff", "#ffb35c", "#8fe07a", "#7fd8ea", "#d9c7b0"];
+  const CH_CAST_ART = { carabao: "locker/carabao", sloth: "locker/sloth", tarsier: "locker/ghost", octopus: "locker/brain", pufferfish: "locker/mindblown", phoenix: "locker/phoenix", eagle: "locker/topnotcher" };
   const CH_PLACES = ["1st", "2nd", "3rd"];
   // A challenge has 5 to 200 questions, a live one at most 100 (supabase/challenges_late_join_and_counts.sql);
   // these are the quick picks, and the Custom field takes any count in range.
@@ -3665,12 +3667,15 @@
   }
 
   function chFace(challenge, userId, size = "") {
-    const index = Math.max(0, challenge.players.findIndex((player) => player.user_id === userId));
-    return `<img class="chx-face ${size}" src="assets/challenge/${CH_CAST[index % CH_CAST.length]}.webp" alt="" />`;
+    return `<img class="chx-face ${size}" src="${chFaceSrc(chCast(challenge, userId))}" alt="" />`;
   }
 
-  function chColor(challenge, userId) {
-    return CH_COLORS[Math.max(0, challenge.players.findIndex((player) => player.user_id === userId)) % CH_COLORS.length];
+  function chCast(challenge, userId) {
+    return CH_CAST[Math.max(0, challenge.players.findIndex((player) => player.user_id === userId)) % CH_CAST.length];
+  }
+
+  function chFaceSrc(cast) {
+    return `assets/${CH_CAST_ART[cast] || `challenge/${cast}`}.webp`;
   }
 
   function chName(challenge, userId) {
@@ -3906,7 +3911,7 @@
         <div class="chx-world" aria-hidden="true">
           ${[[7, 20], [22, 12], [38, 7], [48, 15], [71, 11], [94, 24], [86, 6]].map(([x, y], index) => `<i class="chx-star ${index % 2 ? "is-late" : ""}" style="left: ${x}%; top: ${y}%"></i>`).join("")}
           <img class="chx-moon" src="assets/challenge/moon.webp" alt="" /><img class="chx-cloud" src="assets/challenge/cloud.webp" alt="" />
-          <img class="chx-town" src="assets/challenge/town.webp" alt="" /><i class="chx-loop" data-chx-loop></i>
+          <img class="chx-town" src="assets/challenge/town.webp" alt="" />
         </div>
         <header class="chx-top">${top}</header>
         ${body}
@@ -4829,216 +4834,158 @@
     return CH_PLACES[position] || `${position + 1}th`;
   }
 
+  // Results: the starting line, the sack race (race.js), then the podium and every question.
   function chReplayPage(challenge) {
     try {
       localStorage.setItem(`csc-ch-watched-${challenge.id}`, "1");
     } catch {
       // Watched state is only a convenience for the Home card.
     }
-    if (app.chReplay?.id === challenge.id && app.chReplay.live && root.querySelector(".chx")) {
+    if (app.chReplay?.id === challenge.id && app.chReplay.live && root.querySelector("[data-rc]")) {
       root.querySelector("[data-chx-toast]").innerHTML = toast();
       return;
     }
-    chWorld(`race-ready-${challenge.id}`, {
-      top: chTop(challenge.title),
-      body: `<main class="chx-main"><section class="chx-sheet is-small chx-center">
-        <div class="chx-crew">${challenge.players.slice(0, 5).map((player) => chFace(challenge, player.user_id)).join("")}</div>
-        <h1>Results are in!</h1>
-        <p>${challenge.players.length > 1 ? "Watch who pulled ahead, who choked, and who won." : "Just you this time. Watch your run."}</p>
-        <button class="chx-btn is-mint is-big" data-action="ch-watch" type="button">WATCH THE RACE</button>
-        <button class="chx-link" data-ch-replay="end" type="button">Skip to the podium</button>
-      </section></main>`
-    });
-  }
-
-  function chRace(challenge, toPodium = false) {
     app.chReplay?.stop();
     const all = chRounds(challenge);
-    const best = all.best;
     // A game that ended early, by the host or the clock, races only up to the last question anyone answered.
-    const rounds = all.rounds.slice(0, Math.max(0, ...challenge.answers.map((answer) => answer.question_index + 1)));
-    const ids = challenge.players.map((player) => player.user_id);
-    const topScore = Math.max(1, ...Object.values(rounds.at(-1)?.totals || {}));
-    // Up to 20 players: a full room reveals its picks faster, so a round stays short.
-    const beat = Math.min(520, 3600 / ids.length);
-    const steps = [1500, 800 + ids.length * beat, 2300, 2100];
-    const timers = new Set();
-    const race = app.chReplay = { id: challenge.id, live: true, playing: true, speed: rounds.length > 30 ? 2 : 1, round: 0, step: 0 };
-    let nextTimer = 0;
-    const later = (fn, ms) => { const id = setTimeout(() => { timers.delete(id); if (app.chReplay === race && race.live) fn(); }, ms); timers.add(id); return id; };
-    const hush = () => { timers.forEach(clearTimeout); timers.clear(); };
-    race.stop = () => { race.live = false; hush(); };
+    const rounds = all.rounds.slice(0, Math.max(0, ...challenge.answers.map((answer) => answer.question_index + 1))).map((round) => ({ ...round, prompt: round.question?.prompt || "Question unavailable", answer: chRightAnswer(round.question) }));
+    const players = challenge.players.map((player) => ({ id: player.user_id, name: chName(challenge, player.user_id), cast: chCast(challenge, player.user_id), face: chFaceSrc(chCast(challenge, player.user_id)) }));
+    chWorld(`race-${challenge.id}-${Date.now()}`, {
+      kind: "is-race",
+      top: chTop(challenge.title, "ch-list", `${chIconButton('data-ch-replay="play" data-chx-play', "Pause", CH_PAUSE)}${chIconButton('data-ch-replay="end" data-chx-skip', "Skip to the podium", `<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4l9 8-9 8zM12 4l9 8-9 8z" fill="currentColor"/></svg>`)}`),
+      body: `<main class="rc" data-rc data-on="ready">
+          <canvas aria-hidden="true"></canvas>
+          <div class="rc-top"><span class="rc-step"></span><span class="rc-bar" aria-hidden="true"><i></i></span></div>
+          <ol class="rc-places" aria-label="Places"></ol><div class="rc-count" aria-hidden="true"></div>
+          <div class="rc-talk"><div class="rc-call" role="status"></div><div class="rc-card"></div></div>
+          <section class="rc-ready">
+            <h1>Results are in!</h1>
+            <span class="chx-grow"></span>
+            <button class="chx-btn is-yellow is-big" data-action="ch-watch" type="button">WATCH THE RACE</button>
+            <button class="chx-link" data-ch-replay="end" type="button">Skip to the podium</button>
+          </section>
+          <section class="rc-end" data-rc-end aria-label="Final standings"></section>
+        </main><section class="rc-more" data-rc-more hidden></section>`
+    });
     const $ = (selector) => root.querySelector(selector);
-    const band = chBand();
-    band.wake();
-
-    const build = () => {
-      chWorld(`race-${challenge.id}-${Date.now()}`, {
-        kind: "is-race",
-        top: chTop(challenge.title, "ch-list", `<div class="chx-dots ${rounds.length > 15 ? "is-long" : ""}" role="group" aria-label="Jump to a question">${rounds.map((round, index) => `<button class="chx-dot" data-ch-jump="${index}" type="button" aria-label="Question ${index + 1}">${index + 1}</button>`).join("")}</div>${chIconButton('data-ch-replay="play" data-chx-play', "Pause", "")}${chIconButton('data-ch-replay="speed" data-chx-speed aria-pressed="false"', "Double speed", "2×")}${chIconButton('data-ch-replay="end"', "Skip to the podium", `<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4l9 8-9 8zM12 4l9 8-9 8z" fill="currentColor"/></svg>`)}`),
-        body: `<div class="chx-callbox"><div class="chx-call" data-chx-call role="status" hidden></div></div>
-          <main class="chx-road" aria-label="Race standings">${ids.map((id) => `<div class="chx-lane" data-p="${id}" style="--c: ${chColor(challenge, id)}"><span class="chx-rank"></span><div class="chx-track"><i class="chx-trail" aria-hidden="true"></i><div class="chx-run">${chFace(challenge, id)}<span class="chx-tag"><b>${escapeHtml(chName(challenge, id))}</b><i data-score>0</i><em data-gain hidden></em></span></div></div></div>`).join("")}</main>
-          <section class="chx-board" aria-label="This question"><div class="chx-qbox"><p data-chx-q></p><span class="chx-ans" data-chx-a></span></div><div class="chx-picks">${ids.map((id) => `<div class="chx-pick" data-pick="${id}">${chFace(challenge, id)}<b>${escapeHtml(chName(challenge, id))}</b><span></span></div>`).join("")}</div></section>`
-      });
-      // In a full room, start with your own lane in view.
-      const road = $(".chx-road");
-      const mine = $(`.chx-lane[data-p="${chUserId()}"]`);
-      if (mine && road.scrollHeight > road.clientHeight) road.scrollTop = mine.offsetTop - road.clientHeight / 2;
-      controls();
+    const host = $("[data-rc]");
+    const timers = new Set();
+    const race = app.chReplay = { id: challenge.id, live: true };
+    const later = (fn, ms) => timers.add(setTimeout(() => race.live && host.dataset.on === "end" && fn(), ms));
+    race.stop = () => { race.live = false; timers.forEach(clearTimeout); race.track?.stop(); };
+    // Without its drawings (offline, a failed download) the results still open, at the podium.
+    race.ready = (rounds.length ? window.CSC_RACE.load(players.map((player) => player.cast)) : Promise.reject(new Error("no answers"))).then((art) => {
+      if (!race.live) return;
+      race.track = window.CSC_RACE.start(host, { players, rounds, art, me: chUserId(), calm: !chMotion(), sound: chFx, onEnd: podium });
+      if (host.dataset.on === "end") race.track.skip(); // the podium was opened first: only the street behind it is needed
+    }).catch((error) => console.warn("No race:", error));
+    race.watch = async () => {
+      const from = host.dataset.on;
+      chBand().wake();
+      timers.forEach(clearTimeout);
+      if (!race.track) $('.rc-ready [data-action="ch-watch"]').textContent = "GETTING READY…";
+      await Promise.race([race.ready, new Promise((resolve) => setTimeout(resolve, 8000))]);
+      if (!race.live || host.dataset.on !== from) return; // tapped twice, or skipped while it was loading
+      if (!race.track) return podium();
+      host.dataset.on = "race";
+      $("[data-rc-more]").hidden = true;
+      $(".chx").classList.remove("is-podium");
+      $(".chx").scrollTop = 0;
+      chMusic("race");
+      race.track.play();
+      shown(true);
     };
-    const controls = () => {
+    $("[data-rc-more]").addEventListener("toggle", (event) => {
+      const list = event.target.querySelector("[data-picks]");
+      if (list && !list.childElementCount) list.innerHTML = chPicks(challenge, rounds[list.dataset.picks]);
+    }, true);
+    const shown = (playing) => {
       const play = $("[data-chx-play]");
-      if (!play) return;
-      play.setAttribute("aria-label", race.playing ? "Pause" : "Play");
-      play.innerHTML = race.playing ? `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M17 4v16" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>` : `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z" fill="currentColor"/></svg>`;
-      const speed = $("[data-chx-speed]");
-      speed.textContent = race.speed === 1 ? "2×" : "1×";
-      speed.setAttribute("aria-label", race.speed === 1 ? "Double speed" : "Normal speed");
-      speed.setAttribute("aria-pressed", String(race.speed === 2));
+      play.setAttribute("aria-label", playing ? "Pause" : "Play");
+      play.innerHTML = playing ? CH_PAUSE : CH_PLAY;
     };
-    const place = (round, after, hop) => {
-      const totals = after ? round.totals : round.before;
-      const rank = after ? round.rank : round.was;
-      const scored = Object.values(totals).some(Boolean);
-      for (const id of ids) {
-        const lane = $(`.chx-lane[data-p="${id}"]`);
-        const part = (totals[id] / topScore) * 0.985;
-        lane.style.setProperty("--x", part.toFixed(4));
-        lane.querySelector(".chx-run").className = `chx-run ${hop ? (round.gains[id] ? "is-hop" : "is-oops") : ""}`;
-        const badge = lane.querySelector(".chx-rank");
-        badge.textContent = scored ? chOrdinal(rank.indexOf(id)) : "";
-        badge.classList.toggle("is-lead", scored && rank[0] === id);
-        const gain = lane.querySelector("[data-gain]");
-        gain.hidden = !hop;
-        gain.textContent = `+${round.gains[id]}`;
-        // Measured with the final score and the gain badge in place (roll() counts up from the old score afterwards).
-        lane.querySelector("[data-score]").textContent = totals[id].toLocaleString();
-        // The name sits inside the bar when the bar can hold it, otherwise on the empty road after the runner.
-        const tag = lane.querySelector(".chx-tag");
-        const track = lane.querySelector(".chx-track").clientWidth;
-        const run = lane.querySelector(".chx-run").offsetWidth;
-        const behind = (track - run) * part;
-        tag.classList.toggle("is-flip", behind < tag.offsetWidth + 16 && track - behind - run > behind);
-      }
-      const loop = $("[data-chx-loop]");
-      if (loop) loop.style.setProperty("--shift", String((round.index + (after ? 1 : 0)) / rounds.length));
+    race.control = (action) => {
+      if (action === "play" && race.track) shown(race.track.toggle());
+      if (action === "end") race.track ? race.track.skip() : podium();
     };
-    const roll = (round) => {
-      if (!chMotion()) return;
-      const began = performance.now();
-      const frame = () => {
-        if (app.chReplay !== race || !race.live || race.step !== 2) return;
-        const part = Math.min(1, (performance.now() - began) / 1400);
-        const eased = 1 - Math.pow(1 - part, 3);
-        ids.forEach((id) => { const box = $(`.chx-lane[data-p="${id}"] [data-score]`); if (box) box.textContent = Math.round(round.before[id] + round.gains[id] * eased).toLocaleString(); });
-        if (part < 1) requestAnimationFrame(frame);
-      };
-      frame();
-    };
-    const picks = (round, open) => {
-      const order = ids.filter((id) => round.picks[id]).sort((a, b) => round.picks[a].ms - round.picks[b].ms);
-      for (const id of ids) {
-        const box = $(`[data-pick="${id}"]`);
-        const pick = round.picks[id];
-        box.className = "chx-pick";
-        box.style.animationDelay = "";
-        box.querySelector("span").textContent = "…";
-        if (!open) continue;
-        const position = order.indexOf(id);
-        const choice = round.question?.choices.findIndex((item) => item.id === pick?.choice);
-        void box.offsetWidth;
-        box.style.animationDelay = `${(position < 0 ? order.length : position) * beat / race.speed}ms`;
-        box.classList.add("is-in", pick?.correct ? "is-hit" : pick ? "is-miss" : "is-skip");
-        box.querySelector("span").textContent = !pick ? "No answer" : pick.choice ? `${"ABCD"[choice] || "?"} ${pick.correct ? "✓" : "✗"} ${(pick.ms / 1000).toFixed(1)} s` : "Time's up";
-        if (position >= 0) later(() => chFx(pick.correct ? "good" : "tap"), 200 + (position * beat) / race.speed);
-      }
-    };
-    const go = (index, step) => {
-      hush();
-      if (step === steps.length) { index += 1; step = 0; }
-      if (index >= rounds.length) return podium();
-      const round = rounds[index];
-      const right = round.question?.choices.findIndex((choice) => choice.id === round.question.correct);
-      race.round = index;
-      race.step = step;
-      if (!$(".chx-road")) build();
-      root.querySelectorAll(".chx-dot").forEach((dot, n) => { dot.classList.toggle("is-on", n === index); dot.classList.toggle("is-past", n < index); if (n === index) dot.setAttribute("aria-current", "step"); else dot.removeAttribute("aria-current"); });
-      const dots = $(".chx-dots.is-long");
-      if (dots) dots.scrollLeft = dots.children[index].offsetLeft - dots.clientWidth / 2;
-      $("[data-chx-q]").textContent = `${index + 1}. ${round.question?.prompt || "Question unavailable"}`;
-      $("[data-chx-a]").innerHTML = step && round.question ? `${"ABCD"[right]}. ${gxChoiceText(round.question.choices[right].text, round.question.stimulus)}` : "Who got it?";
-      const call = $("[data-chx-call]");
-      call.hidden = step !== 3;
-      if (step === 0) { place(round, false, false); picks(round, false); chFx("count"); }
-      if (step === 1) { place(round, false, false); picks(round, true); }
-      if (step === 2) { place(round, true, true); roll(round); chFx("dash"); }
-      if (step === 3) { place(round, true, false); call.textContent = chCall(challenge, round, index === rounds.length - 1); chFx(round.was[0] !== round.rank[0] ? "streak" : "go"); }
-      if (race.playing) queue();
-    };
-    const queue = () => { clearTimeout(nextTimer); nextTimer = later(() => go(race.round, race.step + 1), steps[race.step] / race.speed); };
-    const podium = () => {
-      hush();
-      race.step = 9;
-      race.playing = false;
+    function podium() {
+      if (!race.live || host.dataset.on === "end") return;
+      host.dataset.on = "end";
+      $(".chx").classList.add("is-podium");
       chMusic(null);
-      const last = rounds.at(-1);
-      const order = last ? last.rank : ids;
-      const total = (id) => (last?.totals[id] || 0).toLocaleString();
-      // Nobody finishes a live game on their own, so one that ran out of time has no "didn't finish".
-      const unfinished = (id) => challenge.mode !== "live" && !challenge.players.find((player) => player.user_id === id)?.finished_at;
-      const solo = ids.length === 1;
-      const right = challenge.answers.filter((answer) => answer.correct);
-      const fast = right.slice().sort((a, b) => a.answer_ms - b.answer_ms)[0];
-      const streak = ids.slice().sort((a, b) => best[b] - best[a])[0];
-      const rise = ids.map((id) => ({ id, from: Math.max(...rounds.map((round) => round.rank.indexOf(id))), to: order.indexOf(id) })).sort((a, b) => (b.from - b.to) - (a.from - a.to))[0];
-      const tough = rounds.slice().sort((a, b) => ids.filter((id) => a.picks[id]?.correct).length - ids.filter((id) => b.picks[id]?.correct).length)[0];
-      const awards = [
-        fast && [fast.user_id, "Fastest fingers", `${chName(challenge, fast.user_id)}, right in ${(fast.answer_ms / 1000).toFixed(1)} s`],
-        best[streak] >= 2 && [streak, "Hottest streak", `${chName(challenge, streak)}, ${best[streak]} in a row`],
-        rise && rise.from - rise.to >= 1 && [rise.id, "Biggest comeback", `${chName(challenge, rise.id)}, from ${chOrdinal(rise.from)} to ${chOrdinal(rise.to)}`],
-        tough?.question && [null, "Toughest question", `Number ${tough.index + 1}: ${ids.filter((id) => tough.picks[id]?.correct).length} of ${ids.length} got it`]
-      ].filter(Boolean).slice(0, 3);
-      chWorld(`podium-${challenge.id}-${Date.now()}`, {
-        kind: "is-podium",
-        top: chTop(challenge.title),
-        body: `<main class="chx-stagewrap" aria-label="Final standings"><div class="chx-pod"><img src="assets/challenge/podium.webp" alt="" data-chx-pod /></div></main>
-          <section class="chx-after">${order.length > 3 ? `<p class="chx-rest">${order.slice(3).map((id, n) => `<span>${chFace(challenge, id)}${chOrdinal(n + 3)} <b>${escapeHtml(chName(challenge, id))}</b> ${total(id)}${unfinished(id) ? " (didn't finish)" : ""}</span>`).join("")}</p>` : ""}
-            <div class="chx-awards" data-chx-awards></div>
-            <div class="chx-row"><button class="chx-btn is-violet" data-action="ch-watch" type="button">REPLAY</button><button class="chx-btn is-sky" data-action="ch-list" type="button">CHALLENGES</button><button class="chx-btn is-mint" data-action="ch-new" type="button">REMATCH</button></div>
-          </section>`
-      });
+      $("[data-rc-end]").innerHTML = chPodium(challenge, rounds);
+      $("[data-rc-more]").innerHTML = chRaceMore(challenge, rounds, all.best);
+      $("[data-rc-more]").hidden = false;
       chFx("roll");
-      const spots = [[50, 48.2], [32, 57.6], [68, 64.2]];
-      const drop = (position) => {
-        const id = order[position];
-        $(".chx-pod")?.insertAdjacentHTML("beforeend", `<div class="chx-win ${position ? "" : "is-first"}" style="left: ${spots[position][0]}%; top: ${spots[position][1]}%">${chFace(challenge, id)}<b>${escapeHtml(chName(challenge, id))}<i>${total(id)}${unfinished(id) ? " · didn't finish" : ""}</i></b></div>`);
-        if (position) return chFx("good");
-        chFx("done");
-        chMusic("lobby");
-        $("[data-chx-awards]").innerHTML = solo ? `<div class="chx-award">${chFace(challenge, id)}<div><b>Your run</b><span>${right.length} of ${rounds.length} right${fast ? `, fastest ${(fast.answer_ms / 1000).toFixed(1)} s` : ""}</span></div></div>` : awards.map(([who, title, text], n) => `<div class="chx-award" style="animation-delay: ${n * 150}ms">${who ? chFace(challenge, who) : `<img class="chx-face" src="assets/challenge/trophy.webp" alt="" />`}<div><b>${title}</b><span>${escapeHtml(text)}</span></div></div>`).join("");
-        later(() => chConfetti($(".chx-win.is-first"), true), 500);
-      };
-      const reveal = [2, 1, 0].filter((position) => position < order.length);
-      const waits = chMotion() ? [900, 1900, 3300] : [200, 400, 600];
-      reveal.forEach((position, n) => later(() => drop(position), waits[n + 3 - reveal.length]));
-    };
-    race.control = (action, value) => {
-      if (action === "end") return podium();
-      if (action === "jump") return go(Number(value), 0);
-      if (action === "play") {
-        race.playing = !race.playing;
-        if (race.playing) go(race.round, race.step + 1);
-        else hush();
-      }
-      if (action === "speed") {
-        race.speed = race.speed === 1 ? 2 : 1;
-        if (race.playing) queue();
-      }
-      controls();
-    };
-    if (toPodium || !rounds.length) return podium();
-    chMusic("race");
-    go(0, 0);
+      later(() => { chFx("done"); chMusic("lobby"); }, chMotion() ? 1700 : 200);
+    }
+  }
+
+  const CH_PAUSE = `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M17 4v16" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>`;
+  const CH_PLAY = `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z" fill="currentColor"/></svg>`;
+
+  function chRightAnswer(question) {
+    const right = question?.choices.findIndex((choice) => choice.id === question.correct) ?? -1;
+    return right < 0 ? "No answer on file" : `${"ABCD"[right]}. ${gxChoiceText(question.choices[right].text, question.stimulus)}`;
+  }
+
+  // Nobody finishes a live game on their own, so one that ran out of time has no "didn't finish".
+  function chUnfinished(challenge, id) {
+    return challenge.mode !== "live" && !challenge.players.find((player) => player.user_id === id)?.finished_at;
+  }
+
+  function chWho(challenge, id) {
+    return id === chUserId() ? "You" : chName(challenge, id);
+  }
+
+  function chRest(challenge, order, totals) {
+    return `<p class="chx-rest">${order.slice(3).map((id, n) => `<span class="${id === chUserId() ? "is-me" : ""}">${chFace(challenge, id)}${chOrdinal(n + 3)} <b>${escapeHtml(chWho(challenge, id))}</b> ${(totals[id] || 0).toLocaleString()}${chUnfinished(challenge, id) ? " (didn't finish)" : ""}</span>`).join("")}</p>`;
+  }
+
+  // The podium stands on the race's street: the top three in their sacks, first place cheering.
+  function chPodium(challenge, rounds) {
+    const order = rounds.at(-1)?.rank || challenge.players.map((player) => player.user_id);
+    const totals = rounds.at(-1)?.totals || {};
+    const [first, second] = order;
+    const best = totals[first] || 0;
+    const heading = order.length === 1 ? "You made it!" : !best ? "Nobody scored!" : best === totals[second] ? "It's a tie!" : `${chWho(challenge, first)} ${first === chUserId() ? "win" : "wins"}!`;
+    const spots = [[50, 17], [16.7, 29], [83, 39]];
+    return `<h1>${escapeHtml(heading)}</h1>
+      <div class="rc-stage"><div class="rc-pod"><img src="assets/race/podium.webp" alt="" />${order.slice(0, 3).map((id, n) => `<div class="rc-win ${n ? "" : "is-first"} ${n || !best ? "" : "is-cheering"} ${id === chUserId() ? "is-me" : ""}" style="left: ${spots[n][0]}%; top: ${spots[n][1]}%; animation-delay: ${[1.5, 0.8, 0.1][n]}s"><img src="assets/race/${chCast(challenge, id)}-${n || !best ? "run" : "win"}.webp" alt="" /><b>${escapeHtml(chWho(challenge, id))}</b></div><span class="rc-pts" style="left: ${spots[n][0]}%">${(totals[id] || 0).toLocaleString()}${chUnfinished(challenge, id) ? "<small>didn't finish</small>" : ""}</span>`).join("")}</div></div>
+      <div class="rc-foot">${order.length > 3 && order.length < 7 ? chRest(challenge, order, totals) : ""}<div class="chx-row"><button class="chx-btn is-yellow" data-action="ch-watch" type="button">REPLAY</button><button class="chx-btn is-sky" data-action="ch-list" type="button">CHALLENGES</button><button class="chx-btn is-mint" data-action="ch-new" type="button">REMATCH</button></div></div>`;
+  }
+
+  // Who picked what: 20 players and 200 questions make 4,000 rows, so each question fills in when it is opened.
+  function chPicks(challenge, round) {
+    return round.rank.map((id) => {
+      const answer = round.picks[id];
+      const letter = "ABCD"[round.question?.choices.findIndex((choice) => choice.id === answer?.choice)] || "";
+      return `<li class="${answer?.correct ? "is-hit" : answer ? "is-miss" : "is-skip"}">${chFace(challenge, id)}<b>${escapeHtml(chWho(challenge, id))}</b><span>${!answer ? "No answer" : answer.choice ? `${letter} ${answer.correct ? "✓" : "✗"} ${(answer.ms / 1000).toFixed(1)} s` : "Time's up"}</span></li>`;
+    }).join("");
+  }
+
+  // Under the podium: the rest of a full room, the awards, and every question with who got it.
+  function chRaceMore(challenge, rounds, best) {
+    const ids = challenge.players.map((player) => player.user_id);
+    const order = rounds.at(-1)?.rank || ids;
+    const right = challenge.answers.filter((answer) => answer.correct);
+    const got = (round) => ids.filter((id) => round.picks[id]?.correct).length;
+    const fast = right.slice().sort((a, b) => a.answer_ms - b.answer_ms)[0];
+    const streak = ids.slice().sort((a, b) => best[b] - best[a])[0];
+    const rise = ids.map((id) => ({ id, from: Math.max(...rounds.map((round) => round.rank.indexOf(id))), to: order.indexOf(id) })).sort((a, b) => (b.from - b.to) - (a.from - a.to))[0];
+    const tough = rounds.slice().sort((a, b) => got(a) - got(b))[0];
+    const awards = ids.length === 1 ? [[ids[0], "Your run", `${right.length} of ${rounds.length} right${fast ? `, fastest ${(fast.answer_ms / 1000).toFixed(1)} s` : ""}`]] : [
+      fast && [fast.user_id, "Fastest fingers", `${chWho(challenge, fast.user_id)}, right in ${(fast.answer_ms / 1000).toFixed(1)} s`],
+      best[streak] >= 2 && [streak, "Hottest streak", `${chWho(challenge, streak)}, ${best[streak]} in a row`],
+      rise && rise.from - rise.to >= 1 && [rise.id, "Biggest comeback", `${chWho(challenge, rise.id)}, from ${chOrdinal(rise.from)} to ${chOrdinal(rise.to)}`],
+      tough?.question && [null, "Toughest question", `Number ${tough.index + 1}: ${got(tough)} of ${ids.length} got it`]
+    ].filter(Boolean).slice(0, 3);
+    return `${order.length > 6 ? chRest(challenge, order, rounds.at(-1).totals) : ""}
+      <div class="chx-awards">${awards.map(([who, title, text]) => `<div class="chx-award">${who ? chFace(challenge, who) : `<img class="chx-face" src="assets/challenge/trophy.webp" alt="" />`}<div><b>${title}</b><span>${escapeHtml(text)}</span></div></div>`).join("")}</div>
+      ${rounds.length ? `<section class="chx-sheet chx-answers" aria-labelledby="rc-all"><h2 id="rc-all">All ${chCount(rounds.length, "question")}</h2><ol>${rounds.map((round) => {
+        const mine = round.picks[chUserId()];
+        return `<li><details class="chx-qa ${mine?.correct ? "is-right" : "is-wrong"}"><summary><i aria-hidden="true">${mine?.correct ? "✓" : "✗"}</i><span>${round.index + 1}. ${escapeHtml(round.prompt)}</span><b>${ids.length > 1 ? `${got(round)} of ${ids.length} right` : mine?.correct ? "Right" : "Wrong"}</b></summary><div><p>${round.answer}</p><ul class="rc-picks" data-picks="${round.index}"></ul></div></details></li>`;
+      }).join("")}</ol></section>` : ""}`;
   }
 
   // Home card: a challenge waiting on you, or results you haven't watched.
@@ -5864,16 +5811,8 @@
       if (challenge) await chEnd(challenge);
       return true;
     }
-    if (target.dataset.chReplay === "end" && !root.querySelector(".chx-road")) {
-      chRace(chFind(app.view.challengeId), true);
-      return true;
-    }
     if (target.dataset.chReplay) {
       app.chReplay?.control(target.dataset.chReplay);
-      return true;
-    }
-    if (target.dataset.chJump) {
-      app.chReplay?.control("jump", target.dataset.chJump);
       return true;
     }
     if (action === "ch-live-next") {
@@ -5883,7 +5822,7 @@
       return true;
     }
     if (action === "ch-watch") {
-      chRace(chFind(app.view.challengeId));
+      app.chReplay?.watch();
       return true;
     }
     if (action === "ch-start") {

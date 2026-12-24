@@ -75,22 +75,22 @@ const FAKE = `window.supabase = { createClient() {
 function measure() {
   const R = (e) => e.getBoundingClientRect(), gx = document.querySelector(".chx"), bad = [];
   document.querySelectorAll(".chx-tile").forEach((t) => { const s = t.querySelector(":scope > span"); if (R(s).height > R(t).height - 6 || R(s).right > R(t).right + 1 || s.scrollWidth > s.clientWidth + 1) bad.push("tile " + s.textContent.slice(0, 40)); });
-  document.querySelectorAll(".chx-btn,.chx-tag,.chx-pick b,.chx-call,.chx-win b,.chx-code,.chx-title,.chx-chip-top").forEach((e) => { const r = R(e); if (r.width && (r.left < -1 || r.right > innerWidth + 1)) bad.push("off " + e.className + " " + e.textContent.trim().slice(0, 30)); });
+  document.querySelectorAll(".chx-btn,.chx-code,.chx-title,.chx-chip-top").forEach((e) => { const r = R(e); if (r.width && (r.left < -1 || r.right > innerWidth + 1)) bad.push("off " + e.className + " " + e.textContent.trim().slice(0, 30)); });
   const card = document.querySelector(".chx-card");
   if (card && card.scrollHeight > card.clientHeight + 1) bad.push(`card +${card.scrollHeight - card.clientHeight}`);
-  const wrap = document.querySelector(".chx-stagewrap");
-  if (wrap) document.querySelectorAll(".chx-win b,.chx-win img").forEach((e) => { const r = R(e), w = R(wrap); if (r.top < w.top - 1 || r.left < w.left - 1 || r.right > w.right + 1) bad.push("cropped " + e.textContent); });
   // What you type must be readable: the painted text color (text-fill, not color) against the field.
   const lum = (c) => { const v = c.match(/[\d.]+/g).slice(0, 3).map((x) => { x /= 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return v[0] * .2126 + v[1] * .7152 + v[2] * .0722; };
   const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
   document.querySelectorAll(".chx input:not([type=checkbox])").forEach((e) => { const c = getComputedStyle(e), h = getComputedStyle(e, "::placeholder"); for (const [what, color] of [["typed", c.webkitTextFillColor], ["placeholder", h.webkitTextFillColor], ["caret", c.caretColor]]) if (ratio(color, c.backgroundColor) < 4.5) bad.push(`${what} text unreadable in ${e.id || e.name || e.placeholder}: ${color}`); });
   document.querySelectorAll(".chx .gx-figure").forEach((e) => { const [r, g, b] = getComputedStyle(e).color.match(/\d+/g).map(Number); if (r + g + b > 300) bad.push("figure drawn in a light colour"); });
-  document.querySelectorAll(".chx-lane").forEach((lane) => { const tag = lane.querySelector(".chx-tag"), t = R(tag), l = R(lane); if (t.width && (t.top < l.top - 1 || t.bottom > l.bottom + 1 || t.left < R(lane.querySelector(".chx-track")).left - 1 || t.right > l.right + 1)) bad.push("race name outside its lane " + tag.textContent); const trail = R(lane.querySelector(".chx-trail")); if (t.width && !tag.classList.contains("is-flip") && (t.top < trail.top - 2 || t.bottom > trail.bottom + 2 || t.left < trail.left)) bad.push("race name spills out of its bar " + tag.textContent); });
+  document.querySelectorAll(".rc-places li:not(.is-out),.rc-card,.rc-card > *,.rc-call,.rc-end h1,.rc-win,.rc-win b,.rc-pts,.rc-foot .chx-btn,.rc-ready > *").forEach((e) => { const r = R(e); if (r.width && r.height && (r.left < -1 || r.right > innerWidth + 1 || (r.top < -1 && !gx.scrollTop))) bad.push("race off screen: " + e.className + " " + e.textContent.trim().slice(0, 30)); });
+  const end = document.querySelector('.rc[data-on="end"]');
+  if (end) { const h = R(end.querySelector(".rc-end h1")), top = Math.min(...[...end.querySelectorAll(".rc-win img")].map((e) => R(e).top)); if (top < h.top) bad.push(`podium runs into the heading ${top} < ${h.top}`); if (R(end.querySelector(".rc-foot")).bottom > R(end).bottom + 1) bad.push("podium buttons cut off"); }
   const row = document.querySelector(".chx-card .gx-analogy");
   if (row && innerWidth > 900 && row.scrollWidth > row.clientWidth + 1) bad.push("analogy overflows");
   if (row && innerWidth > 900) { const tops = [...row.children].map((e) => Math.round(R(e).top + R(e).height / 2)); if (Math.max(...tops) - Math.min(...tops) > 12) bad.push("analogy wraps"); }
   if (gx && gx.scrollWidth > gx.clientWidth + 1) bad.push("sideways");
-  if (gx?.matches(".is-play,.is-race,.is-podium") && innerWidth > 720 && gx.scrollHeight > gx.clientHeight + 1) bad.push(`tall +${gx.scrollHeight - gx.clientHeight}`);
+  if (gx?.matches(".is-play,.is-race:not(.is-podium)") && innerWidth > 720 && gx.scrollHeight > gx.clientHeight + 1) bad.push(`tall +${gx.scrollHeight - gx.clientHeight}`);
   const sample = gx?.querySelector("h1,h2,.chx-tile,.chx-title");
   if (sample && !/Fredoka/.test(getComputedStyle(sample).fontFamily)) bad.push("font " + getComputedStyle(sample).fontFamily);
   return bad;
@@ -126,6 +126,10 @@ function measure() {
       }
     };
   });
+  // Keep a handle on the running race: its to(seconds) runs the clock on, so nothing here waits for 40 seconds of racing.
+  await page.addInitScript(() => { let real; Object.defineProperty(window, "CSC_RACE", { get: () => real, set: (v) => { real = { ...v, start: (host, game) => { window.__game = game; return window.__race = v.start(host, game); } }; } }); });
+  const run = (seconds) => page.evaluate((s) => window.__race.to(s), seconds);
+  const watch = async () => { await button("WATCH THE RACE").click(); await page.locator('.rc[data-on="race"]').waitFor({ timeout: 12000 }); };
   const peak = async (ms = 700) => { let v = 0; for (let t = 0; t < ms; t += 50) { v = Math.max(v, await page.evaluate(() => window.__peak())); await page.waitForTimeout(50); } return v; };
   const button = (name) => page.getByRole("button", { name, exact: true });
   const shot = async (name, wait = 600) => {
@@ -189,28 +193,31 @@ function measure() {
     await page.locator("#chx-code").waitFor();
     await shot(`${tag}-join`);
     await fixture("challenge-replay");
-    await button("WATCH THE RACE").click();
-    await page.locator(".chx-road").waitFor();
+    await shot(`${tag}-results`);
+    await watch();
     check(`${tag} race music`, (await peak()) > 0.01);
+    await run(5);
     await button("Pause").click();
-    const held = await page.locator("[data-chx-a]").innerText();
-    await page.waitForTimeout(3200);
-    check(`${tag} pause holds`, held === (await page.locator("[data-chx-a]").innerText()));
+    const bar = () => page.locator(".rc-bar i").evaluate((e) => e.style.transform);
+    const held = await bar();
+    await page.waitForTimeout(700);
+    check(`${tag} pause holds`, held === (await bar()));
     await button("Play").click();
-    await page.locator(".chx-tag em:not([hidden])").first().waitFor({ timeout: 9000 });
-    await shot(`${tag}-race`, 700);
-    await page.locator(".chx-call:not([hidden])").waitFor({ timeout: 6000 });
-    await shot(`${tag}-call`, 500);
-    await button("Question 9").click();
-    await page.locator(".chx-tag em:not([hidden])").first().waitFor({ state: "hidden" });
-    await page.locator(".chx-tag em:not([hidden])").first().waitFor({ timeout: 9000 });
-    await shot(`${tag}-race9`, 1600);
+    await page.waitForTimeout(700);
+    check(`${tag} play goes on`, held !== (await bar()));
+    await shot(`${tag}-race`, 100);
+    for (let i = 0; i < 40 && !(await page.locator(".rc-talk.is-in").count()); i += 1) await run(1);
+    await shot(`${tag}-moment`, 500);
     await button("Skip to the podium").click();
-    await page.locator(".chx-win.is-first").waitFor({ timeout: 6000 });
-    await shot(`${tag}-podium`, 3800);
-    check(`${tag} three on the podium`, (await page.locator(".chx-win").count()) === 3);
-    await page.locator(".chx-after .chx-btn", { hasText: "REPLAY" }).click();
-    await page.locator(".chx-road").waitFor();
+    await page.locator(".rc-win.is-first").waitFor({ timeout: 6000 });
+    await shot(`${tag}-podium`, 3000);
+    check(`${tag} three on the podium`, (await page.locator(".rc-win").count()) === 3);
+    await page.locator(".rc-more .chx-qa").first().locator("summary").click();
+    await shot(`${tag}-questions`, 200);
+    check(`${tag} every question is listed with every pick`, (await page.locator(".rc-more .chx-qa").count()) === 10 && (await page.locator(".rc-more .chx-qa").first().locator("li").count()) === 4);
+    await page.locator(".rc-foot .chx-btn", { hasText: "REPLAY" }).click();
+    await page.locator('.rc[data-on="race"]').waitFor();
+    check(`${tag} replay starts over`, (await page.locator(".rc-step").innerText()) === "On your marks");
     await button("Back to challenges").click();
     await page.locator(".chx-item").first().waitFor();
     await page.waitForTimeout(300);
@@ -290,10 +297,47 @@ function measure() {
     check("a triple tap counts once", db.challenge_answers.length === 1 && db.calls.filter((call) => call[0] === "submit_challenge_answer").length === 1);
     await page.emulateMedia({ reducedMotion: "reduce" });
     await fixture("challenge-replay");
-    await button("WATCH THE RACE").click();
-    await page.locator(".chx-road").waitFor();
+    await watch();
     await page.waitForTimeout(600);
-    check("reduced motion: nothing animates", (await page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running").length)) === 0);
+    const still = () => page.evaluate(() => document.querySelector(".rc canvas").toDataURL("image/webp", .3));
+    const first = await still();
+    await page.waitForTimeout(900);
+    check("reduced motion: nothing animates", (await page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running").length)) === 0 && first === (await still()));
+    check("reduced motion: a big moment is shown as a still", (await page.locator(".rc-talk.is-in").count()) === 1);
+    await button("Skip to the podium").click();
+    await page.locator(".rc-win.is-first").waitFor({ timeout: 6000 });
+    const podium = await still();
+    await page.waitForTimeout(700);
+    check("reduced motion: the podium stands still", podium === (await still()));
+    await page.emulateMedia({ reducedMotion: null });
+
+    // Unusual games: alone, a tie, nobody scoring, and a player who answered nothing.
+    const results = async (name, players, plan) => {
+      seed();
+      db.challenge_players = db.challenge_players.slice(0, players);
+      db.challenge_players.forEach((p, n) => plan[n].forEach((points, q) => points !== null && db.challenge_answers.push({ challenge_id: "c-1", user_id: p.user_id, question_index: q, choice: "A", answer_ms: 4000, correct: points > 0, points })));
+      db.challenges[0].ended_at = new Date().toISOString();
+      await page.goto(`${BASE}?fixture=challenges`);
+      await page.evaluate(() => localStorage.clear());
+      await page.goto(`${BASE}?view=join`);
+      await button("Back to challenges").click();
+      await button("WATCH").click();
+      await watch();
+      for (let i = 0; i < 60 && (await page.locator('.rc[data-on="race"]').count()); i += 1) await run(1);
+      await page.locator(".rc-win.is-first").waitFor({ timeout: 6000 });
+      await shot(`case-${name}`, 3000);
+      return page.locator(".rc-end h1").innerText();
+    };
+    check("alone: You made it!", (await results("alone", 1, [[900, 0, 800, 700, 900]])) === "You made it!");
+    check("a tie says so", (await results("tie", 2, [[900, 0, 800, 700, 900], [900, 0, 800, 700, 900]])) === "It's a tie!");
+    check("nobody scored says so", (await results("zero", 2, [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0]])) === "Nobody scored!");
+    await page.route("**/assets/race/*-run.webp", (r) => r.abort());
+    await fixture("challenge-replay");
+    await button("WATCH THE RACE").click();
+    await page.locator(".rc-win.is-first").waitFor({ timeout: 10000 });
+    check("no pictures: the results still open at the podium", (await page.locator(".rc-end h1").innerText()) === "You win!");
+    await page.unroute("**/assets/race/*-run.webp");
+    check("a player with no answers still races", (await results("absent", 2, [[0, 800, 0, 700, 900], [null, null, null, null, null]])) === "You win!");
   }
   // A full room: 20 players, long names, one who never finished.
   if (!only || only === "room") for (const [tag, w, h] of AUDIT ? SIZES : [["d", 1536, 736], ["m", 390, 844]]) {
@@ -311,16 +355,14 @@ function measure() {
     await button("Back to challenges").click();
     await shot(`${tag}-room-list`);
     await button("WATCH").click();
-    await button("WATCH THE RACE").click();
-    await page.locator(".chx-pick.is-in").last().waitFor({ timeout: 8000 });
-    await page.locator(".chx-tag em:not([hidden])").first().waitFor({ timeout: 9000 });
-    await shot(`${tag}-room-race`, 900);
-    const reach = await page.evaluate(() => { const road = document.querySelector(".chx-road"); road.scrollTop = 9999; const r = road.getBoundingClientRect(), last = [...road.querySelectorAll(".chx-lane")].at(-1).getBoundingClientRect(); return last.bottom <= r.bottom + 2 && road.clientHeight > 100; });
-    check(`${tag} every lane can be reached`, reach);
+    await watch();
+    await run(9);
+    await shot(`${tag}-room-race`, 700);
+    check(`${tag} the race always shows you, with your real place`, await page.evaluate(() => { const me = document.querySelector(".rc-places .is-me"), on = document.querySelectorAll(".rc-places li:not(.is-out)").length; return !me.classList.contains("is-out") && Number(me.querySelector("b").textContent) > 0 && on === (innerWidth > 640 ? 6 : 5); }));
     await button("Skip to the podium").click();
-    await page.locator(".chx-win.is-first").waitFor({ timeout: 6000 });
-    await shot(`${tag}-room-podium`, 1500);
-    check(`${tag} 17 others listed, one unfinished`, (await page.locator(".chx-rest span").count()) === 17 && (await page.getByText(/didn't finish/).count()) === 1);
+    await page.locator(".rc-win.is-first").waitFor({ timeout: 6000 });
+    await shot(`${tag}-room-podium`, 3000);
+    check(`${tag} 17 others listed, one unfinished`, (await page.locator(".chx-rest span").count()) === 17 && (await page.locator(".rc").getByText(/didn't finish/).count()) + (await page.locator(".chx-rest").getByText(/didn't finish/).count()) >= 1);
   }
 
   // The longest questions, choices and explanations of every type, plus figure items.
