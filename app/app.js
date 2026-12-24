@@ -5639,11 +5639,10 @@
   }
 
   function gxBanner(banner, className) {
-    const art = (loop) => `assets/${banner.art}${loop}.webp?v=20261224-bn2`;
-    if (!chMotion()) return `<img class="${className}" src="${art("")}" alt="" />`;
-    return window.CSC_FRAMES?.BANNERS[banner.id]
-      ? `<canvas class="${className}" data-frame="${banner.id}" style="background-image: url('${art("")}')" aria-hidden="true"></canvas>`
-      : `<img class="${className}" src="${art("-a")}" alt="" />`;
+    const still = `assets/${banner.art}.webp?v=20261224-bn3`;
+    return chMotion()
+      ? `<canvas class="${className}" data-frame="${banner.id}" style="background-image: url('${still}')" aria-hidden="true"></canvas>`
+      : `<img class="${className}" src="${still}" alt="" />`;
   }
 
   function gxNewUnlocks(exceptId) {

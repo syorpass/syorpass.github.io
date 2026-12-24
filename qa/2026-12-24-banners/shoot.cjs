@@ -2,8 +2,8 @@
 // node shoot.cjs sheet <ids|all> -> sheets/<id>.png, 24 moments of the loop; the ring shows what your avatar covers on the Me page
 const fs = require("fs"), path = require("path");
 const start = require("../../scripts/qa-edge.cjs");
-const STILL = { "study-notes": .27, "kopi-break": .35, "tricycle-commute": .37 };
-const ART = { "study-notes": "banner-notes", "kopi-break": "banner-kopi", "tricycle-commute": "banner-tricycle" };
+const STILL = { "study-notes": .27, "kopi-break": .35, "tricycle-commute": .37, "rainy-day-review": .57, "summer-break": .215, "pasado-party": .8 };
+const ART = { "study-notes": "banner-notes", "kopi-break": "banner-kopi", "tricycle-commute": "banner-tricycle", "rainy-day-review": "banner-rain", "summer-break": "banner-summer", "pasado-party": "banner-pasado" };
 
 (async () => {
   const [mode, ids = "all"] = process.argv.slice(2);

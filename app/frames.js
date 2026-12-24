@@ -346,6 +346,241 @@ function tricycle(c, t) {
   }
 }
 
+// Rainy Day Review: he blocks the jeepney's splash like a hero, and then the wet dog shakes itself dry on him. The roof pays the dog back.
+const WATER = ["#74c4f4", "#dcf4ff", "#3f97d6"];
+function drop(c, path, q, r) { // a drop of water on its way along path(q), tail behind it
+  const [x, y] = path(q), [bx, by] = path(q - .05);
+  c.save(); c.translate(x, y); c.rotate(Math.atan2(y - by, x - bx));
+  const g = c.createRadialGradient(-r * .1, -r * .35, 0, 0, 0, r * 1.5); g.addColorStop(0, WATER[1]); g.addColorStop(.5, WATER[0]); g.addColorStop(1, WATER[2]);
+  c.beginPath(); c.moveTo(-r * 3, 0); c.quadraticCurveTo(-r * .9, -r * .25, -r * .35, -r * .9); c.arc(0, 0, r * .97, -1.93, 1.93); c.quadraticCurveTo(-r * .9, r * .25, -r * 3, 0); c.fillStyle = g; c.fill(); c.restore();
+}
+function rope(c, x0, y0, x1, y1, w = .0085, sag = 0) {
+  c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo((x0 + x1) / 2, (y0 + y1) / 2 + sag, x1, y1); c.lineCap = "round";
+  for (const [color, k] of [["#a86f2f", 1], ["#e3b36a", .55]]) { c.lineWidth = w * k; c.strokeStyle = color; c.stroke(); }
+}
+const hash = (k, n = 1) => frac(Math.sin(k * 127.1 + n * 311.7) * 43758.55);
+function rain(c, t) {
+  const G = .368, X = .235, D = .785, K = .00126, step = (rate) => Math.floor(t * rate) % 2;
+  const him = (img, ax, o) => put(c, img, X + (o.x ?? 0), G - (o.up ?? 0), K * img.width, o.rot ?? 0, { ay: 1, ax, sx: o.sx, sy: o.sy });
+  const dog = (img, k, o = {}) => put(c, img, D, G - (o.up ?? 0), .00113 * k * img.width, 0, { ay: 1, ax: o.ax ?? .5, sx: o.sx, sy: o.sy });
+  const pop = (a, len = .03) => 1 - .16 * bump(span(t, a, a + len)) + .07 * bump(span(t, a + len, a + 2 * len)); // lands, then springs up
+  scene(c, P.shed);
+  c.lineCap = "round"; c.strokeStyle = "#cfe6ff";
+  const streaks = (from, to, long, alpha, right) => { c.globalAlpha = alpha; c.lineWidth = long * .045; c.beginPath(); for (let k = from; k < to; k++) { const q = frac(t * (16 + k % 5) + hash(k)), y = lerp(-.05, TALL + .02, q), x = hash(k, 2) * right - (y * .16); c.moveTo(x, y); c.lineTo(x - long * .16, y + long); } c.stroke(); c.globalAlpha = 1; };
+  streaks(0, 70, .04, .4, 1.08);
+  c.lineWidth = .0018; for (let k = 0; k < 9; k++) { const q = frac(t * 9 + k / 9), n = Math.floor(t * 9 + k / 9) % 9, r = .022 * out(q); c.globalAlpha = .55 * (1 - q); c.beginPath(); c.ellipse(hash(k, n + 3) * .3, lerp(.33, .382, hash(k, n + 4)), r, r * .28, 0, 0, TAU); c.stroke(); } c.globalAlpha = 1;
+  const PASS = .176, HERO = .28, SHAKE = .44, DONE = .6, DUMP = .8, SELF = .895, DRY = .945;
+  // the dog
+  const shaking = t > SHAKE && t < DONE, thin = t < SHAKE - .02 || t > DUMP + .035;
+  if (thin) dog(P.dogwet, 1, { sy: (t > DUMP ? pop(DUMP + .035) : 1) + .012 * Math.sin(TAU * t * 8), sx: t < SHAKE ? 1 + .012 * Math.sin(t * TAU * 60) * (t > .1 ? 1 : 0) : 1 });
+  else if (t < DONE) dog(step(shaking ? 96 : 40) ? P.dogleft : P.dogright, 1, { ax: step(shaking ? 96 : 40) ? .52 : .6 });
+  else dog(P.dogfluff, 1.08, { sy: pop(DONE) + .02 * Math.sin(TAU * t * 26), sx: 1 + .1 * bump(span(t, DONE, DONE + .04)) });
+  // him
+  const hit = bump(span(t, .215, .265)), wring = t > SELF && t < DRY;
+  if (t < PASS || t >= DRY) him(P.read, .5, { sy: (t >= DRY ? pop(DRY, .015) : 1) + .008 * Math.sin(TAU * t * 10), up: t < PASS ? .008 * bump(span(t, .125, .14)) : 0 });
+  else if (t < HERO) him(P.shield, .68, { x: .016 * hit + .0016 * hit * Math.sin(t * TAU * 160) });
+  else if (t < SHAKE + .025) him(P.hero, .62, { sy: pop(HERO), sx: 1, rot: .02 * Math.sin(TAU * (t - HERO) * 9), up: .012 * Math.abs(Math.sin(span(t, .33, .4) * TAU)) });
+  else if (t < DONE + .005) him(P.flinch, .45, { x: .004 * Math.sin(t * TAU * 70), rot: -.05 * bump(span(t, SHAKE, DONE)) });
+  else him(P.soaked, .5, { sx: wring ? (step(110) ? -1 : 1) : 1, rot: wring ? .05 * (step(110) ? -1 : 1) : 0, sy: (t < .7 ? pop(DONE) : 1) - .015 * bump(span(t, .7, .76)) });
+  // water off the dog, some of it all the way to him
+  for (let k = 0; k < 60; k++) {
+    const far = k % 2, a = SHAKE + .005 + hash(k, 5) * .135, q = span(t, a, a + (far ? .05 : .034)); if (q <= 0 || q >= 1) continue;
+    const vx = far ? -.5 - .1 * hash(k, 6) : lerp(-.26, .2, hash(k, 6)), vy = far ? .02 + .07 * hash(k, 7) : .06 + .14 * hash(k, 7);
+    drop(c, (p) => [D - .04 + vx * p, G - .1 - vy * 4 * p * (1 - p) + (far ? -.03 * p : .06 * p * p)], q, (.0065 + .005 * hash(k, 8)) * (1 - .4 * q));
+  }
+  if (t > DONE && t < DRY) for (let k = 0; k < 5; k++) { const q = frac(t * 13 + k * .37), from = [[-.046, .08], [.026, .13], [-.034, .2], [.054, .12], [.008, .08]][k]; if (!wring) drop(c, (p) => [X + from[0], G - from[1] * (1 - p * p)], q, .0048 * bump(.2 + .8 * q)); }
+  if (wring) for (let k = 0; k < 14; k++) { const q = frac(t * 42 + hash(k)), a = lerp(-2.9, -.25, hash(k, 2)); drop(c, (p) => [X + Math.cos(a) * (.05 + .15 * p), G - .14 + Math.sin(a) * (.06 + .1 * p) + .1 * p * p], q, .0075 * (1 - .7 * q)); }
+  // the jeepney, close by, and the wave it leaves behind
+  const pass = span(t, .125, .205), jx = lerp(1.32, -.42, pass);
+  const wave = span(t, .188, .222), gone = span(t, .222, .262);
+  if (wave > 0 && gone < 1) put(c, P.wall, lerp(-.2, .095, wave) + .012 * gone, G + .012, .34, 0, { ax: 1, ay: 1, sx: 1 - .55 * ease(gone), sy: 1.25 + .25 * bump(gone) - .7 * gone * gone, alpha: 1 - gone ** 3 });
+  for (let k = 0; k < 16; k++) { const a = .218 + .02 * hash(k), q = span(t, a, a + .045); if (q > 0 && q < 1) drop(c, (p) => [.1 - (.05 + .12 * hash(k, 2)) * p, G - .09 - .13 * hash(k, 3) - .24 * p * (1 - p) + .16 * p * p], q, (.0065 + .005 * hash(k, 4)) * (1 - .4 * q)); }
+  if (pass > 0 && pass < 1) put(c, P.jeepside, jx, TALL + .012 - .006 * Math.abs(Math.sin(t * 260)), .56, .008 * Math.sin(t * 300), { ay: 1 });
+  // the full roof lets go
+  const pour = span(t, DUMP, DUMP + .03), end = span(t, DUMP + .035, DUMP + .07), land = span(t, DUMP + .026, DUMP + .085);
+  if (pour > 0 && end < 1) put(c, P.spout, D, .066 + .3 * end, .17, 0, { ay: 1, sy: -2 * out(pour) * (1 - end) });
+  if (land > 0 && land < 1) put(c, P.spout, D, G + .012, .3 * back(span(land, 0, .4)), 0, { ay: 1, sy: 1 - .75 * land ** 2, alpha: 1 - land ** 4 });
+  if (t > .74 && t < DUMP) { const q = frac((t - .74) / .03); drop(c, (p) => [D - .02, lerp(.07, G - .17, p * p)], q, .006); }
+  streaks(60, 78, .055, .4, .24);
+}
+
+// Summer Break: the crab snips the hammock rope, he drops, and he does not even wake up. A coconut pays the crab back and the sea tidies up.
+function beach(c, t) {
+  const G = .372, LX = .066, RY = .117, W = .555, SNIP = [.2, .27, .34], FALL = .35, BONK = .575, SEA = .83, FULL = .92, H = W * P.hammock.height / P.hammock.width;
+  const breath = Math.sin(TAU * t * 5), wake = t >= FULL, since = (a, k, f) => t < a ? 0 : Math.exp(-(t - a) * k) * Math.sin((t - a) * f);
+  scene(c, P.beach);
+  const CUT = .69, RX = .756;
+  if (t < FALL || wake) { // asleep in the hammock, which sinks a little with every snip
+    const done = wake ? 0 : SNIP.filter((s) => t >= s).length, dip = .012 * done + SNIP.reduce((sum, s) => sum + (wake ? 0 : since(s, 60, 300) * .02), 0);
+    const sway = (wake ? .16 * Math.exp(-(t - FULL) * 22) : .16 * Math.exp(-(t + 1 - FULL) * 22)) * Math.sin((wake ? t : t + 1) * 150) + .03 * Math.sin(TAU * t * 3);
+    c.save(); c.translate(LX, RY); c.rotate(dip); c.transform(1, 0, -sway, 1, 0, 0); c.scale(1, 1 + .012 * breath);
+    c.drawImage(P.hammock, -W * .03, -H * .23, W, H); c.restore();
+    const kx = LX + W * .945 * Math.cos(dip), ky = RY + W * .945 * Math.sin(dip) + .002;
+    for (let k = done; k < 3; k++) rope(c, kx, ky, RX, RY + (k - 1) * .003, .0085, .012 + (k - 1) * .003);
+    for (let k = 0; k < done; k++) { rope(c, kx, ky, CUT - .03, ky + (k - .5) * .022, .006); rope(c, RX, RY, CUT + .028, RY + (k - .5) * .02, .006); }
+  } else {
+    rope(c, RX, RY, RX - .012 - .02 * since(FALL, 14, 90), RY + .045);
+    const swing = .95 * Math.exp(-(t - FALL) * 13) * Math.cos((t - FALL) * 62); // the empty hammock swings against the trunk
+    put(c, P.limp, LX - .012, RY - .012, .088, -swing, { ay: .02 });
+    // he falls, bounces once and sleeps on; later the sea picks him up
+    const f = span(t, FALL, FALL + .035), b = bump(span(t, FALL + .035, FALL + .07)), sea = Math.min(G, lerp(TALL + .05, -.12, ease(span(t, SEA, FULL))) + .035);
+    const y = lerp(.29, G, f * f) - .035 * b + (sea - G), rot = lerp(.16, 0, f) + (sea < G ? .05 * Math.sin(t * 120) : 0), bx = .085, w = .5;
+    const thud = span(t, FALL + .035, FALL + .1); if (thud > 0 && thud < 1) for (const [x, size, up] of [[-.02, .085, .01], [.05, .055, .03], [.4, .06, .035], [.47, .09, .012], [.54, .05, .03]]) put(c, P.puff, bx + x + (x - .25) * .16 * out(thud), G - .008 - up * thud, size * bump(.15 + thud * .85), 0, { alpha: .85 });
+    put(c, P.sleeper, bx, y, w, rot, { ax: 0, ay: 1, sy: 1 - .16 * bump(span(t, FALL + .032, FALL + .05)) + .012 * breath });
+  }
+  // the crab: climbs up, snips, cannot believe it, and is hit by a coconut
+  const CW = .27, k = CW / P.crabopen.width, climb = ease(span(t, .05, .14)), CX = .952, CY = .262;
+  if (t > .05 && t < BONK + .012) {
+    const near = SNIP.some((s) => t >= s - .006 && t < s + .022), reach = SNIP.reduce((sum, s) => sum + bump(span(t, s - .03, s + .02)), 0), stare = t > FALL + .06;
+    const img = stare ? P.crabshock : near ? P.crabshut : P.crabopen, hit = span(t, BONK, BONK + .012), hop = .014 * bump(span(t, FALL + .06, FALL + .085));
+    put(c, img, CX + .05 * (1 - climb) - .012 * reach - (stare ? .012 : 0), CY + .36 * (1 - climb) - hop + (stare ? .002 * Math.sin(t * TAU * 12) + .02 : 0), k * img.width, .04 * Math.sin(climb * 22) * (1 - climb) + (climb === 1 && !stare ? .018 * Math.sin(TAU * t * 14) : 0), { ax: 1, ay: 1, sy: 1 - .25 * hit });
+  }
+  if (t >= BONK + .012 && t < FULL) {
+    const slip = span(t, BONK + .012, BONK + .05), sea = Math.min(G, lerp(TALL + .05, -.12, ease(span(t, SEA, FULL))) + .05), sway = Math.sin(TAU * t * 11) * (slip === 1 ? 1 : 0);
+    put(c, P.crabdizzy, .85, lerp(CY + .01, G + .004, slip * slip) + sea - G, k * P.crabdizzy.width, .05 * sway, { ay: 1, sy: 1 - .18 * bump(span(t, BONK + .05, BONK + .07)) });
+    if (slip === 1 && t < SEA + .05) for (let n = 0; n < 3; n++) { const q = frac(t * 7 + n / 3); put(c, P.star, .85 + (n - 1) * .075 + .01 * sway, G - .19 - .03 * q, .034 * bump(.1 + .9 * q), q * 2); }
+  }
+  if (t > BONK - .035 && t < BONK + .1) {
+    const down = span(t, BONK - .035, BONK), off = span(t, BONK, BONK + .1);
+    put(c, P.coconut, .88 - .19 * off, off > 0 ? .04 - .3 * 4 * .25 * Math.sin(off * Math.PI) * .5 + .4 * off * off : lerp(-.06, .04, down * down), .075, -off * 9);
+  }
+  // the sea comes up over everything and leaves it as it was
+  const level = t < SEA ? 1 : wake ? lerp(-.12, TALL + .05, ease(span(t, FULL + .008, 1))) : lerp(TALL + .05, -.12, ease(span(t, SEA, FULL)));
+  if (level < TALL) c.drawImage(P.wave, -.03 + .02 * Math.sin(t * 60), level, 1.06, .58);
+}
+
+// The tarpaulin is real cloth: a sheet of points tied together by threads. The whole loop is worked out once, then lit in 3D.
+const SLIP = [.36, .905], HOIST = [.02, .59], PULL = .085, FLOOR = .368, COLS = 38, ROWS = 13, FRAMES = 390, TX = .258;
+const heave = (x) => (Math.floor(Math.min(x, .999) * 3) + ease(frac(Math.min(x, .999) * 3))) / 3; // three pulls
+function held(t, right) { // how far up a corner is, or null when nobody holds it; the right one slips first
+  const s = right ? 0 : .011, h = right ? .01 : 0, up = (a) => heave(span(t, a + h, a + h + PULL));
+  if (t < HOIST[0] + h || t > SLIP[1] + s) return null;
+  return t < SLIP[0] + s ? up(HOIST[0]) : t < HOIST[1] + h ? null : up(HOIST[1]);
+}
+const covered = (t) => t < .2 ? 1 - span(t, HOIST[0], HOIST[0] + PULL) : t < .5 ? ease(span(t, SLIP[0] + .01, SLIP[0] + .07)) : t < .8 ? 1 - span(t, HOIST[1], HOIST[1] + PULL) : ease(span(t, SLIP[1] + .01, SLIP[1] + .07));
+const settled = (t) => t < .2 ? 1 - span(t, HOIST[0], HOIST[0] + .04) : t < SLIP[1] ? span(t, SLIP[0] + .035, SLIP[0] + .075) * (1 - span(t, HOIST[1], HOIST[1] + .04)) : span(t, SLIP[1] + .035, SLIP[1] + .075); // firm in the air, limp on the ground
+function under(t) { // who is under it: x, height, half width, and how square
+  const s = t > .46 && t < .6 ? bump(span(t, .46, .6)) : 0, dog = span(t, .47, .53), munch = t > .53 && t < .59 ? .008 * Math.abs(Math.sin(t * TAU * 32)) : 0;
+  const all = [[TX, .12 + munch, .138, 6], [.51, .05, .12, 2], [.79 + .014 * s * Math.sin(t * TAU * 16), .158 + .022 * s * Math.sin(t * TAU * 27), .034, 2], [.66 + .014 * s * Math.sin(t * TAU * 13), .138 + .022 * s * Math.sin(t * TAU * 23), .036, 2]];
+  if (dog > 0 && dog < 1) all.push([lerp(.6, .43, dog), .095 * Math.min(1, 5 * dog, 5 - 5 * dog) + .008 * Math.abs(Math.sin(dog * 20)), .05, 2.2]);
+  return all;
+}
+let sheets, loom;
+async function weave() {
+  await part("tarp"); loom = setUpLoom(); // no WebGL 2: this fails and the still picture stays
+  const n = COLS * ROWS, W = .6, H = .21, SUB = 9, dt = 1 / 30 / SUB, p = new Float32Array(n * 3), q = new Float32Array(n * 3), v = new Float32Array(n * 3), nor = new Float32Array(n * 3), free = new Float32Array(n).fill(1), ties = [], out = [];
+  const id = (i, j) => j * COLS + i, tie = (a, b, soft, limp) => ties.push([a, b, Math.hypot(p[a * 3] - p[b * 3], p[a * 3 + 1] - p[b * 3 + 1]), soft / dt / dt, (limp ?? soft) / dt / dt]);
+  for (let j = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++) p.set([.2 + W * i / (COLS - 1), .02 + H * j / (ROWS - 1), .002 * Math.sin(i * .6 + j)], id(i, j) * 3);
+  for (let j = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++) {
+    if (i + 1 < COLS) tie(id(i, j), id(i + 1, j), 0); if (j + 1 < ROWS) tie(id(i, j), id(i, j + 1), 0);
+    if (i + 1 < COLS && j + 1 < ROWS) { tie(id(i, j), id(i + 1, j + 1), 4e-5, 8e-3); tie(id(i + 1, j), id(i, j + 1), 4e-5, 8e-3); }
+    if (i + 2 < COLS) tie(id(i, j), id(i + 2, j), 3e-5, 8e-4); if (j + 2 < ROWS) tie(id(i, j), id(i, j + 2), 3e-5, 8e-4);
+  }
+  const from = Int16Array.from(ties, (x) => x[0]), to = Int16Array.from(ties, (x) => x[1]), lens = Float32Array.from(ties, (x) => x[2]), stiff = Float32Array.from(ties, (x) => x[3]), limps = Float32Array.from(ties, (x) => x[4]);
+  const wideX = Float32Array.from(free, (_, k) => .92 * W * ((k % COLS) / (COLS - 1) - .5)), wideZ = Float32Array.from(free, (_, k) => H * (Math.floor(k / COLS) / (ROWS - 1) - .33));
+  const corners = [[0, false, .2], [COLS - 1, true, .8]], grab = [null, null], START = .25; let rested = performance.now();
+  for (let f = -20; f < FRAMES + 20; f++) {
+    const t0 = START + f / FRAMES, big = 1 + .5 * covered(frac(t0)), bodies = under(frac(t0)), slack = settled(frac(t0)); normals(p, nor);
+    const pull = stiff.map((f, k) => lerp(f, limps[k], slack));
+    for (let s = 0; s < SUB; s++) {
+      const t = frac(t0 + s / SUB / FRAMES), sec = t * 13;
+      corners.forEach(([k, right, x], c) => {
+        const up = held(t, right); free[k] = up === null ? 1 : 0;
+        if (up === null) grab[c] = null; else { grab[c] ??= [p[k * 3], p[k * 3 + 1], p[k * 3 + 2]]; const goal = [x, .026, 0]; for (let a = 0; a < 3; a++) { p[k * 3 + a] = lerp(grab[c][a], goal[a], up); v[k * 3 + a] = 0; } }
+      });
+      const gust = bump(span(t, SLIP[0], SLIP[0] + .075)) + bump(span(t, SLIP[1], SLIP[1] + .075)), loose = free[0] * free[COLS - 1] * (gust ? 1 : .05), calm = loose || held(t, false) < .9 ? 0 : 1.2 * dt; // the air under it opens it out like a blanket
+      for (let k = 0; k < n; k++) {
+        const a = k * 3; if (!free[k]) { q[a] = p[a]; q[a + 1] = p[a + 1]; q[a + 2] = p[a + 2]; continue; }
+        const wind = .1 * Math.sin(sec * 2.1 - p[a] * 9) + .06 * Math.sin(sec * 3.7 + p[a] * 17 + p[a + 1] * 20);
+        const push = ((wind - v[a + 2]) * nor[a + 2] - v[a] * nor[a] - v[a + 1] * nor[a + 1]) * Math.min(1, 5 * dt);
+        for (let b = 0; b < 3; b++) { v[a + b] = (v[a + b] + push * nor[a + b] + (b === 1 ? 1.35 : b ? gust * (30 * (wideZ[k] * big - p[a + 2]) - 5 * v[a + 2]) : loose * (30 * (.5 + wideX[k] * big - p[a]) - 6 * v[a])) * dt) * (.9992 - calm); q[a + b] = p[a + b]; p[a + b] += v[a + b] * dt; }
+      }
+      for (let k = 0; k < ties.length; k++) {
+        const i = from[k], j = to[k], w = free[i] + free[j]; if (!w) continue;
+        const a = i * 3, b = j * 3, x = p[b] - p[a], y = p[b + 1] - p[a + 1], z = p[b + 2] - p[a + 2], d = Math.sqrt(x * x + y * y + z * z) + 1e-9, m = (d - lens[k] * big) / d / (w + pull[k]);
+        const m1 = m * free[i], m2 = m * free[j]; p[a] += x * m1; p[a + 1] += y * m1; p[a + 2] += z * m1; p[b] -= x * m2; p[b + 1] -= y * m2; p[b + 2] -= z * m2;
+      }
+      for (let k = 0; k < n; k++) {
+        const a = k * 3; let grip = 0; if (!free[k]) continue;
+        for (const [x, tall, wide, square] of bodies) {
+          const dx = p[a] - x, dy = p[a + 1] - FLOOR + tall / 2, dz = p[a + 2]; if (Math.abs(dx) > wide || Math.abs(dy) > tall / 2 || Math.abs(dz) > .05) continue;
+          const r = (Math.abs(dx / wide) ** square + Math.abs(dy / tall * 2) ** square + Math.abs(dz / .05) ** square) ** (-1 / square); if (r <= 1 || r > 50) continue;
+          p[a] = x + dx * r; p[a + 1] = FLOOR - tall / 2 + dy * r; p[a + 2] = dz * r; grip = square > 3 ? .3 : .02; // it slides off heads and sags between them
+        }
+        if (p[a + 1] > FLOOR) { p[a + 1] = FLOOR; grip = .5; }
+        for (let b = 0; b < 3; b++) { q[a + b] = lerp(q[a + b], p[a + b], grip); v[a + b] = (p[a + b] - q[a + b]) / dt; }
+      }
+    }
+    if (f >= FRAMES) { const old = out[f - FRAMES], mix = (f - FRAMES) / 20; for (let k = 0; k < p.length; k++) old[k] = lerp(p[k], old[k], mix); } else if (f >= 0) out[f] = p.slice(); // the end runs into the start
+    if (performance.now() - rested > 10) { await new Promise((go) => setTimeout(go)); rested = performance.now(); }
+  }
+  sheets = { frames: out, start: START };
+}
+function normals(p, nor) {
+  for (let j = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++) {
+    const l = (j * COLS + Math.max(0, i - 1)) * 3, r = (j * COLS + Math.min(COLS - 1, i + 1)) * 3, u = (Math.max(0, j - 1) * COLS + i) * 3, d = (Math.min(ROWS - 1, j + 1) * COLS + i) * 3;
+    const ax = p[r] - p[l], ay = p[r + 1] - p[l + 1], az = p[r + 2] - p[l + 2], bx = p[d] - p[u], by = p[d + 1] - p[u + 1], bz = p[d + 2] - p[u + 2];
+    const x = ay * bz - az * by, y = az * bx - ax * bz, z = ax * by - ay * bx, len = Math.hypot(x, y, z) || 1, k = (j * COLS + i) * 3; nor[k] = x / len; nor[k + 1] = y / len; nor[k + 2] = z / len;
+  }
+}
+function drawSheet(c, pos) {
+  if (loom?.gl.isContextLost()) loom = null;
+  loom ??= setUpLoom(); const { gl, spots, sides, nor, count } = loom, w = PX, h = Math.round(PX * TALL), k = gl.canvas;
+  if (k.width < w || k.height < h) { k.width = w; k.height = h; }
+  normals(pos, nor); gl.viewport(0, 0, w, h); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.bindBuffer(gl.ARRAY_BUFFER, spots); gl.bufferData(gl.ARRAY_BUFFER, pos, gl.DYNAMIC_DRAW); gl.bindBuffer(gl.ARRAY_BUFFER, sides); gl.bufferData(gl.ARRAY_BUFFER, nor, gl.DYNAMIC_DRAW);
+  gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_SHORT, 0); c.drawImage(k, 0, k.height - h, w, h, 0, 0, 1, TALL);
+}
+function setUpLoom() {
+  const gl = document.createElement("canvas").getContext("webgl2", { antialias: true }), prog = gl.createProgram();
+  const add = (type, text) => { const sh = gl.createShader(type); gl.shaderSource(sh, "#version 300 es\n" + text); gl.compileShader(sh); gl.attachShader(prog, sh); };
+  add(gl.VERTEX_SHADER, `layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec2 uv; out vec3 side; out vec2 spot;
+    void main() { side = n; spot = uv; gl_Position = vec4(p.x * 2. - 1., 1. - (p.y + .3 * p.z) / ${TALL} * 2., -p.z * 2., 1); }`);
+  add(gl.FRAGMENT_SHADER, `precision highp float; in vec3 side; in vec2 spot; uniform sampler2D art; out vec4 color;
+    void main() { vec4 a = texture(art, spot); if (a.a < .4) discard; vec3 n = normalize(side); bool behind = n.z < 0.; if (behind) { n = -n; a = vec4(.93, .84, .7, 1) * a.a; }
+      float l = dot(n, normalize(vec3(-.62, -.5, .66))) / .638; color = vec4(a.rgb * mix(vec3(.62, .47, .38), vec3(1.), clamp(.25 + .75 * l, .3, 1.12)), a.a); }`);
+  gl.linkProgram(prog); gl.useProgram(prog); gl.enable(gl.DEPTH_TEST);
+  const uv = [], tri = [], fill = (loc, size, data) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); if (data) gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0); return b; };
+  for (let j = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++) { uv.push(i / (COLS - 1), j / (ROWS - 1)); const k = j * COLS + i; if (i + 1 < COLS && j + 1 < ROWS) tri.push(k, k + 1, k + COLS, k + 1, k + COLS + 1, k + COLS); }
+  const spots = fill(0, 3), sides = fill(1, 3); fill(2, 2, uv);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(tri), gl.STATIC_DRAW);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, P.tarp); gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  return { gl, spots, sides, nor: new Float32Array(COLS * ROWS * 3), count: tri.length };
+}
+
+// Pasado Party: the titos hoist the big PASADO tarpaulin, a rope slips, and it lands on the whole family. When it goes up again, the lechon is gone.
+function party(c, t) {
+  const G = FLOOR, low = covered(t), second = t > .5 && t < .97, over = t < HOIST[0] + PULL + .015 || t > SLIP[0] - .002 && t < HOIST[1] + PULL + .015 || t > SLIP[1] - .002;
+  const falling = SLIP.some((s) => t > s && t < s + .1), pulling = HOIST.some((h) => t > h && t < h + PULL + .015), dark = t > .46 && t < HOIST[1] || t < HOIST[0];
+  const f = frac(t - sheets.start + 1) * FRAMES, a = sheets.frames[Math.floor(f) % FRAMES], b = sheets.frames[(Math.floor(f) + 1) % FRAMES], pos = a.map((v, k) => lerp(v, b[k], frac(f)));
+  scene(c, P.street);
+  // the titos on their ladders
+  const tug = pulling ? Math.abs(Math.sin(t * TAU * 20)) : 0, K = .362 / P.titoa.height, slipped = t > SLIP[0] - .004 && t < HOIST[1] - .025 || t > SLIP[1] - .004, sorry = t > SLIP[0] + .03 && t < HOIST[1] - .015 || t > SLIP[1] + .03;
+  put(c, sorry ? P.oops : P.titoa, -.004, G + .012 + .008 * tug, K * (sorry ? P.oops : P.titoa).width, .012 * Math.sin(t * TAU * (sorry ? 5 : 8)), { ax: 0, ay: 1, sy: 1 - .02 * tug });
+  put(c, slipped ? P.panic : P.titob, 1.004, G + .012 + .008 * tug, K * (slipped ? P.panic : P.titob).width, (slipped ? .025 * Math.sin(t * TAU * 24) : -.012 * Math.sin(t * TAU * 8 + 1)), { ax: 1, ay: 1, sy: 1 - .02 * tug });
+  const tarpaulin = () => {
+    drawSheet(c, pos); const r = (COLS - 1) * 3, y = (k) => pos[k + 1] + .3 * pos[k + 2] + .012;
+    if (!sorry) rope(c, .176, .03 + .01 * tug, pos[0] + .008, y(0), .007, .02 * low);
+    if (!slipped) rope(c, .842, .03 + .01 * tug, pos[r] - .008, y(r), .007, .02 * low);
+  };
+  if (!over) tarpaulin();
+  // the family
+  const fig = (img, x, k, up = 0, rot = 0, o) => put(c, img, x, G - up, k * img.width, rot, { ay: 1, ...o }), KB = .208 / P.messy.height, KL = .185 / P.lola.height, duck = 1 - .3 * low;
+  const [,, [BX], [OX]] = under(t);
+  put(c, second ? P.eaten : P.feast, TX, G + .006, .272, 0, { ay: 1, sy: 1 + (second ? .012 * Math.sin(t * TAU * 12) : 0) });
+  if (falling) { fig(P.lolagasp, OX, KL, 0, .02 * Math.sin(t * 160), { sy: duck }); fig(P.gasp, BX, KB * .97, 0, .02 * Math.sin(t * 190), { sy: duck }); }
+  else if (!second && !dark) {
+    const jump = Math.abs(Math.sin(t * TAU * 12));
+    fig(P.lola, OX, KL, .006 * Math.abs(Math.sin(t * TAU * 24)), .03 * Math.sin(t * TAU * 12), { sy: duck + .015 * Math.sin(t * TAU * 48) }); fig(P.joy, BX, KB, .024 * jump, .06 * Math.sin(t * TAU * 12), { sy: duck - .08 * (1 - jump) ** 3 });
+  } else if (t < .74 || dark) { fig(P.lolamessy, OX, KL, 0, .025 * Math.sin(t * TAU * 10), { sy: duck }); fig(P.messy, BX, KB, 0, .02 * Math.sin(t * TAU * 10 + 1), { sy: duck }); }
+  else {
+    const turn = 1 - .12 * bump(span(t, .735, .76));
+    fig(P.slipper, OX - .012, KL * 1.02, .008 * Math.abs(Math.sin(t * TAU * 17)), .05 * Math.sin(t * TAU * 34), { sy: turn }); fig(P.laugh, BX + .004, KB, .006 * Math.abs(Math.sin(t * TAU * 26)), .03 * Math.sin(t * TAU * 13), { sy: turn });
+  }
+  if (over) tarpaulin();
+}
+
 // ms: one loop. parts: the cut-outs it needs. The still pictures (assets/frames/<id>.webp) are for reduced motion and Calm.
 const BORDERS = {
   "starter-ring": { draw: starter, ms: 5600, parts: ["pencil", "line"] },
@@ -361,7 +596,10 @@ const BORDERS = {
 const BANNERS = {
   "kopi-break": { draw: kopi, ms: 7200, parts: ["kopi", "mug", "ouch", "splash", "bag", "bagyay", "brave", "fly", "tuck", "bliss", "puff"] },
   "study-notes": { draw: goat, ms: 9200, parts: ["field", "cloud2", "sheet", "runa", "runb", "dive", "flat", "fleea", "fleeb", "goat", "gape", "chew", "chewb", "gallop", "gather", "puff"] },
-  "tricycle-commute": { draw: tricycle, ms: 8000, parts: ["hill", "cloud2", "trike", "sack", "kid", "hen", "henrun", "puff"] }
+  "tricycle-commute": { draw: tricycle, ms: 8000, parts: ["hill", "cloud2", "trike", "sack", "kid", "hen", "henrun", "puff"] },
+  "rainy-day-review": { draw: rain, ms: 10400, parts: ["shed", "read", "shield", "hero", "flinch", "soaked", "dogwet", "dogleft", "dogright", "dogfluff", "jeepside", "wall", "spout"] },
+  "summer-break": { draw: beach, ms: 11000, parts: ["beach", "hammock", "sleeper", "limp", "crabopen", "crabshut", "crabshock", "crabdizzy", "coconut", "wave", "star", "puff"] },
+  "pasado-party": { draw: party, prep: weave, ms: 13000, parts: ["street", "tarp", "titoa", "titob", "oops", "panic", "joy", "gasp", "messy", "laugh", "lola", "lolagasp", "lolamessy", "slipper", "feast", "eaten"] }
 };
 const ALL = { ...BORDERS, ...BANNERS };
 
@@ -377,7 +615,7 @@ const coming = {}, part = (name) => coming[name] ??= new Promise((done, fail) =>
   const image = new Image(); image.onload = () => { P[name] = image; done(); }; image.onerror = () => { delete coming[name]; fail(new Error(name)); };
   image.src = `assets/frames/parts/${name}.webp?v=20261224-02`;
 });
-const ready = (id) => Promise.all(ALL[id].parts.map(part));
+const ready = (id) => Promise.all([...ALL[id].parts.map(part), ALL[id].prep && (coming[`${id} prep`] ??= ALL[id].prep())]);
 
 const live = new Set(); let queued = 0, last = 0;
 function tick(now) {
@@ -388,7 +626,8 @@ function tick(now) {
   live.forEach((canvas) => {
     const box = canvas.getBoundingClientRect(), id = canvas.dataset.frame;
     if (!box.width || box.bottom < 0 || box.top > window.innerHeight) return;
-    paint(canvas, Math.round(canvas.offsetWidth * Math.min(window.devicePixelRatio || 1, 2)), id, (now % ALL[id].ms) / ALL[id].ms);
+    try { paint(canvas, Math.round(canvas.offsetWidth * Math.min(window.devicePixelRatio || 1, 2)), id, (now % ALL[id].ms) / ALL[id].ms); }
+    catch (error) { live.delete(canvas); console.error(error); return; } // one broken drawing must not stop the others
     canvas.style.backgroundImage = "none"; // the still picture that filled in while the parts loaded
   });
 }
