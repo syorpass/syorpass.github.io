@@ -3494,16 +3494,16 @@
     ["Environment management and protection", "Environment", "General Information"],
     ["Peace and human rights", "Peace and human rights", "General Information"]
   ];
-  // Friends' rounds are a speed game, not a mock (docs/Challenge_Question_Fit_Audit.md): per type, the most characters of
+  // Friends' rounds and Quick Play are a speed game, not a mock (docs/Challenge_Question_Fit_Audit.md): per type, the most characters of
   // question plus choices, the longest choice, an extra filter, and the game timer in seconds. Types not listed never play.
   const chFigure = (question) => question.stimulus?.kind === "figures";
   const CH_GAME_RULES = {
     "Word analogy": { max: 160, secs: 20 },
     "Sentence completion": { max: 160, secs: 20 },
-    "Number sequence": { max: 160, secs: 20 },
+    "Number sequence": { max: 160, secs: (question) => ({ easy: 20, hard: 45 })[question.difficulty] || 30 },
     "Word meaning": { max: 200, choice: 30, secs: 20 },
     "Error recognition": { max: 200, choice: 30, secs: 30 },
-    "Basic operations": { max: 140, secs: 30 },
+    "Basic operations": { max: 140, secs: (question) => question.difficulty === "easy" ? 30 : 45 },
     "Symbolic logic / abstract reasoning": { max: 200, secs: (question) => chFigure(question) ? 45 : 30 },
     "Philippine Constitution": { max: 240, choice: 40, secs: 30 },
     "RA 6713 / Code of Conduct": { max: 240, choice: 40, secs: 30 },
@@ -3802,8 +3802,8 @@
 
   // Questions are drawn at random from the chosen fast types. Ones the host has met before (in mocks, practice, or
   // any challenge they are in) go last, so they repeat only once the fresh ones run out. Items with a long shared
-  // stimulus (reading passages, tables, charts) never qualify, and neither do long ones: a friends' round should read
-  // in a glance. Each type has its own reading limit and game timer (CH_GAME_RULES, about 1,700 items qualify).
+  // stimulus (reading passages, tables, charts) never qualify, and neither do long ones: a friends' round or Quick Play
+  // should read in a glance. Each type has its own reading limit and game timer (CH_GAME_RULES, about 1,700 items qualify).
   function chShort(question) {
     const rule = CH_GAME_RULES[question.cscSkill];
     if (!rule) return false;
@@ -5219,7 +5219,7 @@
   async function soStart(kind, skills, count) {
     if (!skills.length) return showToast("Pick at least one question type.");
     await chLoad();
-    const draw = chDraw(skills, count, false); // solo topic practice keeps long questions; only friends' rounds are short
+    const draw = chDraw(skills, count, kind === "quick"); // Quick Play is short like friends' rounds; topic practice keeps long questions
     if (draw.ids.length < count) return showToast("Not enough questions in those types. Add another type.");
     await soCreate(kind, draw.ids.map((id) => questionsById.get(id)), { skills, timers: kind === "study" ? null : draw.timers });
   }

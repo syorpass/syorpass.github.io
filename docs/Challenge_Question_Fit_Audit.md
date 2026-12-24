@@ -102,9 +102,11 @@ Game timer per type, instead of the exam's `expectedSeconds`:
 
 | Timer | Types |
 |---|---|
-| 20 s | analogy, sentence completion, word meaning, number sequence |
-| 30 s | error recognition, basic operations, letter series, General Information facts |
-| 45 s | figure items, quick math, syllogisms |
+| 20 s | analogy, sentence completion, word meaning, easy number sequences |
+| 30 s | error recognition, medium number sequences, easy basic operations, letter series, General Information facts |
+| 45 s | figure items, quick math, syllogisms, hard number sequences, medium and hard basic operations |
+
+Since 2026-12-25 Quick Play uses the same eligibility and timers (`chDraw(..., short)`), and the maths timers follow difficulty.
 
 ## Quantity (50 / 100 / Custom up to 200)
 

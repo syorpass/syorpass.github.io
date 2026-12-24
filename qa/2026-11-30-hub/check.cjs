@@ -20,7 +20,7 @@ const EXPECTED = [
   "hub d: fits without scrolling", "hub d: nothing sideways or clipped", "hub d: Today strip clear of cards, no characters in the corners", "hub d: four modes and Quick Play", "hub d: only the Quick Play icon loops", "hub d: reduced motion keeps them still", "hub d: level from history",
   "fix: home card counts the pile", "fix: wrong and flagged counted once each", "fix: oldest first with where it was missed", "fix: passage beside the question",
   "fix: passage and answers fit without scrolling", "fix: end screen shows the pile shrinking", "fix: XP is 15 per fix", "fix: the missed one stays in the pile",
-  "quick: countdown then question 1", "quick: clock and points shown", "quick: answer saved to the database", "quick: reload resumes at question 3",
+  "quick: countdown then question 1", "quick: clock and points shown", "quick: only short questions on short clocks", "quick: answer saved to the database", "quick: reload resumes at question 3",
   "quick: finish saves a submitted attempt", "end: score, XP and level shown", "end: answers list reachable by wheel", "end: explanation opens",
   "end: XP gain matches the rule", "hub: XP went up by the gain", "setup: fits without scrolling", "study: no clock, no points",
   "study: explanation after each answer", "offline finish: says not saved, keeps trying", "offline finish: saved after retry",
@@ -193,6 +193,8 @@ function fits() {
     await answerTile(1);
     await page.waitForTimeout(2600);
     const attempt = db.attempts.find((a) => a.options?.solo?.kind === "quick");
+    const quickSet = db.answers.filter((x) => x.attempt_id === attempt?.id), size = (x) => x.prompt.length + x.choices.reduce((sum, choice) => sum + choice.text.length, 0);
+    check("quick: only short questions on short clocks", quickSet.length === 10 && quickSet.every((x) => size(x) <= 240) && attempt.options.solo.timers.every((secs) => secs >= 20 && secs <= 45), `${quickSet.map(size)} | ${attempt?.options.solo.timers}`);
     check("quick: answer saved to the database", attempt && attempt.options?.solo?.kind === "quick" && db.answers.filter((x) => x.attempt_id === attempt.id && (x.selected_choice || x.skipped)).length === 2);
     await open();
     await button("CONTINUE").click();
