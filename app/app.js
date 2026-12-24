@@ -2,8 +2,6 @@
   "use strict";
 
   const TOTAL_TIME_SECONDS = 3 * 60 * 60 + 10 * 60;
-  const COCKPIT_WIDTH = 1672;
-  const COCKPIT_HEIGHT = 942;
   const PASSING_PERCENT = 80;
   const SYNC_INTERVAL_MS = 3500;
   const PAPER_POLL_INTERVAL_MS = 7000;
@@ -173,8 +171,6 @@
   root.dataset.inputMode = "pointer";
 
   function boot() {
-    syncCockpitScale();
-    window.addEventListener("resize", syncCockpitScale, { passive: true });
     window.addEventListener("beforeunload", () => {
       persistCurrentAttemptRecovery();
       flushDirty({ immediate: true });
@@ -206,13 +202,6 @@
   function focusActiveDialog() {
     const dialog = root.querySelector("[role='dialog'], [role='alertdialog']");
     if (dialog && !dialog.contains(document.activeElement)) dialog.focus({ preventScroll: true });
-  }
-
-  function syncCockpitScale() {
-    const desktop = window.innerWidth >= 1100;
-    const scale = desktop ? Math.min(window.innerWidth / COCKPIT_WIDTH, window.innerHeight / COCKPIT_HEIGHT) : 1;
-    root.style.setProperty("--cockpit-scale", String(scale));
-    root.classList.toggle("cockpit-desktop", desktop);
   }
 
   async function init() {
@@ -1522,9 +1511,8 @@
   }
 
   function gxPublicPage(content, { bare = false } = {}) {
-    const theme = gxTheme();
     return `
-      <div class="gx" data-theme="${theme}">
+      <div class="gx" data-theme="dark">
         <div class="gx-page">
           <header class="gx-appbar">
             ${gxBrand()}
@@ -1635,11 +1623,6 @@
 
   // ---- Game-style exam screen (game.css). Reuses the existing data-action / data-choice / data-goto wiring. ----
   const GX_TONES = { "General Information": "general", "Verbal Ability": "verbal", "Numerical Ability": "numerical", "Analytical Ability": "analytical" };
-
-  // One night look for the whole app (redesign plan, 2026-11-29); the light theme was retired.
-  function gxTheme() {
-    return "dark";
-  }
 
   function gxTone(section) {
     return GX_TONES[section] || "numerical";
@@ -2048,7 +2031,6 @@
     const practice = attempt.mode === "practice";
     const checked = practice && gxChecked(current);
     const locked = attempt.status !== "in_progress" || paperMode || checked;
-    const theme = gxTheme();
     const primary = paperMode
       ? (isLast ? { action: "open-paper-finish", label: "FINISH ANSWERING" } : { action: "next-question", label: "NEXT" })
       : practice && current.selected_choice ? { action: "gx-check", label: "CHECK" }
@@ -2057,7 +2039,7 @@
     const timerValue = attempt.mode === "practice" ? "Untimed" : attempt.options?.showTimer === false ? "Hidden" : formatDuration(remaining);
     const itemNo = current.display_number || current.position + 1;
     return `
-      <div class="gx${paperMode ? " is-paper" : ""}" data-theme="${theme}">
+      <div class="gx${paperMode ? " is-paper" : ""}" data-theme="dark">
         ${paperMode ? `<div class="gx-paperworld" aria-hidden="true"><img src="assets/challenge/town.webp" alt="" /></div>` : ""}
         <section class="gx-exam ${isPaused ? "is-paused" : ""} ${current.stimulus && current.stimulus.kind !== "figures" ? "has-stim" : ""}">
           <header class="gx-top">
@@ -2268,7 +2250,6 @@
     const rect = column.getBoundingClientRect();
     const wrap = document.createElement("div");
     wrap.className = "gx gx-fx-ghosts";
-    wrap.dataset.theme = gx.dataset.theme || "dark";
     wrap.setAttribute("aria-hidden", "true");
     wrap.inert = true;
     const ghost = column.cloneNode(true);
@@ -2487,7 +2468,7 @@
     const total = attempt.total_questions;
     const left = total - answeredCount(attempt);
     const remaining = Math.max(0, timeRemaining(attempt));
-    const accent = gx.dataset.theme === "light" ? "#9a6a00" : gxFxVar(gx, "--primary");
+    const accent = gxFxVar(gx, "--primary");
     const copy = {
       25: ["Quarter done", `${total - left} of ${total} answered`],
       50: ["Halfway", `${left} to go${attempt.total_time_seconds ? ` · about ${Math.round(remaining / Math.max(1, left))} s each` : ""}`],
@@ -2518,7 +2499,7 @@
     playSound("fanfare");
     const remaining = Math.max(0, timeRemaining(attempt));
     const flags = flaggedCount(attempt);
-    const accent = gx.dataset.theme === "light" ? "#9a6a00" : gxFxVar(gx, "--primary");
+    const accent = gxFxVar(gx, "--primary");
     const spare = attempt.total_time_seconds ? `${formatDuration(remaining)} to spare · ` : "";
     if (level === "full" && !gxReducedMotion()) {
       playSound("boom");

@@ -58,7 +58,7 @@ function safeName(value) {
 }
 
 function buildMetadata() {
-  const files = ["app/index.html", "app/app.js", "app/cockpit-theme.css", "app/v5-production.css"];
+  const files = ["app/index.html", "app/app.js", "app/styles.css", "app/game.css", "app/challenge.css"];
   const hash = crypto.createHash("sha256");
   files.forEach((file) => hash.update(fs.readFileSync(path.resolve(file))));
   const html = fs.readFileSync(path.resolve("app/index.html"), "utf8");
