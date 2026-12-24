@@ -262,6 +262,90 @@ function parol(c, t) {
   if (n > .01) put(c, P.hundred, 0, .335, .27 * n, .07 * Math.sin(span(t, .79, .93) * TAU * 2) * (1 - span(t, .79, .93)));
 }
 
+// ---- Banners: the same idea on a wide strip. x runs 0 to 1 and y 0 to .385 from the top left corner. ----
+// On the Me page your avatar covers the middle (x .2 to .8) from y .17 down, so the story plays over the top and at the sides.
+const TALL = 208 / 540, scene = (c, img) => c.drawImage(img, 0, 0, 1, TALL);
+
+// Kopi Break: a nervous pandesal jumps out of its paper bag, right over your avatar, into the coffee. Then it never wants to leave.
+function kopi(c, t) {
+  const JUMP = .27, HIT = .43, MX = .135, BX = .868, BASE = .362, MW = .21, BW = .185, S = .125, MH = MW * P.mug.height / P.mug.width, BH = BW * P.bag.height / P.bag.width;
+  const kick = t >= HIT ? Math.exp(-(t - HIT) * 26) * Math.sin((t - HIT) * 120) : 0, wet = t >= HIT && t < .6, brim = BASE - MH * .86;
+  scene(c, P.kopi);
+  // the next diver climbs up behind the pile, hops on top of it, and has second thoughts
+  const seat = BASE - BH * .95, climb = span(t, .74, .81), drop = span(t, .81, .85), down = bump(span(t, .2, JUMP + .02)), fear = t > .87 || t < .19 ? 1 : 0;
+  const diver = (y, o) => put(c, P.brave, BX + .0022 * fear * Math.sin(t * TAU * 70), y, S * P.brave.width / P.fly.width, 0, { ay: 1, ...o });
+  if (climb > 0 && climb < 1) diver(lerp(seat + .11, seat - .045, ease(climb)));
+  const cheer = t > HIT && t < .7, hop = cheer ? .012 * Math.abs(Math.sin(t * TAU * 9)) : 0, sink = .05 * down + .05 * bump(span(t, .85, .89));
+  put(c, cheer ? P.bagyay : P.bag, BX, BASE - hop, BW, cheer ? .025 * Math.sin(t * TAU * 9) : 0, { ay: 1, sy: 1 - sink + .06 * bump(span(t, JUMP, JUMP + .06)) });
+  if (t < JUMP || climb === 1) diver(seat - .045 * (climb === 1 ? 1 - drop * drop : 0) + BH * sink, { sy: 1 - .2 * down, sx: 1 + .1 * down });
+  const jumpUp = wet ? .018 * bump(span(t, HIT, HIT + .07)) : 0;
+  put(c, wet ? P.ouch : P.mug, MX, BASE - jumpUp, MW, .05 * kick, { ay: 1, sx: 1 + .06 * kick, sy: 1 - .08 * kick + .008 * Math.sin(TAU * t * 3) });
+  const up = back(span(t, .56, .64)) * (1 - ease(span(t, .93, .99))), rock = Math.sin(TAU * t * 5);
+  if (up > .01) { c.save(); c.beginPath(); c.rect(0, 0, 1, brim + .006); c.clip(); put(c, P.bliss, MX + .021, brim + .006 + S * .8 * (1 - up) + .002 * rock, S * 1.2, .03 * rock, { ay: 1 }); c.restore(); }
+  if (t >= JUMP && t < HIT) {
+    const q = span(t, JUMP, HIT), x = lerp(BX, MX + .01, q), y = lerp(seat - S * .3, brim, q) - .14 * 4 * q * (1 - q), tuck = q > .66;
+    put(c, tuck ? P.tuck : P.fly, x, Math.max(y, .055), S * (tuck ? P.tuck.width / P.fly.width : 1), tuck ? -TAU * 1.5 * span(q, .66, 1) : -.25 * Math.sin(q * 9) - .1, tuck ? {} : { sy: 1 + .07 * Math.sin(t * TAU * 40) });
+  }
+  const s = span(t, HIT, .56);
+  if (s > 0 && s < 1) {
+    put(c, P.splash, MX + .005, brim + .02, .25 * bump(.2 + .8 * s), 0, { ay: 1, sy: 1.15 - .5 * s });
+    for (let k = 0; k < 7; k++) { const vx = (k - 2.4) * .075, x = MX + vx * s * 1.5, y = brim - (.34 + .05 * (k % 3)) * s + .62 * s * s; ball(c, x, y, .0085 * (1 - .4 * s) * (1 + (k % 2) * .4), "#8a4a21", "#c98448", "#4f260e"); }
+  }
+  if (t < .26 || t > .66) for (let k = 0; k < 2; k++) { const q = frac(t * 4 + k / 2); put(c, P.puff, MX + (k - .5) * .05 + .008 * Math.sin(q * 7), brim - .02 - .07 * q, .035 * bump(.1 + q * .9), 0, { alpha: .5 }); }
+}
+
+// Study Notes: the wind takes your yellow pad, the goat eats it sheet by sheet, and then it sees the rest in your backpack.
+function goat(c, t) {
+  const G = .351, K = .001125, HOME = .955, SNAP = [.17, .25, .33, .5], JUMP = .36, LAND = .46, SEE = .66;
+  const who = (img, x, y, rot = 0, o) => put(c, img, x, y, K * img.width, rot, { ay: 1, ...o }), step = (rate) => Math.floor(t * rate) % 2, pace = (rate) => Math.abs(Math.sin(t * rate * Math.PI));
+  scene(c, P.field);
+  for (const [x, y, w, k] of [[.2, .05, .15, 1], [.62, .075, .11, 2]]) put(c, P.cloud2, x + .012 * Math.sin(TAU * (t + k * .3)), y, w);
+  // the student: runs after the notes, dives, misses, lies there, and then has to run the other way
+  const flee = span(t, .7, .9), dust = (x, q) => { for (let k = -1; k < 2; k++) put(c, P.puff, x + k * .05 * (.4 + q), G - .012 - .02 * q, .06 * bump(.15 + q * .85), 0, { alpha: .8 }); };
+  if (t > .02 && t < JUMP) who(step(64) ? P.runa : P.runb, lerp(-.14, .36, span(t, .02, JUMP)), G - .014 * pace(64), .04 * Math.sin(t * 90));
+  else if (t >= JUMP && t < LAND) { const q = span(t, JUMP, LAND); who(P.dive, lerp(.36, .55, q), G - .3 * q * (1 - q) - .02 * (1 - q), lerp(-.22, .1, q)); }
+  else if (t >= LAND && flee === 0) { const hop = bump(span(t, SEE + .01, .7)); who(P.flat, .55 + .04 * back(span(t, LAND, .53)), G + .004 - .035 * hop, 0, { sy: 1 - .2 * bump(span(t, LAND, LAND + .04)) + .025 * Math.sin(t * TAU * 11) }); }
+  else if (flee > 0 && flee < 1) who(step(72) ? P.fleea : P.fleeb, lerp(.6, -.18, flee ** 1.25), G - .016 * pace(72), .04 * Math.sin(t * 100));
+  const slide = span(t, LAND - .005, LAND + .07); if (slide > 0 && slide < 1) dust(.6 + .05 * slide, slide);
+  // the goat, held by its tail end so that it stays put between poses
+  const come = span(t, 0, .1), chase = span(t, .74, .985), fed = SNAP.filter((s) => t >= s), since = t - (fed.at(-1) ?? 9), next = SNAP.some((s) => t > s - .035 && t < s);
+  const munch = since > 0 && t < SEE - .03, bite = munch ? bump(span(since, 0, .03)) : 0, grind = munch ? Math.sin(t * TAU * 26) : 0;
+  const pose = come < 1 || chase > 0 ? (step(chase > 0 ? 62 : 40) ? P.gallop : P.gather) : next ? P.gape : munch ? (since < (fed.length === 4 ? .1 : .045) ? P.chew : P.chewb) : P.goat;
+  const gx = chase > 0 ? lerp(HOME, -.03, chase ** 1.35) : lerp(1.24, HOME, come), hop = come < 1 || chase > 0 ? .02 * pace(chase > 0 ? 62 : 40) : .04 * bump(span(t, SEE, SEE + .04));
+  if (chase < 1) who(pose, gx + (pose === P.gallop ? .048 : 0), G + .004 - hop, 0, { ax: 1, sy: 1 - .07 * bite + .016 * grind, sx: 1 + .05 * bite - .01 * grind });
+  // the notes: three fly straight into its mouth; the last one waits just out of reach
+  const page = (x, y, rot, k, size = .1) => put(c, P.sheet, x, y, size, rot, { sx: .8 + .2 * Math.cos(t * 60 + k * 2), sy: .85 + .15 * Math.sin(t * 47 + k) });
+  SNAP.slice(0, 3).forEach((snap, k) => { const q = span(t, snap - .17, snap); if (q > 0 && q < 1) page(lerp(-.06, .79, q), lerp(.13 + .03 * (k % 2), .2, q ** 3) + .04 * Math.sin(q * 9 + k * 2) * (1 - q), .5 * Math.sin(q * 10 + k), k, .1 - .035 * span(q, .9, 1)); });
+  if (t > .19 && t < SNAP[3]) {
+    const q = span(t, .19, .37), tease = span(t, .37, .43), gust = span(t, .43, .468), drop = span(t, .468, SNAP[3]);
+    page(lerp(-.06, .64, q) + .05 * tease + .08 * gust + .02 * drop, lerp(.1, .17, q) + .035 * Math.sin(q * 9) * (1 - q) + .04 * tease - .15 * ease(gust) + .14 * drop * drop, .4 * Math.sin(t * 60), 5, .105 - .03 * span(drop, .7, 1));
+  }
+}
+
+// Tricycle Commute: far too many passengers. It crawls up the hill, slips back, and only gets over when everyone leans in.
+function tricycle(c, t) {
+  // the road in the picture, measured: u is how far from the top of the hill
+  const ROAD = (x) => { const u = Math.min(1, Math.abs(x - .5) * 2) ** 2; return .197 + .172 * u * (1.146 + .634 * u - .78 * u * u); };
+  const tilt = (x) => Math.atan2(ROAD(x + .06) - ROAD(x - .06), .12), W = .205, H = W * P.trike.height / P.trike.width;
+  scene(c, P.hill);
+  for (const [x, y, w, k] of [[.17, .05, .15, 1], [.84, .085, .11, 2]]) put(c, P.cloud2, x + .012 * Math.sin(TAU * (t + k * .3)), y, w);
+  const slip = ease(span(t, .4, .48)), heave = span(t, .53, .7), go = span(t, .7, .87), idle = t > .48 && t < .53;
+  const x = t < .4 ? lerp(-.12, .33, 1 - (1 - span(t, 0, .4)) ** 1.5) + .006 * Math.sin(t * 130) : t < .53 ? lerp(.33, .2, slip) : t < .7 ? lerp(.2, .52, ease(heave)) : lerp(.52, 1.2, go * go * .7 + go * .3);
+  const lean = t < .53 ? -.14 * bump(slip) : .2 * bump(heave), fly = bump(go), chug = Math.sin(t * TAU * 40) * (idle ? .3 : 1);
+  if (t < .4 || (t > .52 && t < .72)) for (let k = 0; k < 4; k++) { const q = frac(t * 13 + k / 4), px = x - .1 - q * .06; if (px > .01) put(c, P.puff, px, ROAD(px) - .02 - .045 * q, .045 * bump(.15 + q * .85), 0, { alpha: .85 }); }
+  c.save(); c.translate(x, ROAD(x) + .01); c.rotate(tilt(x));
+  // d: how loosely each one hangs on
+  const ride = (img, px, k, d, lag, up = 0) => put(c, img, px + lean * .08 * d - .02 * d * fly, -H * (.985 + up) - .02 * d * fly + .0025 * d * Math.sin(t * TAU * 40 - lag), H * k * img.width / img.height, lean * d - .22 * d * fly + .025 * Math.sin(t * TAU * 20 + lag), { ay: 1 });
+  ride(P.sack, -.055, .42, .5, 1); ride(P.kid, .03, .54, .9, 2);
+  if (t < .42) ride(P.hen, -.056, .44, 1, 3, .36);
+  put(c, P.trike, 0, 0, W, 0, { ay: 1, sy: 1 - .012 * Math.abs(chug) });
+  c.restore();
+  if (t >= .42) { // the hen fell off in the slip: it sits there stunned, then runs after them
+    const fall = span(t, .42, .51), run = span(t, .7, 1), hx = lerp(lerp(.26, .062, 1 - (1 - fall) ** 2), 1.12, run ** 1.15), hen = run > 0 ? P.henrun : P.hen, tall = H * lerp(.44, .6, fall);
+    put(c, hen, hx, ROAD(hx) + .008 - (1 - fall) * .14 - .05 * bump(fall) - (run > 0 ? .018 * Math.abs(Math.sin(run * 42)) : 0) - (fall < 1 ? tall / 2 : 0), tall * hen.width / hen.height, fall < 1 ? -TAU * ease(fall) : tilt(hx) + (run > 0 ? .1 * Math.sin(run * 84) : 0), { ay: fall < 1 ? .5 : 1 });
+  }
+}
+
 // ms: one loop. parts: the cut-outs it needs. The still pictures (assets/frames/<id>.webp) are for reduced motion and Calm.
 const BORDERS = {
   "starter-ring": { draw: starter, ms: 5600, parts: ["pencil", "line"] },
@@ -274,19 +358,26 @@ const BORDERS = {
   "rainbow-road": { draw: rainbow, ms: 5200, parts: ["jeep", "block", "star", "puff"] },
   "perfect-100": { draw: parol, ms: 6000, parts: ["point", "tassel", "hundred", "star"] }
 };
+const BANNERS = {
+  "kopi-break": { draw: kopi, ms: 7200, parts: ["kopi", "mug", "ouch", "splash", "bag", "bagyay", "brave", "fly", "tuck", "bliss", "puff"] },
+  "study-notes": { draw: goat, ms: 9200, parts: ["field", "cloud2", "sheet", "runa", "runb", "dive", "flat", "fleea", "fleeb", "goat", "gape", "chew", "chewb", "gallop", "gather", "puff"] },
+  "tricycle-commute": { draw: tricycle, ms: 8000, parts: ["hill", "cloud2", "trike", "sack", "kid", "hen", "henrun", "puff"] }
+};
+const ALL = { ...BORDERS, ...BANNERS };
 
 function paint(canvas, size, id, t) {
-  if (canvas.width !== size) canvas.width = canvas.height = size;
+  const wide = id in BANNERS, half = wide ? 0 : size / 2;
+  if (canvas.width !== size) { canvas.width = size; canvas.height = wide ? Math.round(size * TALL) : size; }
   const c = canvas.getContext("2d"); PX = size;
-  c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, size, size); c.setTransform(size, 0, 0, size, size / 2, size / 2);
-  c.imageSmoothingQuality = "high"; BORDERS[id].draw(c, t);
+  c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, size, size); c.setTransform(size, 0, 0, size, half, half);
+  c.imageSmoothingQuality = "high"; ALL[id].draw(c, t);
 }
 
 const coming = {}, part = (name) => coming[name] ??= new Promise((done, fail) => {
   const image = new Image(); image.onload = () => { P[name] = image; done(); }; image.onerror = () => { delete coming[name]; fail(new Error(name)); };
   image.src = `assets/frames/parts/${name}.webp?v=20261224-02`;
 });
-const ready = (id) => Promise.all(BORDERS[id].parts.map(part));
+const ready = (id) => Promise.all(ALL[id].parts.map(part));
 
 const live = new Set(); let queued = 0, last = 0;
 function tick(now) {
@@ -297,13 +388,13 @@ function tick(now) {
   live.forEach((canvas) => {
     const box = canvas.getBoundingClientRect(), id = canvas.dataset.frame;
     if (!box.width || box.bottom < 0 || box.top > window.innerHeight) return;
-    paint(canvas, Math.round(canvas.offsetWidth * Math.min(window.devicePixelRatio || 1, 2)), id, (now % BORDERS[id].ms) / BORDERS[id].ms);
+    paint(canvas, Math.round(canvas.offsetWidth * Math.min(window.devicePixelRatio || 1, 2)), id, (now % ALL[id].ms) / ALL[id].ms);
     canvas.style.backgroundImage = "none"; // the still picture that filled in while the parts loaded
   });
 }
 
 window.CSC_FRAMES = {
-  BORDERS, ready, paint,
+  BORDERS, BANNERS, ready, paint,
   // Bring every border canvas under this element to life. If its parts do not load, its still picture stays.
   start(root) {
     root.querySelectorAll("canvas[data-frame]").forEach((canvas) => {

@@ -17,14 +17,14 @@ const BASE = `http://127.0.0.1:${server.address().port}/index.html`;
 
 // Every check is declared up front; a missing or unexpected name fails the run.
 const EXPECTED = [
-  "hub d: fits without scrolling", "hub d: nothing sideways or clipped", "hub d: Today strip clear of cards and characters", "hub d: four modes and Quick Play", "hub d: icons and characters loop", "hub d: reduced motion keeps them still", "hub d: level from history",
+  "hub d: fits without scrolling", "hub d: nothing sideways or clipped", "hub d: Today strip clear of cards, no characters in the corners", "hub d: four modes and Quick Play", "hub d: only the Quick Play icon loops", "hub d: reduced motion keeps them still", "hub d: level from history",
   "fix: home card counts the pile", "fix: wrong and flagged counted once each", "fix: oldest first with where it was missed", "fix: passage beside the question",
   "fix: passage and answers fit without scrolling", "fix: end screen shows the pile shrinking", "fix: XP is 15 per fix", "fix: the missed one stays in the pile",
   "quick: countdown then question 1", "quick: clock and points shown", "quick: answer saved to the database", "quick: reload resumes at question 3",
   "quick: finish saves a submitted attempt", "end: score, XP and level shown", "end: answers list reachable by wheel", "end: explanation opens",
   "end: XP gain matches the rule", "hub: XP went up by the gain", "setup: fits without scrolling", "study: no clock, no points",
   "study: explanation after each answer", "offline finish: says not saved, keeps trying", "offline finish: saved after retry",
-  "progress: level and XP by source", "setup: passages and charts offered, old Practice link gone", "passages: a set comes whole and shows beside the question", "me: locker opens from the top bar", "me: avatars animate, top bar still", "me: back arrow to the page it came from", "me: borders preview without your avatar", "me: every border on screen moves", "me: wear saves to the account", "me: top bar wears it after a reload", "hub m: tab bar at the bottom", "hub m: nothing sideways", "fix m: passage scrolls in its own panel", "fix m: answers reachable by wheel", "charts m: chart and table show whole", "phone: every page fits sideways", "old practice links and buttons lead to the hub", "no page errors"
+  "progress: level and XP by source", "setup: passages and charts offered, old Practice link gone", "passages: a set comes whole and shows beside the question", "setup: word problems and assumptions offered", "paragraph order: sentences readable", "me: locker opens from the top bar", "me: avatars animate, top bar still", "me: back arrow to the page it came from", "me: borders preview without your avatar", "me: every border on screen moves", "me: wear saves to the account", "me: top bar wears it after a reload", "hub m: tab bar at the bottom", "hub m: nothing sideways", "fix m: passage scrolls in its own panel", "fix m: answers reachable by wheel", "charts m: chart and table show whole", "phone: every page fits sideways", "old practice links and buttons lead to the hub", "no page errors"
 ];
 const results = new Map();
 const check = (name, ok, detail = "") => { if (results.has(name)) throw new Error(`duplicate check ${name}`); results.set(name, Boolean(ok)); if (!ok) console.log("FAIL", name, detail); };
@@ -131,14 +131,14 @@ function fits() {
       const box = (e) => e.getBoundingClientRect();
       const today = box(document.querySelector(".chx-today"));
       const hit = (r) => r.left < today.right && r.right > today.left && r.top < today.bottom && r.bottom > today.top;
-      const others = [...document.querySelectorAll(".chx-mode, .chx-crowd.is-hub img")].map(box).filter((r) => r.width);
-      return { pets: document.querySelectorAll(".chx-crowd.is-hub img").length, hits: others.filter(hit).length, text: document.querySelector(".chx-today").innerText.replace(/\s+/g, " ") };
+      const others = [...document.querySelectorAll(".chx-mode")].map(box).filter((r) => r.width);
+      return { pets: document.querySelectorAll(".chx-hub ~ .chx-crowd").length, hits: others.filter(hit).length, text: document.querySelector(".chx-today").innerText.replace(/\s+/g, " ") };
     });
-    check("hub d: Today strip clear of cards and characters", clash.pets === 6 && !clash.hits && /This week/i.test(clash.text) && /Last Real Exam/i.test(clash.text), JSON.stringify(clash));
+    check("hub d: Today strip clear of cards, no characters in the corners", clash.pets === 0 && !clash.hits && /This week/i.test(clash.text) && /Last Real Exam/i.test(clash.text), JSON.stringify(clash));
     check("hub d: four modes and Quick Play", (await page.locator(".chx-mode").count()) === 4 && (await button("PLAY").isVisible()));
-    const loops = () => page.evaluate(() => [".chx-mode img", ".chx-quickart", ".chx-crowd.is-hub img", ".chx-top .lk-in img"].map((q) => [...document.querySelectorAll(q)].filter((e) => e.getAnimations().some((x) => x.effect.getTiming().iterations === Infinity)).length));
+    const loops = () => page.evaluate(() => [".chx-mode img", ".chx-quickart", ".chx-top .lk-in img"].map((q) => [...document.querySelectorAll(q)].filter((e) => e.getAnimations().some((x) => x.effect.getTiming().iterations === Infinity)).length));
     const moving = await loops();
-    check("hub d: icons and characters loop", moving[0] === 0 && moving[1] === 1 && moving[2] >= 6 && moving[3] === 0, moving.join(",")); // top-bar avatar is the still; the big ones animate in the image itself
+    check("hub d: only the Quick Play icon loops", moving[0] === 0 && moving[1] === 1 && moving[2] === 0, moving.join(",")); // top-bar avatar is the still; the big ones animate in the image itself
     await page.emulateMedia({ reducedMotion: "reduce" });
     const still = await loops();
     await page.emulateMedia({ reducedMotion: null });
@@ -269,6 +269,28 @@ function fits() {
     check("passages: a set comes whole and shows beside the question", passageIds.length === 10 && (await page.locator(".chx-stimbox").innerText()).trim().length > 80, `${passageIds.length}`);
     await shot("passage-d");
     for (let i = 0; i < 10; i += 1) { if (i) await button("NEXT").click(); await answerTile(i % 4); }
+    await button("FINISH").click();
+    await page.locator(".chx-saveline").waitFor({ state: "detached", timeout: 6000 }).catch(() => {});
+
+    // The longer types (2026-12-24). Paragraph order: the sentences must be readable on the paper card (they were dark on dark).
+    await button("HOME").click();
+    await page.getByRole("button", { name: /Practice a topic/ }).click();
+    await page.locator('[data-so-skill="Paragraph organization"]').waitFor();
+    check("setup: word problems and assumptions offered", (await page.locator('[data-so-skill="Word problems"], [data-so-skill="Identifying assumptions and drawing conclusions"]').count()) === 2);
+    while (await page.locator('[data-so-skill][aria-pressed="true"]').count()) await page.locator('[data-so-skill][aria-pressed="true"]').first().click();
+    await page.locator('[data-so-skill="Paragraph organization"]').click();
+    await page.locator('[data-so-kind="study"]').click();
+    await page.locator('[data-so-count="5"]').click();
+    await button("START").click();
+    await page.locator(".chx-card .gx-order li").first().waitFor({ timeout: 8000 });
+    const order = await page.evaluate(() => {
+      const lum = (c) => c.match(/[\d.]+/g).slice(0, 3).map((v) => v / 255).map((v) => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((sum, v, i) => sum + v * [.2126, .7152, .0722][i], 0);
+      const row = document.querySelector(".gx-order li"), a = lum(getComputedStyle(row).backgroundColor), b = lum(getComputedStyle(row.querySelector("span")).color);
+      return { contrast: (Math.max(a, b) + .05) / (Math.min(a, b) + .05), rows: document.querySelectorAll(".gx-order li").length };
+    });
+    check("paragraph order: sentences readable", order.contrast >= 4.5 && order.rows >= 4, JSON.stringify(order));
+    await shot("order-d");
+    for (let i = 0; i < 5; i += 1) { if (i) await button("NEXT").click(); await answerTile(i % 4); }
     await button("FINISH").click();
     await page.locator(".chx-saveline").waitFor({ state: "detached", timeout: 6000 }).catch(() => {});
 
@@ -418,7 +440,7 @@ function fits() {
     };
     await lands("old link", "view=practice&category=Numerical%20Ability", "", ".chx-setup");
     const picked = await page.locator('[data-so-skill][aria-pressed="true"]').allInnerTexts();
-    if (picked.join() !== "Number sequences,Basic operations") lost.push(`old link picks ${picked}`);
+    if (picked.join() !== "Number sequences,Basic operations,Word problems") lost.push(`old link picks ${picked}`);
     await lands("Results: Practice", "fixture=results", "practice-weakest", ".chx-setup");
     await lands("Old set: Change practice", "fixture=results-practice", "change-practice", ".chx-setup");
     await lands("Old set: Repeat this set", "fixture=results-practice", "so-again", "[data-ch-choice]");

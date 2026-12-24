@@ -14,9 +14,12 @@ for (const item of ITEMS) if (item.art) assert.ok(fs.existsSync(new URL(`../app/
 // Every border has its own live drawing, and every cut-out that drawing needs exists.
 const page = vm.createContext({ window: {} });
 vm.runInContext(fs.readFileSync(new URL("../app/frames.js", import.meta.url), "utf8"), page);
-const { BORDERS } = page.window.CSC_FRAMES;
+const { BORDERS, BANNERS } = page.window.CSC_FRAMES;
 assert.deepEqual(Object.keys(BORDERS).sort(), [...ITEMS].filter((item) => item.kind === "border").map((item) => item.id).sort());
-for (const [id, border] of Object.entries(BORDERS)) for (const part of border.parts) assert.ok(fs.existsSync(new URL(`../app/assets/frames/parts/${part}.webp`, import.meta.url)), `${id} part ${part}`);
+for (const id of Object.keys(BANNERS)) assert.equal(ITEMS.find((item) => item.id === id)?.kind, "banner", `${id} is a banner`);
+for (const [id, border] of Object.entries({ ...BORDERS, ...BANNERS })) for (const part of border.parts) assert.ok(fs.existsSync(new URL(`../app/assets/frames/parts/${part}.webp`, import.meta.url)), `${id} part ${part}`);
+// A drawing that uses a cut-out it never asked for cannot draw, and stops the ones after it.
+for (const [id, { draw, parts }] of Object.entries({ ...BORDERS, ...BANNERS })) for (const [, part] of String(draw).matchAll(/\bP\.(\w+)/g)) assert.ok(parts.includes(part), `${id} draws ${part} without loading it`);
 assert.equal(ITEMS.filter((item) => item.kind === "avatar").length, 12);
 assert.equal(ITEMS.filter((item) => item.kind === "border").length, 9);
 assert.equal(ITEMS.filter((item) => item.kind === "banner").length, 6);

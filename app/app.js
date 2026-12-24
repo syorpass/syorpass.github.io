@@ -3522,8 +3522,15 @@
     ["Identifying assumptions and drawing conclusions", "Logic", "Analytical Ability"]
   ];
   const CH_DEFAULT_SKILLS = ["Word meaning", "Word analogy", "Number sequence"];
-  // Solo topic practice adds the two types that come as a set around one passage, table or chart.
-  const SO_SKILLS = [...CH_SKILLS, ["Reading comprehension", "Reading passages", "Verbal Ability"], ["Data interpretation", "Charts and tables", "Analytical Ability"]];
+  // Solo topic practice adds the longer types; passages, tables and charts come as a set around one of them.
+  const SO_SKILLS = [
+    ...CH_SKILLS,
+    ["Paragraph organization", "Paragraph order", "Verbal Ability"],
+    ["Reading comprehension", "Reading passages", "Verbal Ability"],
+    ["Word problems", "Word problems", "Numerical Ability"],
+    ["Identifying assumptions and drawing conclusions", "Assumptions and conclusions", "Analytical Ability"],
+    ["Data interpretation", "Charts and tables", "Analytical Ability"]
+  ];
   const CH_SECTIONS = [["General Information", "General"], ["Verbal Ability", "Verbal"], ["Numerical Ability", "Numerical"], ["Analytical Ability", "Analytical"]];
   // One colour per section across the app: gold, coral, teal, sky blue (no purple, no red).
   const CH_SECTION_TONE = { "General Information": "#ffc93c", "Verbal Ability": "#ff9a7a", "Numerical Ability": "#2bbfa4", "Analytical Ability": "#7fc4ff" };
@@ -4104,7 +4111,7 @@
   // The one game screen. timer 0 means no clock and no points (Study).
   function chPlayScreen({ index, total, question, feedback, timer, score, verdict, leave = "ch-leave", leaveLabel = "Leave the challenge for now", label = "", extra = "", topic = "", stimulus = "" }) {
     const sizes = stimulus ? { q: "is-l", t: "is-xl" } : chSizes(question);
-    const card = `<div class="chx-paper"><div class="chx-card ${sizes.q}"><div class="chx-fit">${feedback ? verdict : `<p class="chx-topic">${escapeHtml(topic || [...SO_SKILLS, ...CH_GAME_SKILLS].find((skill) => skill[0] === question?.csc_skill)?.[1] || question?.csc_skill || "")}</p>${question ? gxQuestionBody(question).html : `<p class="chx-error">This question is missing from this copy of the app. Refresh the page to load the latest questions.</p>`}`}</div></div></div>`;
+    const card = `<div class="chx-paper"><div class="chx-card ${sizes.q}"><div class="chx-fit">${feedback ? verdict : `<p class="chx-topic">${escapeHtml(topic || CH_GAME_SKILLS.find((skill) => skill[0] === question?.csc_skill)?.[1] || question?.csc_skill || "")}</p>${question ? gxQuestionBody(question).html : `<p class="chx-error">This question is missing from this copy of the app. Refresh the page to load the latest questions.</p>`}`}</div></div></div>`;
     const tiles = `<div class="chx-tiles ${sizes.t}" role="group" aria-label="Answers">${(question?.choices || []).map((choice, position) => {
           const mark = !feedback ? "" : choice.id === question.correct ? "is-right" : choice.id === feedback.choice ? "is-wrong" : "is-out";
           return `<button class="chx-tile ${mark}" data-ch-choice="${choice.id}" style="--i: ${position}" type="button" ${feedback ? "disabled" : ""}><b class="chx-let" aria-hidden="true">${"ABCD"[position]}</b><span>${gxChoiceText(choice.text, question.stimulus)}</span>${mark === "is-right" ? `<i class="chx-mark"><svg width="60%" height="60%" viewBox="0 0 24 24" role="img" aria-label="Correct answer"><path d="M4 13l5 5L20 6" fill="none" stroke="#128a63" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></i>` : mark === "is-wrong" ? `<i class="chx-mark"><svg width="56%" height="56%" viewBox="0 0 24 24" role="img" aria-label="Your answer, wrong"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="#c22843" stroke-width="5" stroke-linecap="round"/></svg></i>` : ""}</button>`;
@@ -4131,7 +4138,7 @@
     const prompt = String(question.prompt || "").length;
     const figure = question.stimulus?.kind === "figures" || question.choices.some((choice) => /[■□▲△●○◆◇★☆↑↗→↘↓↙←↖]/.test(choice.text));
     const longest = Math.max(...question.choices.map((choice) => String(choice.text).length));
-    return { q: prompt < 48 ? "is-s" : prompt < 105 ? "is-m" : "is-l", t: figure ? "is-fig" : longest <= 6 ? "is-s" : longest <= 20 ? "is-m" : longest <= 90 ? "is-l" : "is-xl" };
+    return { q: prompt < 48 ? "is-s" : prompt < 105 ? "is-m" : "is-l", t: figure ? "is-fig" : question.csc_skill === "Paragraph organization" ? "is-m is-order" : longest <= 6 ? "is-s" : longest <= 20 ? "is-m" : longest <= 90 ? "is-l" : "is-xl" };
   }
 
   function chReadyPage(challenge, index) {
@@ -5217,8 +5224,7 @@
         <div class="chx-modes">${modes.map(([tone, art, title, line, pill, attrs]) => `<button class="chx-mode ${tone}" ${attrs} type="button"><img src="assets/challenge/${art}.webp?v=20261209-02" alt="" /><b>${title}</b><small>${escapeHtml(line)}</small><span class="chx-pill">${escapeHtml(pill)}</span></button>`).join("")}</div>
         ${hubToday(weak)}
         ${CH_NOTE}
-      </main>
-      <div class="chx-crowd is-hub" aria-hidden="true"><div>${["cat", "fox", "owl"].map((pet) => `<img src="assets/challenge/${pet}.webp" alt="" />`).join("")}</div><div>${["challenge/hamster", "locker/sloth", "locker/carabao"].map((pet) => `<img src="assets/${pet}.webp" alt="" />`).join("")}</div></div>`;
+      </main>`;
     hubWorld("hub", hubTop("dashboard"), body);
   }
 
@@ -5318,7 +5324,7 @@
       leave: "ch-home", leaveLabel: "Leave for now. Your answers are kept.",
       label: fix ? `Fix ${index + 1} of ${list.length}` : "",
       extra: fix ? `<span class="chx-chip-top is-fixed"><img src="assets/challenge/pencil.webp" alt="" />${fixedNow}<span class="chx-unit"> fixed</span></span>` : "",
-      topic: fix ? `${SO_SKILLS.find((skill) => skill[0] === question.csc_skill)?.[1] || question.csc_skill || ""} · ${run.from?.[answer.question_id] || "From your mistakes"}` : "",
+      topic: `${SO_SKILLS.find((skill) => skill[0] === question.csc_skill)?.[1] || question.csc_skill || ""}${fix ? ` · ${run.from?.[answer.question_id] || "From your mistakes"}` : ""}`,
       stimulus: long ? gxStimulus({ current_question_index: -1 }, question, { label: question.stimulus.label || "Passage", items: [] }) : ""
     }));
     if (!fresh) return;
@@ -5634,6 +5640,14 @@
       : `<img class="lk-frame" src="${still}" alt="" decoding="async" />`;
   }
 
+  function gxBanner(banner, className) {
+    const art = (loop) => `assets/${banner.art}${loop}.webp?v=20261224-bn2`;
+    if (!chMotion()) return `<img class="${className}" src="${art("")}" alt="" />`;
+    return window.CSC_FRAMES?.BANNERS[banner.id]
+      ? `<canvas class="${className}" data-frame="${banner.id}" style="background-image: url('${art("")}')" aria-hidden="true"></canvas>`
+      : `<img class="${className}" src="${art("-a")}" alt="" />`;
+  }
+
   function gxNewUnlocks(exceptId) {
     const before = gxLocker(exceptId).open;
     const now = gxLocker().open;
@@ -5655,13 +5669,13 @@
     const kinds = [["avatar", "Avatars"], ["border", "Borders"], ["banner", "Banners"]];
     const items = L.ITEMS.filter((item) => item.kind === tab);
     // A border is shown on its own, on an empty plate; with your avatar inside, every preview was mostly your face.
-    const preview = (item) => item.kind === "banner" ? `<img class="lk-bannerthumb" src="assets/${item.art}${chMotion() ? "-a" : ""}.webp?v=20261217-bn1" alt="" />`
+    const preview = (item) => item.kind === "banner" ? gxBanner(item, "lk-bannerthumb")
       : item.kind === "border" ? `<span class="lk-av lk-${item.id} is-md is-plate is-framed"><i class="lk-in"></i>${gxFrame(item)}</span>`
       : gxAvatar("is-md", { [item.kind]: item.id });
     hubWorld("me", hubTop("me"), `<main class="chx-main lk-page">
       ${pageBack(app.cameFrom === "me" ? ["dashboard", "Home"] : backToTab())}
       <section class="lk-card" aria-labelledby="me-h">
-        <img class="lk-banner" src="assets/${banner.art}${chMotion() ? "-a" : ""}.webp?v=20261217-bn1" alt="" />
+        ${gxBanner(banner, "lk-banner")}
         <div class="lk-cardbody">
           ${gxAvatar("is-xl")}
           <h1 id="me-h">${escapeHtml(name)}</h1>
