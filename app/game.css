@@ -1,4 +1,4 @@
-/* Game-style exam UI. Everything is scoped to .gx so the legacy cockpit stylesheets never apply. */
+/* Game-style exam UI. Everything is scoped to .gx; page basics are in styles.css. */
 @font-face { font-family: "Nunito"; font-style: normal; font-weight: 600 900; font-display: swap; src: url("assets/fonts/nunito-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Nunito"; font-style: normal; font-weight: 600 900; font-display: swap; src: url("assets/fonts/nunito-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: "Literata"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("assets/fonts/literata-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -18,26 +18,14 @@
   font: 600 16px/1.4 "Fredoka Local", Nunito, system-ui, sans-serif; letter-spacing: 0;
   color-scheme: dark;
 }
-.gx[data-theme="light"] {
-  --bg: #f4f5f8; --surface: #ffffff; --surface-2: #eef0f4; --track: #e2e5eb; --line: #dde1e8; --line-strong: #c8cdd6;
-  --text: #171a21; --text-2: #3b4250; --muted: #5d6675;
-  --select: #138a76; --select-tint: rgba(19, 138, 118, .12); --on-select: #ffffff;
-  --good: #1a8f4c; --warn: #b05a00; --flag: #b05a00; --mark: rgba(255, 190, 30, .38);
-  --general: #c9930f; --verbal: #d2603f; --numerical: #138a76; --analytical: #2f7fd0;
-  --general-ink: #7a5600; --verbal-ink: #a8432a; --numerical-ink: #0f6b5c; --analytical-ink: #1f5fa8;
-  color-scheme: light;
-}
 .gx *, .gx *::before, .gx *::after { box-sizing: border-box; }
 #app .gx h1, #app .gx h2, #app .gx h3, #app .gx p { margin: 0; font-family: inherit; letter-spacing: 0; text-transform: none; }
 #app .gx button { font: inherit; cursor: pointer; letter-spacing: inherit; }
 .gx button { color: inherit; }
-/* styles.css colors bare labels and legends; inside the new screens they inherit. */
 .gx label, .gx legend, .gx fieldset { color: inherit; }
-/* cockpit-theme.css fades every disabled #app button with !important; the new screen sets its own. */
+#app .gx .exam-time-value { display: inline; }
 #app .gx button:disabled { opacity: .45 !important; filter: none !important; }
 #app .gx .gx-choice:disabled { opacity: 1 !important; }
-/* Legacy desktop rules size the shared timer/count hooks; reset them inside the new screen. */
-html body #app .gx .exam-time-value, html body #app .gx .exam-answered-value { display: inline !important; width: auto !important; min-width: 0 !important; text-align: left !important; }
 .gx button:disabled { cursor: not-allowed; }
 .gx :focus-visible { outline: 3px solid var(--select); outline-offset: 3px; }
 .gx ::selection { background: var(--primary); color: var(--on-primary); }
@@ -181,9 +169,6 @@ html body #app .gx .exam-time-value, html body #app .gx .exam-answered-value { d
 .gx-hint { font-size: 14px; color: var(--muted); text-align: center; }
 .gx-hint kbd { font: inherit; padding: 1px 6px; border: 2px solid var(--line); border-bottom-width: 3px; border-radius: 6px; }
 
-/* Legacy modals keep working above the new layer */
-.gx .modal-backdrop { z-index: 20; }
-
 /* Side by side, the capped question column sits centred in the free space. Stacked it must not get auto margins:
    they cancel the stretch and the column would grow to its widest line. */
 @media (min-width: 1181px) { .gx-qcol { margin-inline: auto; } }
@@ -263,7 +248,7 @@ html body #app .gx .exam-time-value, html body #app .gx .exam-answered-value { d
 .gx-rail-sound summary::-webkit-details-marker { display: none; }
 .gx-rail-sound[open] summary { margin-bottom: 12px; }
 @media (max-width: 900px) {
-  .gx-top .gx-label, .gx-top .gx-top-theme, .gx-top .exam-audio-control { display: none; }
+  .gx-top .gx-label, .gx-top .exam-audio-control { display: none; }
   .gx-top .gx-btn { min-height: 48px; padding: 0 14px; }
   .gx-rail-theme { display: inline-flex; }
   .gx-rail-sound { display: block; }
@@ -279,7 +264,6 @@ html body #app .gx .exam-time-value, html body #app .gx .exam-answered-value { d
 
 /* Pop-ups */
 .gx-backdrop { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 20px; background: rgba(6, 8, 12, .72); }
-.gx[data-theme="light"] .gx-backdrop { background: rgba(23, 26, 33, .45); }
 .gx-modal { position: relative; width: min(560px, 100%); max-height: calc(100vh - 40px); overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 32px; border: 2px solid var(--line); border-radius: 28px; background: var(--surface); text-align: center; box-shadow: 0 30px 80px rgba(0, 0, 0, .45); }
 .gx-modal.is-wide { width: min(1100px, 100%); align-items: stretch; text-align: left; padding: 24px; }
 .gx-modal.is-wide .gx-stim { position: static; max-height: none; clip-path: none; border: 0; padding: 0; }
@@ -311,7 +295,6 @@ html body #app .gx .exam-time-value, html body #app .gx .exam-answered-value { d
 
 /* Practice instant feedback */
 .gx { --bad: #ff6b6b; }
-.gx[data-theme="light"] { --bad: #d03a3a; }
 .gx-choice.is-correct { border-color: var(--good); background: color-mix(in srgb, var(--good) 14%, transparent); color: var(--good); font-weight: 900; }
 .gx-choice.is-correct .gx-key { border-color: var(--good); background: var(--good); color: var(--bg); }
 .gx-choice.is-wrong { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 14%, transparent); color: var(--bad); }
@@ -326,14 +309,12 @@ html body #app .gx .exam-time-value, html body #app .gx .exam-answered-value { d
 .gx-feedback-text strong { font-size: 26px; font-weight: 900; color: var(--fb); }
 .gx-feedback-answer { font-weight: 900; color: var(--text); }
 .gx-feedback .gx-btn.is-primary { --primary: var(--fb); --primary-edge: color-mix(in srgb, var(--fb) 70%, #000); --on-primary: var(--bg); }
-.gx-streak { display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; height: 48px; border-radius: 14px; background: color-mix(in srgb, var(--warn) 14%, transparent); color: var(--warn); font-weight: 900; }
 @keyframes gx-rise { from { transform: translateY(100%); } to { transform: translateY(0); } }
 @media (max-width: 900px) {
   .gx-feedback { flex-wrap: wrap; gap: 12px; padding: 16px; }
   .gx-feedback-icon { width: 48px; height: 48px; }
   .gx-feedback-text strong { font-size: 21px; }
   .gx-feedback .gx-btn.is-primary { flex: 1 1 100%; }
-  .gx-streak { height: 40px; padding: 0 10px; font-size: 14px; }
 }
 
 /* ---- Stage 3: app shell, Home, Results, Review ---- */
@@ -341,24 +322,12 @@ html body #app .gx .exam-time-value, html body #app .gx .exam-answered-value { d
 .gx-appbar { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; gap: 16px; padding: 14px 40px; border-bottom: 2px solid var(--surface-2); background: var(--bg); }
 .gx-brand { display: flex; align-items: center; gap: 10px; margin-right: 20px; font-size: 19px; font-weight: 900; white-space: nowrap; }
 .gx-logo { display: block; width: 132px; height: 41px; background: url("assets/challenge/logo.webp") center / contain no-repeat; }
-.gx[data-theme="light"] .gx-logo { background-image: url("assets/challenge/logo-ink.webp"); }
 .gx-mark { width: 34px; height: 34px; }
 .gx-mark.is-large { width: 96px; height: 96px; }
-.gx-navlinks { display: flex; gap: 4px; }
 /* The friends' game stands out in the bar: it is the one thing in the app you play with other people. */
-.gx-navlinks [data-action="ch-list"] { background: #ffc93c; color: #1f2433; border-color: transparent; }
-.gx-navlinks [data-action="ch-list"]:hover { background: #ffd666; color: #1f2433; }
-.gx-tabbar [data-action="ch-list"] { color: #c98f00; }
-.gx[data-theme="dark"] .gx-tabbar [data-action="ch-list"] { color: #ffc93c; }
-.gx-navlinks button { min-height: 44px; padding: 0 16px; border: 2px solid transparent; border-radius: 12px; background: transparent; color: var(--muted); font-weight: 800; }
-.gx-navlinks button:hover { color: var(--text); }
-.gx-navlinks button.is-active { border-color: var(--line); background: var(--surface); color: var(--text); font-weight: 900; }
 .gx-appbar-end { margin-left: auto; display: flex; align-items: center; gap: 10px; }
-.gx-avatar { width: 44px; height: 44px; border: 0; border-radius: 22px; background: var(--select); color: var(--on-select); font-size: 18px; font-weight: 900; }
-.gx-tabbar { display: none; }
 .gx-pagebody { flex: 1; }
 .gx-home { max-width: 1240px; margin: 0 auto; padding: 28px 40px 40px; display: flex; flex-direction: column; gap: 24px; }
-.gx-greeting { font-size: 30px; font-weight: 900; }
 .gx-split { display: flex; flex-wrap: wrap; gap: 24px; }
 .gx-split > :first-child { flex: 3 1 560px; min-width: 0; }
 .gx-split > :last-child { flex: 2 1 360px; min-width: 0; }
@@ -370,11 +339,9 @@ form.gx-split, form .gx-split { align-items: flex-start; }
 .gx-card h2 { font-size: 22px; font-weight: 900; }
 .gx-card p { color: var(--text-2); line-height: 1.5; }
 .gx-card p strong { color: var(--text); }
-.gx-card hr { width: 100%; border: 0; border-top: 2px solid var(--surface-2); margin: 4px 0; }
 .gx-muted { color: var(--muted); font-size: 14px; }
 .gx-card p.gx-muted { color: var(--muted); }
 .gx-accent { color: var(--primary); font-weight: 900; }
-.gx[data-theme="light"] .gx-accent { color: #9a6a00; }
 .gx-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 a.gx-btn { text-decoration: none; }
 .gx-hero { flex-direction: row; align-items: center; gap: 30px; flex-wrap: wrap; }
@@ -385,7 +352,6 @@ a.gx-btn { text-decoration: none; }
 .gx-hero-text p { font-size: 17px; }
 .gx-result-hero.is-passed { border-color: color-mix(in srgb, var(--primary) 45%, var(--line)); background: radial-gradient(120% 140% at 12% 50%, color-mix(in srgb, var(--primary) 12%, var(--surface)) 0%, var(--surface) 60%); }
 .gx-result-hero.is-passed h1 { color: var(--primary); }
-.gx[data-theme="light"] .gx-result-hero.is-passed h1 { color: #9a6a00; }
 .gx-tag { display: inline-block; padding: 2px 10px; border-radius: 10px; background: var(--surface-2); color: var(--muted); font-size: 14px; vertical-align: middle; }
 .gx-stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
 .gx-stats div { display: flex; flex-direction: column; padding: 12px 16px; border-radius: 16px; background: var(--bg); }
@@ -394,14 +360,6 @@ a.gx-btn { text-decoration: none; }
 .gx-stats span { font-size: 13px; font-weight: 800; color: var(--muted); }
 .gx .is-good { color: var(--good); }
 .gx .is-warn { color: var(--warn); }
-.gx-shelf-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
-.gx-seal-chip { aspect-ratio: 1; display: grid; place-items: center; border: 3px solid var(--track); border-radius: 50%; color: var(--muted); font-weight: 900; text-decoration: none; }
-.gx-seal-chip span { display: grid; place-items: center; width: 64%; height: 64%; border-radius: 50%; }
-.gx-seal-chip.is-earned { border: 0; background: conic-gradient(var(--general) 0 12%, var(--verbal) 12% 47%, var(--numerical) 47% 71%, var(--analytical) 71% 100%); color: var(--text); }
-.gx-seal-chip.is-earned span { background: var(--surface-2); }
-.gx-seal-chip.is-active { border: 3px dashed var(--primary); color: var(--primary); }
-.gx-seal-chip.is-tried { border-color: var(--line-strong); color: var(--text-2); }
-.gx-seal-chip:hover { border-color: var(--line-strong); }
 .gx-meters { display: grid; grid-template-columns: minmax(90px, 140px) minmax(0, 1fr) 64px auto; align-items: center; gap: 14px 16px; }
 .gx-meter { display: contents; }
 .gx-meter-label { font-weight: 900; color: var(--tone-ink); }
@@ -410,7 +368,6 @@ a.gx-btn { text-decoration: none; }
 .gx-meter-bar b { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--text); }
 .gx-meter strong { font-weight: 900; font-variant-numeric: tabular-nums; }
 .gx-meter .gx-btn { min-height: 40px; padding: 0 14px; font-size: 14px; letter-spacing: 0; border-bottom-width: 4px; }
-.gx .gx-btn.is-tone { border: 0; border-bottom: 4px solid color-mix(in srgb, var(--tone) 70%, #000); background: var(--tone); color: #0b1220; }
 .gx-sidecard .gx-btn { align-self: flex-start; }
 .gx-timerow { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--surface-2); }
 .gx-timerow span { display: flex; flex-direction: column; }
@@ -441,18 +398,11 @@ a.gx-btn { text-decoration: none; }
 .gx-explain-meta b { color: var(--text); }
 .gx-review-nav { justify-content: space-between; }
 .gx-empty { align-items: center; text-align: center; padding: 48px; }
-.gx .header-audio-control { position: relative; }
 @media (max-width: 900px) {
   .gx-appbar { padding: 10px 16px; }
-  .gx-navlinks, .gx-appbar-end .header-audio-control { display: none; }
   .gx-brand span:not(.gx-logo) { display: none; }
   .gx[data-theme] .gx-logo { width: 38px; height: 38px; background-image: url("assets/icon.png"); }
-  .gx-tabbar { position: sticky; bottom: 0; z-index: 4; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 2px solid var(--surface-2); background: var(--bg); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
-  .gx-tabbar button { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 54px; border: 0; border-radius: 12px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 800; }
-  .gx-tabbar button.is-active { color: var(--primary); background: var(--surface); }
-  .gx[data-theme="light"] .gx-tabbar button.is-active { color: #9a6a00; }
   .gx-home { padding: 18px 16px 28px; gap: 16px; }
-  .gx-greeting { font-size: 24px; }
   .gx-card { padding: 18px; border-radius: 22px; }
   .gx-hero { flex-direction: column; text-align: center; gap: 16px; }
   .gx-hero > svg { width: 150px; height: 150px; }
@@ -476,12 +426,9 @@ a.gx-btn { text-decoration: none; }
   /* Results actions: the main action gets its own full row so its label stays on one line. */
   .gx-home > .gx-row > .gx-btn.is-primary { flex-basis: 100%; }
 }
-.gx-avatar { overflow: hidden; padding: 0; }
-/* Seal badge: initials on the chosen colour inside a ring of seal segments (gxBadge in app.js). */
-.gx .gx-avatar { background: transparent; color: var(--muted); }
 
 /* ---- Stage 4: setup, practice, progress, account ---- */
-#app .gx input:not([type="radio"]):not([type="checkbox"]):not(.chx-input), #app .gx select { width: 100%; min-height: 50px; padding: 0 14px; border: 2px solid var(--line); border-radius: 14px; background: var(--bg); color: var(--text); font: 700 16px Nunito, sans-serif; letter-spacing: 0; box-shadow: none; }
+#app .gx input:not([type="radio"]):not([type="checkbox"]):not(.chx-input) { width: 100%; min-height: 50px; padding: 0 14px; border: 2px solid var(--line); border-radius: 14px; background: var(--bg); color: var(--text); font: 700 16px Nunito, sans-serif; letter-spacing: 0; box-shadow: none; }
 #app .gx input:disabled { opacity: .6; }
 #app .gx input:focus-visible { outline: 3px solid var(--select); outline-offset: 1px; }
 .gx-fieldset { margin: 0; padding: 0; border: 0; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
@@ -495,11 +442,8 @@ a.gx-btn { text-decoration: none; }
 .gx-version small, .gx-choicecard small { font-size: 13px; color: var(--muted); }
 .gx-version.is-earned small { color: var(--good); }
 .gx-version:has(input:checked), .gx-choicecard:has(input:checked) { border-color: var(--select); background: var(--select-tint); }
-.gx-version:has(input:focus-visible), .gx-choicecard:has(input:focus-visible), .gx-segment label:has(input:focus-visible), .gx-switch:has(input:focus-visible) { outline: 3px solid var(--select); outline-offset: 2px; }
+.gx-version:has(input:focus-visible), .gx-choicecard:has(input:focus-visible), .gx-switch:has(input:focus-visible) { outline: 3px solid var(--select); outline-offset: 2px; }
 .gx-choicecards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.gx-choicecards.is-sections .gx-choicecard { border-left-width: 2px; }
-.gx-choicecards.is-sections .gx-choicecard strong { color: var(--tone-ink); }
-.gx-choicecards.is-sections .gx-choicecard:has(input:checked) { border-color: var(--tone); background: color-mix(in srgb, var(--tone) 12%, var(--surface)); }
 .gx-switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 0 4px; font-weight: 800; cursor: pointer; }
 .gx-switch i { position: relative; flex: none; width: 52px; height: 30px; border-radius: 15px; background: var(--track); transition: background .2s; }
 .gx-switch i::after { content: ""; position: absolute; top: 4px; left: 4px; width: 22px; height: 22px; border-radius: 50%; background: var(--text); transition: transform .2s cubic-bezier(.22, 1, .36, 1); }
@@ -513,12 +457,6 @@ a.gx-btn { text-decoration: none; }
 .gx-sectionrow div { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 16px; background: color-mix(in srgb, var(--tone) 12%, var(--surface)); }
 .gx-sectionrow strong { color: var(--tone-ink); font-weight: 900; }
 .gx-sectionrow span { font-size: 14px; color: var(--muted); }
-.gx-segment { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.gx-segment > span { width: 100%; font-weight: 900; margin-bottom: 2px; }
-.gx-segment label { flex: 1; cursor: pointer; }
-.gx-segment b { display: grid; place-items: center; min-height: 46px; padding: 0 12px; border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 12px; background: var(--surface); font-weight: 900; }
-.gx-segment label:has(input:checked) b { border-color: var(--select); background: var(--select-tint); color: var(--select); }
-.gx-summary { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 16px; }
 .gx-list { display: flex; flex-direction: column; gap: 8px; }
 .gx-listrow { position: relative; display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 16px; background: var(--surface-2); }
 .gx-listrow > span:first-child { flex: 1; min-width: 0; display: flex; flex-direction: column; }
@@ -527,15 +465,10 @@ a.gx-btn { text-decoration: none; }
 .gx-listrow .gx-btn { min-height: 44px; padding: 0 16px; border-bottom-width: 4px; letter-spacing: 0; }
 .gx-rowactions { display: flex; align-items: center; gap: 8px; }
 .gx-rowactions .gx-icon-btn { width: 44px; height: 44px; }
-.gx-grouphead { margin: 8px 0 0; font-size: 16px; font-weight: 900; color: var(--tone-ink); }
-.gx-grouphead small { color: var(--muted); }
 .gx-menu { position: absolute; right: 8px; top: calc(100% - 6px); z-index: 6; display: flex; flex-direction: column; min-width: 200px; padding: 6px; border: 2px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: 0 18px 40px rgba(0, 0, 0, .35); }
 .gx-menu button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: transparent; text-align: left; font-weight: 800; }
 .gx-menu button:hover { background: var(--surface-2); }
 .gx-menu .is-danger { color: var(--bad); }
-.gx-stats.is-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.gx-stats.is-row div { background: var(--surface); border: 2px solid var(--line); }
-.gx-meters.is-compact { grid-template-columns: 96px minmax(0, 1fr) 52px; }
 .gx-btn.is-danger { border: 0; border-bottom: 5px solid color-mix(in srgb, var(--bad) 65%, #000); background: var(--bad); color: #fff; }
 .gx-btn.is-danger-link { align-self: center; min-height: 44px; border: 0; background: transparent; color: var(--bad); letter-spacing: 0; }
 .gx-modal-badge.is-danger { background: var(--bad); color: #fff; }
@@ -551,11 +484,10 @@ a.gx-btn { text-decoration: none; }
 .gx-profile-head { display: flex; align-items: center; gap: 14px; }
 .gx-profile-head div { display: flex; flex-direction: column; }
 .gx-profile-head small { color: var(--muted); }
-.gx-avatar.is-large { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 32px; overflow: hidden; font-size: 26px; }
 .gx-audio-settings { padding: 16px; border-radius: 18px; background: var(--surface-2); }
 @media (max-width: 900px) {
   .gx-version-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .gx-choicecards, .gx-sectionrow, .gx-stats.is-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gx-choicecards, .gx-sectionrow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gx-listrow { flex-wrap: wrap; }
   .gx-listrow > span:first-child { flex-basis: 100%; }
   .gx-modal.is-drawer { border-radius: 24px 24px 0 0; margin-top: 40px; height: auto; max-height: calc(100vh - 40px); }
@@ -601,8 +533,6 @@ a.gx-btn { text-decoration: none; }
 .gx-chip { display: inline-flex; align-items: center; min-height: 30px; padding: 0 12px; border-radius: 15px; background: var(--surface-2); color: var(--muted); font-size: 13px; font-weight: 900; white-space: nowrap; }
 .gx-chip.is-good { background: color-mix(in srgb, var(--good) 16%, transparent); color: var(--good); }
 .gx-chip.is-warn { background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--warn); }
-.gx-warn-text { color: var(--warn); font-weight: 900; }
-.gx-good-text { color: var(--good); font-weight: 900; }
 .gx-steps { margin: 0; padding: 0; list-style: none; display: flex; gap: 8px; flex-wrap: wrap; }
 .gx-steps li { display: flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 20px; background: var(--surface); color: var(--muted); font-weight: 800; }
 .gx-steps b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--surface-2); }
@@ -646,18 +576,15 @@ a.gx-btn { text-decoration: none; }
   .gx-paper-pages { grid-template-columns: 1fr; }
   .gx-paper-grid { grid-template-columns: 1fr; }
   .gx-paper-actions { flex-direction: column-reverse; align-items: stretch; }
-  .gx-paper-bar .gx-btn { min-height: 44px; padding: 0 12px; font-size: 14px; }
 }
 .gx-system .gx-modal-badge { font-size: 36px; font-weight: 900; }
 @media (max-width: 900px) {
-  .gx-paper-bar .gx-btn { white-space: nowrap; }
-  .gx-paper-bar .gx-icon-btn { display: none; }
   .gx-steps { flex-wrap: nowrap; }
   .gx-steps li:not(.is-current) { padding-right: 6px; font-size: 0; }
   .gx-steps li:not(.is-current) b { font-size: 15px; }
 }
-/* cockpit-theme.css paints every #app input dark with !important; the game theme owns its fields. */
-#app .gx input:not([type="radio"]):not([type="checkbox"]):not([type="range"]):not(.chx-input), #app .gx select { background: var(--bg) !important; color: var(--text) !important; -webkit-text-fill-color: var(--text) !important; border-color: var(--line) !important; }
+/* styles.css paints every #app input dark with !important; the game theme owns its fields. */
+#app .gx input:not([type="radio"]):not([type="checkbox"]):not([type="range"]):not(.chx-input) { background: var(--bg) !important; color: var(--text) !important; -webkit-text-fill-color: var(--text) !important; border-color: var(--line) !important; }
 
 /* ---- Question display audit: sequences, grids, drawn glyphs ---- */
 .gx-glyph { display: inline-block; width: 1em; height: 1em; vertical-align: -0.14em; }
@@ -711,11 +638,10 @@ a.gx-btn { text-decoration: none; }
 @keyframes gx-stamp { 0% { opacity: 0; transform: scale(1.5) rotate(-12deg); } 60% { opacity: 1; transform: scale(.94) rotate(2deg); } 100% { transform: none; } }
 @keyframes gx-confetti { 0% { opacity: 1; transform: translate(0, 0) rotate(0); } 100% { opacity: 0; transform: translate(calc(var(--x) * 260px), calc(var(--y) * 240px)) rotate(var(--r)); } }
 @keyframes gx-timer-pulse { 0% { transform: scale(1); } 30% { transform: scale(1.08); } 100% { transform: scale(1); } }
-@keyframes gx-flame { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.12) rotate(-4deg); } }
 @keyframes gx-pop-in { 0% { opacity: 0; transform: scale(.4); } 70% { opacity: 1; transform: scale(1.1); } 100% { transform: scale(1); } }
 
 /* Press feel for every tappable 3D surface: the face drops into its own bottom edge, height preserved. */
-.gx-btn, .gx-choice, .gx-version, .gx-choicecard, .gx-segment b, .gx-icon-btn, .gx-cell, .gx-filters button, .gx-linked button, .gx-navlinks button {
+.gx-btn, .gx-choice, .gx-version, .gx-choicecard, .gx-icon-btn, .gx-cell, .gx-filters button, .gx-linked button {
   transition: transform .12s ease, border-bottom-width .12s ease, margin-bottom .12s ease, background-color .18s ease, border-color .18s ease, color .18s ease, filter .18s ease;
 }
 @media (hover: hover) {
@@ -744,9 +670,7 @@ a.gx-btn { text-decoration: none; }
   .gx.is-entering svg g[transform^="rotate(-90"] circle:not([stroke-opacity]) { animation: gx-ring 1.1s cubic-bezier(.22, 1, .36, 1) .15s both; }
   .gx.is-entering .gx-draw, .gx-stim.is-next .gx-draw { stroke-dasharray: 1; animation: gx-draw 1s cubic-bezier(.45, 0, .2, 1) .2s both; }
   .gx.is-entering .gx-line circle, .gx-stim.is-next .gx-line circle, .gx.is-entering .gx-line .gx-line-value, .gx-stim.is-next .gx-line .gx-line-value { animation: gx-fade .4s ease 1s both; }
-  .gx.is-entering .gx-seal-chip.is-earned { animation: gx-pop-in .45s cubic-bezier(.34, 1.4, .64, 1) .3s both; }
-  .gx.is-entering .gx-seal-chip.is-earned:nth-child(odd) { animation-delay: .4s; }
-  .gx.is-entering .gx-avatar, .gx.is-entering .gx-brand > * { animation: gx-pop-in .5s cubic-bezier(.34, 1.4, .64, 1) .1s both; }
+  .gx.is-entering .gx-brand > * { animation: gx-pop-in .5s cubic-bezier(.34, 1.4, .64, 1) .1s both; }
 
   /* Next question: the question column slides in; choices and tiles follow one by one. */
   .gx-qcol.is-next, .gx-review-main.is-next { animation: gx-in-right .32s cubic-bezier(.22, 1, .36, 1) both; }
@@ -769,8 +693,6 @@ a.gx-btn { text-decoration: none; }
   /* Practice check: right answer bounces, wrong pick shakes. */
   .is-just-checked .gx-choice.is-correct { animation: gx-bounce .5s cubic-bezier(.34, 1.4, .64, 1); }
   .is-just-checked .gx-choice.is-wrong { animation: gx-shake .42s ease-in-out; }
-  .gx-streak svg { transform-origin: 50% 80%; }
-  .gx.is-entering .gx-streak svg { animation: gx-flame .6s ease-in-out .3s 2; }
 
   /* Pop-ups and toasts. */
   .gx-backdrop.is-entering { animation: gx-fade .2s ease both; }
@@ -806,8 +728,7 @@ a.gx-btn { text-decoration: none; }
   .gx-timer { gap: 6px; padding: 4px 10px 4px 8px; }
 }
 
-/* Notices: game style, centred above the bottom action bar or tab bar, and never in the way of a tap.
-   cockpit-theme.css pins .toast bottom-right with !important, where it covered NEXT. */
+/* Notices: game style, centred above the bottom action bar or tab bar, and never in the way of a tap. */
 #app .gx .toast {
   position: fixed !important; left: 16px !important; right: 16px !important; bottom: 100px !important; z-index: 40;
   width: fit-content; max-width: min(460px, calc(100% - 32px)) !important; margin-inline: auto;
@@ -875,7 +796,7 @@ html body #app .gx .exam-answered-value.is-tick { display: inline-block !importa
 .gx-progress-meta > span:last-child { flex: none; white-space: nowrap; }
 .gx-combo { flex: none; display: inline-flex; align-items: center; margin-left: 8px; padding: 1px 8px; border-radius: 10px; background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--warn); font-size: 12px; font-weight: 900; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .gx-combo.is-hot { background: linear-gradient(90deg, #ff7a1a, #ffc93c); color: #2a1200; }
-.gx-combo.is-pop, .gx-streak.is-pop { animation: gx-fx-combo-pop .5s var(--gx-spring); }
+.gx-combo.is-pop { animation: gx-fx-combo-pop .5s var(--gx-spring); }
 @keyframes gx-fx-combo-pop { 0% { transform: scale(.6) rotate(-8deg); } 100% { transform: none; } }
 .gx-fx-inferno { position: absolute; inset: 0; padding: 4px; background: conic-gradient(from var(--gx-fx-angle), #ff7a1a, #ffc93c, #ff4d6d, #b07cff, #4db8ff, #7bd66b, #ff7a1a); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: gx-fx-spin 3.2s linear infinite; transition: opacity .8s; }
 .gx-fx-inferno.is-dim { opacity: .4; animation-play-state: paused; }
@@ -900,9 +821,8 @@ html body #app .gx .exam-answered-value.is-tick { display: inline-block !importa
   .gx-fx-fuse i { transition: none; }
 }
 
-/* Focus: one ring in the game's select blue. cockpit-theme.css forces a teal outline on every #app input and button
-   with !important, which doubled up around password fields; inside the game screens this rule wins. */
-#app .gx input:focus-visible, #app .gx select:focus-visible, #app .gx textarea:focus-visible, #app .gx button:focus-visible, #app .gx summary:focus-visible, #app .gx a:focus-visible {
+/* Focus: one ring in the game's select blue. */
+#app .gx input:focus-visible, #app .gx button:focus-visible, #app .gx summary:focus-visible, #app .gx a:focus-visible {
   outline: 3px solid var(--select) !important; outline-offset: 2px !important;
 }
 #app .gx .gx-pass .gx-icon-btn:focus-visible { outline-offset: -3px !important; }

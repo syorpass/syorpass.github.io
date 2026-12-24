@@ -12,7 +12,7 @@ const states = [
   "forgot-password", "forgot-error", "forgot-success", "dashboard", "dashboard-empty", "setup", "exam",
   "exam-collapsed", "graph", "passage", "data-table", "metric-bars", "line-chart", "series-line", "series-bars",
   "long-prompt", "long-choices", "chart-modal", "passage-modal", "table-modal", "line-modal", "pause", "submit", "timeout", "practice",
-  "mistakes", "mistakes-empty", "flagged", "flagged-empty", "recent", "progress", "progress-empty",
+  "mistakes", "mistakes-empty", "flagged", "recent", "progress", "progress-empty",
   "results", "results-fail", "results-practice", "review", "review-empty", "profile-modal", "password-expanded",
   "delete-account", "delete-attempt"
 ];
@@ -58,7 +58,7 @@ function safeName(value) {
 }
 
 function buildMetadata() {
-  const files = ["app/index.html", "app/app.js", "app/cockpit-theme.css", "app/v5-production.css"];
+  const files = ["app/index.html", "app/app.js", "app/styles.css", "app/game.css", "app/challenge.css"];
   const hash = crypto.createHash("sha256");
   files.forEach((file) => hash.update(fs.readFileSync(path.resolve(file))));
   const html = fs.readFileSync(path.resolve("app/index.html"), "utf8");

@@ -24,7 +24,7 @@ const EXPECTED = [
   "quick: finish saves a submitted attempt", "end: score, XP and level shown", "end: answers list reachable by wheel", "end: explanation opens",
   "end: XP gain matches the rule", "hub: XP went up by the gain", "setup: fits without scrolling", "study: no clock, no points",
   "study: explanation after each answer", "offline finish: says not saved, keeps trying", "offline finish: saved after retry",
-  "progress: level and XP by source", "setup: passages and charts offered, old Practice link gone", "passages: a set comes whole and shows beside the question", "me: locker opens from the top bar", "me: avatars animate, top bar still", "me: back arrow to the page it came from", "me: borders preview without your avatar", "me: every border on screen moves", "me: wear saves to the account", "me: top bar wears it after a reload", "hub m: tab bar at the bottom", "hub m: nothing sideways", "fix m: passage scrolls in its own panel", "fix m: answers reachable by wheel", "charts m: chart and table show whole", "phone: every page fits sideways", "no page errors"
+  "progress: level and XP by source", "setup: passages and charts offered, old Practice link gone", "passages: a set comes whole and shows beside the question", "me: locker opens from the top bar", "me: avatars animate, top bar still", "me: back arrow to the page it came from", "me: borders preview without your avatar", "me: every border on screen moves", "me: wear saves to the account", "me: top bar wears it after a reload", "hub m: tab bar at the bottom", "hub m: nothing sideways", "fix m: passage scrolls in its own panel", "fix m: answers reachable by wheel", "charts m: chart and table show whole", "phone: every page fits sideways", "old practice links and buttons lead to the hub", "no page errors"
 ];
 const results = new Map();
 const check = (name, ok, detail = "") => { if (results.has(name)) throw new Error(`duplicate check ${name}`); results.set(name, Boolean(ok)); if (!ok) console.log("FAIL", name, detail); };
@@ -408,6 +408,25 @@ function fits() {
     await page.locator(".gx-xpparts").waitFor();
     await phonePage("progress");
     check("phone: every page fits sideways", !phoneBad.length, phoneBad.join("; "));
+
+    // The old Practice page is gone (2026-12-24): its links and buttons open the matching hub page.
+    const lost = [];
+    const lands = async (label, url, action, target) => {
+      await page.goto(`${BASE}?${url}`);
+      if (action) await page.locator(`[data-action="${action}"]`).first().click();
+      if (!(await page.locator(target).first().waitFor({ timeout: 10000 }).then(() => true, () => false))) lost.push(label);
+    };
+    await lands("old link", "view=practice&category=Numerical%20Ability", "", ".chx-setup");
+    const picked = await page.locator('[data-so-skill][aria-pressed="true"]').allInnerTexts();
+    if (picked.join() !== "Number sequences,Basic operations") lost.push(`old link picks ${picked}`);
+    await lands("Results: Practice", "fixture=results", "practice-weakest", ".chx-setup");
+    await lands("Old set: Change practice", "fixture=results-practice", "change-practice", ".chx-setup");
+    await lands("Old set: Repeat this set", "fixture=results-practice", "so-again", "[data-ch-choice]");
+    if (await page.locator("[data-chx-seconds]").count()) lost.push("repeated set has a clock");
+    await lands("Empty Progress: Practice", "fixture=progress-empty", "so-setup", ".chx-setup");
+    await lands("Mistakes", "fixture=mistakes", "", ".chx-fixsheet");
+    await lands("Fix: by run", "fixture=mistakes", "recent-page", ".pg-runs");
+    check("old practice links and buttons lead to the hub", !lost.length, lost.join("; "));
   } catch (error) {
     console.log("ERROR", error.message);
     await shot("error").catch(() => {});

@@ -21,7 +21,6 @@
     "audit:questions": "node scripts/audit-question-bank.mjs",
     "qa:states": "node scripts/qa-cockpit.cjs qa/current-states",
     "qa:interactions": "node scripts/qa-interactions.cjs qa/current-interactions",
-    "qa:motion": "node scripts/qa-motion.cjs qa/current-motion",
     "qa:compare": "node scripts/qa-reference-report.cjs qa/current-states",
     "qa:render": "node scripts/qa-render-all.cjs",
     "qa:safety": "node qa/2026-12-22-safety/check.cjs",
