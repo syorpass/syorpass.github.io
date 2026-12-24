@@ -13,10 +13,24 @@
     <link rel="icon" href="assets/icon.png?v=20261124-01" />
     <link rel="stylesheet" href="styles.css?v=20261224-02" />
     <link rel="stylesheet" href="game.css?v=20261224-02" />
-    <link rel="stylesheet" href="challenge.css?v=20261224-07" />
+    <link rel="stylesheet" href="challenge.css?v=20261225-01" />
   </head>
   <body>
-    <main id="app" class="app-shell"><p>Loading Syorpass. If this stays here, <a href="./">reload the page</a>.</p></main>
+    <!-- The opening screen: the same night town as chWorld() in app.js, drawn before any script arrives. -->
+    <main id="app" class="app-shell">
+      <div class="gx chx" data-theme="dark">
+        <div class="chx-world" aria-hidden="true">
+          <i class="chx-star" style="left: 7%; top: 20%"></i><i class="chx-star is-late" style="left: 22%; top: 12%"></i><i class="chx-star" style="left: 38%; top: 7%"></i><i class="chx-star is-late" style="left: 48%; top: 15%"></i><i class="chx-star" style="left: 71%; top: 11%"></i><i class="chx-star is-late" style="left: 94%; top: 24%"></i><i class="chx-star" style="left: 86%; top: 6%"></i>
+          <img class="chx-moon" src="assets/challenge/moon.webp" alt="" /><img class="chx-cloud" src="assets/challenge/cloud.webp" alt="" />
+          <img class="chx-town" src="assets/challenge/town.webp" alt="" fetchpriority="high" />
+        </div>
+        <div class="chx-boot">
+          <img class="chx-logo" src="assets/challenge/logo.webp" alt="Syorpass" width="966" height="300" fetchpriority="high" />
+          <div class="gx-dots" role="progressbar" aria-label="Loading"><i></i><i></i><i></i></div>
+          <p>This is taking longer than usual. <a href="./">Reload the page</a></p>
+        </div>
+      </div>
+    </main>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
     <script src="supabase-config.js?v=20260713-02"></script>
     <script src="question-bank/manifest.js?v=20260716-01"></script>
@@ -52,6 +66,6 @@
     <script src="locker.js?v=20261217-01"></script>
     <script src="race.js?v=20261224-01"></script>
     <script src="frames.js?v=20261224-05"></script>
-    <script src="app.js?v=20261225-01"></script>
+    <script src="app.js?v=20261225-02"></script>
   </body>
 </html>

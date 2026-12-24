@@ -1132,7 +1132,7 @@
       return;
     }
 
-    if (app.view.name === "boot") return renderLoading();
+    if (app.view.name === "boot") return; // the opening screen is already on the page (index.html)
     if (app.view.name === "fatal") return renderFatal(app.fatal?.title || "Application unavailable", app.fatal?.message || "Syorpass could not start.");
     if (app.view.name === "config") return renderConfig();
     if (app.view.name === "create") return renderCreateAccount();
@@ -1151,16 +1151,6 @@
     if (app.view.name === "fix") return renderFix();
     if (app.view.name === "me") return renderMe();
     if (app.view.name === "recent") return renderRecentAttempts();
-  }
-
-  function renderLoading() {
-    root.innerHTML = gxPublicPage(`
-      <section class="gx-system" aria-live="polite">
-        <img class="gx-mark is-large" src="assets/icon.png" alt="" />
-        <h1>Loading Syorpass</h1>
-        <div class="gx-dots" role="progressbar" aria-label="Loading"><i></i><i></i><i></i></div>
-        <p class="gx-muted">Checking your account, question bank and saved progress.</p>
-      </section>`, { bare: true });
   }
 
   function renderFatal(title, message) {

@@ -794,6 +794,12 @@
 @keyframes rc-cheer { from { transform: scale(1.04, .95); } to { transform: translateY(-8%) scale(.98, 1.03); } }
 @keyframes chx-rise { from { opacity: 0; transform: translateY(16px) scale(.97); } }
 @keyframes chx-fly { 0% { left: -160px; top: 34%; } 40% { top: 24%; } 100% { left: 110%; top: 9%; } }
+/* The opening screen (index.html). A quick start shows only the town; the logo and dots join when it takes a moment,
+   and the reload line only after 12 seconds. Plain CSS, so it works even if no script arrives; !important keeps the waits under reduced motion. */
+#app .chx .chx-boot { position: fixed; inset: 0; display: grid; align-content: center; justify-items: center; gap: 22px; padding: 0 20px 14vh; text-align: center; animation: chx-bootin .35s ease-out .5s backwards !important; }
+#app .chx .chx-boot p { color: #cfd6ea; font-size: 16px; animation: chx-bootin .35s ease-out 12s backwards !important; }
+#app .chx .chx-boot a { display: inline-block; padding: 10px 4px; color: #ffc93c; font-weight: 900; }
+@keyframes chx-bootin { from { opacity: 0; visibility: hidden; } }
 @keyframes chx-star { 0%, 100% { opacity: .85; } 50% { opacity: .4; } }
 @keyframes chx-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 @keyframes chx-slam { 0% { opacity: 0; transform: scale(1.9); } 35%, 80% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(.8); } }
