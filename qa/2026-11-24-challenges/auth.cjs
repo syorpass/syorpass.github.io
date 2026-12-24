@@ -100,7 +100,6 @@ function measure() {
   const card = gx.querySelector(".chx-auth"), foot = gx.querySelector(".chx-legal"), top = gx.querySelector(".chx-top");
   if (card && foot && R(card).bottom > R(foot).top + 1) bad.push("card over the note");
   if (card && R(card).top < R(top).bottom - 1) bad.push("card over the logo");
-  if (card) gx.querySelectorAll(".chx-crowd img").forEach((e) => { const a = R(e), b = R(card); if (a.width && a.left < b.right - 12 && a.right > b.left + 12 && a.top < b.bottom - 2 && a.bottom > b.top) bad.push(`animal over the card ${e.src.split("/").pop()}`); });
   const box = gx.querySelector("[type=checkbox]");
   if (box && (R(box).width < 24 || getComputedStyle(box).opacity === "0" || !/255, 247, 234/.test(getComputedStyle(box).backgroundColor))) bad.push("checkbox not visible");
   // What you type must be readable: the painted text color (text-fill, not color) against the field.

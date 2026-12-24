@@ -1253,13 +1253,11 @@
   }
 
   function auPage(key, card) {
-    const pet = (name, extra = "") => `<img class="${extra}" src="assets/challenge/${name}.webp" alt="" />`;
     chWorld(`auth-${key}`, {
       kind: "is-auth",
       top: `<img class="chx-logo" src="assets/challenge/logo.webp" alt="syorpass" width="966" height="300" />`,
       body: `<div class="chx-sky" aria-hidden="true"><img class="chx-plane" src="assets/challenge/plane.webp" alt="" /><img src="assets/challenge/star.webp" alt="" style="left: 27%; top: 13%" /><img src="assets/challenge/star.webp" alt="" style="right: 4%; top: 22%" /></div>
         <main class="chx-main chx-authmain">${card}</main>
-        <div class="chx-crowd" aria-hidden="true"><div>${pet("cat", "is-extra")}${pet("owl")}${pet("fox", "is-extra")}</div><div>${pet("chick")}${pet("penguin")}${pet("panda", "is-extra")}</div></div>
         ${CH_NOTE}${confirmationModal()}`
     });
   }
