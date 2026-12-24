@@ -16,7 +16,8 @@
   const ATTEMPT_RECOVERY_KEY_PREFIX = "csc-reviewer-attempt-recovery";
   const QA_TIMING_ENABLED = new URLSearchParams(location.search).get("qaTiming") === "1";
   const generatedVersions = window.CSC_EXAM_VERSIONS || [];
-  const questionBank = generatedVersions.flatMap((version) => version.questions || []);
+  // The mocks' questions, plus the short ones only Quick Play and friends' games draw (question.game).
+  const questionBank = [...generatedVersions.flatMap((version) => version.questions || []), ...(window.CSC_GAME_QUESTIONS || [])];
   const questionsById = new Map(questionBank.map((question) => [question.id, question]));
   const examVersions = generatedVersions.map((version, index) => ({
     id: version.id,
@@ -3793,7 +3794,7 @@
   // Questions are drawn at random from the chosen fast types. Ones the host has met before (in mocks, practice, or
   // any challenge they are in) go last, so they repeat only once the fresh ones run out. Items with a long shared
   // stimulus (reading passages, tables, charts) never qualify, and neither do long ones: a friends' round or Quick Play
-  // should read in a glance. Each type has its own reading limit and game timer (CH_GAME_RULES, about 1,700 items qualify).
+  // should read in a glance. Each type has its own reading limit and game timer (CH_GAME_RULES, about 1,900 items qualify).
   function chShort(question) {
     const rule = CH_GAME_RULES[question.cscSkill];
     if (!rule) return false;
@@ -3814,7 +3815,7 @@
       ...chState().list.flatMap((challenge) => toArray(challenge.question_ids))
     ]);
     const inSet = (question) => question.stimulus && question.stimulus.kind !== "figures";
-    const pool = questionBank.filter((question) => skills.includes(question.cscSkill) && (!short || !inSet(question)) && toArray(question.choices).length >= 4 && (!short || chShort(question)));
+    const pool = questionBank.filter((question) => skills.includes(question.cscSkill) && toArray(question.choices).length >= 4 && (short ? !inSet(question) && chShort(question) : !question.game));
     const seed = Math.floor(Math.random() * 2147483647);
     const source = [...seededShuffle(pool.filter((question) => !seen.has(question.id)), seed), ...seededShuffle(pool.filter((question) => seen.has(question.id)), seed + 1)];
     const picked = short ? window.CSC_PICK.distinct(source, count) : chDrawSets(source, pool, count);

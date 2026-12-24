@@ -10,6 +10,7 @@ The authored bank is loaded from `app/question-bank/`. The old source-image bank
 
 - `app/question-bank/manifest.js`: shared authored-question constructors and version registry.
 - `app/question-bank/version-01.js` through `version-20.js`: manually authored production versions.
+- `app/question-bank/games-01.js`: short General Information questions for Quick Play and friends' games only (`window.CSC_GAME_QUESTIONS`, IDs `g01-qNNN`, `game: true`, at most 240 characters with choices and 40 per choice). They belong to no mock version.
 - `scripts/audit-question-bank.mjs`: duplicate, balance, difficulty, ambiguity, metadata, and coverage audit. It validates content; it does not generate questions.
 - `data/question_bank_quality_audit.json`: latest machine-readable authored-bank audit.
 
@@ -44,7 +45,7 @@ Each question has:
 - CSV answer and JSON answer key must match.
 - Section counts must be 20/60/40/50.
 - Every item must point to an existing source image.
-- The authored bank must contain exactly 23 versions and 3,910 stable question IDs.
+- The authored bank must contain exactly 23 versions and 3,910 stable question IDs, not counting the game questions in `games-01.js`.
 - Each version must contain exactly 170 questions with section counts of 20/60/40/50.
 - Every version must satisfy the documented CSC skill matrix and a 50 easy / 90 medium / 30 hard split.
 - Prompts must have no exact, normalized-template, or shuffled-choice duplicates.

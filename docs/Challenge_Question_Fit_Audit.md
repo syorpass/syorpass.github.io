@@ -117,5 +117,5 @@ Since 2026-12-25 Quick Play uses the same eligibility and timers (`chDraw(..., s
 ## Follow-ups
 
 1. Implement the per-type eligibility and game timers in `chDraw`, plus the Quick math option. This is code only; no question content changes.
-2. Write short General Information fact items for the game, then human-review them.
+2. Write short General Information fact items for the game, then human-review them. (205 written on 2026-12-25 in `games-01.js`; the human review is still open.)
 3. Human review of the game-eligible items should come before the main mock bank, because those items are seen most often in friends' rounds.

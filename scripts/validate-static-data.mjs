@@ -6,6 +6,7 @@ const root = process.cwd();
 const bankDir = path.join(root, "app", "question-bank");
 const problems = [];
 const VERSION_COUNT = 23;
+let gameQuestions = [];
 
 const expectedSections = {
   "General Information": 20,
@@ -60,6 +61,7 @@ function loadAuthoredBank() {
       problems.push(`${file} failed to load: ${error.message}`);
     }
   }
+  gameQuestions = context.window.CSC_GAME_QUESTIONS || [];
   return context.window.CSC_EXAM_VERSIONS || [];
 }
 
@@ -68,6 +70,32 @@ function validateNoThirdPartyBooklet() {
   const banned = ["app/question-data.js", "app/images", "data/answer_key_set_h_v3_2026.json", "data/source_question_index.csv"];
   banned.filter((file) => fs.existsSync(path.join(root, file))).forEach((file) => problems.push(`${file} is third-party material and must not be in the repo.`));
   fs.readdirSync(root).filter((file) => /^image_\d+\.(jpe?g|png)$/i.test(file)).forEach((file) => problems.push(`${file} looks like a scanned booklet page and must not be in the repo.`));
+}
+
+// Short questions for Quick Play and friends' games: same reading limit as CH_GAME_RULES in app.js, and each one names its law.
+function validateGameQuestions(allIds, allPrompts) {
+  const skills = ["Philippine Constitution", "RA 6713 / Code of Conduct", "Peace and human rights", "Environment management and protection"];
+  const letters = { A: 0, B: 0, C: 0, D: 0 };
+  let longest = 0;
+  if (!gameQuestions.length) problems.push("Missing game questions (games-01.js).");
+  for (const { id, prompt, choices, correctChoice, cscSkill, explanation, game, provenance } of gameQuestions) {
+    const texts = choices.map((choice) => compact(choice.text));
+    const lengths = texts.map((text) => text.length);
+    const key = compact(prompt).toLocaleLowerCase("en-US");
+    if (!/^g\d\d-q\d{3}$/.test(id) || allIds.has(id)) problems.push(`Bad or duplicate game question ID ${id}.`);
+    if (allPrompts.has(key)) problems.push(`${id} repeats a prompt: ${prompt}`);
+    if (texts.length !== 4 || texts.some((text) => !text) || new Set(texts.map((text) => text.toLowerCase())).size !== 4) problems.push(`${id} needs four different choices.`);
+    if (prompt.length + lengths.reduce((sum, length) => sum + length, 0) > 240 || Math.max(...lengths) > 40) problems.push(`${id} is too long for a game.`);
+    if (!game || !skills.includes(cscSkill) || compact(explanation).length < 20) problems.push(`${id} is missing its game mark, topic or explanation.`);
+    if (!provenance?.locator || !/^https:/.test(provenance.checkedAgainst)) problems.push(`${id} does not name the law it was checked against.`);
+    letters[correctChoice] += 1;
+    const right = lengths["ABCD".indexOf(correctChoice)];
+    if (lengths.every((length, index) => index === "ABCD".indexOf(correctChoice) || length < right)) longest += 1;
+    allIds.add(id);
+    allPrompts.add(key);
+  }
+  if (Object.values(letters).some((count) => Math.abs(count - gameQuestions.length / 4) > gameQuestions.length / 20)) problems.push(`Game answers lean on some letters: ${JSON.stringify(letters)}.`);
+  if (longest > gameQuestions.length * 0.35) problems.push(`The right answer is the longest choice in ${longest} of ${gameQuestions.length} game questions.`);
 }
 
 function validateVersion(version, allIds, allPrompts) {
@@ -173,9 +201,10 @@ for (const version of versions) {
   validateVersion(version, allIds, allPrompts);
 }
 if (allIds.size !== VERSION_COUNT * 170) problems.push(`Expected ${VERSION_COUNT * 170} unique authored IDs, found ${allIds.size}.`);
+validateGameQuestions(allIds, allPrompts);
 
 if (problems.length) {
   console.error(problems.join("\n"));
   process.exit(1);
 }
-console.log(`Static data validation passed for ${VERSION_COUNT} authored versions and ${VERSION_COUNT * 170} questions.`);
+console.log(`Static data validation passed for ${VERSION_COUNT} authored versions and ${VERSION_COUNT * 170} questions, plus ${gameQuestions.length} game questions.`);

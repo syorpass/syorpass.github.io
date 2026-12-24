@@ -368,7 +368,7 @@ function measure() {
   // The longest questions, choices and explanations of every type, plus figure items.
   if (!only || only === "fit") {
     await page.goto(`${BASE}?fixture=challenges`);
-    const all = await page.evaluate(() => { const out = []; const walk = (o) => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === "object") { if (o.cscSkill && o.prompt) out.push(o); else Object.values(o).forEach(walk); } }; walk(window.CSC_EXAM_VERSIONS); walk(window.CSC_QUESTIONS); return out; });
+    const all = await page.evaluate(() => { const out = []; const walk = (o) => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === "object") { if (o.cscSkill && o.prompt) out.push(o); else Object.values(o).forEach(walk); } }; walk(window.CSC_EXAM_VERSIONS); walk(window.CSC_GAME_QUESTIONS); return out; });
     const skills = ["Word meaning", "Sentence completion", "Error recognition", "Sentence structure", "Word analogy", "Symbolic logic / abstract reasoning", "Number sequence", "Basic operations", "Philippine Constitution", "RA 6713 / Code of Conduct", "Environment management and protection", "Peace and human rights"];
     const ids = new Set(), top = (list, size, n = 1) => list.slice().sort((x, y) => size(y) - size(x)).slice(0, n).forEach((q) => ids.add(q.id));
     const choices = (q) => Math.max(...q.choices.map((c) => String(c.text).length));
@@ -376,6 +376,7 @@ function measure() {
       const list = all.filter((q) => q.cscSkill === skill && (!q.stimulus || q.stimulus.kind === "figures"));
       top(list, (q) => q.prompt.length); top(list, choices); top(list, (q) => q.prompt.length + choices(q)); top(list, (q) => String(q.explanation || "").length);
       top(list.filter((q) => q.stimulus?.kind === "figures"), (q) => q.stimulus.cells?.length || 0, 2); top(list.filter((q) => /Row 1:|\[/.test(q.prompt)), (q) => q.prompt.length);
+      const game = list.filter((q) => q.game); top(game, (q) => q.prompt.length + choices(q)); top(game, choices); top(game, (q) => String(q.explanation).length);
     }
     console.log(`fit sweep: ${ids.size} questions`);
     for (const [tag, w, h] of SIZES.filter(([size]) => !process.argv[3] || size === process.argv[3])) {

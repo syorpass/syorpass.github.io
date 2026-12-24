@@ -12,7 +12,7 @@ The runnable app is in `app/`: a static browser app backed by Supabase for sign-
 
 - Professional-level mock exam.
 - 170 items.
-- 23 authored versions, 3,910 questions total.
+- 23 authored versions, 3,910 questions total, plus 205 short General Information questions used only by Quick Play and friends' games.
 - CSC coverage-matrix audit for every version.
 - Grouped section navigator and compact typed-question view.
 - 3 hours and 10 minutes.

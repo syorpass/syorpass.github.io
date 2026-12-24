@@ -57,5 +57,26 @@ for (const [name, [skills, count]] of Object.entries(groups)) {
 assert.deepEqual(distinct(obsolete, 3).map((question) => question.id), ["v01-q024", "x1", "x2"]);
 assert.equal(distinct([], 5).length, 0);
 
+// The short game questions (games-01.js): Quick Play and friends' rounds draw them, topic practice never does. Runs app.js's own chDraw.
+vm.runInContext(fs.readFileSync(new URL("games-01.js", bank), "utf8"), context);
+const source = fs.readFileSync(new URL("../app/app.js", import.meta.url), "utf8");
+const cut = (from, to) => source.slice(source.indexOf(from), source.indexOf(to, source.indexOf(from)));
+Object.assign(context, { all, shuffle });
+vm.runInContext(`(() => {
+  const toArray = (value) => Array.isArray(value) ? value : [], app = {}, chState = () => ({ list: [] }), seededShuffle = shuffle;
+  const questionBank = [...all, ...window.CSC_GAME_QUESTIONS];
+  ${cut("const CH_SKILLS = [", "const CH_SECTIONS")}
+  ${cut("function chShort", "async function chCreate")}
+  window.chDraw = chDraw;
+})()`, context);
+const general = groups["General Information, 15"][0], drawn = { game: 0, topic: 0 };
+for (let run = 0; run < 100; run += 1) {
+  const count = (short) => window.chDraw(general, 20, short).ids.filter((id) => id.startsWith("g")).length;
+  drawn.game += count(true);
+  drawn.topic += count(false);
+}
+assert.ok(drawn.game > 1000 && drawn.topic === 0, `game questions drawn: ${JSON.stringify(drawn)}`);
+console.log(`ok   game questions: ${Math.round(drawn.game / 20)}% of a General game round, none in topic practice`);
+
 const inMock = window.CSC_EXAM_VERSIONS.map((version) => [version.id, version.questions.flatMap((a, index) => version.questions.slice(index + 1).filter((b) => word(a) && word(a) === word(b)).map((b) => `${a.id}+${b.id}`))]).filter((row) => row[1].length);
 console.log("same word twice inside one mock:", inMock.length ? JSON.stringify(inMock) : "none");
