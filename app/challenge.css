@@ -726,8 +726,8 @@
 #app .gx .lk-av.is-framed .lk-in { width: 70%; height: 70%; }
 /* The frame spills about 31% of the box past each edge; leave that room so the crest and plaque cover nothing. */
 #app .gx .lk-av.is-framed.is-xl { margin: 34px 0 30px; }
-#app .gx .lk-av.is-framed.is-md { margin: 20px 0 18px; }
-#app .gx .lk-frame { position: absolute; left: 50%; top: 50%; width: 162%; height: 162%; max-width: none; transform: translate(-50%, -50%); pointer-events: none; }
+#app .gx .lk-av.is-framed.is-md { margin: 26px 0; }
+#app .gx .lk-frame { position: absolute; left: 50%; top: 50%; width: 162%; height: 162%; max-width: none; transform: translate(-50%, -50%); background: center / 100% 100% no-repeat; pointer-events: none; }
 #app .gx .lk-av.is-top { width: 52px; height: 52px; }
 #app .gx .lk-av.is-md { width: 84px; height: 84px; }
 #app .gx .lk-av.is-lg { width: 100%; height: 100%; }

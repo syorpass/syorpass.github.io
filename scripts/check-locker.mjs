@@ -11,6 +11,12 @@ const empty = { quickDone: 0, practice90of20: false, bigWins: 0, right: 0, mocks
 assert.equal(new Set(ITEMS.map((item) => item.id)).size, ITEMS.length, "ids are unique");
 assert.deepEqual([...unlocked(empty)].sort(), Object.values(STARTER).sort(), "a new player has only the starters");
 for (const item of ITEMS) if (item.art) assert.ok(fs.existsSync(new URL(`../app/assets/${item.art}.webp`, import.meta.url)), `${item.id} art ${item.art}`);
+// Every border has its own live drawing, and every cut-out that drawing needs exists.
+const page = vm.createContext({ window: {} });
+vm.runInContext(fs.readFileSync(new URL("../app/frames.js", import.meta.url), "utf8"), page);
+const { BORDERS } = page.window.CSC_FRAMES;
+assert.deepEqual(Object.keys(BORDERS).sort(), [...ITEMS].filter((item) => item.kind === "border").map((item) => item.id).sort());
+for (const [id, border] of Object.entries(BORDERS)) for (const part of border.parts) assert.ok(fs.existsSync(new URL(`../app/assets/frames/parts/${part}.webp`, import.meta.url)), `${id} part ${part}`);
 assert.equal(ITEMS.filter((item) => item.kind === "avatar").length, 12);
 assert.equal(ITEMS.filter((item) => item.kind === "border").length, 9);
 assert.equal(ITEMS.filter((item) => item.kind === "banner").length, 6);

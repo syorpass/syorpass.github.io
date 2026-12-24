@@ -24,7 +24,7 @@ const EXPECTED = [
   "quick: finish saves a submitted attempt", "end: score, XP and level shown", "end: answers list reachable by wheel", "end: explanation opens",
   "end: XP gain matches the rule", "hub: XP went up by the gain", "setup: fits without scrolling", "study: no clock, no points",
   "study: explanation after each answer", "offline finish: says not saved, keeps trying", "offline finish: saved after retry",
-  "progress: level and XP by source", "setup: passages and charts offered, old Practice link gone", "passages: a set comes whole and shows beside the question", "me: locker opens from the top bar", "me: avatars animate, top bar still", "me: back arrow to the page it came from", "me: borders preview without your avatar", "me: wear saves to the account", "me: top bar wears it after a reload", "hub m: tab bar at the bottom", "hub m: nothing sideways", "fix m: passage scrolls in its own panel", "fix m: answers reachable by wheel", "charts m: chart and table show whole", "phone: every page fits sideways", "no page errors"
+  "progress: level and XP by source", "setup: passages and charts offered, old Practice link gone", "passages: a set comes whole and shows beside the question", "me: locker opens from the top bar", "me: avatars animate, top bar still", "me: back arrow to the page it came from", "me: borders preview without your avatar", "me: every border on screen moves", "me: wear saves to the account", "me: top bar wears it after a reload", "hub m: tab bar at the bottom", "hub m: nothing sideways", "fix m: passage scrolls in its own panel", "fix m: answers reachable by wheel", "charts m: chart and table show whole", "phone: every page fits sideways", "no page errors"
 ];
 const results = new Map();
 const check = (name, ok, detail = "") => { if (results.has(name)) throw new Error(`duplicate check ${name}`); results.set(name, Boolean(ok)); if (!ok) console.log("FAIL", name, detail); };
@@ -295,6 +295,10 @@ function fits() {
     await page.locator('[data-lk-tab="border"]').click();
     await page.locator(".lk-av.is-plate").first().waitFor();
     check("me: borders preview without your avatar", (await page.locator(".lk-av.is-plate img:not(.lk-frame)").count()) === 0 && (await page.locator(".lk-av.is-plate").count()) === 9 && (await page.locator(".lk-av.is-plate .lk-frame").count()) === 9);
+    const seen = () => page.evaluate(() => [...document.querySelectorAll("canvas.lk-frame")].filter((c) => c.getBoundingClientRect().top < innerHeight - 40).map((c) => c.toDataURL()));
+    await page.waitForFunction(() => [...document.querySelectorAll("canvas.lk-frame")].filter((c) => c.getBoundingClientRect().top < innerHeight - 40).every((c) => c.style.backgroundImage === "none"), null, { timeout: 8000 }).catch(() => {});
+    const before = await seen(); await page.waitForTimeout(500); const later = await seen();
+    check("me: every border on screen moves", before.length >= 5 && before.every((picture, index) => picture !== later[index]), `${before.filter((picture, index) => picture === later[index]).length} still of ${before.length}`);
     await shot("me-borders-d");
     await page.locator('[data-lk-tab="avatar"]').click();
     const wear = page.locator("[data-lk-wear]").first();
@@ -382,6 +386,7 @@ function fits() {
     }
     await button("FINISH").click();
     await page.locator(".chx-endsheet").waitFor();
+    await page.waitForTimeout(800); // let the finish save before the reload below
     check("charts m: chart and table show whole", !chartBad.length, chartBad.join("; "));
     await open();
     await button("PLAY").click();

@@ -192,7 +192,7 @@
   };
 
   const root = document.getElementById("app");
-  new MutationObserver(() => gxAfterRender()).observe(root, { childList: true });
+  new MutationObserver(() => { gxAfterRender(); window.CSC_FRAMES?.start(root); }).observe(root, { childList: true });
   // Stacked passage/chart panels fade at the bottom while more content sits below the panel edge.
   document.addEventListener("scroll", (event) => event.target.classList?.contains("gx-stim") && gxStimMore(event.target), { capture: true, passive: true });
   root.dataset.inputMode = "pointer";
@@ -5666,15 +5666,18 @@
     const wearing = { ...gxLocker().wearing, ...look };
     const avatar = L.item(wearing.avatar);
     const border = L.item(wearing.border);
-    // Each avatar and border frame has its own loop (-a.webp); reduced motion and Calm get the stills.
+    // Each avatar has its own loop (-a.webp) and each border is drawn live (frames.js); reduced motion and Calm get the stills.
     // The tiny top-bar face is a plain circle: a frame with its crest and wings would not read at 52 px.
     const a = size !== "is-top" && chMotion() ? "-a" : "";
-    const frame = size === "is-top" ? "" : gxFrame(border, a);
+    const frame = size === "is-top" ? "" : gxFrame(border);
     return `<span class="lk-av lk-${border.id} ${size}${frame ? " is-framed" : ""}"><i class="lk-in"><img src="assets/${avatar.art}${a}.webp?v=20261217-av5" alt="" decoding="async" /></i>${frame}</span>`;
   }
 
-  function gxFrame(border, a = chMotion() ? "-a" : "") {
-    return `<img class="lk-frame" src="assets/${border.art}${a}.webp?v=20261217-fr2" alt="" decoding="async" />`;
+  function gxFrame(border) {
+    const still = `assets/${border.art}.webp?v=20261224-fr5`;
+    return chMotion()
+      ? `<canvas class="lk-frame" data-frame="${border.id}" style="background-image: url('${still}')" aria-hidden="true"></canvas>`
+      : `<img class="lk-frame" src="${still}" alt="" decoding="async" />`;
   }
 
   function gxNewUnlocks(exceptId) {
