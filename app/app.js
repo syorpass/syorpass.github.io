@@ -6,7 +6,6 @@
   const COCKPIT_HEIGHT = 942;
   const PASSING_PERCENT = 80;
   const SYNC_INTERVAL_MS = 3500;
-  const DEFAULT_PRACTICE_COUNT = 20;
   const PAPER_POLL_INTERVAL_MS = 7000;
   const AUDIO_PREFS_KEY = "csc-reviewer-audio";
   const GX_FX_LEVELS = [["auto", "Auto"], ["full", "Full"], ["subtle", "Subtle"], ["calm", "Calm"]];
@@ -18,14 +17,6 @@
   };
   const ATTEMPT_RECOVERY_KEY_PREFIX = "csc-reviewer-attempt-recovery";
   const QA_TIMING_ENABLED = new URLSearchParams(location.search).get("qaTiming") === "1";
-  const AVATAR_OPTIONS = [
-    "cat", "dog", "cow", "fox", "panda",
-    "rabbit", "bear", "tiger", "lion", "koala",
-    "frog", "owl", "penguin", "duck", "pig",
-    "monkey", "deer", "sheep", "hamster", "turtle"
-  ];
-  const AVATAR_SPRITE_COLUMNS = [75.1, 80.6, 86.2, 91.7, 97.1];
-  const AVATAR_SPRITE_ROWS = [30.9, 40.7, 50.5, 60.4];
   const generatedVersions = window.CSC_EXAM_VERSIONS || [];
   const questionBank = generatedVersions.flatMap((version) => version.questions || []);
   const questionsById = new Map(questionBank.map((question) => [question.id, question]));
@@ -107,7 +98,6 @@
     "mistakes",
     "mistakes-empty",
     "flagged",
-    "flagged-empty",
     "recent",
     "progress",
     "progress-empty",
@@ -117,25 +107,12 @@
     "delete-account",
     "delete-attempt"
   ]);
-  const PRACTICE_CATEGORIES = SECTION_GROUPS.map((group) => ({
-    ...group,
-    poolSize: 120,
-    description: {
-      "General Information": "Constitution, ethics, environment, accountability, and public service values.",
-      "Verbal Ability": "Vocabulary, Filipino usage, grammar, comprehension, and reasoning of thought.",
-      "Numerical Ability": "Operations, percentages, averages, rates, sequences, and data interpretation.",
-      "Analytical Ability": "Analogy, assumptions, conclusions, symbolic logic, and pattern reasoning."
-    }[group.section]
-  }));
   const DEFAULT_OPTIONS = {
     showTimer: true,
     enablePause: true,
     shuffleQuestions: false,
     shuffleAnswers: false,
     versionId: examVersions[0]?.id || "",
-    practiceCount: DEFAULT_PRACTICE_COUNT,
-    practiceDifficulty: "mixed",
-    practiceCategory: "Verbal Ability",
     paperMode: false,
     paperPhase: "answering"
   };
@@ -171,8 +148,6 @@
     openNavGroups: new Set(),
     reviewFilter: "all",
     recentTab: "all",
-    practiceReviewTab: "practice",
-    practiceCategoryDraft: null,
     audioMenuOpen: false,
     audio: loadAudioPreferences(),
     audioContext: null,
@@ -328,12 +303,7 @@
       const attemptId = params.get("attempt");
       return getAttempt(attemptId) ? { name: "review", attemptId, index: 0 } : null;
     }
-    if (view === "practice") {
-      const category = params.get("category");
-      app.practiceCategoryDraft = SECTION_GROUPS.some((group) => group.section === category) ? category : null;
-      app.practiceReviewTab = "practice";
-      return { name: "practice" };
-    }
+    if (view === "practice") return soTopicView(params.get("category"));
     if (view === "setup") {
       const versionId = params.get("version");
       if (examVersions.some((version) => version.id === versionId)) {
@@ -377,7 +347,6 @@
     app.examNavOpen = false;
     app.reviewFilter = "all";
     app.recentTab = "all";
-    app.practiceReviewTab = "practice";
     app.expandedNavGroups.clear();
     app.openNavGroups.clear();
     app.paperScans = [null, null];
@@ -403,8 +372,7 @@
       app.attempts = [];
       if (fixtureState === "dashboard-empty") return setView({ name: "dashboard" });
       if (fixtureState === "progress-empty") return setView({ name: "recent" });
-      app.practiceReviewTab = "mistakes";
-      return setView({ name: "practice" });
+      return setView({ name: "fix" });
     }
 
     if (fixtureState.startsWith("create")) return setView({ name: "create" });
@@ -424,13 +392,14 @@
       if (fixtureState === "paper-setup") app.draft.options = { ...app.draft.options, paperMode: true, paperPhase: "answering" };
       return setView({ name: "setup" });
     }
-    if (fixtureState === "practice" || fixtureState === "mistakes" || fixtureState === "flagged" || fixtureState === "flagged-empty") {
-      if (fixtureState === "flagged-empty") {
-        app.attempts.forEach((attempt) => Object.values(attempt.answers).forEach((answer) => { answer.flagged = false; }));
-      }
-      app.practiceReviewTab = fixtureState === "mistakes" ? "mistakes" : fixtureState === "flagged" ? "flagged" : "practice";
-      if (fixtureState === "flagged-empty") app.practiceReviewTab = "flagged";
-      return setView({ name: "practice" });
+    if (fixtureState === "practice") return setView({ name: "play-setup" });
+    if (fixtureState === "mistakes" || fixtureState === "flagged") {
+      // The pile only holds bank questions, so the sample answers borrow Mock 07's question IDs.
+      submitted.answers = Object.fromEntries(Object.values(submitted.answers).map((answer, index) => {
+        const id = examVersions[6].questions[index].id;
+        return [id, { ...answer, question_id: id }];
+      }));
+      return setView({ name: "fix" });
     }
     if (fixtureState === "recent" || fixtureState === "progress" || fixtureState === "delete-attempt") {
       if (fixtureState === "delete-attempt") {
@@ -1184,7 +1153,6 @@
     if (app.view.name === "exam") return drawExam();
     if (app.view.name === "results") return renderResults();
     if (app.view.name === "review") return renderReview();
-    if (app.view.name === "practice") return renderPractice();
     if (app.view.name === "friends") return renderFriends();
     if (app.view.name === "challenge-play") return renderChallengePlay();
     if (app.view.name === "challenge") return renderChallenge();
@@ -1194,8 +1162,6 @@
     if (app.view.name === "fix") return renderFix();
     if (app.view.name === "me") return renderMe();
     if (app.view.name === "recent") return renderRecentAttempts();
-    if (app.view.name === "mistakes") return renderMistakePicker();
-    if (app.view.name === "bookmarks") return renderBookmarks();
   }
 
   function renderLoading() {
@@ -2960,7 +2926,7 @@
     const view = app.view || {};
     const attempt = view.attemptId ? getAttempt(view.attemptId) : null;
     const motion = app.gxMotion || (app.gxMotion = {});
-    const screen = [view.name, view.attemptId || "", app.practiceReviewTab || "", app.recentTab || "", view.name === "review" ? app.reviewFilter : ""].join("|");
+    const screen = [view.name, view.attemptId || "", app.recentTab || "", view.name === "review" ? app.reviewFilter : ""].join("|");
     const current = view.name === "exam" && attempt ? currentAnswer(attempt) : null;
     const question = current ? current.question_id : view.name === "review" ? String(view.index || 0) : "";
     if (screen !== motion.screen) {
@@ -3064,7 +3030,7 @@
     return streak;
   }
 
-  // Every remaining page (Progress, Results, Review, mock setup, practice) sits in the hub's world and top bar.
+  // Every remaining page (Progress, Results, Review, mock setup) sits in the hub's world and top bar.
   // A page under a tab: a back arrow to its parent and the page name, the same on every page (see chTop for the rule).
   function pageBack([action, label], extra = "") {
     return `<nav class="chx-backrow" aria-label="Back">${chIconButton(`data-action="${action}"`, `Back to ${label}`, CH_BACK)}<span>${escapeHtml(label)}</span>${extra}</nav>`;
@@ -3212,7 +3178,7 @@
         <div class="gx-row">
           <a class="gx-btn is-primary" data-action="review-answers" href="${escapeAttr(reviewHref)}">${score === attempt.total_questions ? "REVIEW ANSWERS" : `REVIEW ${attempt.total_questions - score} MISTAKE${attempt.total_questions - score === 1 ? "" : "S"}`}</a>
           ${isPractice
-            ? `<button class="gx-btn" data-action="repeat-practice" type="button">Repeat this set</button><button class="gx-btn" data-action="change-practice" type="button">Change practice</button>`
+            ? `<button class="gx-btn" data-action="so-again" data-so-attempt="${escapeAttr(attempt.id)}" type="button">Repeat this set</button><button class="gx-btn" data-action="change-practice" type="button">Change practice</button>`
             : `<a class="gx-btn" data-action="practice-weakest" href="${escapeAttr(practiceHref)}">Practice ${escapeHtml(weakestSection.replace(" Information", "").replace(" Ability", ""))}</a><a class="gx-btn" data-action="retake-same-version" href="${escapeAttr(retakeHref)}">Retake this mock</a>`}
         </div>
 
@@ -3308,7 +3274,7 @@
   }
 
   function gxEmpty(title, body) {
-    return `<section class="gx-card gx-empty"><h2>${escapeHtml(title)}</h2><p>${escapeHtml(body)}</p><div class="gx-row"><button class="gx-btn is-primary" data-action="open-setup" type="button">START MOCK EXAM</button><button class="gx-btn" data-action="practice-page" type="button">Practice</button></div></section>`;
+    return `<section class="gx-card gx-empty"><h2>${escapeHtml(title)}</h2><p>${escapeHtml(body)}</p><div class="gx-row"><button class="gx-btn is-primary" data-action="open-setup" type="button">START MOCK EXAM</button><button class="gx-btn" data-action="so-setup" type="button">Practice</button></div></section>`;
   }
 
   // Progress charts appear only once they can show a trend; until then an unlock card says what is missing.
@@ -5142,6 +5108,13 @@
     return app.so;
   }
 
+  // Practice a topic with one section's question types already picked (Results and old ?view=practice links).
+  function soTopicView(section) {
+    const skills = SO_SKILLS.filter((skill) => skill[2] === section).map((skill) => skill[0]);
+    if (skills.length) soDraft().skills = new Set(skills);
+    return { name: "play-setup" };
+  }
+
   // The weakest measured section, or none before the first finished run.
   function soWeakest() {
     return gxSectionTotals().filter((row) => row.percent !== null).sort((a, b) => a.percent - b.percent)[0] || null;
@@ -5589,7 +5562,7 @@
         <h2 id="fx-next">Up next</h2>
         <ol>${shown.slice(0, 5).map((item) => `<li><span class="chx-fixtag ${item.flagged ? "is-flag" : ""}">${item.flagged ? "Flagged" : "Wrong"}</span><span class="chx-fixtext">${escapeHtml(item.prompt)}</span><small>${escapeHtml(item.from)}</small></li>`).join("")}</ol>
         <p class="chx-hint">Oldest mistakes first. Reading passages and charts come with their passage.</p>
-        <button class="chx-link is-left" data-action="mistakes-page" type="button">See every mistake by exam</button>
+        <button class="chx-link is-left" data-action="recent-page" type="button">See mistakes run by run in Progress</button>
       </section>
     </main>`);
   }
@@ -5818,6 +5791,8 @@
       if (action === "fx-start" || run?.kind === "fix") await fxStart();
       else if (action === "so-quick" || run?.kind === "quick") await soStart("quick", soQuickSkills(), 10);
       else if (run) await soStart(run.kind, run.skills, previous.total_questions);
+      // A practice set saved before the hub: a new one of the same size from the same section, in Study.
+      else if (previous) await soStart("study", [...new Set(questionBank.filter((question) => question.section === previous.practice_category).map((question) => question.cscSkill))], previous.total_questions);
       else await soStart(draft.kind, [...draft.skills], draft.count);
     } finally {
       if (target.isConnected) {
@@ -5831,10 +5806,6 @@
   // Click handling for every challenge control. Returns true when it handled the click.
   async function chHandleClick(target, action) {
     const state = chState();
-    if (target.dataset.practiceReviewTab === "challenges") {
-      setView({ name: "friends" });
-      return true;
-    }
     if (target.dataset.chSkill || target.dataset.chSection) {
       const keys = target.dataset.chSection ? CH_GAME_SKILLS.filter((skill) => skill[2] === target.dataset.chSection).map((skill) => skill[0]) : [target.dataset.chSkill];
       const allOn = keys.every((key) => state.draft.skills.has(key));
@@ -6030,19 +6001,6 @@
     return setView({ name: "challenge-play", challengeId: "fx-live" });
   }
 
-  function renderPractice() {
-    const tab = app.practiceReviewTab || "practice";
-    const content = `
-      <div class="gx-home">
-        <div class="gx-review-head">
-          <div><h1>Practice</h1><p class="gx-muted">Short sets with instant feedback, your mistakes and flags, and challenges with friends.</p></div>
-          ${practiceReviewTabs(tab)}
-        </div>
-        ${tab === "mistakes" ? mistakesTabContent() : tab === "flagged" ? flaggedTabContent() : practiceTabContent()}
-      </div>`;
-    root.innerHTML = gxShell(content, "practice", ["dashboard", "Home"]);
-  }
-
   function renderRecentAttempts() {
     const attempts = app.attempts;
     const completed = completedAttempts();
@@ -6050,7 +6008,7 @@
     const highest = completed.reduce((best, attempt) => Math.max(best, resultPercent(attempt)), 0);
     const stats = categoryPerformance(completed);
     // A section counts as measured only after enough answers; before that its bar shows how many more it needs.
-    const sections = practiceCategoriesForDisplay().map((category) => {
+    const sections = SECTION_GROUPS.map((category) => {
       const answered = stats[category.section]?.answered || 0;
       return { category, answered, percent: answered >= PROGRESS_MIN.sectionAnswers ? categoryPercent(stats[category.section], category.section) : null };
     });
@@ -6118,145 +6076,6 @@
         </section>
       </div>`;
     root.innerHTML = gxShell(content, "recent", null, "is-ink");
-  }
-
-  function renderMistakePicker() {
-    app.practiceReviewTab = "mistakes";
-    renderPractice();
-  }
-
-  function renderBookmarks() {
-    app.practiceReviewTab = "flagged";
-    renderPractice();
-  }
-
-  function practiceReviewTabs(active) {
-    const mistakes = wrongAnswerCount(completedAttempts());
-    const flagged = app.attempts.reduce((sum, attempt) => sum + flaggedCount(attempt), 0);
-    return `<div class="gx-filters" role="group" aria-label="Practice and review">
-      ${[["practice", "Practice", ""], ["mistakes", "Mistakes", mistakes], ["flagged", "Flagged", flagged], ["challenges", "Challenges", ""]].map(([key, label, count]) => `<button aria-pressed="${active === key}" class="${active === key ? "is-active" : ""}" data-practice-review-tab="${key}" type="button">${label}${count !== "" ? ` <small>${count}</small>` : ""}</button>`).join("")}
-    </div>`;
-  }
-
-  function practiceTabContent() {
-    const categories = practiceCategoriesForDisplay();
-    const selectedCategory = app.practiceCategoryDraft || categories[0]?.section;
-    const stats = categoryPerformance(completedAttempts());
-    const selected = categories.find((category) => category.section === selectedCategory) || categories[0];
-    return `
-      <form class="gx-split" data-form="custom-practice">
-        <fieldset class="gx-card gx-fieldset">
-          <legend class="gx-card-head"><h2>Pick a section</h2></legend>
-          <div class="gx-choicecards is-sections">
-            ${categories.map((category) => {
-              const group = SECTION_GROUPS.find((entry) => entry.section === category.section);
-              const available = group ? group.end - group.start + 1 : category.poolSize;
-              const pct = stats[category.section] ? categoryPercent(stats[category.section], category.section) : null;
-              return `<label class="gx-choicecard" style="${gxToneStyle(category.section)}"><input type="radio" name="category" value="${escapeAttr(category.section)}" ${category.section === selectedCategory ? "checked" : ""} /><strong>${escapeHtml(category.section)}</strong><small>${available} per mock${pct !== null ? ` · you score ${pct}%` : ""}</small></label>`;
-            }).join("")}
-          </div>
-        </fieldset>
-        <section class="gx-card">
-          <div class="gx-card-head"><h2>Set it up</h2></div>
-          <div class="gx-segment" role="radiogroup" aria-label="Number of questions"><span>Questions</span>${[10, 20, 30, 40].map((count) => `<label><input type="radio" name="count" value="${count}" ${count === 20 ? "checked" : ""} /><b>${count}</b></label>`).join("")}</div>
-          <div class="gx-segment" role="radiogroup" aria-label="Difficulty"><span>Difficulty</span>${[["mixed", "Mixed"], ["easy", "Easy"], ["medium", "Medium"], ["hard", "Hard"]].map(([value, label], index) => `<label><input type="radio" name="difficulty" value="${value}" ${index === 0 ? "checked" : ""} /><b>${label}</b></label>`).join("")}</div>
-          <p class="gx-summary"><span class="gx-pill" data-practice-profile-section style="${gxToneStyle(selected.section)}">${escapeHtml(selected.label)}</span> <span><b data-practice-count>20</b> questions · <b data-practice-difficulty>Mixed</b></span></p>
-          <p class="gx-muted">Press CHECK after each answer to see if you got it right, with the explanation.</p>
-          <button class="gx-btn is-primary" data-action="custom-practice-submit" type="button" ${app.busyAction === "start" ? "disabled" : ""}>${app.busyAction === "start" ? "STARTING…" : "START PRACTICE"}</button>
-        </section>
-      </form>`;
-  }
-
-  function mistakesTabContent() {
-    const completed = completedAttempts();
-    const withMistakes = completed.map((attempt) => ({ attempt, mistakes: wrongAnswers(attempt) })).filter((item) => item.mistakes.length);
-    if (!withMistakes.length) return gxEmpty("No mistakes yet", completed.length ? "Your finished runs have no wrong answers." : "Finish a mock or practice set and your wrong answers will show up here.");
-    return `
-      <section class="gx-card">
-        <div class="gx-card-head"><h2>Runs with mistakes</h2><span class="gx-muted">${withMistakes.reduce((sum, item) => sum + item.mistakes.length, 0)} questions to review</span></div>
-        <div class="gx-list">
-          ${withMistakes.map(({ attempt, mistakes }) => `<div class="gx-listrow">
-            <span><b>${escapeHtml(examTitle(attempt))}</b><small>${attempt.mode === "practice" ? "Practice" : "Mock exam"} · ${formatDate(attempt.submitted_at || attempt.started_at)} · ${Math.round(resultPercent(attempt))}%</small></span>
-            <strong class="is-warn">${mistakes.length} wrong</strong>
-            <button class="gx-btn" data-review-mistakes="${attempt.id}" type="button">Review</button>
-          </div>`).join("")}
-        </div>
-      </section>`;
-  }
-
-  function flaggedTabContent() {
-    const flagged = app.attempts.flatMap((attempt) => Object.values(attempt.answers).filter((answer) => answer.flagged).map((answer) => ({ attempt, answer })));
-    if (!flagged.length) return gxEmpty("No flagged questions", "Press Flag (or F) during an exam and the question will be saved here.");
-    const grouped = practiceCategoriesForDisplay().map((category) => ({ category, rows: flagged.filter((item) => item.answer.section === category.section) })).filter((group) => group.rows.length);
-    return `
-      <section class="gx-card">
-        <div class="gx-card-head"><h2>Flagged questions</h2><span class="gx-muted">${flagged.length} saved</span></div>
-        ${grouped.map(({ category, rows }) => `
-          <h3 class="gx-grouphead" style="${gxToneStyle(category.section)}">${escapeHtml(category.label)} <small>${rows.length}</small></h3>
-          <div class="gx-list">${rows.map(({ attempt, answer }) => {
-            const state = answer.selected_choice ? answer.selected_choice === answer.correct_choice ? "Correct" : "Wrong" : "Not answered";
-            return `<div class="gx-listrow">
-              <span><b>Question ${answer.display_number} · ${escapeHtml(answer.subtopic || "Review item")}</b><small>${escapeHtml(examTitle(attempt))} · ${formatDate(attempt.started_at)}</small></span>
-              <strong class="${state === "Correct" ? "is-good" : state === "Wrong" ? "is-warn" : ""}">${state}</strong>
-              <button class="gx-btn" data-open-review="${attempt.id}" data-review-question="${answer.question_id}" type="button">Review</button>
-            </div>`;
-          }).join("")}</div>`).join("")}
-      </section>`;
-  }
-
-  function progressTrendSvg(attempts) {
-    const rows = attempts.slice().sort((a, b) => new Date(a.started_at) - new Date(b.started_at)).slice(-12);
-    const points = rows.map((attempt, index) => {
-      const x = rows.length === 1 ? 300 : 24 + (index * 552) / (rows.length - 1);
-      const y = 176 - (Math.max(0, Math.min(100, resultPercent(attempt))) * 1.42);
-      return { x, y, score: Math.round(resultPercent(attempt)) };
-    });
-    const polyline = points.map((point) => `${point.x},${point.y}`).join(" ");
-    return `<div class="trend-chart"><svg viewBox="0 0 600 210" role="img" aria-label="${rows.length ? "Completed-attempt score trend" : "No completed attempts yet"}"><defs><linearGradient id="trend-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24e8ff" stop-opacity=".34"/><stop offset="1" stop-color="#24e8ff" stop-opacity="0"/></linearGradient></defs><g class="trend-grid"><path d="M24 34H576M24 105H576M24 176H576"/><text x="2" y="39">100</text><text x="8" y="110">50</text><text x="14" y="181">0</text></g>${points.length > 1 ? `<path class="trend-area" d="M${points[0].x} 176 L${polyline.replaceAll(" ", " L")} L${points[points.length - 1].x} 176Z"/><polyline class="trend-line" points="${polyline}"/>` : ""}${points.map((point) => `<g class="trend-point"><circle cx="${point.x}" cy="${point.y}" r="5"/><text x="${point.x}" y="${point.y - 12}">${point.score}%</text></g>`).join("")}${rows.length ? "" : `<text class="trend-empty" x="300" y="108">NO ATTEMPTS YET</text>`}</svg></div>`;
-  }
-
-  function emptyInline(title, body) {
-    return `<div class="empty-inline"><strong>${escapeHtml(title)}</strong><span>${escapeHtml(body)}</span></div>`;
-  }
-
-  function cockpitFrame(content, className = "") {
-    return `<div class="cockpit-viewport ${escapeAttr(className)}"><div class="cockpit-frame">${content}</div></div>`;
-  }
-
-  function mobileBottomNav(active) {
-    const items = [
-      ["dashboard", "Home", "dashboard", "home"],
-      ["setup", "Mock Exam", "setup-page", "play"],
-      ["practice", "Practice", "practice-page", "brain"],
-      ["recent", "Progress", "recent-page", "stats"]
-    ];
-    const route = active === "results" || active === "review" ? "recent" : active;
-    return `<nav class="mobile-bottom-nav" aria-label="Mobile navigation">${items.map(([key, label, action, glyph]) => `<button class="${route === key ? "active" : ""}" data-action="${action}" type="button">${icon(glyph)}<span>${label}</span></button>`).join("")}</nav>`;
-  }
-
-  function sideNavItem(route, label, iconName, active) {
-    const action = route === "dashboard" ? "dashboard" : `${route}-page`;
-    return `<button class="${active === route ? "active" : ""}" data-action="${action}" type="button">${icon(iconName)} ${escapeHtml(label)}</button>`;
-  }
-
-  function avatar(profile, size = "") {
-    const label = initials(profile?.name || profile?.email || "Reviewer");
-    const preset = avatarOption(profile?.avatar_preset);
-    if (preset) return `<span class="avatar ${size} tone-account has-preset" aria-label="${escapeAttr(`${preset.name} avatar`)}"><span class="avatar-sprite" style="--avatar-x:${preset.x}%;--avatar-y:${preset.y}%" aria-hidden="true"></span></span>`;
-    return `<span class="avatar ${size} tone-account" aria-label="Initials ${escapeAttr(label)}">${escapeHtml(label)}</span>`;
-  }
-
-  function avatarOption(value) {
-    const index = Number(value || 0) - 1;
-    const option = AVATAR_OPTIONS[index];
-    return option ? {
-      id: index + 1,
-      name: option.replace(/\b\w/g, (letter) => letter.toUpperCase()),
-      column: index % 5,
-      row: Math.floor(index / 5),
-      x: AVATAR_SPRITE_COLUMNS[index % 5],
-      y: AVATAR_SPRITE_ROWS[Math.floor(index / 5)]
-    } : null;
   }
 
   function displayName(profile) {
@@ -6421,16 +6240,6 @@
       </div>`;
   }
 
-  function updatesPopover() {
-    if (app.modal !== "updates") return "";
-    return `
-      <div class="updates-popover">
-        <strong>App Updates</strong>
-        ${app.updates.length ? app.updates.map((update) => `<p>${escapeHtml(update.title)}<small>${escapeHtml(update.body || "")}</small></p>`).join("") : `<p>No active updates yet.<small>This area is reserved for future deployed-app announcements.</small></p>`}
-      </div>
-    `;
-  }
-
   function overflowMenu(attempt) {
     return `<div class="gx-menu" role="menu">
       <button role="menuitem" data-attempt-review="${attempt.id}" type="button">Review answers</button>
@@ -6442,347 +6251,6 @@
   function categoryPercent(stats, section) {
     if (stats) return Math.round(stats.percent);
     return 0;
-  }
-
-  function practiceCategoriesForDisplay() {
-    const order = ["General Information", "Verbal Ability", "Numerical Ability", "Analytical Ability"];
-    return order.map((section) => PRACTICE_CATEGORIES.find((category) => category.section === section)).filter(Boolean);
-  }
-
-  function dashboardCategoryCard(category, stats) {
-    const percent = categoryPercent(stats, category.section);
-    return `
-      <button class="dashboard-category ${category.tone}" data-practice-category="${escapeAttr(category.section)}" type="button">
-        <span class="category-symbol">${categorySymbol(category.section)}</span>
-        <strong>${escapeHtml(category.label)}</strong>
-        <div class="progress-line"><i style="width:${percent}%"></i></div>
-        <small>${percent}%</small>
-        <em>Practice ${icon("arrow")}</em>
-      </button>
-    `;
-  }
-
-  function progressBarRow(category, percent) {
-    return `
-      <div class="performance-row ${category.tone}">
-        <span>${localIcon(sectionIconName(category.section))}<b>${escapeHtml(category.label)}</b></span>
-        <i><b style="width:${percent}%"></b></i>
-        <strong>${percent}%</strong>
-        <em>${percent ? "Recorded accuracy" : "No result yet"}</em>
-      </div>
-    `;
-  }
-
-  function renderQuestionPrompt(answer) {
-    const prompt = String(answer?.prompt || "");
-    const organization = /paragraph organization|pag-aayos ng talata|ayos ng talata/i.test(`${answer?.csc_skill || ""} ${answer?.subtopic || ""}`);
-    if (!organization) return `<p class="prompt">${escapeHtml(prompt)}</p>`;
-    const patterns = [/(?:^|\s)(IV|VI|V|III|II|I)\.\s+/g, /(?:^|\s)\((\d+)\)\s+/g];
-    for (const pattern of patterns) {
-      const markers = [...prompt.matchAll(pattern)];
-      if (markers.length < 3) continue;
-      const instruction = prompt.slice(0, markers[0].index).trim();
-      const statements = markers.map((marker, index) => ({
-        label: pattern === patterns[1] ? `(${marker[1]})` : `${marker[1]}.`,
-        text: prompt.slice(marker.index + marker[0].length, markers[index + 1]?.index ?? prompt.length).trim()
-      }));
-      return `<div class="prompt ordering-prompt"><p>${escapeHtml(instruction)}</p><ol>${statements.map((statement) => `<li><b>${escapeHtml(statement.label)}</b><span>${escapeHtml(statement.text)}</span></li>`).join("")}</ol></div>`;
-    }
-    return `<p class="prompt">${escapeHtml(prompt)}</p>`;
-  }
-
-  function setupFact(iconName, tone, label, value) {
-    return `<div class="instrument-cell ${escapeAttr(tone)}"><span class="instrument-icon">${localIcon(iconName)}</span><strong>${escapeHtml(value)}</strong><span>${escapeHtml(label)}</span></div>`;
-  }
-
-  function telemetryMetric(iconName, label, value) {
-    return `<metric><span class="telemetry-icon">${localIcon(iconName)}</span><span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong></metric>`;
-  }
-
-  function sectionIconName(section) {
-    return {
-      "Verbal Ability": "book-open-text",
-      "Numerical Ability": "calculator",
-      "Analytical Ability": "brain-circuit",
-      "General Information": "notebook-tabs"
-    }[section] || "target";
-  }
-
-  function quickPracticeModule(category, stats) {
-    return `<button class="quick-practice-module ${category.tone}" data-practice-category="${escapeAttr(category.section)}" type="button"><span class="section-hud-icon">${localIcon(sectionIconName(category.section))}</span><span><strong>${escapeHtml(category.label)}</strong><small>20-item mixed drill${stats ? ` / ${Math.round(stats.percent)}% average` : ""}</small></span><b>Start ${icon("arrow")}</b></button>`;
-  }
-
-  function dashboardRecentTable(attempts, fallbackAttempt) {
-    const rows = attempts.length ? attempts : (fallbackAttempt ? [fallbackAttempt] : []);
-    if (!rows.length) return `<p class="empty-note">No attempts yet. Start a full mock exam to build your history.</p>`;
-    return `
-      <div class="dashboard-attempt-list">
-        ${rows.map((attempt) => `
-          <button class="dashboard-attempt-row" data-attempt-open="${attempt.id}" type="button">
-            <span><strong>${escapeHtml(examTitle(attempt))}</strong><small>${attempt.mode === "practice" ? "Practice" : "Mock Exam"} / ${formatDate(attempt.submitted_at || attempt.started_at)}</small></span>
-            <em>${attempt.status === "submitted" || attempt.status === "timed_out" ? `${Math.round(resultPercent(attempt))}%` : statusLabel(attempt.status)}</em>
-            <b>${answeredCount(attempt)}/${attempt.total_questions}</b>
-            ${icon("arrow")}
-          </button>
-        `).join("")}
-      </div>
-    `;
-  }
-
-  function emptyState(title, body, action, label, secondaryAction = "", secondaryLabel = "") {
-    return `
-      <div class="empty-state">
-        <span class="card-icon document-icon">${icon("review")}</span>
-        <strong>${escapeHtml(title)}</strong>
-        <p>${escapeHtml(body)}</p>
-        ${action ? `<div class="empty-state-actions"><button class="btn primary" data-action="${escapeAttr(action)}" type="button">${label ? escapeHtml(label) : "Continue"}</button>${secondaryAction ? `<button class="btn secondary" data-action="${escapeAttr(secondaryAction)}" type="button">${escapeHtml(secondaryLabel || "Continue")}</button>` : ""}</div>` : ""}
-      </div>
-    `;
-  }
-
-  function categorySymbol(section) {
-    return {
-      "Verbal Ability": "Aa",
-      "Numerical Ability": "123",
-      "Analytical Ability": "<>",
-      "General Information": "i"
-    }[section] || ".";
-  }
-
-  function categoryMiniCard(category, stats) {
-    const value = stats ? `${Math.round(stats.percent)}%` : "--";
-    return `
-      <button class="category-mini ${category.tone}" data-practice-category="${escapeAttr(category.section)}" type="button">
-        <strong>${escapeHtml(category.label)}</strong>
-        <span>${category.poolSize} questions</span>
-        <small>${value} avg</small>
-      </button>
-    `;
-  }
-
-  function categoryPracticeCard(category, stats) {
-    return `
-      <section class="category-card ${category.tone}">
-        <div class="category-icon">${icon(category.tone)}</div>
-        <h2>${escapeHtml(category.label)}</h2>
-        <p>${escapeHtml(category.description)}</p>
-        <div class="category-meta">
-          <span>${category.poolSize} questions</span>
-          <span>${stats ? `${Math.round(stats.percent)}% avg` : "No score yet"}</span>
-          <span>${stats ? `Last: ${formatDate(stats.last)}` : "Not practiced"}</span>
-        </div>
-        <button class="btn primary" data-practice-category="${escapeAttr(category.section)}" type="button">Start Practice</button>
-      </section>
-    `;
-  }
-
-  function attemptList(attempts) {
-    return `<div class="attempt-list">${attempts.map((attempt) => `
-      <button class="attempt-row" data-attempt-open="${attempt.id}" type="button">
-        <strong>${escapeHtml(examTitle(attempt))}</strong>
-        <span>${statusLabel(attempt.status)} / ${formatDuration(attempt.elapsed_seconds)}</span>
-        <small>${attempt.status === "submitted" || attempt.status === "timed_out" ? `${Math.round(resultPercent(attempt))}%` : `${answeredCount(attempt)}/${attempt.total_questions} answered`}</small>
-      </button>
-    `).join("") || `<p class="empty-note">No attempts yet.</p>`}</div>`;
-  }
-
-  function toggleControl(name, label, checked, disabled = false) {
-    return `
-      <label class="toggle-row ${disabled ? "disabled" : ""}">${escapeHtml(label)}
-        <input type="checkbox" name="${escapeAttr(name)}" ${checked ? "checked" : ""} ${disabled ? "disabled" : ""}>
-        <span></span>
-      </label>
-    `;
-  }
-
-  function groupNavigator(attempt) {
-    const answers = Object.values(attempt.answers).sort(byPosition);
-    if (attempt.mode === "practice") {
-      return `
-        <details class="question-group" open>
-          <summary><span><strong>${escapeHtml(attempt.practice_category || "Practice")}</strong><small>Questions 1-${attempt.total_questions}</small></span><em>${answeredCount(attempt)}/${attempt.total_questions} answered</em><b class="group-chevron">${icon("chev")}</b></summary>
-          <div class="chip-grid">${answers.map((answer) => navChip(answer, attempt)).join("")}</div>
-        </details>
-      `;
-    }
-
-    return navGroupsForAttempt(attempt).map((group) => {
-      const groupAnswers = answers.filter((answer) => answer.display_number >= group.start && answer.display_number <= group.end);
-      const hasCurrent = groupAnswers.some((answer) => answer.position === attempt.current_question_index);
-      const answered = groupAnswers.filter((answer) => answer.selected_choice).length;
-      const skipped = groupAnswers.filter((answer) => answer.skipped && !answer.selected_choice).length;
-      const flagged = groupAnswers.filter((answer) => answer.flagged).length;
-      const expandedFull = app.expandedNavGroups.has(group.section);
-      const previewAnswers = expandedFull ? groupAnswers : navPreviewAnswers(groupAnswers, attempt.current_question_index);
-      const stimulusBody = renderStimulusNavigator(group, groupAnswers, attempt, expandedFull);
-      return `
-        <details class="question-group ${group.tone}" data-nav-section="${escapeAttr(group.section)}" ${navGroupOpen(group, hasCurrent) ? "open" : ""}>
-          <summary>
-            <span><strong>${escapeHtml(group.section)}</strong><small>Questions ${group.range}</small></span>
-            <em>${answered}/${groupAnswers.length} answered</em>
-            <b class="group-chevron">${icon("chev")}</b>
-          </summary>
-          ${stimulusBody || `
-            <div class="group-counts">
-              <span>${answered} answered</span>
-              <span>${groupAnswers.length - answered} unanswered</span>
-              <span>${skipped} skipped</span>
-              <span>${flagged} flagged</span>
-            </div>
-            <div class="chip-grid">
-              ${previewAnswers.map((answer) => navChip(answer, attempt)).join("")}
-              ${!expandedFull && groupAnswers.length > previewAnswers.length ? `<button class="question-chip more-chip" data-action="toggle-nav-full" data-nav-group="${escapeAttr(group.section)}" type="button">More</button>` : ""}
-              ${expandedFull && groupAnswers.length > 10 ? `<button class="question-chip more-chip" data-action="toggle-nav-full" data-nav-group="${escapeAttr(group.section)}" type="button">Less</button>` : ""}
-            </div>
-          `}
-        </details>
-      `;
-    }).join("");
-  }
-
-  function navGroupsForAttempt(attempt) {
-    return SECTION_GROUPS;
-  }
-
-  function navGroupOpen(group, hasCurrent) {
-    if (app.fixtureState === "exam") {
-      return group.section === "General Information"
-        || app.openNavGroups.has(group.section)
-        || app.expandedNavGroups.has(group.section);
-    }
-    if (app.fixtureState === "graph") return group.section === "Numerical Ability";
-    return hasCurrent || app.openNavGroups.has(group.section);
-  }
-
-  function renderStimulusNavigator(group, groupAnswers, attempt, expandedFull = false) {
-    if (app.fixtureMode && app.fixtureState === "graph" && group.section === "Numerical Ability") {
-      const setA = groupAnswers.filter((answer) => answer.display_number >= 81 && answer.display_number <= 85);
-      const setB = groupAnswers.filter((answer) => answer.display_number >= 86 && answer.display_number <= 90);
-      const setC = groupAnswers.filter((answer) => answer.display_number >= 91 && answer.display_number <= 100);
-      return `
-        <div class="stimulus-nav">
-          <details class="stimulus-set" open>
-            <summary class="stimulus-set-head"><strong>Chart Set A</strong><span>Questions 81-85</span><em>3/5 answered</em><b class="group-chevron">${icon("chev")}</b></summary>
-            <div class="chip-grid set-grid">${setA.map((answer) => navChip(answer, attempt)).join("")}</div>
-          </details>
-          <details class="stimulus-set">
-            <summary class="stimulus-set-head"><strong>Numerical Set B</strong><span>Questions 86-90</span><em>2/5 answered</em><b class="group-chevron">${icon("chev")}</b></summary>
-            <div class="chip-grid set-grid">${setB.map((answer) => navChip(answer, attempt)).join("")}</div>
-          </details>
-          <details class="stimulus-set">
-            <summary class="stimulus-set-head"><strong>Numerical Set C</strong><span>Questions 91-100</span><em>7/10 answered</em><b class="group-chevron">${icon("chev")}</b></summary>
-            <div class="chip-grid set-grid">${setC.map((answer) => navChip(answer, attempt)).join("")}</div>
-          </details>
-        </div>
-      `;
-    }
-
-    const stimulusGroups = new Map();
-    for (const answer of groupAnswers) {
-      const stimulusId = answer.stimulus?.id;
-      if (!stimulusId) continue;
-      if (!stimulusGroups.has(stimulusId)) stimulusGroups.set(stimulusId, []);
-      stimulusGroups.get(stimulusId).push(answer);
-    }
-    const sharedStimulusIds = new Set(
-      [...stimulusGroups.entries()].filter(([, items]) => items.length > 1).map(([stimulusId]) => stimulusId)
-    );
-    if (!sharedStimulusIds.size) return "";
-
-    const blocks = [];
-    const renderedStimuli = new Set();
-    let individualItems = [];
-    const flushIndividualItems = () => {
-      if (!individualItems.length) return;
-      blocks.push({ type: "individual", items: individualItems });
-      individualItems = [];
-    };
-    for (const answer of groupAnswers) {
-      const stimulusId = answer.stimulus?.id;
-      if (!stimulusId || !sharedStimulusIds.has(stimulusId)) {
-        individualItems.push(answer);
-        continue;
-      }
-      flushIndividualItems();
-      if (renderedStimuli.has(stimulusId)) continue;
-      renderedStimuli.add(stimulusId);
-      blocks.push({ type: "stimulus", items: stimulusGroups.get(stimulusId) });
-    }
-    flushIndividualItems();
-
-    let stimulusIndex = 0;
-    const labeledBlocks = blocks.map((block) => ({
-      ...block,
-      label: block.type === "individual"
-        ? "Individual Items"
-        : `${group.section === "Verbal Ability" ? "Reading Set" : "Data Set"} ${String.fromCharCode(65 + stimulusIndex++)}`
-    }));
-    const currentBlock = labeledBlocks.find((block) => block.items.some((item) => item.position === attempt.current_question_index)) || labeledBlocks[0];
-    const visibleBlocks = expandedFull ? labeledBlocks : currentBlock ? [currentBlock] : [];
-    return `
-      <div class="stimulus-nav">
-        ${visibleBlocks.map((block) => {
-          const items = expandedFull ? block.items : navPreviewAnswers(block.items, attempt.current_question_index);
-          const fullItems = block.items;
-          const answered = fullItems.filter((item) => item.selected_choice).length;
-          const range = `Questions ${fullItems[0].display_number}-${fullItems[fullItems.length - 1].display_number}`;
-          return `
-            <section class="stimulus-set open ${block.type === "individual" ? "individual-question-set" : "shared-question-set"}">
-              <div class="stimulus-set-head"><strong>${block.label}</strong><span>${range}</span><em>${answered}/${fullItems.length} answered</em></div>
-              <div class="chip-grid set-grid">${items.map((answer) => navChip(answer, attempt)).join("")}</div>
-            </section>
-          `;
-        }).join("")}
-        ${groupAnswers.length > 10 ? `<button class="question-chip more-chip navigator-disclosure" data-action="toggle-nav-full" data-nav-group="${escapeAttr(group.section)}" type="button">${expandedFull ? "Less" : "More"}</button>` : ""}
-      </div>
-    `;
-  }
-
-  function navPreviewAnswers(groupAnswers, currentIndex) {
-    if (groupAnswers.length <= 10) return groupAnswers;
-    const currentPosition = groupAnswers.findIndex((answer) => answer.position === currentIndex);
-    const blockStart = currentPosition >= 0 ? Math.floor(currentPosition / 10) * 10 : 0;
-    return groupAnswers.slice(blockStart, blockStart + 10);
-  }
-
-  function navChip(answer, attempt) {
-    return `<button class="question-chip ${answerStatus(answer)} ${answer.flagged ? "flagged" : ""} ${answer.position === attempt.current_question_index ? "current" : ""}" data-goto="${answer.position}" type="button">${answer.display_number}</button>`;
-  }
-
-  function renderStimulusPanel(attempt, answer, linked, reviewMode = false) {
-    const stimulus = answer.stimulus;
-    if (!stimulus) return "";
-    const presentation = stimulusPresentation(stimulus);
-    const tableData = stimulusTableData(stimulus);
-    const groupedChart = presentation.visual === "grouped-bars" ? renderGroupedBarChart(stimulus) : "";
-    const seriesChart = ["bars", "line"].includes(presentation.visual) ? renderTabularSeriesChart(stimulus, presentation.visual) : "";
-    const description = stimulus.description || stimulus.altText || stimulus.alt || "";
-    const passage = presentation.visual === "passage"
-      ? `<article class="passage-copy" aria-label="Passage text">${String(description).split(/\n{2,}/).map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}</article>`
-      : "";
-    const directTable = presentation.visual === "table" ? renderStimulusDataTable(tableData) : "";
-    const exactValues = !["table", "passage"].includes(presentation.visual) ? renderExactValues(tableData) : "";
-    return `
-      <section class="stimulus-panel ${presentation.className}" data-stimulus-kind="${presentation.visual}">
-        <header class="stimulus-head">
-          <div>
-            <span>${escapeHtml(stimulus.label || linked.label)}</span>
-            <h2>${escapeHtml(stimulus.title || "Shared data set")}</h2>
-            ${presentation.visual === "passage" ? "" : `<p>${escapeHtml(description)}</p>`}
-          </div>
-          ${reviewMode ? "" : `<button class="btn tiny" data-action="open-chart" type="button" aria-label="Open ${presentation.noun} in a larger view">${icon("open")} ${presentation.openLabel}</button>`}
-        </header>
-        <div class="stimulus-content">
-          ${passage || groupedChart || seriesChart || directTable || `<p class="stimulus-fallback">${escapeHtml(description)}</p>`}
-          ${exactValues}
-        </div>
-        <footer class="linked-items">
-          <strong>${escapeHtml(linked.label)}</strong>
-          <div>${linked.items.map((item) => `<button class="${item.position === attempt.current_question_index ? "active" : ""}" data-goto="${item.position}" type="button">${item.display_number}</button>`).join("")}</div>
-          <p>These questions use the same ${presentation.noun}.</p>
-        </footer>
-      </section>
-    `;
   }
 
   function stimulusPresentation(stimulus) {
@@ -6809,16 +6277,6 @@
     };
   }
 
-  function renderStimulusDataTable(tableData) {
-    if (!tableData.headers.length || !tableData.rows.length) return "";
-    return `<div class="data-table-wrap" tabindex="0"><table><thead><tr>${tableData.headers.map((header) => `<th>${escapeHtml(header)}</th>`).join("")}</tr></thead><tbody>${tableData.rows.map((row) => `<tr>${row.map((cell) => `<td>${escapeHtml(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-  }
-
-  function renderExactValues(tableData) {
-    const table = renderStimulusDataTable(tableData);
-    return table ? `<details class="exact-values"><summary>Exact values</summary>${table}</details>` : "";
-  }
-
   function stimulusSeries(stimulus) {
     const rows = toArray(stimulus.rows);
     const colors = ["#20d6d0", "#2f86ff", "#58d568", "#ffb020", "#a855f7"];
@@ -6841,152 +6299,6 @@
     const normalize = (value) => String(value).toLowerCase().replace(/\([^)]*\)/g, "").replace(/\b(line|bars?)\b/g, "").trim();
     const matched = valid.filter((entry) => legendLabels.some((label) => normalize(entry.label).includes(normalize(label)) || normalize(label).includes(normalize(entry.label))));
     return matched.length ? matched : valid;
-  }
-
-  function renderTabularSeriesChart(stimulus, visual) {
-    const rows = toArray(stimulus.rows);
-    const series = stimulusSeries(stimulus);
-    if (!rows.length || !series.length) return "";
-    if (visual === "line") return renderMultiLineChart(stimulus, series, rows);
-
-    return `
-      <div class="series-visual-grid bar-series-grid" role="group" aria-label="${escapeAttr(stimulus.altText || stimulus.alt || stimulus.title || "Data visualization")}">
-        ${series.map((entry) => renderSeriesBars(entry, rows)).join("")}
-      </div>
-    `;
-  }
-
-  function renderSeriesBars(series, rows) {
-    const max = Math.max(1, ...series.values.map((value) => Math.abs(value)));
-    return `
-      <section class="metric-series">
-        <h3><i style="background:${escapeAttr(series.color)}"></i>${escapeHtml(series.label)}</h3>
-        <div class="metric-bars">
-          ${series.values.map((value, index) => `
-            <div><span>${escapeHtml(rows[index][0])}</span><i><b style="width:${Math.max(4, Math.round((Math.abs(value) / max) * 100))}%;background:${escapeAttr(series.color)}"></b></i><strong>${escapeHtml(series.rawValues[index])}</strong></div>
-          `).join("")}
-        </div>
-      </section>
-    `;
-  }
-
-  function renderMultiLineChart(stimulus, series, rows) {
-    const values = series.flatMap((entry) => entry.values);
-    const rawMin = Math.min(...values);
-    const rawMax = Math.max(...values);
-    const span = Math.max(1, rawMax - rawMin);
-    const roughStep = span / 5;
-    const magnitude = 10 ** Math.floor(Math.log10(roughStep));
-    const normalizedStep = roughStep / magnitude;
-    const step = (normalizedStep <= 1 ? 1 : normalizedStep <= 2 ? 2 : normalizedStep <= 5 ? 5 : 10) * magnitude;
-    const min = Math.floor((rawMin - step * 0.35) / step) * step;
-    const max = Math.ceil((rawMax + step * 0.35) / step) * step;
-    const ticks = Array.from({ length: Math.round((max - min) / step) + 1 }, (_, index) => max - index * step);
-    const width = 620;
-    const height = 330;
-    const plot = { left: 66, right: 20, top: 30, bottom: 64 };
-    const plotWidth = width - plot.left - plot.right;
-    const plotHeight = height - plot.top - plot.bottom;
-    const formatNumber = (value) => Number.isInteger(value) ? String(value) : value.toFixed(1).replace(/\.0$/, "");
-    const xFor = (index) => rows.length === 1 ? plot.left + plotWidth / 2 : plot.left + (index * plotWidth) / (rows.length - 1);
-    const yFor = (value) => plot.top + ((max - value) / Math.max(step, max - min)) * plotHeight;
-    return `
-      <div class="line-chart" role="group" aria-label="${escapeAttr(stimulus.altText || stimulus.alt || stimulus.title || "Line graph")}">
-        <div class="chart-legend">${series.map((entry) => `<span><i style="background:${escapeAttr(entry.color)}"></i>${escapeHtml(entry.label)}</span>`).join("")}</div>
-        <div class="line-chart-viewport" tabindex="0">
-          <svg class="line-chart-svg" viewBox="0 0 ${width} ${height}" preserveAspectRatio="xMidYMid meet" role="img">
-            <title>${escapeHtml(stimulus.title || "Line graph")}</title>
-            <desc>${escapeHtml(stimulus.altText || stimulus.alt || "Values are labeled at every point.")}</desc>
-            ${ticks.map((tick) => {
-              const y = yFor(tick);
-              return `<g class="chart-grid"><line x1="${plot.left}" y1="${y}" x2="${width - plot.right}" y2="${y}"></line><text x="${plot.left - 10}" y="${y + 4}" text-anchor="end">${formatNumber(tick)}</text></g>`;
-            }).join("")}
-            <text class="chart-axis-title chart-y-title" x="18" y="${plot.top + plotHeight / 2}" text-anchor="middle" transform="rotate(-90 18 ${plot.top + plotHeight / 2})">${escapeHtml(stimulusAxisLabel(stimulus, series))}</text>
-            ${series.map((entry) => {
-              const points = entry.values.map((value, index) => ({ x: xFor(index), y: yFor(value), value }));
-              return `<g class="line-series-path" data-series="${escapeAttr(entry.label)}"><polyline points="${points.map((point) => `${point.x},${point.y}`).join(" ")}" stroke="${escapeAttr(entry.color)}"></polyline>${points.map((point, index) => `<circle cx="${point.x}" cy="${point.y}" r="4.5" fill="${escapeAttr(entry.color)}"><title>${escapeHtml(`${entry.label}, ${rows[index][0]}: ${formatNumber(point.value)}`)}</title></circle><text class="chart-value" x="${point.x}" y="${Math.max(plot.top + 12, point.y - 9)}" text-anchor="middle">${formatNumber(point.value)}</text>`).join("")}</g>`;
-            }).join("")}
-            ${rows.map((row, index) => `<text class="chart-category" x="${xFor(index)}" y="${plot.top + plotHeight + 28}" text-anchor="middle">${escapeHtml(row[0])}</text>`).join("")}
-            <text class="chart-axis-title chart-x-title" x="${plot.left + plotWidth / 2}" y="${height - 8}" text-anchor="middle">${escapeHtml(stimulus.xLabel || "")}</text>
-          </svg>
-        </div>
-      </div>
-    `;
-  }
-
-  function stimulusAxisLabel(stimulus, series) {
-    if (stimulus.yLabel) return stimulus.yLabel;
-    const unit = String(stimulus.description || "").match(/\bunit:\s*([^.;]+)/i)?.[1]?.trim();
-    if (unit) return unit;
-    const units = series.map((entry) => String(entry.label || "").match(/\(([^)]+)\)/)?.[1]?.trim()).filter(Boolean);
-    return units.length && units.every((entry) => entry === units[0]) ? units[0] : "Reported value";
-  }
-
-  function renderGroupedBarChart(stimulus) {
-    const rows = toArray(stimulus.rows);
-    const series = toArray(stimulus.series);
-    if (!rows.length || !series.length) return "";
-    const values = series.flatMap((entry) => toArray(entry.values).map(Number).filter(Number.isFinite));
-    const rawMax = Math.max(1, ...values);
-    const roughStep = rawMax / 6;
-    const magnitude = 10 ** Math.floor(Math.log10(roughStep));
-    const normalizedStep = roughStep / magnitude;
-    const step = (normalizedStep <= 1 ? 1 : normalizedStep <= 2 ? 2 : normalizedStep <= 5 ? 5 : 10) * magnitude;
-    const max = Math.ceil(rawMax / step) * step;
-    const ticks = Array.from({ length: Math.round(max / step) + 1 }, (_, index) => index * step).reverse();
-    const width = 560;
-    const height = 330;
-    const plot = { left: 58, right: 14, top: 24, bottom: 62 };
-    const plotWidth = width - plot.left - plot.right;
-    const plotHeight = height - plot.top - plot.bottom;
-    const plotBottom = plot.top + plotHeight;
-    const groupWidth = plotWidth / rows.length;
-    const clusterWidth = Math.min(90, groupWidth * 0.76);
-    const barGap = Math.min(6, clusterWidth * 0.06);
-    const barWidth = Math.max(4, (clusterWidth - barGap * (series.length - 1)) / series.length);
-    const formatNumber = (value) => Number.isInteger(value) ? String(value) : value.toFixed(1).replace(/\.0$/, "");
-    return `
-      <div class="grouped-chart" role="group" aria-label="${escapeAttr(stimulus.alt || stimulus.title || "Grouped bar chart")}">
-        <div class="chart-legend">${series.map((entry) => `<span><i style="background:${escapeAttr(entry.color)}"></i>${escapeHtml(entry.label)}</span>`).join("")}</div>
-        <div class="grouped-chart-viewport" tabindex="0">
-          <svg class="grouped-chart-svg" viewBox="0 0 ${width} ${height}" preserveAspectRatio="xMidYMid meet" role="img"
-            aria-label="${escapeAttr(stimulus.alt || stimulus.title || "Grouped bar chart")}" data-plot-top="${plot.top}" data-plot-bottom="${plotBottom}">
-            <title>${escapeHtml(stimulus.title || "Grouped bar chart")}</title>
-            <desc>${escapeHtml(stimulus.alt || "Grouped values are labeled above each bar.")}</desc>
-            ${ticks.map((tick) => {
-              const y = plot.top + plotHeight - (tick / max) * plotHeight;
-              return `<g class="chart-grid${tick === 0 ? " baseline" : ""}" data-value="${tick}"><line x1="${plot.left}" y1="${y}" x2="${width - plot.right}" y2="${y}"></line><text x="${plot.left - 10}" y="${y + 4}" text-anchor="end">${formatNumber(tick)}</text></g>`;
-            }).join("")}
-            <text class="chart-axis-title chart-y-title" x="17" y="${plot.top + plotHeight / 2}" text-anchor="middle" transform="rotate(-90 17 ${plot.top + plotHeight / 2})">${escapeHtml(stimulus.yLabel || "")}</text>
-            ${rows.map((row, rowIndex) => {
-              const clusterX = plot.left + rowIndex * groupWidth + (groupWidth - clusterWidth) / 2;
-              return `
-                <g class="chart-group" data-row="${rowIndex}">
-                  ${series.map((entry, seriesIndex) => {
-                    const rawValue = Number(toArray(entry.values)[rowIndex]);
-                    const value = Number.isFinite(rawValue) ? Math.max(0, rawValue) : 0;
-                    const renderedHeight = value ? Math.max(2, (value / max) * plotHeight) : 0;
-                    const x = clusterX + seriesIndex * (barWidth + barGap);
-                    const y = plotBottom - renderedHeight;
-                    return `<rect class="chart-bar" data-value="${value}" data-series="${escapeAttr(entry.label)}" x="${x}" y="${y}" width="${barWidth}" height="${renderedHeight}" rx="2" fill="${escapeAttr(entry.color)}"><title>${escapeHtml(`${entry.label}, ${row[0]}: ${formatNumber(value)}`)}</title></rect><text class="chart-value" x="${x + barWidth / 2}" y="${Math.max(plot.top + 11, y - 6)}" text-anchor="middle">${formatNumber(value)}</text>`;
-                  }).join("")}
-                  <text class="chart-category" x="${plot.left + rowIndex * groupWidth + groupWidth / 2}" y="${plotBottom + 27}" text-anchor="middle">${escapeHtml(row[0])}</text>
-                </g>
-              `;
-            }).join("")}
-            <text class="chart-axis-title chart-x-title" x="${plot.left + plotWidth / 2}" y="${height - 8}" text-anchor="middle">${escapeHtml(stimulus.xLabel || "")}</text>
-          </svg>
-        </div>
-      </div>
-    `;
-  }
-
-  function insightCard(title, value, detail) {
-    return `<div class="insight-card"><span>${escapeHtml(title)}</span><strong>${escapeHtml(value)}</strong><p>${escapeHtml(detail)}</p></div>`;
-  }
-
-  function resultInsight(iconName, title, value, detail, tone) {
-    return `<article class="result-insight ${escapeAttr(tone)}"><span>${localIcon(iconName)}</span><div><small>${escapeHtml(title)}</small><strong>${escapeHtml(value)}</strong><p>${escapeHtml(detail)}</p></div></article>`;
   }
 
   function loadAudioPreferences() {
@@ -7064,12 +6376,12 @@
     const active = document.activeElement;
     const focusAction = active?.dataset?.action || "";
     const focusLevel = active?.dataset?.fxLevel || "";
-    const drawer = root.querySelector(".gx-modal.is-drawer, .account-settings-modal");
+    const drawer = root.querySelector(".gx-modal.is-drawer");
     const drawerScrollTop = drawer?.scrollTop || 0;
-    root.querySelectorAll(".header-audio-control, .exam-audio-control").forEach((container) => {
-      container.innerHTML = container.closest(".gx") ? `<button class="gx-icon-btn header-audio-button" data-action="toggle-audio-menu" type="button" aria-label="Sound and effects" aria-expanded="${app.audioMenuOpen ? "true" : "false"}">${gxIcon(app.audio.sfx ? "sound" : "mute")}</button>${audioPopover()}` : `<button class="icon-only header-audio-button" data-action="toggle-audio-menu" type="button" aria-label="Sound and effects" aria-expanded="${app.audioMenuOpen ? "true" : "false"}">${icon(app.audio.sfx ? "music" : "volume-off")}</button>${audioPopover()}`;
+    root.querySelectorAll(".exam-audio-control").forEach((container) => {
+      container.innerHTML = `<button class="gx-icon-btn header-audio-button" data-action="toggle-audio-menu" type="button" aria-label="Sound and effects" aria-expanded="${app.audioMenuOpen ? "true" : "false"}">${gxIcon(app.audio.sfx ? "sound" : "mute")}</button>${audioPopover()}`;
     });
-    const accountAudio = root.querySelector(".gx-audio-settings .gx-audio, .account-audio-settings");
+    const accountAudio = root.querySelector(".gx-audio-settings .gx-audio");
     if (accountAudio) accountAudio.outerHTML = audioSettingsBlock();
     root.querySelectorAll(".gx-rail-sound .gx-audio").forEach((block) => { block.innerHTML = gxSoundControls(); });
     requestAnimationFrame(() => {
@@ -7167,7 +6479,6 @@
       if (formName === "setup" && !app.busyAction) { const options = formOptions(form); await runStart(() => startFullExam(options)); }
       if (formName === "profile") await runBusy("profile", () => saveProfile(form));
       if (formName === "change-password") await runBusy("password", () => changePassword(data));
-      if (formName === "custom-practice" && !app.busyAction) await runStart(() => startPractice(data.category, Number(data.count), data.difficulty));
     } catch (error) {
       if (formName === "change-password") {
         app.dialogError = readableError(error);
@@ -7208,26 +6519,10 @@
       app.modal = null;
       return setView({ name: "exam", attemptId: active.id }) || true;
     }
-    if (action === "practice-page") {
-      app.fixtureState = "practice";
-      app.practiceReviewTab = "practice";
-      app.modal = null;
-      return setView({ name: "practice" }) || true;
-    }
     if (action === "recent-page" || action === "results-history-page") {
       app.fixtureState = "recent";
       app.modal = null;
       return setView({ name: "recent" }) || true;
-    }
-    if (action === "mistakes-page") {
-      app.fixtureState = "practice";
-      app.practiceReviewTab = "mistakes";
-      return setView({ name: "practice" }) || true;
-    }
-    if (action === "bookmarks-page") {
-      app.fixtureState = "practice";
-      app.practiceReviewTab = "flagged";
-      return setView({ name: "practice" }) || true;
     }
       if (action === "manage-profile" || action === "switch-account" || action === "account-settings") {
         app.fixtureState = "profile-modal";
@@ -7283,28 +6578,9 @@
       const reviewAttempt = isPaperAttempt(viewedAttempt) ? viewedAttempt : submitted;
       return setView({ name: "review", attemptId: reviewAttempt.id, index: isPaperAttempt(reviewAttempt) ? 0 : 42 }) || true;
     }
-    if (target.dataset.practiceReviewTab) {
-      app.practiceReviewTab = target.dataset.practiceReviewTab;
-      app.fixtureState = "practice";
-      return setView({ name: "practice" }) || true;
-    }
     if (action === "back-results") {
       app.fixtureState = "results";
       return setView({ name: "results", attemptId: submitted.id }) || true;
-    }
-    if (action === "custom-practice-submit" || target.dataset.practiceCategory) {
-      const practice = getAttempt("fixture-practice");
-      app.fixtureState = "results";
-      return setView({ name: "results", attemptId: practice.id }) || true;
-    }
-    if (action === "repeat-practice" || action === "change-practice" || action === "practice-weakest") {
-      if (action === "change-practice" || action === "practice-weakest") {
-        app.practiceReviewTab = "practice";
-        app.fixtureState = "practice";
-        return setView({ name: "practice" }) || true;
-      }
-      app.fixtureState = "exam-collapsed";
-      return setView({ name: "exam", attemptId: active.id }) || true;
     }
     if (action === "retake-same-version") {
       app.fixtureState = "setup";
@@ -7399,35 +6675,13 @@
       if (action === "print-paper-sheets") return printPaperSheets(target.closest("form"));
       if (action === "profile-submit") return await runBusy("profile", () => saveProfile(target.closest("form")));
       if (action === "password-submit") return await runBusy("password", () => changePassword(formDataFromButton(target)));
-      if (action === "custom-practice-submit") {
-        if (app.busyAction) return;
-        const values = formDataFromButton(target);
-        return await runStart(() => startPractice(values.category, Number(values.count), values.difficulty));
-      }
-      if (action === "reset-practice") {
-        const form = target.closest("form");
-        form?.reset();
-        return syncPracticeProfile(form);
-      }
       if (action === "dashboard") return setView({ name: "dashboard" });
       if (action === "open-setup" || action === "setup-page" || action === "retake-setup") return setView({ name: "setup" });
-      if (action === "practice-page") {
-        app.practiceReviewTab = "practice";
-        return setView({ name: "practice" });
-      }
       if (action === "recent-page") return setView({ name: "recent" });
       if (action === "refresh-attempts") {
         await loadUserData();
         renderRecentAttempts();
         return showToast("Attempt records refreshed for this account.");
-      }
-      if (action === "mistakes-page") {
-        app.practiceReviewTab = "mistakes";
-        return setView({ name: "practice" });
-      }
-      if (action === "bookmarks-page") {
-        app.practiceReviewTab = "flagged";
-        return setView({ name: "practice" });
       }
       if (action === "results-history-page") return setView({ name: "recent" });
       if (action === "manage-profile" || action === "account-settings") return openModal("profile");
@@ -7484,12 +6738,8 @@
       if (action === "delete-profile") return await deleteProfile();
       if (action === "confirm-delete-account") return await confirmDeleteProfile();
       if (action === "confirm-delete-attempt") return await confirmDeleteAttempt();
-      if (action === "repeat-practice") return await repeatPractice();
-      if (action === "change-practice") {
-        app.practiceReviewTab = "practice";
-        return setView({ name: "practice" });
-      }
-      if (action === "practice-weakest") return await practiceWeakestArea();
+      if (action === "change-practice") return setView(soTopicView(getAttempt(app.view.attemptId)?.practice_category));
+      if (action === "practice-weakest") return setView(soTopicView(performanceInsights(getAttempt(app.view.attemptId)).weakest?.section || "Verbal Ability"));
       if (action === "retake-same-version") return await retakeSameVersion();
       if (action === "toggle-nav-full") {
         const group = target.dataset.navGroup;
@@ -7503,11 +6753,6 @@
       if (target.dataset.goto !== undefined) return gotoQuestion(Number(target.dataset.goto));
       if (target.dataset.reviewFilter) return setReviewFilter(target.dataset.reviewFilter);
       if (target.dataset.reviewIndex !== undefined) return setView({ ...app.view, index: Number(target.dataset.reviewIndex) });
-      if (target.dataset.practiceReviewTab) {
-        app.practiceReviewTab = target.dataset.practiceReviewTab;
-        return render();
-      }
-      if (target.dataset.practiceCategory) return await startPractice(target.dataset.practiceCategory, DEFAULT_PRACTICE_COUNT, "mixed");
       if (target.dataset.attemptOpen) return openAttempt(target.dataset.attemptOpen);
       if (target.dataset.attemptResults) return setView({ name: "results", attemptId: target.dataset.attemptResults });
       if (target.dataset.attemptReview) return setView({ name: "review", attemptId: target.dataset.attemptReview, index: 0 });
@@ -7517,17 +6762,6 @@
       if (target.dataset.recentTab) {
         app.recentTab = target.dataset.recentTab;
         return render();
-      }
-      if (target.dataset.reviewMistakes) {
-        app.reviewFilter = "wrong";
-        return setView({ name: "review", attemptId: target.dataset.reviewMistakes, index: 0 });
-      }
-      if (target.dataset.openReview) {
-        app.reviewFilter = "flagged";
-        const attempt = getAttempt(target.dataset.openReview);
-        const flagged = filteredReviewAnswers(attempt, "flagged");
-        const index = Math.max(0, flagged.findIndex((answer) => answer.question_id === target.dataset.reviewQuestion));
-        return setView({ name: "review", attemptId: target.dataset.openReview, index });
       }
     } catch (error) {
       showToast(readableError(error));
@@ -7552,8 +6786,6 @@
         if (input.name === "answerMode") renderSetup();
       }).catch((error) => showToast(readableError(error)));
     }
-    const practiceForm = input.closest("[data-form='custom-practice']");
-    if (practiceForm) syncPracticeProfile(practiceForm);
   }
 
   function handleInput(event) {
@@ -7582,23 +6814,6 @@
     const section = details.dataset.navSection;
     if (details.open) app.openNavGroups.add(section);
     else app.openNavGroups.delete(section);
-  }
-
-  function syncPracticeProfile(form) {
-    if (!form) return;
-    const selectedCategory = form.querySelector("input[name='category']:checked")?.value || "Verbal Ability";
-    const selectedCount = form.querySelector("input[name='count']:checked")?.value || "20";
-    const selectedDifficulty = form.querySelector("input[name='difficulty']:checked")?.closest("label")?.textContent.trim() || "Mixed";
-    const category = practiceCategoriesForDisplay().find((entry) => entry.section === selectedCategory) || practiceCategoriesForDisplay()[0];
-    const section = form.querySelector("[data-practice-profile-section]");
-    if (section) {
-      section.textContent = category.label;
-      section.setAttribute("style", gxToneStyle(category.section));
-    }
-    const count = form.querySelector("[data-practice-count]");
-    const difficulty = form.querySelector("[data-practice-difficulty]");
-    if (count) count.textContent = selectedCount;
-    if (difficulty) difficulty.textContent = selectedDifficulty;
   }
 
   function handleKeydown(event) {
@@ -7686,7 +6901,7 @@
   async function runStart(task) {
     const view = app.view;
     app.busyAction = "start";
-    root.querySelectorAll('[data-action="setup-submit"], [data-action="custom-practice-submit"]').forEach((button) => {
+    root.querySelectorAll('[data-action="setup-submit"]').forEach((button) => {
       button.disabled = true;
       button.textContent = "STARTING…";
     });
@@ -7854,20 +7069,6 @@
     return setView({ name: "setup" });
   }
 
-  async function repeatPractice() {
-    const attempt = getAttempt(app.view.attemptId);
-    if (!attempt) return;
-    return startPractice(attempt.practice_category || "Verbal Ability", attempt.options?.count || attempt.total_questions || DEFAULT_PRACTICE_COUNT, attempt.options?.difficulty || "mixed");
-  }
-
-  async function practiceWeakestArea() {
-    const attempt = getAttempt(app.view.attemptId);
-    const weakest = performanceInsights(attempt).weakest?.section || "Verbal Ability";
-    app.practiceCategoryDraft = weakest;
-    app.practiceReviewTab = "practice";
-    return setView({ name: "practice" });
-  }
-
   function formOptions(form) {
     const values = Object.fromEntries(new FormData(form).entries());
     const paperMode = values.answerMode === "paper";
@@ -7919,21 +7120,6 @@
       totalTimeSeconds: TOTAL_TIME_SECONDS,
       questions: orderedQuestions,
       options
-    });
-    setView({ name: "exam", attemptId: attempt.id });
-  }
-
-  async function startPractice(category, count, difficulty) {
-    const pool = buildPracticePool(category, difficulty, count);
-    const selected = window.CSC_PICK.distinct(pool, count).map((question, index) => ({ question, displayNumber: index + 1, originalItemNumber: question.itemNumber }));
-    const attempt = await createAttempt({
-      mode: "practice",
-      title: `${sectionLabel(category)} Practice`,
-      examVersionId: `practice-${slug(category)}-${Date.now()}`,
-      practiceCategory: category,
-      totalTimeSeconds: null,
-      questions: selected,
-      options: { showTimer: false, enablePause: true, shuffleQuestions: false, shuffleAnswers: false, difficulty, count }
     });
     setView({ name: "exam", attemptId: attempt.id });
   }
@@ -8037,20 +7223,6 @@
       byStimulus.get(key).push(question);
     }
     return seededShuffle(blocks, hashCode(seedText)).flat();
-  }
-
-  // Each practice set is drawn fresh from the whole section: questions this user has never answered come first,
-  // in a new order every time, and already-answered ones are used only when the unseen ones run out.
-  function buildPracticePool(category, difficulty, count) {
-    const section = questionBank.filter((question) => question.section === category);
-    let pool = difficulty && difficulty !== "mixed" ? section.filter((question) => question.difficulty === difficulty) : section;
-    if (pool.length < count) pool = section;
-    const answered = new Set(toArray(app.attempts).flatMap((attempt) => Object.values(attempt.answers || {}).filter((answer) => answer.selected_choice).map((answer) => answer.question_id)));
-    const seed = hashCode(`${category}-${difficulty}-${app.session.user.id}-${Date.now()}-${Math.random()}`);
-    return [
-      ...seededShuffle(pool.filter((question) => !answered.has(question.id)), seed),
-      ...seededShuffle(pool.filter((question) => answered.has(question.id)), seed + 1)
-    ];
   }
 
   function shuffledChoices(question, shouldShuffle, seed) {
@@ -8921,19 +8093,6 @@
     return answers;
   }
 
-  function reviewNavigatorWindow(items, currentIndex) {
-    if (!items.length) return { items: [], label: "No items" };
-    const pageSize = 40;
-    const pageStart = Math.max(0, Math.min(items.length - pageSize, Math.floor(currentIndex / pageSize) * pageSize));
-    const visible = items.slice(pageStart, pageStart + pageSize).map((item, offset) => ({ item, itemIndex: pageStart + offset }));
-    const first = visible[0]?.item.display_number;
-    const last = visible[visible.length - 1]?.item.display_number;
-    return {
-      items: visible,
-      label: items.length > pageSize ? `Showing items ${first}-${last} of ${items.length}` : `${items.length} item${items.length === 1 ? "" : "s"}`
-    };
-  }
-
   function wrongAnswers(attempt) {
     return Object.values(attempt.answers).filter((answer) => answer.selected_choice !== answer.correct_choice);
   }
@@ -8964,14 +8123,6 @@
 
   function flaggedCount(attempt) {
     return Object.values(attempt.answers).filter((answer) => answer.flagged).length;
-  }
-
-  function visitedCount(attempt) {
-    return Object.values(attempt.answers).filter((answer) => answer.visit_count > 0).length;
-  }
-
-  function wrongAnswerCount(attempts) {
-    return attempts.reduce((sum, attempt) => sum + wrongAnswers(attempt).length, 0);
   }
 
   function timeRemaining(attempt) {
@@ -9018,81 +8169,6 @@
     };
   }
 
-  function selectRunInsights(attempt) {
-    const answers = Object.values(attempt.answers).sort(byPosition);
-    const summary = performanceInsights(attempt);
-    const stats = sectionStats(attempt);
-    const topicStats = groupedAnswerStats(answers, (answer) => answer.subtopic || answer.csc_skill || "Other").filter((row) => row.total >= 3);
-    const difficultyStats = groupedAnswerStats(answers, (answer) => statusLabel(answer.difficulty || "mixed")).filter((row) => row.total >= 3);
-    const topicAscending = topicStats.slice().sort((left, right) => left.percent - right.percent || right.total - left.total || left.label.localeCompare(right.label));
-    const topicDescending = topicAscending.slice().reverse();
-    const isPractice = attempt.mode === "practice";
-    const candidates = [];
-    const add = (entry, condition = true) => {
-      if (condition && entry?.value !== undefined && entry?.value !== null && String(entry.value).trim()) candidates.push(entry);
-    };
-
-    if (isPractice) {
-      add({ icon: "target", title: "Focus Topic", value: topicAscending[0]?.label, detail: `${Math.round(topicAscending[0]?.percent || 0)}% across ${topicAscending[0]?.total || 0} items`, tone: "red" }, topicAscending.length > 1);
-      add({ icon: "trophy", title: "Strong Topic", value: topicDescending[0]?.label, detail: `${Math.round(topicDescending[0]?.percent || 0)}% across ${topicDescending[0]?.total || 0} items`, tone: "green" }, topicDescending.length > 1);
-      const difficulty = difficultyStats.slice().sort((left, right) => left.percent - right.percent || left.label.localeCompare(right.label))[0];
-      add({ icon: "brain-circuit", title: "Difficulty Check", value: difficulty?.label, detail: `${Math.round(difficulty?.percent || 0)}% across ${difficulty?.total || 0} items`, tone: "purple" }, Boolean(difficulty));
-    } else {
-      add({ icon: "target", title: "Weakest Section", value: summary.weakest?.section, detail: `${Math.round(summary.weakest?.percent || 0)}% accuracy`, tone: "red" }, Boolean(summary.weakest));
-      add({ icon: "trophy", title: "Strongest Section", value: summary.strongest?.section, detail: `${Math.round(summary.strongest?.percent || 0)}% accuracy`, tone: "green" }, Boolean(summary.strongest));
-      add({ icon: "notebook-tabs", title: "Most Missed Topic", value: topicAscending[0]?.label, detail: `${topicAscending[0]?.total - topicAscending[0]?.correct} missed of ${topicAscending[0]?.total}`, tone: "purple" }, Boolean(topicAscending[0]));
-    }
-
-    add({ icon: "timer", title: "Fastest Question", value: formatDuration(summary.fastest?.time_spent_seconds), detail: `Item ${summary.fastest?.display_number}`, tone: "cyan" }, Boolean(summary.fastest));
-    add({ icon: "timer", title: "Longest Question", value: formatDuration(summary.slowest?.time_spent_seconds), detail: `Item ${summary.slowest?.display_number}`, tone: "amber" }, Boolean(summary.slowest));
-    add({ icon: "brain-circuit", title: "Answer Changes", value: String(summary.changed), detail: `${summary.wrongToCorrect} improved / ${summary.correctToWrong} lost`, tone: "purple" }, !isPaperAttempt(attempt));
-    add({ icon: "notebook-tabs", title: "Review Load", value: `${skippedCount(attempt) + unansweredCount(attempt) + flaggedCount(attempt)}`, detail: `${skippedCount(attempt)} skipped / ${flaggedCount(attempt)} flagged`, tone: "blue" });
-    add({ icon: "circle-check", title: "Longest Correct Streak", value: String(longestCorrectStreak(answers)), detail: "Consecutive correct answers", tone: "green" });
-    add({ icon: "target", title: "Coverage", value: `${answeredCount(attempt)} / ${attempt.total_questions}`, detail: unansweredCount(attempt) ? `${unansweredCount(attempt)} unanswered` : "Every item answered", tone: "cyan" });
-    if (attempt.total_time_seconds) {
-      const unused = Math.max(0, attempt.total_time_seconds - Number(attempt.elapsed_seconds || 0));
-      add({ icon: "timer", title: unused > 0 ? "Time Remaining" : "Time Used", value: formatDuration(unused > 0 ? unused : attempt.elapsed_seconds), detail: unused > 0 ? "Unused at submission" : "Full timer used", tone: "amber" });
-    }
-    add({ icon: "target", title: "Overall Accuracy", value: `${Math.round(resultPercent(attempt))}%`, detail: `${scoreAttempt(attempt)} of ${attempt.total_questions} correct`, tone: "cyan" });
-    add({ icon: "history", title: "Questions Visited", value: String(visitedCount(attempt)), detail: `${Math.max(0, attempt.total_questions - visitedCount(attempt))} not revisited`, tone: "blue" });
-
-    const selected = [];
-    const seen = new Set();
-    for (const candidate of candidates) {
-      if (seen.has(candidate.title)) continue;
-      seen.add(candidate.title);
-      selected.push(candidate);
-      if (selected.length === 6) break;
-    }
-    return selected;
-  }
-
-  function groupedAnswerStats(answers, labelFor) {
-    const groups = new Map();
-    for (const answer of answers) {
-      const label = String(labelFor(answer) || "Other").trim() || "Other";
-      const row = groups.get(label) || { label, total: 0, correct: 0 };
-      row.total += 1;
-      if (answer.selected_choice === answer.correct_choice) row.correct += 1;
-      groups.set(label, row);
-    }
-    return [...groups.values()].map((row) => ({ ...row, percent: row.total ? (row.correct / row.total) * 100 : 0 }));
-  }
-
-  function longestCorrectStreak(answers) {
-    let best = 0;
-    let current = 0;
-    for (const answer of answers) {
-      if (answer.selected_choice === answer.correct_choice) {
-        current += 1;
-        best = Math.max(best, current);
-      } else {
-        current = 0;
-      }
-    }
-    return best;
-  }
-
   function categoryPerformance(attempts) {
     const output = {};
     for (const section of SECTION_GROUPS.map((group) => group.section)) {
@@ -9114,27 +8190,11 @@
     return attempts.reduce((sum, attempt) => sum + resultPercent(attempt), 0) / attempts.length;
   }
 
-  function activeDays(attempts) {
-    return new Set(attempts.map((attempt) => new Date(attempt.started_at).toDateString())).size;
-  }
-
   function filteredAttemptsByTab(attempts, tab) {
     if (tab === "full") return attempts.filter((attempt) => attempt.mode === "full");
     if (tab === "practice" || tab === "quick") return attempts.filter((attempt) => attempt.mode === "practice");
     if (tab === "review") return attempts.filter((attempt) => flaggedCount(attempt) || wrongAnswers(attempt).length);
     return attempts;
-  }
-
-  function statusText(answer) {
-    if (answer.selected_choice) return "Answered";
-    if (answer.skipped) return "Skipped";
-    return "Unanswered";
-  }
-
-  function answerStatus(answer) {
-    if (answer.selected_choice) return "answered";
-    if (answer.skipped) return "skipped";
-    return "blank";
   }
 
   function statusLabel(status) {
@@ -9155,10 +8215,6 @@
 
   function firstName(value) {
     return String(value || "Reviewer").trim().split(/\s+/)[0] || "Reviewer";
-  }
-
-  function toneForSection(section) {
-    return SECTION_GROUPS.find((group) => group.section === section)?.tone || "";
   }
 
   function filterLabel(filter) {
@@ -9227,10 +8283,6 @@
     return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", year: "numeric" }).format(new Date(value));
   }
 
-  function initials(name) {
-    return String(name || "Reviewer").split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]?.toUpperCase()).join("") || "R";
-  }
-
   function byPosition(a, b) {
     return a.position - b.position;
   }
@@ -9250,10 +8302,6 @@
     return String(value).split("").reduce((hash, char) => ((hash << 5) - hash + char.charCodeAt(0)) >>> 0, 2166136261);
   }
 
-  function slug(value) {
-    return String(value).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  }
-
   function escapeHtml(value) {
     return String(value ?? "")
       .replaceAll("&", "&amp;")
@@ -9269,64 +8317,6 @@
 
   function readableError(error) {
     return error?.message || String(error || "Something went wrong.");
-  }
-
-  function localIcon(name, className = "") {
-    return `<span class="local-icon ${escapeAttr(className)}" style="--local-icon:url('assets/icons/${escapeAttr(name)}.svg')" aria-hidden="true"></span>`;
-  }
-
-  function icon(name) {
-    const paths = {
-      spark: "M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z",
-      arrow: "M5 12h14m-6-6l6 6-6 6",
-      plus: "M12 5v14M5 12h14",
-      shield: "M12 3l7 3v5c0 5-3.2 8.2-7 10-3.8-1.8-7-5-7-10V6l7-3z",
-      switch: "M7 7h10l-3-3m3 13H7l3 3",
-      edit: "M4 20h4L18 10l-4-4L4 16v4z",
-      play: "M8 5v14l11-7-11-7z",
-      review: "M5 4h14v16H5zM8 8h8M8 12h8M8 16h5",
-      home: "M3 11l9-8 9 8v9h-6v-6H9v6H3v-9z",
-      back: "M19 12H5m6-6l-6 6 6 6",
-      save: "M5 3h12l2 2v16H5zM8 3v6h8V3M8 21v-7h8v7",
-      pause: "M7 5h4v14H7zM13 5h4v14h-4z",
-      submit: "M4 12l6 6L20 6",
-      clear: "M6 6l12 12M18 6L6 18",
-      flag: "M6 21V4h11l-2 5 2 5H6",
-      skip: "M5 5l8 7-8 7V5zm9 0h3v14h-3V5z",
-      x: "M6 6l12 12M18 6L6 18",
-      key: "M14 10a4 4 0 1 0-3.5 4l-1.5 1.5H7v2H5v2H3v-3.5L8.5 10.5A4 4 0 0 0 14 10z",
-      lock: "M7 11V8a5 5 0 0 1 10 0v3M6 11h12v10H6z",
-      eye: "M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6zm10 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
-      bookmark: "M7 4h10v17l-5-3-5 3V4z",
-      chev: "M9 6l6 6-6 6",
-      logout: "M10 17l5-5-5-5M15 12H3M21 4v16h-8",
-      bell: "M18 16H6l2-3V9a4 4 0 0 1 8 0v4l2 3zM10 19h4",
-      volume: "M4 10h4l5-4v12l-5-4H4v-4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11",
-      "volume-off": "M4 10h4l5-4v12l-5-4H4v-4zM17 9l5 5M22 9l-5 5",
-      shuffle: "M3 7h3c4 0 5 10 9 10h6M17 13l4 4-4 4M3 17h3c1.7 0 2.9-1.8 4-4M14 7c.4 0 .7 0 1 0h6M17 3l4 4-4 4",
-      music: "M9 18V5l10-2v13M9 9l10-2M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 19a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
-      grid: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
-      clock: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 5v5l4 2",
-      stats: "M5 19V9M12 19V5M19 19v-7",
-      check: "M5 12l4 4L19 6",
-      delete: "M4 7h16M9 7V4h6v3M7 7l1 14h8l1-14M10 11v6M14 11v6",
-      filter: "M4 5h16l-6 7v6l-4 2v-8L4 5z",
-      info: "M12 8h.01M11 12h1v5h1",
-      warning: "M12 3l10 18H2L12 3zm0 6v5m0 3h.01",
-      more: "M5 12h.01M12 12h.01M19 12h.01",
-      open: "M14 4h6v6M20 4l-9 9M5 5h6M5 5v14h14v-6",
-      camera: "M4 7h3l2-3h6l2 3h3v13H4V7zm8 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z",
-      refresh: "M20 12a8 8 0 1 1-2.3-5.7M20 4v6h-6",
-      building: "M4 21V5h10v16M14 9h6v12M7 8h2M7 12h2M7 16h2M16 12h2M16 16h2",
-      user: "M20 21a8 8 0 0 0-16 0M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z",
-      mail: "M4 6h16v12H4zM4 7l8 6 8-6",
-      trophy: "M8 4h8v3a4 4 0 0 1-8 0V4zM6 5H4v2a4 4 0 0 0 4 4M18 5h2v2a4 4 0 0 1-4 4M12 11v5M9 21h6M8 16h8",
-      verbal: "M4 5h16v10H8l-4 4z",
-      numerical: "M5 19h14M7 15v4M12 9v10M17 4v15",
-      analytical: "M12 3l8 5-8 5-8-5 8-5zm-8 10l8 5 8-5",
-      general: "M12 3l7 4v6c0 4-3 7-7 8-4-1-7-4-7-8V7l7-4z"
-    };
-    return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name] || paths.spark}" /></svg>`;
   }
 
   boot();
