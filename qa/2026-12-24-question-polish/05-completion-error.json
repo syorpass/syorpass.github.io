@@ -1,0 +1,892 @@
+{
+ "v01-q043": {
+  "wrong": [
+   "persuasive",
+   "informal",
+   "speculative"
+  ],
+  "correct": "objective"
+ },
+ "v09-q035": {
+  "prompt": "The council gave only _____ approval: the plan may start, but it will be reviewed after three months.",
+  "wrong": [
+   "final",
+   "unanimous",
+   "informal"
+  ],
+  "correct": "provisional",
+  "explanation": "Provisional approval holds for now and can still change after a review. Final approval would not need another review.",
+  "subtopic": "Precise word",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v05-q035": {
+  "prompt": "The residents were used to _____ water from the well before the pipes were laid.",
+  "wrong": [
+   "fetch",
+   "fetched",
+   "have fetched"
+  ],
+  "correct": "fetching",
+  "explanation": "After 'were used to' (accustomed to), the verb takes the -ing form: used to fetching.",
+  "subtopic": "Verb form after used to",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v20-q035": {
+  "prompt": "Rarely _____ a complaint that can be settled in one day.",
+  "wrong": [
+   "the office receives",
+   "receives the office",
+   "the office does receive"
+  ],
+  "correct": "does the office receive",
+  "explanation": "When 'rarely' opens a sentence, the helping verb comes before the subject: rarely does the office receive.",
+  "subtopic": "Word order after rarely",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v20-q032": {
+  "prompt": "The witness gave _____ account: every date and name matched the logbook.",
+  "wrong": [
+   "a vague",
+   "a brief",
+   "a doubtful"
+  ],
+  "correct": "an accurate",
+  "explanation": "An account that matches the records in every detail is accurate. Nothing in the sentence says it was short.",
+  "subtopic": "Precise word",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v15-q032": {
+  "prompt": "Bring an umbrella _____ it rains this afternoon.",
+  "wrong": [
+   "so that",
+   "as if",
+   "unless"
+  ],
+  "correct": "in case",
+  "explanation": "'In case' shows preparation for something that may happen. The others give a purpose, a comparison, or an exception.",
+  "subtopic": "Condition",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v18-q031": {
+  "prompt": "The medicine must stay cold _____ the trip to the island.",
+  "wrong": [
+   "although",
+   "between",
+   "while"
+  ],
+  "correct": "during",
+  "explanation": "'During' comes before a noun that names a period. 'While' and 'although' need a clause, and 'between' needs two points.",
+  "subtopic": "Preposition of time",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q035": {
+  "prompt": "Few clerks have tried the new portal, _____ the training will start with the basics.",
+  "wrong": [
+   "because",
+   "although",
+   "until"
+  ],
+  "correct": "so",
+  "explanation": "The second part is the result of the first, so the link is 'so'.",
+  "subtopic": "Result",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v12-q035": {
+  "prompt": "The field visit was cut short _____ the rising river.",
+  "wrong": [
+   "because",
+   "although",
+   "so that"
+  ],
+  "correct": "because of",
+  "explanation": "'The rising river' is a noun phrase, so it needs 'because of'. 'Because', 'although', and 'so that' must be followed by a full clause.",
+  "subtopic": "Cause before a noun",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q034": {
+  "prompt": "The filter lasted a month, _____ its box said it would.",
+  "wrong": [
+   "so that",
+   "because of",
+   "in spite of"
+  ],
+  "correct": "just as",
+  "explanation": "The result matched what the box promised, and 'just as' shows that match.",
+  "subtopic": "Similarity",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q032": {
+  "prompt": "Carpools save fuel; _____, one van with five workers uses far less than five separate cars.",
+  "wrong": [
+   "otherwise",
+   "however",
+   "instead"
+  ],
+  "correct": "for example",
+  "explanation": "The second part gives a case that shows the first part is true, so 'for example' fits.",
+  "subtopic": "Example",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q033": {
+  "prompt": "Do not pour used oil down the drain; _____, seal it in a bottle and bring it to the depot.",
+  "wrong": [
+   "otherwise",
+   "similarly",
+   "for example"
+  ],
+  "correct": "instead",
+  "explanation": "The second part gives the action to take in place of the first, so 'instead' fits.",
+  "subtopic": "Replacement",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v18-q033": {
+  "prompt": "Renew the permit before Friday; _____, you will pay a fine.",
+  "wrong": [
+   "for example",
+   "similarly",
+   "in other words"
+  ],
+  "correct": "otherwise",
+  "explanation": "'Otherwise' means 'if you do not'. The fine follows only when the permit is not renewed.",
+  "subtopic": "Consequence of not acting",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v19-q033": {
+  "prompt": "The storm knocked out the power; _____, the staff wrote receipts by hand until it returned.",
+  "wrong": [
+   "for example",
+   "in contrast",
+   "otherwise"
+  ],
+  "correct": "in the meantime",
+  "explanation": "The staff wrote by hand during the time without power, so 'in the meantime' fits.",
+  "subtopic": "Time in between",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q031": {
+  "prompt": "The clerk greeted me _____ we had met before.",
+  "wrong": [
+   "so that",
+   "even if",
+   "unless"
+  ],
+  "correct": "as if",
+  "explanation": "'As if' says how the greeting looked. The others give a purpose or a condition, which does not fit.",
+  "subtopic": "Comparison with as if",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v10-q033": {
+  "prompt": "The first bus was full; _____, the next one had plenty of empty seats.",
+  "wrong": [
+   "as a result",
+   "for example",
+   "otherwise"
+  ],
+  "correct": "in contrast",
+  "explanation": "A full bus and a nearly empty one are opposites, so 'in contrast' fits.",
+  "subtopic": "Contrast",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v10-q041": {
+  "prompt": "Which sentence breaks the rule of subject-verb agreement?",
+  "wrong": [
+   "The records in the cabinet belong to the legal unit.",
+   "One of the pumps needs immediate repair.",
+   "The committee meets every second Tuesday."
+  ],
+  "correct": "There is three vacancies in the records unit.",
+  "explanation": "The subject after 'there' is 'three vacancies', which is plural, so the verb should be 'are'.",
+  "subtopic": "There is and there are",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v12-q041": {
+  "prompt": "Identify the part with an error: Ten kilometers (A) are (B) a long distance (C) to walk in heavy rain (D).",
+  "wrong": [
+   "Ten kilometers",
+   "a long distance",
+   "to walk in heavy rain"
+  ],
+  "correct": "are",
+  "explanation": "A distance taken as one amount is singular: ten kilometers is a long distance.",
+  "subtopic": "Distance as one amount",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q041": {
+  "prompt": "Find the error: Mathematics, like physics, require regular practice.",
+  "wrong": [
+   "Mathematics",
+   "like physics",
+   "regular practice"
+  ],
+  "correct": "require",
+  "explanation": "'Mathematics' names one subject and is singular, so the verb should be 'requires'.",
+  "subtopic": "Subject that ends in s",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v20-q041": {
+  "prompt": "Identify the erroneous part: The police / has cordoned off / the street / near the market.",
+  "wrong": [
+   "The police",
+   "the street",
+   "near the market"
+  ],
+  "correct": "has cordoned off",
+  "explanation": "'Police' takes a plural verb: the police have cordoned off the street.",
+  "subtopic": "Collective noun police",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v04-q041": {
+  "prompt": "Identify the underlined part with an error: [A] The chairman, [B] who have served two terms, [C] will retire [D] this June.",
+  "wrong": [
+   "The chairman",
+   "will retire",
+   "this June"
+  ],
+  "correct": "who have served two terms",
+  "explanation": "'Who' stands for 'the chairman', which is singular, so the clause should read 'who has served two terms'.",
+  "subtopic": "Verb after who",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q041": {
+  "prompt": "Find the error: The office use to close at noon on Fridays.",
+  "wrong": [
+   "The office",
+   "at noon",
+   "on Fridays"
+  ],
+  "correct": "use to close",
+  "explanation": "A past habit is written with 'used to': the office used to close at noon.",
+  "subtopic": "Past habit",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v12-q042": {
+  "prompt": "Identify the part with an error: The new clerk (A) types reports (B) very fast (C) and accurate (D).",
+  "wrong": [
+   "The new clerk",
+   "types reports",
+   "very fast"
+  ],
+  "correct": "and accurate",
+  "explanation": "The word describes how the clerk types, so the adverb 'accurately' is needed. 'Fast' is already an adverb.",
+  "subtopic": "Adverb form",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v08-q041": {
+  "prompt": "Which sentence contains an error in subject-verb agreement?",
+  "wrong": [
+   "Both of the trucks are parked outside.",
+   "The keys to the van are missing.",
+   "Everybody in the hall was counted."
+  ],
+  "correct": "Someone in the two offices have the spare key.",
+  "explanation": "'Someone' is singular even when a plural noun follows it, so the verb should be 'has'.",
+  "subtopic": "Agreement with someone",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v18-q041": {
+  "prompt": "Find the error: The driver and the guide was waiting at the gate.",
+  "wrong": [
+   "The driver",
+   "and the guide",
+   "at the gate"
+  ],
+  "correct": "was waiting",
+  "explanation": "Two people joined by 'and' form a plural subject, so the verb should be 'were waiting'.",
+  "subtopic": "Compound subject",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v19-q041": {
+  "prompt": "Find the error: The old pump don't start on cold mornings.",
+  "wrong": [
+   "The old pump",
+   "on",
+   "cold mornings"
+  ],
+  "correct": "don't start",
+  "explanation": "'Pump' is singular, so the verb should be 'doesn't start'.",
+  "subtopic": "Doesn't and don't",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q042": {
+  "prompt": "Identify the error: The new scanner was tested in the laboratory in Monday.",
+  "wrong": [
+   "The new scanner",
+   "in the laboratory",
+   "was tested"
+  ],
+  "correct": "in Monday",
+  "explanation": "Days take 'on': the scanner was tested on Monday. 'In' is right for the laboratory.",
+  "subtopic": "Preposition with days",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v04-q042": {
+  "prompt": "Locate the faulty segment: [A] The technician [B] repaired [C] both printer [D] yesterday afternoon.",
+  "wrong": [
+   "The technician",
+   "yesterday afternoon",
+   "repaired"
+  ],
+  "correct": "both printer",
+  "explanation": "'Both' refers to two things, so the noun must be plural: both printers.",
+  "subtopic": "Plural noun",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v07-q044": {
+  "prompt": "Which segment contains an error? Hardly the meeting had begun / when the lights / went out / in the hall.",
+  "wrong": [
+   "when the lights",
+   "went out",
+   "in the hall"
+  ],
+  "correct": "Hardly the meeting had begun",
+  "explanation": "When 'hardly' opens a sentence, the helping verb comes first: hardly had the meeting begun.",
+  "subtopic": "Word order after hardly",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v12-q044": {
+  "prompt": "Identify the part with an error: Despite of the heavy rain (A), the volunteers (B) finished the survey (C) before noon (D).",
+  "wrong": [
+   "the volunteers",
+   "finished the survey",
+   "before noon"
+  ],
+  "correct": "Despite of the heavy rain",
+  "explanation": "'Despite' is used without 'of': despite the heavy rain. Only 'in spite of' has 'of'.",
+  "subtopic": "Despite and in spite of",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q044": {
+  "prompt": "Identify the error: The delegates arrived late because of the bus broke down on the highway.",
+  "wrong": [
+   "The delegates",
+   "arrived late",
+   "on the highway"
+  ],
+  "correct": "because of",
+  "explanation": "A full clause, 'the bus broke down', follows, so the word needed is 'because'. 'Because of' comes before a noun.",
+  "subtopic": "Because and because of",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q045": {
+  "prompt": "Find the error: The clerk suggested to use the new portal for all supplier bids.",
+  "wrong": [
+   "The clerk",
+   "suggested",
+   "for all supplier bids"
+  ],
+  "correct": "to use",
+  "explanation": "'Suggest' is followed by the -ing form: the clerk suggested using the new portal.",
+  "subtopic": "Verb after suggest",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v06-q043": {
+  "prompt": "Which segment needs revision? [A] The enumerators [B] look forward to meet [C] the residents [D] next week.",
+  "wrong": [
+   "The enumerators",
+   "the residents",
+   "next week"
+  ],
+  "correct": "look forward to meet",
+  "explanation": "In 'look forward to', the word 'to' is a preposition, so the -ing form follows: look forward to meeting.",
+  "subtopic": "Verb after look forward to",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q043": {
+  "prompt": "Find the error: The guard asked who's car was blocking the gate.",
+  "wrong": [
+   "The guard",
+   "asked",
+   "blocking the gate"
+  ],
+  "correct": "who's",
+  "explanation": "'Who's' means 'who is'. The possessive form is 'whose': asked whose car was blocking the gate.",
+  "subtopic": "Who's and whose",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v18-q043": {
+  "prompt": "Find the error: Please bring you're permit to the releasing counter.",
+  "wrong": [
+   "Please bring",
+   "permit",
+   "to the releasing counter"
+  ],
+  "correct": "you're",
+  "explanation": "'You're' means 'you are'. The possessive form is 'your': bring your permit.",
+  "subtopic": "Your and you're",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q043": {
+  "prompt": "Identify the error: The clerk who she interviewed us yesterday has resigned.",
+  "wrong": [
+   "who",
+   "us",
+   "has resigned"
+  ],
+  "correct": "she",
+  "explanation": "'Who' is already the subject of 'interviewed', so 'she' must be removed: the clerk who interviewed us.",
+  "subtopic": "Repeated subject",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v15-q043": {
+  "prompt": "Find the error: The supervisor hurt hisself while lifting a box.",
+  "wrong": [
+   "The supervisor",
+   "while lifting",
+   "a box"
+  ],
+  "correct": "hisself",
+  "explanation": "The correct reflexive form is 'himself'. There is no standard word 'hisself'.",
+  "subtopic": "Reflexive pronoun",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v19-q043": {
+  "prompt": "Find the error: Them boxes near the door belong in the stockroom.",
+  "wrong": [
+   "boxes",
+   "near the door",
+   "belong in the stockroom"
+  ],
+  "correct": "Them",
+  "explanation": "'Them' cannot point to a noun. The correct word is 'those': those boxes.",
+  "subtopic": "Pointing word",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v20-q042": {
+  "prompt": "Identify the erroneous part: This is the clerk / which answered / your letter / last week.",
+  "wrong": [
+   "This is the clerk",
+   "your letter",
+   "last week"
+  ],
+  "correct": "which answered",
+  "explanation": "'Which' is not used for people. It should be 'the clerk who answered your letter'.",
+  "subtopic": "Who and which",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v23-q041": {
+  "prompt": "Identify the erroneous part, or choose No error: Our supervisor / told us to finish / the report by ourself.",
+  "wrong": [
+   "Our supervisor",
+   "told us to finish",
+   "No error"
+  ],
+  "correct": "the report by ourself.",
+  "explanation": "'Us' is plural, so the reflexive form is 'ourselves': finish the report by ourselves.",
+  "subtopic": "Reflexive pronoun",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v15-q042": {
+  "prompt": "Find the error: Of the three routes to the airport, this one is the shorter.",
+  "wrong": [
+   "Of the three routes",
+   "to the airport",
+   "this one"
+  ],
+  "correct": "the shorter",
+  "explanation": "Three routes are compared, so the superlative is needed: this one is the shortest.",
+  "subtopic": "Comparing three things",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v20-q045": {
+  "prompt": "Identify the erroneous part: The coastal road / is longer / than any road / in the province.",
+  "wrong": [
+   "The coastal road",
+   "is longer",
+   "in the province"
+  ],
+  "correct": "than any road",
+  "explanation": "The coastal road is itself in the province, so it cannot be longer than 'any road' there. It should be 'than any other road'.",
+  "subtopic": "Any and any other",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v18-q045": {
+  "prompt": "Which part is misplaced? The coordinator served snacks to the visitors on paper plates.",
+  "wrong": [
+   "The coordinator",
+   "served snacks",
+   "to the visitors"
+  ],
+  "correct": "on paper plates",
+  "explanation": "The snacks were on paper plates, not the visitors. The phrase should follow 'snacks'.",
+  "subtopic": "Misplaced phrase",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v19-q045": {
+  "prompt": "Find the error: The team could not hardly finish testing the seeds on time.",
+  "wrong": [
+   "The team",
+   "testing the seeds",
+   "on time"
+  ],
+  "correct": "could not hardly finish",
+  "explanation": "'Hardly' already has a negative meaning, so 'not' must go: the team could hardly finish.",
+  "subtopic": "Double negative",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v19-q042": {
+  "prompt": "Find the error: The committee did not compared the four pump models.",
+  "wrong": [
+   "The committee",
+   "the four",
+   "pump models"
+  ],
+  "correct": "did not compared",
+  "explanation": "After 'did not', the verb stays in its base form: did not compare.",
+  "subtopic": "Verb after did not",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q042": {
+  "prompt": "Find the error: The team must chooses three messages for the test.",
+  "wrong": [
+   "The team",
+   "three messages",
+   "for the test"
+  ],
+  "correct": "must chooses",
+  "explanation": "After 'must', the verb stays in its base form: the team must choose.",
+  "subtopic": "Verb after must",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q044": {
+  "prompt": "Find the error: The workshop covered both planning a drill as well as writing a report.",
+  "wrong": [
+   "covered",
+   "planning a drill",
+   "writing a report"
+  ],
+  "correct": "as well as",
+  "explanation": "'Both' is paired with 'and': both planning a drill and writing a report.",
+  "subtopic": "Paired words",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q044": {
+  "prompt": "Find the error: Users will lose their work if the portal will crash before they save.",
+  "wrong": [
+   "will lose",
+   "their work",
+   "before they save"
+  ],
+  "correct": "will crash",
+  "explanation": "The 'if' part takes the present form even when it speaks of the future: if the portal crashes.",
+  "subtopic": "Verb in an if clause",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v18-q044": {
+  "prompt": "Find the error: The engineer spent two hours to measure the crossing.",
+  "wrong": [
+   "The engineer",
+   "spent two hours",
+   "the crossing"
+  ],
+  "correct": "to measure",
+  "explanation": "'Spend time' is followed by the -ing form: spent two hours measuring the crossing.",
+  "subtopic": "Verb after spend time",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v19-q044": {
+  "prompt": "Find the error: The register prevents staff to file the same claim twice.",
+  "wrong": [
+   "The register",
+   "prevents staff",
+   "the same claim twice"
+  ],
+  "correct": "to file",
+  "explanation": "'Prevent' is followed by 'from' and the -ing form: prevents staff from filing.",
+  "subtopic": "Verb after prevent",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v22-q042": {
+  "prompt": "Identify the erroneous part, or choose No error: The passerbys / helped the driver / push his stalled jeepney.",
+  "wrong": [
+   "helped the driver",
+   "push his stalled jeepney.",
+   "No error"
+  ],
+  "correct": "The passerbys",
+  "explanation": "The plural of 'passerby' is 'passersby'. The -s goes on the main noun, 'passer'.",
+  "subtopic": "Irregular plural - passersby",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q045": {
+  "prompt": "Find the error: The output of Unit A raised sharply last month.",
+  "wrong": [
+   "of Unit A",
+   "sharply",
+   "last month"
+  ],
+  "correct": "raised",
+  "explanation": "'Raise' needs an object. Output goes up by itself, so the verb should be 'rose'.",
+  "subtopic": "Rise and raise",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v22-q043": {
+  "prompt": "Identify the erroneous part, or choose No error: When the alarm rang, / the employees walked out calmly, / but they should of closed the windows.",
+  "wrong": [
+   "When the alarm rang,",
+   "the employees walked out calmly,",
+   "No error"
+  ],
+  "correct": "but they should of closed the windows.",
+  "explanation": "'Should of' is a wrong spelling of the sound of 'should have'. It should read 'they should have closed the windows'.",
+  "subtopic": "Should have",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v01-q032": {
+  "prompt": "Sa pangungusap na 'Dumalo sila Mario at Lito sa pulong kahapon,' aling salita ang dapat palitan?",
+  "wrong": [
+   "Dumalo",
+   "pulong",
+   "kahapon"
+  ],
+  "correct": "sila",
+  "explanation": "'Sina' ang pantukoy sa dalawa o higit pang pangalan ng tao: Dumalo sina Mario at Lito. Ang 'sila' ay panghalip.",
+  "subtopic": "Sina at sila",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na tanong; pinalitan noong 2026-12-24 dahil kahawig ng tanong sa ibang mock",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/sina"
+  }
+ },
+ "v17-q046": {
+  "prompt": "Tukuyin ang mali: Ang ulat ay inihanda nila Ana at Ben para sa pulong.",
+  "wrong": [
+   "Ang ulat",
+   "ay inihanda",
+   "para sa pulong"
+  ],
+  "correct": "nila",
+  "explanation": "'Nina' ang ginagamit bago ang dalawa o higit pang pangalan ng tao: inihanda nina Ana at Ben.",
+  "subtopic": "Nina at nila",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na tanong; pinalitan noong 2026-12-24 dahil kahawig ng tanong sa ibang mock",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/nina"
+  }
+ },
+ "v18-q046": {
+  "prompt": "Tukuyin ang mali: Mas mabilis ang bagong printer kay sa luma.",
+  "wrong": [
+   "Mas mabilis",
+   "ang bagong",
+   "printer"
+  ],
+  "correct": "kay sa luma",
+  "explanation": "Isang salita lamang ang 'kaysa' kapag naghahambing: Mas mabilis ang bagong printer kaysa sa luma.",
+  "subtopic": "Kaysa",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na tanong; pinalitan noong 2026-12-24 dahil kahawig ng tanong sa ibang mock",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/kaysa"
+  }
+ },
+ "v15-q046": {
+  "prompt": "Tukuyin ang mali: Binasa ng kawani ang mahaba ulat bago ang pulong.",
+  "wrong": [
+   "Binasa",
+   "ng kawani",
+   "bago ang pulong"
+  ],
+  "correct": "mahaba ulat",
+  "explanation": "Kailangan ng pang-angkop na -ng ang salitang nagtatapos sa patinig kapag naglalarawan sa kasunod na salita: mahabang ulat.",
+  "subtopic": "Pang-angkop",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na tanong; pinalitan noong 2026-12-24 dahil kahawig ng tanong sa ibang mock",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://en.wiktionary.org/wiki/-ng#Tagalog"
+  }
+ },
+ "v13-q046": {
+  "prompt": "Tukuyin ang mali: Hindi mo buksan ang kahon habang wala pa ang hepe.",
+  "wrong": [
+   "ang kahon",
+   "habang wala pa",
+   "ang hepe"
+  ],
+  "correct": "Hindi mo buksan",
+  "explanation": "'Huwag' ang ginagamit sa pagbabawal: Huwag mong buksan ang kahon.",
+  "subtopic": "Huwag at hindi",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na tanong; pinalitan noong 2026-12-24 dahil kahawig ng tanong sa ibang mock",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/huwag"
+  }
+ },
+ "v14-q046": {
+  "prompt": "Tukuyin ang mali: Ibinigay ng kahera ang resibo sa Liza matapos ang bayad.",
+  "wrong": [
+   "ng kahera",
+   "ang resibo",
+   "matapos ang bayad"
+  ],
+  "correct": "sa Liza",
+  "explanation": "'Kay' ang ginagamit bago ang pangalan ng isang tao: ibinigay ang resibo kay Liza.",
+  "subtopic": "Kay at sa",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na tanong; pinalitan noong 2026-12-24 dahil kahawig ng tanong sa ibang mock",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/kay"
+  }
+ }
+}

@@ -1,0 +1,351 @@
+{
+ "v12-q002": {
+  "prompt": "A senator asks a government-owned bank for a business loan while she is in office. What does Article XI say?",
+  "wrong": [
+   "The bank may grant it if she lists it in her SALN",
+   "The bank may grant it if the whole Senate agrees",
+   "The bank may not grant it unless she offers land as security"
+  ],
+  "correct": "The bank may not grant it while she is in office",
+  "explanation": "Article XI, Section 16 bars government banks from giving business loans to the President, Vice-President, Members of the Cabinet, Congress, the Supreme Court and the Constitutional Commissions, and the Ombudsman during their tenure. Disclosure, consent or collateral does not lift the ban.",
+  "subtopic": "Loans to high officials",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article XI, Section 16",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v04-q003": {
+  "prompt": "For how many years must a person have been a judge or a practicing lawyer to be appointed to the Supreme Court?",
+  "wrong": [
+   "At least ten years",
+   "At least twelve years",
+   "At least twenty years"
+  ],
+  "correct": "At least fifteen years",
+  "explanation": "Article VIII, Section 7 requires fifteen years or more as a judge of a lower court or in the practice of law in the Philippines, besides natural-born citizenship and an age of at least forty.",
+  "subtopic": "Qualifications of Supreme Court Members",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VIII, Section 7",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v07-q001": {
+  "prompt": "What does Article XVI say about suing the State?",
+  "wrong": [
+   "The State may be sued like any private person.",
+   "The State may be sued only by another country.",
+   "The State may not be sued unless the Senate agrees."
+  ],
+  "correct": "The State may not be sued without its consent.",
+  "explanation": "Article XVI, Section 3 states that the State may not be sued without its consent. The consent is the State's own, not that of the Senate alone.",
+  "subtopic": "Suits against the State",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article XVI, Section 3",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v15-q002": {
+  "prompt": "When may religion be taught during class hours in a public elementary school?",
+  "wrong": [
+   "When most pupils in the class share one religion",
+   "When the school principal gives written approval",
+   "When the government hires a religion teacher"
+  ],
+  "correct": "When the parents or guardians choose it in writing",
+  "explanation": "Article XIV, Section 3(3) allows it at the option of the parents or guardians, expressed in writing, and without additional cost to the Government.",
+  "subtopic": "Religion in public schools",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article XIV, Section 3(3)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v20-q002": {
+  "prompt": "How much of a mass media company in the Philippines must Filipino citizens own?",
+  "wrong": [
+   "More than half",
+   "At least 60 percent",
+   "At least 70 percent"
+  ],
+  "correct": "All of it",
+  "explanation": "Article XVI, Section 11(1) limits mass media to Filipino citizens or to companies wholly owned and managed by them. The 70 percent rule is for advertising, and the 60 percent rule is for public utilities and natural resources.",
+  "subtopic": "Ownership of mass media",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article XVI, Section 11",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v07-q006": {
+  "prompt": "The President dislikes one item in the national budget bill and one section of a bill on school sports. Which part may be vetoed without rejecting the whole bill?",
+  "wrong": [
+   "Both the item and the section",
+   "Only the section on school sports",
+   "Neither, since a veto always covers the whole bill"
+  ],
+  "correct": "Only the budget item",
+  "explanation": "Article VI, Section 27(2) allows an item veto only in an appropriation, revenue, or tariff bill. The school sports bill must be approved or vetoed as a whole.",
+  "subtopic": "Item veto",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VI, Section 27",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v15-q001": {
+  "prompt": "How is the President of the Senate chosen?",
+  "wrong": [
+   "By the President of the Philippines, from three nominees",
+   "By the highest number of votes in the last election",
+   "By the longest service as a Senator"
+  ],
+  "correct": "By a majority vote of all the Senators",
+  "explanation": "Article VI, Section 16(1) says the Senate elects its President by a majority vote of all its Members.",
+  "subtopic": "Senate President",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VI, Section 16(1)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v19-q003": {
+  "prompt": "How many votes does the Senate need to expel a Senator for disorderly behavior?",
+  "wrong": [
+   "A majority of all its Members",
+   "Two-thirds of the Members present",
+   "Three-fourths of all its Members"
+  ],
+  "correct": "Two-thirds of all its Members",
+  "explanation": "Article VI, Section 16(3) requires the concurrence of two-thirds of all the Members of a House to suspend or expel a Member. The count is based on all Members, not only those present.",
+  "subtopic": "Expulsion of a Member of Congress",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VI, Section 16(3)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v14-q003": {
+  "prompt": "Which levels of public education does Article XIV require the State to keep free?",
+  "wrong": [
+   "Elementary school only",
+   "High school and college",
+   "All levels, including college"
+  ],
+  "correct": "Elementary and high school",
+  "explanation": "Article XIV, Section 2(2) requires a system of free public education in the elementary and high school levels. Free college tuition comes from a law, not from this provision.",
+  "subtopic": "Free public education",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article XIV, Section 2(2)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v09-q004": {
+  "prompt": "The Vice-President dies in office. Who names the replacement, and from which group?",
+  "wrong": [
+   "The President, from the Members of the Cabinet",
+   "The Senate, from its own Members",
+   "The House, from the sitting governors"
+  ],
+  "correct": "The President, from the Members of Congress",
+  "explanation": "Under Article VII, Section 9, the President nominates a Vice-President from among the Members of the Senate and the House. The nominee takes office once a majority of all the Members of both Houses, voting separately, confirms.",
+  "subtopic": "Vacancy in the Vice-Presidency",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VII, Section 9",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v14-q001": {
+  "prompt": "What is the term of office of a governor or a city mayor under Article X?",
+  "wrong": [
+   "Two years",
+   "Four years",
+   "Six years"
+  ],
+  "correct": "Three years",
+  "explanation": "Article X, Section 8 sets a three-year term for elective local officials other than barangay officials.",
+  "subtopic": "Term of local officials",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article X, Section 8",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v08-q003": {
+  "prompt": "How long is the term of the Ombudsman, and may the same person be appointed again?",
+  "wrong": [
+   "Six years, with no reappointment",
+   "Six years, with one reappointment",
+   "Seven years, with one reappointment"
+  ],
+  "correct": "Seven years, with no reappointment",
+  "explanation": "Article XI, Section 11 gives the Ombudsman and the Deputies a term of seven years without reappointment.",
+  "subtopic": "Term of the Ombudsman",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article XI, Section 11",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v12-q004": {
+  "prompt": "Who has the sole power to declare that a state of war exists?",
+  "wrong": [
+   "The President, as Commander-in-Chief of the armed forces",
+   "The Senate, by a majority vote of its Members",
+   "The Secretary of National Defense, with the President's consent"
+  ],
+  "correct": "Congress, by a two-thirds vote of both Houses",
+  "explanation": "Article VI, Section 23(1) gives this power only to Congress, by a vote of two-thirds of both Houses in joint session, voting separately.",
+  "subtopic": "Declaration of a state of war",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VI, Section 23(1)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v03-q006": {
+  "prompt": "The year ends and Congress has not yet passed the budget law for the next year. What happens under Article VI?",
+  "wrong": [
+   "The President's proposed budget takes effect at once",
+   "Government offices stop spending until a new budget is passed",
+   "The President may set the new budget by executive order"
+  ],
+  "correct": "Last year's budget law stays in force until a new one is passed",
+  "explanation": "Article VI, Section 25(7) says the general appropriations law of the past year is deemed re-enacted and stays in force until Congress passes the new one.",
+  "subtopic": "Budget not passed on time",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VI, Section 25(7)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v08-q006": {
+  "prompt": "A losing candidate for senator contests the election of a winner who has already taken office. Which body alone decides the case?",
+  "wrong": [
+   "The Commission on Elections",
+   "The Supreme Court en banc",
+   "The Senate Committee on Ethics"
+  ],
+  "correct": "The Senate Electoral Tribunal",
+  "explanation": "Article VI, Section 17 makes each House's Electoral Tribunal the sole judge of contests over the election, returns, and qualifications of its Members. The Supreme Court en banc decides only contests over the President and Vice-President.",
+  "subtopic": "Electoral tribunals",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VI, Section 17",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v08-q002": {
+  "prompt": "The President wants to pardon a person convicted of violating an election law. Whose favorable recommendation is needed?",
+  "wrong": [
+   "The Commission on Human Rights",
+   "The Office of the Ombudsman",
+   "The Commission on Appointments"
+  ],
+  "correct": "The Commission on Elections",
+  "explanation": "Article IX-C, Section 5 bars a pardon, amnesty, parole, or suspension of sentence for election offenses without the favorable recommendation of the Commission on Elections.",
+  "subtopic": "Pardon for election offenses",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article IX-C, Section 5",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v22-q003": {
+  "prompt": "The President vetoes a bill. What vote does Congress need to make it a law anyway?",
+  "wrong": [
+   "A majority of all the Members of each House",
+   "Two-thirds of the Members present in each House",
+   "Three-fourths of all the Members of each House"
+  ],
+  "correct": "Two-thirds of all the Members of each House",
+  "explanation": "Article VI, Section 27(1) requires two-thirds of all the Members of each House to agree to pass the bill again.",
+  "subtopic": "Override of a veto",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VI, Section 27(1)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v04-q005": {
+  "wrong": [
+   "They shall be run directly by the national departments.",
+   "They shall follow one set of ordinances nationwide.",
+   "They shall act only as field offices of the President."
+  ]
+ },
+ "v08-q004": {
+  "wrong": [
+   "Their right to free college education",
+   "Their first priority in government hiring",
+   "Their duty to serve in the reserve force"
+  ]
+ },
+ "v18-q003": {
+  "wrong": [
+   "The freedom of speech and of the press",
+   "The right to form associations",
+   "The right to information"
+  ],
+  "correct": "The free exercise of religion",
+  "explanation": "Article III, Section 5 protects the free exercise and enjoyment of religious profession and worship. Dislike of a belief is not a lawful reason to stop a peaceful practice."
+ },
+ "v19-q001": {
+  "prompt": "A law keeps ordinary government jobs for members of one favored family. Which constitutional policy does it most directly break?",
+  "wrong": [
+   "Protection of workers and full employment",
+   "Local autonomy of provinces, cities, and towns",
+   "Security of tenure of civil service employees"
+  ],
+  "correct": "Equal access to opportunities for public service",
+  "explanation": "Article II, Section 26 requires the State to guarantee equal access to opportunities for public service. The other policies protect workers, local governments, and employees already in the service."
+ },
+ "v02-q002": {
+  "prompt": "What does Article II, Section 6 say about Church and State?",
+  "wrong": [
+   "They shall work as equal partners.",
+   "The State shall support all churches equally.",
+   "The State shall name one official church."
+  ],
+  "correct": "Their separation shall be inviolable.",
+  "explanation": "Article II, Section 6 states that the separation of Church and State shall be inviolable, so the State may neither set up an official church nor share its powers with churches."
+ }
+}

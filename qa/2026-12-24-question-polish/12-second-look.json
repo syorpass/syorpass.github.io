@@ -1,0 +1,1136 @@
+{
+ "v04-q104": {
+  "prompt": "A savings account of PHP 9,000 earns PHP 360 in interest in one year. What is the yearly rate?",
+  "wrong": [
+   "2.5%",
+   "3.6%",
+   "5%"
+  ],
+  "correct": "4%",
+  "explanation": "360 / 9,000 = 0.04, or 4%.",
+  "subtopic": "Rate from interest",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v06-q103": {
+  "prompt": "A savings club collects PHP 150 a month from each of its 12 members. How much does it collect in 3 months?",
+  "wrong": [
+   "PHP 1,800",
+   "PHP 4,500",
+   "PHP 5,850"
+  ],
+  "correct": "PHP 5,400",
+  "explanation": "150 x 12 = PHP 1,800 a month, and 1,800 x 3 = PHP 5,400.",
+  "subtopic": "Total collected",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v20-q105": {
+  "prompt": "A lender charges 2% a month on the unpaid part of a loan. Rey borrowed PHP 10,000 and has already paid back PHP 4,000 of it. How much is the next month's interest?",
+  "wrong": [
+   "PHP 80",
+   "PHP 100",
+   "PHP 200"
+  ],
+  "correct": "PHP 120",
+  "explanation": "The unpaid part is PHP 6,000, and 2% of 6,000 is PHP 120.",
+  "subtopic": "Interest after a payment",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v12-q113": {
+  "prompt": "The three-digit number 5_2 can be divided evenly by 9. What is the missing middle digit?",
+  "wrong": [
+   "4",
+   "7",
+   "9"
+  ],
+  "correct": "2",
+  "explanation": "The digits must add up to a multiple of 9: 5 + 2 + 2 = 9, and 522 / 9 = 58.",
+  "subtopic": "Missing digit",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v04-q120": {
+  "prompt": "When a number is divided by 5, the answer is 8 and the remainder is 3. What is the number?",
+  "wrong": [
+   "37",
+   "40",
+   "55"
+  ],
+  "correct": "43",
+  "explanation": "5 x 8 = 40, and 40 + 3 = 43.",
+  "subtopic": "Division backward",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q111": {
+  "prompt": "The average of two numbers is 18. One number is twice the other. What is the larger number?",
+  "wrong": [
+   "12",
+   "27",
+   "36"
+  ],
+  "correct": "24",
+  "explanation": "The two numbers add up to 36, so they are 12 and 24.",
+  "subtopic": "Average of two numbers",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v18-q111": {
+  "prompt": "Which number can be divided evenly by both 6 and 8?",
+  "wrong": [
+   "54",
+   "64",
+   "84"
+  ],
+  "correct": "72",
+  "explanation": "72 / 6 = 12 and 72 / 8 = 9. The others can be divided evenly by only one of the two.",
+  "subtopic": "Common multiple",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v15-q104": {
+  "prompt": "A bus finishes a 120-km trip in 2.5 hours, including a 30-minute stop. What was its average speed while it was moving?",
+  "wrong": [
+   "40 km/h",
+   "48 km/h",
+   "75 km/h"
+  ],
+  "correct": "60 km/h",
+  "explanation": "It was moving for 2 hours, and 120 / 2 = 60 km/h.",
+  "subtopic": "Speed without the stop",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v20-q104": {
+  "prompt": "A snail moves 3 cm in 2 minutes. At this pace, how far will it go in 1 hour?",
+  "wrong": [
+   "30 cm",
+   "60 cm",
+   "180 cm"
+  ],
+  "correct": "90 cm",
+  "explanation": "One hour has 30 two-minute periods, and 30 x 3 = 90 cm.",
+  "subtopic": "Slow rate",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v04-q101": {
+  "prompt": "A driver travels for 2 hours at 60 km/h and then for 1 hour at 75 km/h. How far does the driver go in all?",
+  "wrong": [
+   "135 km",
+   "180 km",
+   "205 km"
+  ],
+  "correct": "195 km",
+  "explanation": "2 x 60 = 120 km, and 120 + 75 = 195 km.",
+  "subtopic": "Two-part distance",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v09-q103": {
+  "prompt": "A patrol boat goes 12 km upriver and 12 km back each day. How far does it travel in 5 days?",
+  "wrong": [
+   "60 km",
+   "84 km",
+   "100 km"
+  ],
+  "correct": "120 km",
+  "explanation": "It travels 24 km a day, and 24 x 5 = 120 km.",
+  "subtopic": "Repeated trips",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v11-q105": {
+  "prompt": "A car runs 14 km on a liter of fuel, and its tank holds 35 liters. How many full tanks does it need for 1,960 km?",
+  "wrong": [
+   "3",
+   "5",
+   "6"
+  ],
+  "correct": "4",
+  "explanation": "One tank lasts 35 x 14 = 490 km, and 1,960 / 490 = 4.",
+  "subtopic": "Full tanks needed",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v12-q102": {
+  "prompt": "A bus stops every 15 km on a 90-km road. How many stops does it make, counting the end of the road but not the start?",
+  "wrong": [
+   "5",
+   "7",
+   "9"
+  ],
+  "correct": "6",
+  "explanation": "There is one stop for every 15 km, and 90 / 15 = 6.",
+  "subtopic": "Counting stops",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v22-q099": {
+  "prompt": "Which expression gives the number of minutes in h hours and 20 minutes?",
+  "wrong": [
+   "h + 20",
+   "20h + 60",
+   "60(h + 20)"
+  ],
+  "correct": "60h + 20",
+  "explanation": "Each hour has 60 minutes, so h hours is 60h minutes. Then 20 more are added.",
+  "subtopic": "Expression for minutes",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v07-q108": {
+  "prompt": "A van is twice as fast as a cyclist. The cyclist takes 50 minutes to reach the market. How long does the van take on the same road?",
+  "wrong": [
+   "20 minutes",
+   "30 minutes",
+   "100 minutes"
+  ],
+  "correct": "25 minutes",
+  "explanation": "At twice the speed, the trip takes half the time: 50 / 2 = 25 minutes.",
+  "subtopic": "Speed and time",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v08-q110": {
+  "prompt": "A rectangle is 12 m by 8 m. If each side is made 1 m longer, by how much does the area grow?",
+  "wrong": [
+   "2 m²",
+   "20 m²",
+   "22 m²"
+  ],
+  "correct": "21 m²",
+  "explanation": "The new area is 13 x 9 = 117, and the old one is 12 x 8 = 96. The difference is 21 m².",
+  "subtopic": "Change in area",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v07-q120": {
+  "prompt": "A square is cut into two equal rectangles. Each rectangle has a perimeter of 48 m. What is the area of the square?",
+  "wrong": [
+   "144 sq m",
+   "324 sq m",
+   "576 sq m"
+  ],
+  "correct": "256 sq m",
+  "explanation": "Each rectangle is as long as the square and half as wide. Its perimeter is 3 sides of the square, so a side is 16 m, and 16 x 16 = 256.",
+  "subtopic": "Square cut in half",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v14-q112": {
+  "prompt": "A hall is 17 m by 12 m. A 5-m by 4-m corner is used as an office. How much floor area is left?",
+  "wrong": [
+   "164 sq m",
+   "174 sq m",
+   "194 sq m"
+  ],
+  "correct": "184 sq m",
+  "explanation": "17 x 12 = 204 and 5 x 4 = 20. That leaves 184 sq m.",
+  "subtopic": "Area left",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v06-q107": {
+  "prompt": "A square lot has the same area as a lot that is 9 m by 4 m. How long is each side of the square lot?",
+  "wrong": [
+   "6.5 m",
+   "9 m",
+   "13 m"
+  ],
+  "correct": "6 m",
+  "explanation": "9 x 4 = 36 sq m, and 6 x 6 = 36.",
+  "subtopic": "Equal areas",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v04-q112": {
+  "prompt": "A pump fills three-eighths of a tank in 45 minutes. How much longer will it take to fill the rest?",
+  "wrong": [
+   "60 minutes",
+   "72 minutes",
+   "120 minutes"
+  ],
+  "correct": "75 minutes",
+  "explanation": "One-eighth takes 15 minutes. Five-eighths are left, and 5 x 15 = 75 minutes.",
+  "subtopic": "Rest of a tank",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v09-q115": {
+  "prompt": "Two workers finish a job together in 4 days. One of them alone would need 12 days. How many days would the other need alone?",
+  "wrong": [
+   "5 days",
+   "8 days",
+   "16 days"
+  ],
+  "correct": "6 days",
+  "explanation": "Together they do 1/4 of the job a day, and one does 1/12. The other does 1/4 - 1/12 = 1/6 a day, so that worker needs 6 days.",
+  "subtopic": "Finding one worker's time",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v11-q113": {
+  "prompt": "Machine A makes 40 parts an hour, and Machine B makes 25. How long will both together take to make 520 parts?",
+  "wrong": [
+   "7 hours",
+   "13 hours",
+   "21 hours"
+  ],
+  "correct": "8 hours",
+  "explanation": "Together they make 65 parts an hour, and 520 / 65 = 8 hours.",
+  "subtopic": "Adding two rates",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q115": {
+  "prompt": "A machine needs 5 hours for a batch at full speed. It runs at full speed for 2 hours and then at half speed until the batch is done. How long does the batch take?",
+  "wrong": [
+   "6 hours",
+   "7 hours",
+   "10 hours"
+  ],
+  "correct": "8 hours",
+  "explanation": "After 2 hours, 3 hours of full-speed work are left. At half speed, that takes 6 hours: 2 + 6 = 8.",
+  "subtopic": "Change of speed",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v20-q118": {
+  "prompt": "Three windows finish a client every 4, 6, and 10 minutes. How many clients do they finish in all in 1 hour?",
+  "wrong": [
+   "28",
+   "30",
+   "34"
+  ],
+  "correct": "31",
+  "explanation": "60 / 4 = 15, 60 / 6 = 10, and 60 / 10 = 6. The total is 31.",
+  "subtopic": "Three steady rates",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v22-q120": {
+  "prompt": "A clock strikes the number of the hour at each hour and once at each half hour. How many times does it strike from 6:15 to 10:15 in the morning?",
+  "wrong": [
+   "34",
+   "37",
+   "39"
+  ],
+  "correct": "38",
+  "explanation": "At 7, 8, 9, and 10 it strikes 34 times. At 6:30, 7:30, 8:30, and 9:30 it strikes 4 times.",
+  "subtopic": "Counting strikes",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q112": {
+  "prompt": "A triangular lot has an area of 54 square meters and a base of 12 meters. What is its height?",
+  "wrong": [
+   "4.5 meters",
+   "6 meters",
+   "18 meters"
+  ],
+  "correct": "9 meters",
+  "explanation": "Half of the base is 6 meters, and 54 / 6 = 9 meters.",
+  "subtopic": "Height from area",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v09-q110": {
+  "prompt": "The sides of a triangular garden are in the ratio 3:4:5. Its perimeter is 60 meters. How long is the longest side?",
+  "wrong": [
+   "15 m",
+   "20 m",
+   "30 m"
+  ],
+  "correct": "25 m",
+  "explanation": "There are 12 parts, so each part is 5 m, and the longest side is 5 x 5 = 25 m.",
+  "subtopic": "Sides in a ratio",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v10-q114": {
+  "prompt": "The chance of rain is 30% on Saturday and 40% on Sunday. The two days do not affect each other. What is the chance of no rain on both days?",
+  "wrong": [
+   "12%",
+   "30%",
+   "58%"
+  ],
+  "correct": "42%",
+  "explanation": "The chances of no rain are 70% and 60%, and 0.7 x 0.6 = 0.42.",
+  "subtopic": "Neither event",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v10-q104": {
+  "prompt": "Eight workers pack 240 boxes in 6 hours. How many boxes does each worker pack in an hour?",
+  "wrong": [
+   "4",
+   "6",
+   "30"
+  ],
+  "correct": "5",
+  "explanation": "240 / 8 = 30 boxes for each worker, and 30 / 6 = 5 an hour.",
+  "subtopic": "Output of one worker",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q109": {
+  "prompt": "A crew finishes three-fifths of a road in 9 days. At this pace, how many days will the whole road take?",
+  "wrong": [
+   "12 days",
+   "14 days",
+   "18 days"
+  ],
+  "correct": "15 days",
+  "explanation": "One-fifth takes 3 days, so five-fifths take 15 days.",
+  "subtopic": "Time from a part",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v20-q107": {
+  "prompt": "Five people share PHP 6,000 according to the days they worked. Four worked 3 days each, and Dan worked 8 days. How much does Dan get?",
+  "wrong": [
+   "PHP 1,200",
+   "PHP 2,000",
+   "PHP 3,000"
+  ],
+  "correct": "PHP 2,400",
+  "explanation": "There were 12 + 8 = 20 days of work. Each day is worth PHP 300, and 8 x 300 = PHP 2,400.",
+  "subtopic": "Pay by days worked",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v12-q117": {
+  "prompt": "A car goes at 40 km/h for half of its travel time and at 70 km/h for the other half. The trip is 220 km long. How long does it take?",
+  "wrong": [
+   "3.5 hours",
+   "4.5 hours",
+   "5 hours"
+  ],
+  "correct": "4 hours",
+  "explanation": "With equal times, the average speed is (40 + 70) / 2 = 55 km/h, and 220 / 55 = 4 hours.",
+  "subtopic": "Half the time at each speed",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v14-q117": {
+  "prompt": "A motorcycle trip takes 40 minutes at 45 km/h. How fast must the rider go to finish it in 30 minutes?",
+  "wrong": [
+   "50 km/h",
+   "55 km/h",
+   "75 km/h"
+  ],
+  "correct": "60 km/h",
+  "explanation": "The distance is 45 x 2/3 = 30 km. To cover it in half an hour, the speed must be 60 km/h.",
+  "subtopic": "Speed for a shorter time",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v20-q117": {
+  "prompt": "Eight buses run on a loop that takes 2 hours, stops included. They are evenly spaced. How often does a bus pass a stop?",
+  "wrong": [
+   "Every 12 minutes",
+   "Every 16 minutes",
+   "Every 20 minutes"
+  ],
+  "correct": "Every 15 minutes",
+  "explanation": "One loop is 120 minutes, and 120 / 8 = 15 minutes between buses.",
+  "subtopic": "Time between buses",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v22-q106": {
+  "prompt": "A bus and a car leave a terminal at the same time on the same road. The bus goes at 45 km/h and the car at 70 km/h. How far apart are they after 2 hours?",
+  "wrong": [
+   "25 km",
+   "90 km",
+   "115 km"
+  ],
+  "correct": "50 km",
+  "explanation": "The car gains 70 - 45 = 25 km each hour, or 50 km in 2 hours.",
+  "subtopic": "Distance apart",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q109": {
+  "prompt": "A juice drink is 40% fruit. How much of the drink has 100 mL of fruit in it?",
+  "wrong": [
+   "140 mL",
+   "160 mL",
+   "400 mL"
+  ],
+  "correct": "250 mL",
+  "explanation": "100 mL is 40% of the drink, and 100 / 0.4 = 250 mL.",
+  "subtopic": "Whole from a percent",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q110": {
+  "prompt": "Two kilos of rice at PHP 45 a kilo are mixed with 3 kilos at PHP 55 a kilo. What should a kilo of the mix cost?",
+  "wrong": [
+   "PHP 49",
+   "PHP 50",
+   "PHP 52"
+  ],
+  "correct": "PHP 51",
+  "explanation": "The 5 kilos cost 90 + 165 = PHP 255, and 255 / 5 = PHP 51.",
+  "subtopic": "Price of a mix",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q120": {
+  "prompt": "A team's output rose by 20% in May. In June, it rose by 30 units and reached 150. What was it in April?",
+  "wrong": [
+   "96 units",
+   "105 units",
+   "120 units"
+  ],
+  "correct": "100 units",
+  "explanation": "The output in May was 150 - 30 = 120, and 120 / 1.2 = 100.",
+  "subtopic": "Back to the first amount",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q120": {
+  "prompt": "A unit has 10 days to finish 900 files. In the first 4 days, it finished 75 a day. How many a day must it finish now?",
+  "wrong": [
+   "90",
+   "105",
+   "110"
+  ],
+  "correct": "100",
+  "explanation": "It has finished 300, so 600 are left for 6 days: 600 / 6 = 100.",
+  "subtopic": "New daily target",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v20-q120": {
+  "prompt": "A new machine makes 25% more parts an hour than the old one. How much less time does it need for the same job?",
+  "wrong": [
+   "25% less",
+   "30% less",
+   "75% less"
+  ],
+  "correct": "20% less",
+  "explanation": "At 1.25 times the rate, the job takes 1 / 1.25 = 80% of the time, which is 20% less.",
+  "subtopic": "Faster rate, less time",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v06-q118": {
+  "prompt": "In a club, 3 members play only chess and 5 play only darts. The other half of the members play both. How many members are there?",
+  "wrong": [
+   "8",
+   "12",
+   "13"
+  ],
+  "correct": "16",
+  "explanation": "The 3 + 5 = 8 members who play only one game are half of the club, so the club has 16.",
+  "subtopic": "Whole from the parts",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v08-q106": {
+  "prompt": "Three brothers were born 3 years apart, and their ages add up to 36. How old is the youngest?",
+  "wrong": [
+   "6",
+   "12",
+   "15"
+  ],
+  "correct": "9",
+  "explanation": "The middle brother is 36 / 3 = 12, so the youngest is 12 - 3 = 9.",
+  "subtopic": "Ages of three",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v12-q101": {
+  "prompt": "A cabinet costs PHP 3,600. It is paid in 8 equal parts. How much is each part?",
+  "wrong": [
+   "PHP 400",
+   "PHP 425",
+   "PHP 480"
+  ],
+  "correct": "PHP 450",
+  "explanation": "3,600 / 8 = PHP 450 for each part.",
+  "subtopic": "Equal payments",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q101": {
+  "prompt": "A laptop costs PHP 22,500, and a printer costs PHP 6,850. How much do both cost?",
+  "wrong": [
+   "PHP 28,350",
+   "PHP 29,250",
+   "PHP 30,350"
+  ],
+  "correct": "PHP 29,350",
+  "explanation": "22,500 + 6,850 = PHP 29,350.",
+  "subtopic": "Cost of two items",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v02-q104": {
+  "prompt": "A shop gives one free chair for every 5 chairs bought. How many chairs will a school get if it pays for 35?",
+  "wrong": [
+   "36",
+   "40",
+   "41"
+  ],
+  "correct": "42",
+  "explanation": "35 / 5 = 7 free chairs, and 35 + 7 = 42.",
+  "subtopic": "Free items",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v20-q108": {
+  "prompt": "Five meters of wire weigh 400 grams. How much do 8 meters of the same wire weigh?",
+  "wrong": [
+   "500 grams",
+   "600 grams",
+   "720 grams"
+  ],
+  "correct": "640 grams",
+  "explanation": "One meter weighs 80 grams, and 80 x 8 = 640 grams.",
+  "subtopic": "Weight by length",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q108": {
+  "prompt": "A dish for 4 people uses 300 grams of rice. How much rice is needed for 10 people?",
+  "wrong": [
+   "600 grams",
+   "700 grams",
+   "900 grams"
+  ],
+  "correct": "750 grams",
+  "explanation": "Each person needs 300 / 4 = 75 grams, and 75 x 10 = 750 grams.",
+  "subtopic": "Recipe for more people",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v07-q101": {
+  "prompt": "Rico jogs 3 km on Monday and 1 km more each day after that. How far does he jog on Friday?",
+  "wrong": [
+   "5 km",
+   "6 km",
+   "8 km"
+  ],
+  "correct": "7 km",
+  "explanation": "Friday is 4 days after Monday, and 3 + 4 = 7 km.",
+  "subtopic": "Adding a kilometer a day",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v10-q101": {
+  "prompt": "A show starts at 6:30 p.m. with 15 minutes of ads, followed by a 2-hour film. When does the film end?",
+  "wrong": [
+   "8:15 p.m.",
+   "8:30 p.m.",
+   "9:00 p.m."
+  ],
+  "correct": "8:45 p.m.",
+  "explanation": "The film starts at 6:45 p.m. and ends 2 hours later, at 8:45 p.m.",
+  "subtopic": "End time",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v08-q118": {
+  "prompt": "A truck carries up to 1,200 kg a trip. How many trips does it need to move 8,000 kg of rice?",
+  "wrong": [
+   "6",
+   "8",
+   "9"
+  ],
+  "correct": "7",
+  "explanation": "8,000 / 1,200 is a little more than 6, so a 7th trip is needed.",
+  "subtopic": "Trips needed",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v20-q116": {
+  "prompt": "A 10-m by 6-m garden has a path 1 m wide all around it, on the outside. What is the area of the path?",
+  "wrong": [
+   "16 sq m",
+   "32 sq m",
+   "96 sq m"
+  ],
+  "correct": "36 sq m",
+  "explanation": "With the path, the space is 12 m by 8 m, or 96 sq m. The garden is 60 sq m, so the path is 36 sq m.",
+  "subtopic": "Path around a garden",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v11-q120": {
+  "prompt": "A worker saves one-fourth of her pay and spends two-thirds of the rest. She then has ₱4,500 left. How much is her pay?",
+  "wrong": [
+   "₱13,500",
+   "₱16,000",
+   "₱22,500"
+  ],
+  "correct": "₱18,000",
+  "explanation": "After saving, three-fourths is left. One-third of that is one-fourth of her pay, which is ₱4,500. Her pay is ₱18,000.",
+  "subtopic": "Part of what is left",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v12-q119": {
+  "prompt": "A shop's yearly rent rises by 10% every year. It is PHP 121,000 now. How much was it two years ago?",
+  "wrong": [
+   "PHP 96,800",
+   "PHP 99,000",
+   "PHP 101,000"
+  ],
+  "correct": "PHP 100,000",
+  "explanation": "121,000 / 1.1 = 110,000, and 110,000 / 1.1 = PHP 100,000.",
+  "subtopic": "Two years back",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q118": {
+  "prompt": "Three people share PHP 5,000. The second gets PHP 500 more than the first, and the third gets twice as much as the first. How much does the second get?",
+  "wrong": [
+   "PHP 1,125",
+   "PHP 1,500",
+   "PHP 2,250"
+  ],
+  "correct": "PHP 1,625",
+  "explanation": "Without the extra PHP 500, there are 4 equal shares of 4,500 / 4 = PHP 1,125. The second gets 1,125 + 500 = PHP 1,625.",
+  "subtopic": "Unequal shares",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v20-q119": {
+  "prompt": "In a club, 40% of the members are men. Half of the men and one-third of the women are over 60. What percent of all the members are over 60?",
+  "wrong": [
+   "35%",
+   "42%",
+   "50%"
+  ],
+  "correct": "40%",
+  "explanation": "Half of 40% is 20%, and one-third of 60% is 20%. The total is 40%.",
+  "subtopic": "Percent of a whole group",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v04-q103": {
+  "prompt": "In six games, Mia scored 12, 15, 9, 18, 15, and 21 points. In how many games did she score above her average?",
+  "wrong": [
+   "1",
+   "3",
+   "4"
+  ],
+  "correct": "2",
+  "explanation": "The total is 90, so the average is 15. Only 18 and 21 are above it.",
+  "subtopic": "Above the average",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v07-q105": {
+  "prompt": "The number of requests doubled each day for 4 days, and the total was 150. How many came on the first day?",
+  "wrong": [
+   "8",
+   "15",
+   "20"
+  ],
+  "correct": "10",
+  "explanation": "If the first day had 1 part, the days had 1, 2, 4, and 8 parts, or 15 in all. 150 / 15 = 10.",
+  "subtopic": "Doubling each day",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q105": {
+  "prompt": "Nora has 10 bills worth PHP 380 in all. Each is a 20-peso or a 50-peso bill. How many are 50-peso bills?",
+  "wrong": [
+   "4",
+   "5",
+   "7"
+  ],
+  "correct": "6",
+  "explanation": "Ten 20-peso bills would be PHP 200. The extra PHP 180 comes from 180 / 30 = 6 bills of PHP 50.",
+  "subtopic": "Two kinds of bills",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v20-q110": {
+  "prompt": "Two different cards are drawn from cards numbered 1 to 5, and their numbers are added. How many different sums are possible?",
+  "wrong": [
+   "5",
+   "8",
+   "10"
+  ],
+  "correct": "7",
+  "explanation": "The sums run from 1 + 2 = 3 to 4 + 5 = 9, and every number in between is possible. That makes 7.",
+  "subtopic": "Possible sums",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v12-q114": {
+  "prompt": "Overtime pays 1.5 times the usual hourly rate. An aide earned PHP 990 for 6 hours of overtime. What is the usual hourly rate?",
+  "wrong": [
+   "PHP 99",
+   "PHP 105",
+   "PHP 165"
+  ],
+  "correct": "PHP 110",
+  "explanation": "Overtime pays 990 / 6 = PHP 165 an hour, and 165 / 1.5 = PHP 110.",
+  "subtopic": "Overtime rate",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v15-q101": {
+  "prompt": "Eight children share 240 candies equally. How many does each child get?",
+  "wrong": [
+   "28",
+   "32",
+   "40"
+  ],
+  "correct": "30",
+  "explanation": "240 / 8 = 30 candies for each child.",
+  "subtopic": "Equal shares",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v20-q100": {
+  "prompt": "Carlo is 12 cm taller than Rico. Rico is 156 cm tall. How tall is Carlo?",
+  "wrong": [
+   "144 cm",
+   "158 cm",
+   "178 cm"
+  ],
+  "correct": "168 cm",
+  "explanation": "Carlo is taller, so add: 156 + 12 = 168 cm.",
+  "subtopic": "Comparing heights",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v20-q099": {
+  "prompt": "A box holds 24 vials. How many boxes are needed to hold 100 vials?",
+  "wrong": [
+   "3",
+   "4",
+   "6"
+  ],
+  "correct": "5",
+  "explanation": "Four boxes hold only 96 vials, so a fifth box is needed.",
+  "subtopic": "Boxes needed",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v15-q099": {
+  "prompt": "A shop had 500 notebooks and sold 68. How many are left?",
+  "wrong": [
+   "422",
+   "442",
+   "532"
+  ],
+  "correct": "432",
+  "explanation": "500 - 68 = 432 notebooks.",
+  "subtopic": "Stock left",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v06-q119": {
+  "prompt": "A tank of water lasts 10 days with normal use. After 4 days, use doubles. How many days in all will the tank last?",
+  "wrong": [
+   "5 days",
+   "6 days",
+   "8 days"
+  ],
+  "correct": "7 days",
+  "explanation": "After 4 days, 6 days of water are left. With double use, that lasts 3 days: 4 + 3 = 7.",
+  "subtopic": "Change in use",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v10-q116": {
+  "prompt": "A pipe leaks 3 drops every 2 seconds. Twenty drops make 1 milliliter. How much water leaks in 1 hour?",
+  "wrong": [
+   "180 milliliters",
+   "360 milliliters",
+   "540 milliliters"
+  ],
+  "correct": "270 milliliters",
+  "explanation": "One hour has 3,600 seconds, or 1,800 two-second periods. That is 5,400 drops, and 5,400 / 20 = 270 milliliters.",
+  "subtopic": "Leak by the drop",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v21-q085": {
+  "prompt": "If 3x = 2y and x = 6, what is the value of y?",
+  "wrong": [
+   "4",
+   "8",
+   "12"
+  ],
+  "correct": "9",
+  "explanation": "3 x 6 = 18, so 2y = 18 and y = 9.",
+  "subtopic": "Linked equations",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v10-q132": {
+  "prompt": "In which group is the number of □ the same as the number of △?",
+  "wrong": [
+   "□△△△",
+   "□□△□",
+   "△△△□"
+  ],
+  "correct": "□△△□",
+  "explanation": "It has two □ and two △. The other groups have three of one and one of the other.",
+  "subtopic": "Counting symbols in groups",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v05-q131": {
+  "prompt": "What comes next: X1, Y2, Z3, A4, ____?",
+  "wrong": [
+   "A5",
+   "B4",
+   "C5"
+  ],
+  "correct": "B5",
+  "explanation": "The letters go in order, start again at A after Z, and the number goes up by one.",
+  "subtopic": "Two alphabets of steps",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v19-q154": {
+  "prompt": "Ana, Ben, Cora, and Dan each check one floor, from 1 to 4. Ben is two floors above Ana. Cora is on the floor just below Ana. Who checks Floor 3?",
+  "wrong": [
+   "Ana",
+   "Ben",
+   "Cora"
+  ],
+  "correct": "Dan",
+  "explanation": "Cora is below Ana, so Ana is on Floor 2, Cora on Floor 1, and Ben on Floor 4. That leaves Floor 3 for Dan.",
+  "subtopic": "Placing people on floors",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v09-q152": {
+  "prompt": "P, Q, R, and S finished at different times. S finished last. P finished after Q. R finished before P but was not first. Who finished first?",
+  "wrong": [
+   "P",
+   "R",
+   "S"
+  ],
+  "correct": "Q",
+  "explanation": "S is fourth. P comes after both Q and R, so P is third. R was not first, so Q was.",
+  "subtopic": "Order of finishing",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v06-q154": {
+  "prompt": "Four friends sit in a row. Lea sits next to both Jun and Mac. Kiko does not sit at the left end. Who sits at the right end?",
+  "wrong": [
+   "Jun",
+   "Lea",
+   "Mac"
+  ],
+  "correct": "Kiko",
+  "explanation": "Lea, Jun, and Mac sit together, so Kiko must be at one end. It is not the left end, so it is the right end.",
+  "subtopic": "Seats in a row",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v09-q010": {
+  "prompt": "Someone gets a copy of an official's SALN and uses it to pressure her into paying money. Why does RA 6713 make this use unlawful?",
+  "wrong": [
+   "It is a use that the official did not approve.",
+   "It is a use made outside the filing office.",
+   "It is a use made within a year of filing."
+  ],
+  "correct": "It is a use contrary to morals and public policy.",
+  "explanation": "Section 8(D) makes it unlawful to obtain or use a statement for any purpose contrary to morals or public policy.",
+  "subtopic": "Wrong use of a SALN",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(D)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v18-q008": {
+  "prompt": "Which of these must the Committee on Awards consider when it chooses outstanding employees under RA 6713?",
+  "wrong": [
+   "The size of the employee's family",
+   "The employee's college degree",
+   "The employee's home province"
+  ],
+  "correct": "The level of the employee's salary",
+  "explanation": "Section 6 lists the level of salary among the factors, together with years of service, quality of performance, and the obscurity of the position.",
+  "subtopic": "Factors for awards",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 6",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v20-q009": {
+  "prompt": "An official keeps PHP 300,000 in cash at home, not in a bank. Must the money be listed in her SALN under RA 6713?",
+  "wrong": [
+   "Yes, but only if someone gave it to her as a gift",
+   "No, because only money kept in a bank must be listed",
+   "No, unless it is more than her salary for one year"
+  ],
+  "correct": "Yes, because cash on hand is one of the assets to be listed",
+  "explanation": "Section 8(A) requires the statement to include all other assets, such as investments, cash on hand or in banks, stocks, and bonds.",
+  "subtopic": "Cash in the SALN",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(A)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ }
+}

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T05:13:39.223Z",
+  "generatedAt": "2026-12-24T04:03:39.297Z",
   "source": "app/question-bank",
   "versionCount": 23,
   "totalQuestions": 3910,
@@ -12,7 +12,7 @@
   "findings": [],
   "blockers": [],
   "exactDuplicatePromptGroupCount": 0,
-  "templateDuplicatePromptGroupCount": 4,
+  "templateDuplicatePromptGroupCount": 5,
   "shuffledDuplicateGroupCount": 0,
   "repeatedExplanationGroupCount": 0,
   "ambiguousLogicGroups": [],
@@ -35,22 +35,6 @@
       ]
     },
     {
-      "key": "solve for x: #x - # = #.",
-      "count": 2,
-      "questions": [
-        {
-          "id": "v01-q085",
-          "version": 1,
-          "itemNumber": 85
-        },
-        {
-          "id": "v21-q085",
-          "version": 21,
-          "itemNumber": 85
-        }
-      ]
-    },
-    {
       "key": "what is # of #?",
       "count": 2,
       "questions": [
@@ -63,6 +47,38 @@
           "id": "v20-q087",
           "version": 20,
           "itemNumber": 87
+        }
+      ]
+    },
+    {
+      "key": "what is # x # x #?",
+      "count": 2,
+      "questions": [
+        {
+          "id": "v16-q083",
+          "version": 16,
+          "itemNumber": 83
+        },
+        {
+          "id": "v17-q085",
+          "version": 17,
+          "itemNumber": 85
+        }
+      ]
+    },
+    {
+      "key": "what is #,# divided by #?",
+      "count": 2,
+      "questions": [
+        {
+          "id": "v09-q082",
+          "version": 9,
+          "itemNumber": 82
+        },
+        {
+          "id": "v18-q084",
+          "version": 18,
+          "itemNumber": 84
         }
       ]
     },

@@ -1,0 +1,497 @@
+{
+ "v06-q052": {
+  "prompt": "Which sentence correctly reports this question? 'Where is the clinic?'",
+  "wrong": [
+   "The visitor asked where was the clinic.",
+   "The visitor asked that where the clinic was.",
+   "The visitor asked where is the clinic."
+  ],
+  "correct": "The visitor asked where the clinic was.",
+  "explanation": "In a reported question, the subject comes before the verb: where the clinic was.",
+  "subtopic": "Reported question",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v08-q053": {
+  "prompt": "Which sentence keeps the same person from start to end?",
+  "wrong": [
+   "If visitors arrive early, you can wait in the lobby.",
+   "If a visitor arrives early, you can wait in the lobby.",
+   "If you arrive early, visitors can wait in the lobby."
+  ],
+  "correct": "If visitors arrive early, they can wait in the lobby.",
+  "explanation": "'Visitors' and 'they' are the same people. The other sentences change from one person to another.",
+  "subtopic": "Same person throughout",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v09-q054": {
+  "prompt": "Which sentence correctly joins these ideas? The box was very heavy. One man could not lift it.",
+  "wrong": [
+   "The box was too heavy that one man could not lift it.",
+   "The box was so heavy for one man could not lift it.",
+   "The box was such heavy that one man could not lift it."
+  ],
+  "correct": "The box was so heavy that one man could not lift it.",
+  "explanation": "'So' plus an adjective is followed by a 'that' clause: so heavy that one man could not lift it.",
+  "subtopic": "Joining with so and that",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v10-q054": {
+  "prompt": "Which sentence puts the describing words in the right order?",
+  "wrong": [
+   "She bought small two wooden stools.",
+   "She bought two wooden small stools.",
+   "She bought wooden two small stools."
+  ],
+  "correct": "She bought two small wooden stools.",
+  "explanation": "The usual order is number, size, then material: two small wooden stools.",
+  "subtopic": "Order of describing words",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v12-q053": {
+  "prompt": "Which question is formed correctly?",
+  "wrong": [
+   "How long takes the test?",
+   "How long the test takes?",
+   "How long does the test takes?"
+  ],
+  "correct": "How long does the test take?",
+  "explanation": "The helping verb 'does' comes before the subject, and the main verb stays in its base form: does the test take.",
+  "subtopic": "Question form",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v12-q055": {
+  "prompt": "Which sentence best combines these ideas? The clerk helped me. She speaks Ilocano.",
+  "wrong": [
+   "The clerk helped me who speaks Ilocano.",
+   "The clerk who helped me she speaks Ilocano.",
+   "The clerk which helped me speaks Ilocano."
+  ],
+  "correct": "The clerk who helped me speaks Ilocano.",
+  "explanation": "The clause 'who helped me' follows 'the clerk', and 'speaks' is the main verb. No second subject is needed.",
+  "subtopic": "Joining with who",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q051": {
+  "prompt": "Which sentence gives a command?",
+  "wrong": [
+   "You signed the logbook before you left.",
+   "Did you sign the logbook before you left?",
+   "The logbook was signed before you left."
+  ],
+  "correct": "Sign the logbook before you leave.",
+  "explanation": "A command starts with the base form of the verb, and its subject 'you' is understood.",
+  "subtopic": "Kinds of sentences",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q053": {
+  "prompt": "The speaker is talking to Ana. Which sentence is punctuated correctly?",
+  "wrong": [
+   "Ana please, close the door.",
+   "Ana please close, the door.",
+   "Ana please close the door."
+  ],
+  "correct": "Ana, please close the door.",
+  "explanation": "The name of the person spoken to is set off by a comma: Ana, please close the door.",
+  "subtopic": "Comma when speaking to someone",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v14-q053": {
+  "prompt": "Which sentence shows that two actions happened at the same time?",
+  "wrong": [
+   "After Lea drew the map, Mara labeled the roads.",
+   "Lea drew the map because Mara labeled the roads.",
+   "Before Lea drew the map, Mara labeled the roads."
+  ],
+  "correct": "While Lea drew the map, Mara labeled the roads.",
+  "explanation": "'While' shows actions going on together. 'After' and 'before' show order, and 'because' shows cause.",
+  "subtopic": "Actions at the same time",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v15-q055": {
+  "prompt": "Which sentence about the notice is correct?",
+  "wrong": [
+   "The notice was neither clear or complete.",
+   "The notice was not neither clear nor complete.",
+   "The notice was neither clear and complete."
+  ],
+  "correct": "The notice was neither clear nor complete.",
+  "explanation": "'Neither' is paired with 'nor', and no other negative word is added.",
+  "subtopic": "Neither and nor",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q051": {
+  "prompt": "What is the subject of this sentence? Near the old bridge stands a small chapel.",
+  "wrong": [
+   "the old bridge",
+   "near the old bridge",
+   "stands"
+  ],
+  "correct": "a small chapel",
+  "explanation": "Ask what stands: a small chapel does. The opening phrase only tells where.",
+  "subtopic": "Subject after the verb",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q052": {
+  "prompt": "Which part of this sentence is the dependent clause? The guards left when the last visitor signed out.",
+  "wrong": [
+   "the guards left",
+   "the last visitor",
+   "signed out"
+  ],
+  "correct": "when the last visitor signed out",
+  "explanation": "'When' makes the clause depend on the rest of the sentence. 'The guards left' can stand alone.",
+  "subtopic": "Dependent clause",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q053": {
+  "prompt": "Which sentence uses commas correctly?",
+  "wrong": [
+   "Bring a pen, a folder, and, two photos.",
+   "Bring, a pen, a folder, and two photos.",
+   "Bring a pen a folder, and two photos."
+  ],
+  "correct": "Bring a pen, a folder, and two photos.",
+  "explanation": "Commas separate the items in the list. None goes after the verb or after 'and'.",
+  "subtopic": "Commas in a list",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q054": {
+  "prompt": "Which sentence correctly reports what Dara said? 'I will revise the chart tomorrow.'",
+  "wrong": [
+   "Dara said that I will revise the chart the next day.",
+   "Dara said that she will revised the chart the next day.",
+   "Dara said that she had revised the chart the day before."
+  ],
+  "correct": "Dara said that she would revise the chart the next day.",
+  "explanation": "In reported speech, 'I' becomes 'she', 'will' becomes 'would', and 'tomorrow' becomes 'the next day'.",
+  "subtopic": "Reported speech",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q055": {
+  "prompt": "Which sentence correctly shows two changes that happened together?",
+  "wrong": [
+   "The longer the line grew, people complained louder.",
+   "Longer the line grew, the louder people complained.",
+   "The longer grew the line, more loudly people complained."
+  ],
+  "correct": "The longer the line grew, the louder people complained.",
+  "explanation": "This pattern needs 'the' plus a comparative in both parts: the longer, the louder.",
+  "subtopic": "Paired comparison",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v18-q052": {
+  "prompt": "Some walkers finished the route, but others did not. Which sentence says this?",
+  "wrong": [
+   "None of the walkers finished the route.",
+   "All the walkers did finish the route.",
+   "No walker finished the whole route."
+  ],
+  "correct": "Not all the walkers finished the route.",
+  "explanation": "'Not all' means some did and some did not. 'None' and 'no walker' mean zero.",
+  "subtopic": "Not all and none",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v19-q053": {
+  "prompt": "Which pair of sentences is best joined by 'but'?",
+  "wrong": [
+   "The alarm rang. Everyone left the room.",
+   "The lid was loose. The juice spilled.",
+   "The store was closed. We went home."
+  ],
+  "correct": "The sensor was old. It still worked well.",
+  "explanation": "'But' joins ideas that go against each other: an old sensor is not expected to work well. The other pairs show a cause and its result.",
+  "subtopic": "Choosing but",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v19-q054": {
+  "prompt": "Which sentence combines all the details? Paolo filed the claim. He filed it on Monday. He filed it by email.",
+  "wrong": [
+   "Paolo filed the claim on Monday.",
+   "Paolo filed the claim, which was Monday, by email.",
+   "The claim was emailed to Paolo on Monday."
+  ],
+  "correct": "Paolo filed the claim by email on Monday.",
+  "explanation": "The correct sentence keeps who, what, how, and when. One choice drops the email, one makes the claim a day, and one changes who received it.",
+  "subtopic": "Combining without repeating",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v19-q055": {
+  "prompt": "Which sentence correctly shortens this one? 'The pump that was installed in May has failed.'",
+  "wrong": [
+   "The pump was installed in May has failed.",
+   "The pump installing in May has failed.",
+   "The pump that installed in May has failed."
+  ],
+  "correct": "The pump installed in May has failed.",
+  "explanation": "'That was' may be dropped, which leaves 'installed in May' describing the pump.",
+  "subtopic": "Shortened clause",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v20-q052": {
+  "prompt": "What is wrong with this group of words? 'The technician who found the error.'",
+  "wrong": [
+   "It has two subjects.",
+   "It has a comma splice.",
+   "Its verb does not agree with its subject."
+  ],
+  "correct": "It has no main verb.",
+  "explanation": "'Who found the error' only describes the technician. Nothing says what the technician did or was, so the main verb is missing.",
+  "subtopic": "Missing main verb",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v20-q053": {
+  "prompt": "Ana and Ben wrote one report together. Which sentence is correct?",
+  "wrong": [
+   "Ana's and Bens report is on the desk.",
+   "Ana and Bens' report is on the desk.",
+   "Ana and Ben report's is on the desk."
+  ],
+  "correct": "Ana and Ben's report is on the desk.",
+  "explanation": "When two people own one thing together, only the last name takes the apostrophe and s.",
+  "subtopic": "Shared ownership",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v20-q054": {
+  "prompt": "Which sentence can be understood in two ways?",
+  "wrong": [
+   "The teacher gave the girl a flower.",
+   "The girl with a flower greeted the teacher.",
+   "The teacher held a flower and greeted the girl."
+  ],
+  "correct": "The teacher greeted the girl with a flower.",
+  "explanation": "Either the teacher or the girl may have had the flower. The other sentences have one meaning each.",
+  "subtopic": "Two meanings",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v22-q058": {
+  "prompt": "Which sentence uses the hyphen correctly?",
+  "wrong": [
+   "She took a two hour-exam.",
+   "She took a-two-hour exam.",
+   "The exam lasted two-hours."
+  ],
+  "correct": "She took a two-hour exam.",
+  "explanation": "The hyphen joins the words that work as one describing word before a noun: a two-hour exam.",
+  "subtopic": "Hyphen",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v23-q055": {
+  "prompt": "Which sentence is formed correctly?",
+  "wrong": [
+   "What the council needs it is a new ambulance.",
+   "What does the council need is a new ambulance.",
+   "That the council needs is a new ambulance."
+  ],
+  "correct": "What the council needs is a new ambulance.",
+  "explanation": "The clause 'what the council needs' is the subject, so no extra 'it' and no question order is needed.",
+  "subtopic": "Clause as subject",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v04-q064": {
+  "prompt": "Order these sentences about a school garden. (1) When those seedlings are a hand high, the pupils move them to the open beds. (2) Grade 5 pupils start the school garden in small trays. (3) Two months after that move, the first eggplants are ready for the canteen. (4) They keep the trays in the shade until the seeds sprout.",
+  "wrong": [
+   "4-2-3-1",
+   "1-2-4-3",
+   "2-1-3-4"
+  ],
+  "correct": "2-4-1-3",
+  "explanation": "The trays come first, then the sprouting, then the move of 'those seedlings', and last the harvest two months after 'that move'.",
+  "subtopic": "Order of a process",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v06-q064": {
+  "prompt": "Arrange these sentences about bats. (1) Because of this, farmers near bat caves often spend less on insect spray. (2) Many people fear bats and want them driven away. (3) Losing the bats would therefore cost those farmers money. (4) Yet a single colony can eat thousands of insects in one night.",
+  "wrong": [
+   "1-2-3-4",
+   "2-1-4-3",
+   "4-3-2-1"
+  ],
+  "correct": "2-4-1-3",
+  "explanation": "The fear comes first, 'yet' answers it with a fact, 'because of this' gives the benefit, and 'therefore' gives the conclusion about 'those farmers'.",
+  "subtopic": "Order of an argument",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v06-q063": {
+  "prompt": "Choose the best sequence for this story. (1) Inside was the wallet, with the money still there. (2) Lito left his wallet on a jeepney on Friday. (3) He looked for the same jeepney that afternoon to thank the driver. (4) The next morning, a small package was waiting at his gate.",
+  "wrong": [
+   "4-2-3-1",
+   "2-1-4-3",
+   "3-2-4-1"
+  ],
+  "correct": "2-4-1-3",
+  "explanation": "The loss comes first, then the package the next morning, then what was inside it, and last the thanks that afternoon.",
+  "subtopic": "Order of a story",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v09-q061": {
+  "prompt": "Arrange the sentences logically. (1) She then dips the cloth and leaves it in the dye for an hour. (2) Once the cloth is dry, the pattern of the knots appears in white. (3) The dyer ties small knots in a plain white cloth. (4) After the hour, she rinses the cloth, unties it, and hangs it in the sun.",
+  "wrong": [
+   "1-4-3-2",
+   "4-2-1-3",
+   "3-2-1-4"
+  ],
+  "correct": "3-1-4-2",
+  "explanation": "The knots are tied first. The cloth is dyed for an hour, then rinsed and hung after 'the hour', and the pattern shows once it is dry.",
+  "subtopic": "Order of a process",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v11-q062": {
+  "prompt": "Which sequence produces a clear public announcement? (1) The race starts there at 5:00 a.m. and passes through three barangays. (2) The town will hold its first fun run at the plaza on Sunday. (3) Those who miss that deadline may still join but will not receive a shirt. (4) To join, sign up at the sports office on or before Thursday.",
+  "wrong": [
+   "1-4-2-3",
+   "3-2-1-4",
+   "4-3-2-1"
+  ],
+  "correct": "2-1-4-3",
+  "explanation": "The event is named first. 'There' points to the plaza, and 'that deadline' points to Thursday.",
+  "subtopic": "Order of an announcement",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q062": {
+  "prompt": "Arrange the sentences. (1) Her first batch came out flat because the yeast was old. (2) She bought fresh yeast and tried again the next day. (3) This time the buns rose, and her neighbors asked for more. (4) Tess decided to bake her own pan de sal.",
+  "wrong": [
+   "1-4-3-2",
+   "4-2-1-3",
+   "3-4-1-2"
+  ],
+  "correct": "4-1-2-3",
+  "explanation": "The decision comes first, then the failed batch, then the second try, and last the success 'this time'.",
+  "subtopic": "Order of a story",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v14-q063": {
+  "prompt": "Arrange: (1) A vet found that they had a skin infection. (2) Two dogs at the shelter kept scratching. (3) Both were given medicine for ten days. (4) By the tenth day, the scratching had stopped.",
+  "wrong": [
+   "1-2-4-3",
+   "2-3-4-1",
+   "4-2-1-3"
+  ],
+  "correct": "2-1-3-4",
+  "explanation": "The problem comes first, then its cause, then the treatment, and last the result.",
+  "subtopic": "Order of events",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q063": {
+  "prompt": "Arrange the story. I. By noon, the whole class was wearing paper hats. II. Rain kept the pupils indoors on the day of the picnic. III. Their teacher took out a stack of old newspapers. IV. She showed them how to fold a sheet into a hat.",
+  "wrong": [
+   "III - II - I - IV",
+   "II - IV - III - I",
+   "I - IV - II - III"
+  ],
+  "correct": "II - III - IV - I",
+  "explanation": "Rain sets the scene, the teacher brings out newspapers, 'she' shows how to fold a sheet, and by noon everyone has a hat.",
+  "subtopic": "Order of a story",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v18-q064": {
+  "prompt": "Arrange the story. I. The next morning, small tracks led from the coop to the canal. II. Every night that week, a chicken went missing from the yard. III. Kuya Ben spread fine ash around the coop before going to bed. IV. The tracks showed that the thief was a monitor lizard.",
+  "wrong": [
+   "III - I - II - IV",
+   "II - I - IV - III",
+   "I - II - III - IV"
+  ],
+  "correct": "II - III - I - IV",
+  "explanation": "The loss comes first, then the ash at bedtime, then the tracks the next morning, and last what 'the tracks' showed.",
+  "subtopic": "Order of a story",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ }
+}

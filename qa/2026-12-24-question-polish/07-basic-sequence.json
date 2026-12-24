@@ -1,0 +1,1022 @@
+{
+ "v16-q081": {
+  "prompt": "Round 48,651 to the nearest thousand.",
+  "wrong": [
+   "48,000",
+   "48,700",
+   "50,000"
+  ],
+  "correct": "49,000",
+  "explanation": "The hundreds digit is 6, so the thousands digit goes up: 49,000.",
+  "subtopic": "Rounding",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q081": {
+  "prompt": "In 582,946, what is the value of the digit 8?",
+  "wrong": [
+   "8,000",
+   "800,000",
+   "8"
+  ],
+  "correct": "80,000",
+  "explanation": "The 8 is in the ten-thousands place, so its value is 80,000.",
+  "subtopic": "Place value",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v18-q081": {
+  "prompt": "Which number can be divided evenly by 9?",
+  "wrong": [
+   "4,519",
+   "6,124",
+   "7,325"
+  ],
+  "correct": "5,238",
+  "explanation": "A number is divisible by 9 when its digits add up to a multiple of 9. For 5,238, 5 + 2 + 3 + 8 = 18.",
+  "subtopic": "Divisibility",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v19-q081": {
+  "prompt": "What is the remainder when 500 is divided by 7?",
+  "wrong": [
+   "4",
+   "5",
+   "1"
+  ],
+  "correct": "3",
+  "explanation": "7 x 71 = 497, and 500 - 497 = 3.",
+  "subtopic": "Remainder",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q082": {
+  "prompt": "What number must be added to 3,687 to get 10,000?",
+  "wrong": [
+   "6,413",
+   "7,313",
+   "6,323"
+  ],
+  "correct": "6,313",
+  "explanation": "10,000 - 3,687 = 6,313.",
+  "subtopic": "Missing addend",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q082": {
+  "prompt": "A diver is 18 meters below the surface and rises 7 meters. How deep is the diver now?",
+  "wrong": [
+   "25 meters",
+   "9 meters",
+   "7 meters"
+  ],
+  "correct": "11 meters",
+  "explanation": "Rising makes the depth smaller: 18 - 7 = 11 meters.",
+  "subtopic": "Difference in depth",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v18-q082": {
+  "prompt": "Which is closest to 396 x 21?",
+  "wrong": [
+   "800",
+   "6,000",
+   "80,000"
+  ],
+  "correct": "8,000",
+  "explanation": "396 x 21 is about 400 x 20, which is 8,000.",
+  "subtopic": "Estimation",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v19-q082": {
+  "prompt": "What number is halfway between 3,400 and 4,200?",
+  "wrong": [
+   "3,600",
+   "3,900",
+   "4,000"
+  ],
+  "correct": "3,800",
+  "explanation": "The gap is 800, and half of it is 400: 3,400 + 400 = 3,800.",
+  "subtopic": "Midpoint",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q084": {
+  "prompt": "How many 250-gram packs can be filled from 6 kilograms of coffee?",
+  "wrong": [
+   "15",
+   "20",
+   "40"
+  ],
+  "correct": "24",
+  "explanation": "6 kilograms is 6,000 grams, and 6,000 / 250 = 24.",
+  "subtopic": "Division with units",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v18-q084": {
+  "prompt": "What is 3,600 divided by 0.9?",
+  "wrong": [
+   "400",
+   "3,240",
+   "40,000"
+  ],
+  "correct": "4,000",
+  "explanation": "3,600 / 0.9 is the same as 36,000 / 9, which is 4,000.",
+  "subtopic": "Division by a decimal",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v19-q084": {
+  "prompt": "If 17 x 46 = 782, what is 782 divided by 4.6?",
+  "wrong": [
+   "17",
+   "1.7",
+   "1,700"
+  ],
+  "correct": "170",
+  "explanation": "782 / 46 = 17. Dividing by a number ten times smaller gives an answer ten times larger: 170.",
+  "subtopic": "Related facts",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q085": {
+  "prompt": "Arrange from least to greatest: 0.5, 0.45, 0.405.",
+  "wrong": [
+   "0.5, 0.45, 0.405",
+   "0.45, 0.405, 0.5",
+   "0.5, 0.405, 0.45"
+  ],
+  "correct": "0.405, 0.45, 0.5",
+  "explanation": "Write each with three decimal places: 0.405, 0.450, 0.500.",
+  "subtopic": "Ordering decimals",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q085": {
+  "prompt": "What is 0.3 x 0.3 x 0.3?",
+  "wrong": [
+   "0.27",
+   "0.9",
+   "0.0027"
+  ],
+  "correct": "0.027",
+  "explanation": "3 x 3 x 3 = 27, and there are three decimal places in all: 0.027.",
+  "subtopic": "Decimal multiplication",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v18-q085": {
+  "prompt": "How much is left from PHP 500 after paying PHP 387.25?",
+  "wrong": [
+   "PHP 113.25",
+   "PHP 122.75",
+   "PHP 102.75"
+  ],
+  "correct": "PHP 112.75",
+  "explanation": "500.00 - 387.25 = 112.75.",
+  "subtopic": "Change from a payment",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v19-q085": {
+  "prompt": "Which number is closest to 2?",
+  "wrong": [
+   "2.1",
+   "1.89",
+   "2.05"
+  ],
+  "correct": "1.98",
+  "explanation": "The gaps from 2 are 0.02, 0.10, 0.11, and 0.05. The smallest gap is 0.02, for 1.98.",
+  "subtopic": "Comparing decimals",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q089": {
+  "prompt": "Which fraction is the largest?",
+  "wrong": [
+   "3/4",
+   "5/7",
+   "2/3"
+  ],
+  "correct": "7/9",
+  "explanation": "As decimals, 7/9 is about 0.78, 3/4 is 0.75, 5/7 is about 0.71, and 2/3 is about 0.67.",
+  "subtopic": "Comparing fractions",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q088": {
+  "prompt": "If 3/5 of a number is 45, what is 2/3 of the same number?",
+  "wrong": [
+   "18",
+   "27",
+   "30"
+  ],
+  "correct": "50",
+  "explanation": "The number is 45 / (3/5) = 75, and 2/3 of 75 is 50.",
+  "subtopic": "Fraction of an unknown",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v18-q088": {
+  "prompt": "A model is built at a scale of 1:25. The real door is 2 meters high. How high is the model's door?",
+  "wrong": [
+   "5 cm",
+   "12.5 cm",
+   "50 cm"
+  ],
+  "correct": "8 cm",
+  "explanation": "2 meters is 200 cm, and 200 / 25 = 8 cm.",
+  "subtopic": "Scale",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v19-q088": {
+  "prompt": "If a:b is 2:3 and b:c is 3:5, what is a:c?",
+  "wrong": [
+   "3:5",
+   "5:2",
+   "2:8"
+  ],
+  "correct": "2:5",
+  "explanation": "The value of b is 3 in both ratios, so a:b:c is 2:3:5 and a:c is 2:5.",
+  "subtopic": "Linked ratios",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q089": {
+  "prompt": "What is the range of 17, 42, 8, 35, and 29?",
+  "wrong": [
+   "25",
+   "12",
+   "42"
+  ],
+  "correct": "34",
+  "explanation": "The range is the highest value minus the lowest: 42 - 8 = 34.",
+  "subtopic": "Range",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v18-q089": {
+  "prompt": "Four numbers have a mean of 12. If each number is doubled, what is the new mean?",
+  "wrong": [
+   "12",
+   "14",
+   "48"
+  ],
+  "correct": "24",
+  "explanation": "Doubling every number doubles the total and the mean: 12 x 2 = 24.",
+  "subtopic": "Effect on the mean",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v19-q089": {
+  "prompt": "The mean of 5, 8, x, 15, and 22 is 12. What is x?",
+  "wrong": [
+   "11",
+   "12",
+   "8"
+  ],
+  "correct": "10",
+  "explanation": "The total must be 12 x 5 = 60. The four known numbers add up to 50, so x = 10.",
+  "subtopic": "Missing value from a mean",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q090": {
+  "prompt": "Which expression is equal to 29?",
+  "wrong": [
+   "4 + (6 x 3) - 1",
+   "4 + 6 x (3 - 1)",
+   "(4 + 6 x 3) - 1"
+  ],
+  "correct": "(4 + 6) x 3 - 1",
+  "explanation": "(4 + 6) x 3 - 1 = 30 - 1 = 29. The others give 21, 16, and 21.",
+  "subtopic": "Placing parentheses",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v18-q090": {
+  "prompt": "Evaluate 100 - [20 - (8 - 3)].",
+  "wrong": [
+   "75",
+   "91",
+   "69"
+  ],
+  "correct": "85",
+  "explanation": "8 - 3 = 5, then 20 - 5 = 15, and 100 - 15 = 85.",
+  "subtopic": "Nested brackets",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v19-q090": {
+  "prompt": "Evaluate 2 x 5 squared - (2 x 5) squared.",
+  "wrong": [
+   "0",
+   "50",
+   "-90"
+  ],
+  "correct": "-50",
+  "explanation": "5 squared is 25, so the first part is 50. The second part is 10 squared, or 100. 50 - 100 = -50.",
+  "subtopic": "Powers and order",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v14-q088": {
+  "prompt": "What percent of 40 is 50?",
+  "wrong": [
+   "80%",
+   "90%",
+   "110%"
+  ],
+  "correct": "125%",
+  "explanation": "50 / 40 = 1.25, which is 125%.",
+  "subtopic": "Percent above 100",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q087": {
+  "prompt": "What is 25% of 40% of 900?",
+  "wrong": [
+   "585",
+   "225",
+   "360"
+  ],
+  "correct": "90",
+  "explanation": "40% of 900 is 360, and 25% of 360 is 90.",
+  "subtopic": "Percent of a percent",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v18-q087": {
+  "prompt": "How much greater is 30% of 250 than 25% of 240?",
+  "wrong": [
+   "5",
+   "12",
+   "10"
+  ],
+  "correct": "15",
+  "explanation": "30% of 250 is 75, and 25% of 240 is 60. The difference is 15.",
+  "subtopic": "Comparing percentages",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v19-q087": {
+  "prompt": "A file grows from 80 MB to 200 MB. The new size is what percent of the old size?",
+  "wrong": [
+   "120%",
+   "150%",
+   "40%"
+  ],
+  "correct": "250%",
+  "explanation": "200 / 80 = 2.5, which is 250%. The increase alone is 150%.",
+  "subtopic": "New amount as a percent",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v02-q096": {
+  "prompt": "Which number follows: 12, 22, 30, 36, 40, ____?",
+  "wrong": [
+   "44",
+   "46",
+   "50"
+  ],
+  "correct": "42",
+  "explanation": "The additions are 10, 8, 6, and 4, so the next one is 2: 40 + 2 = 42.",
+  "subtopic": "Shrinking additions",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v03-q093": {
+  "prompt": "Supply the next value: 64, 32, 48, 24, 36, 18, ____.",
+  "wrong": [
+   "9",
+   "24",
+   "36"
+  ],
+  "correct": "27",
+  "explanation": "The steps repeat: divide by 2, then multiply by 1.5. 18 x 1.5 = 27.",
+  "subtopic": "Halve then grow by half",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v04-q097": {
+  "prompt": "Determine the next number: 2, 4, 5, 10, 11, 22, ____",
+  "wrong": [
+   "24",
+   "33",
+   "44"
+  ],
+  "correct": "23",
+  "explanation": "The steps repeat: multiply by 2, then add 1. 22 + 1 = 23.",
+  "subtopic": "Double then add one",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v06-q095": {
+  "prompt": "Determine the sixth term: 81, 27, 54, 18, 36, __.",
+  "wrong": [
+   "9",
+   "24",
+   "72"
+  ],
+  "correct": "12",
+  "explanation": "The steps repeat: divide by 3, then multiply by 2. 36 / 3 = 12.",
+  "subtopic": "Divide by three then double",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v07-q094": {
+  "prompt": "Complete this progression: 1, 3, 7, 14, 25, __.",
+  "wrong": [
+   "36",
+   "39",
+   "43"
+  ],
+  "correct": "41",
+  "explanation": "The additions are 2, 4, 7, and 11. They grow by 2, 3, and 4, so the next addition is 11 + 5 = 16: 25 + 16 = 41.",
+  "subtopic": "Growing additions",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v07-q093": {
+  "prompt": "Which value follows 0.03, 0.3, 3, 30, __?",
+  "wrong": [
+   "33",
+   "60",
+   "3,000"
+  ],
+  "correct": "300",
+  "explanation": "Each term is ten times the one before it: 30 x 10 = 300.",
+  "subtopic": "Multiplying by ten",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v15-q093": {
+  "prompt": "Find the next term: 6, 5.5, 5, 4.5, ____.",
+  "wrong": [
+   "3",
+   "3.5",
+   "4.4"
+  ],
+  "correct": "4",
+  "explanation": "Each term is 0.5 less than the one before it: 4.5 - 0.5 = 4.",
+  "subtopic": "Decreasing decimals",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v07-q092": {
+  "prompt": "Continue 48, 36, 24, 12, __.",
+  "wrong": [
+   "6",
+   "2",
+   "10"
+  ],
+  "correct": "0",
+  "explanation": "Each term is 12 less than the one before it: 12 - 12 = 0.",
+  "subtopic": "Subtracting down to zero",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v12-q093": {
+  "prompt": "Find the next term: 2, 22, 222, 2,222, _____.",
+  "wrong": [
+   "2,224",
+   "4,444",
+   "22,220"
+  ],
+  "correct": "22,222",
+  "explanation": "Each term has one more digit 2 than the one before it.",
+  "subtopic": "Repeated digit",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v09-q092": {
+  "prompt": "Which number follows? 3, 33, 63, 93, _____.",
+  "wrong": [
+   "103",
+   "113",
+   "133"
+  ],
+  "correct": "123",
+  "explanation": "Each term is 30 more than the one before it: 93 + 30 = 123.",
+  "subtopic": "Adding thirty",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v06-q092": {
+  "prompt": "Continue the pattern: 2, 12, 72, 432, __.",
+  "wrong": [
+   "864",
+   "1,296",
+   "2,160"
+  ],
+  "correct": "2,592",
+  "explanation": "Each term is six times the one before it: 432 x 6 = 2,592.",
+  "subtopic": "Multiplying by six",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v14-q092": {
+  "prompt": "What follows -20, -15, -10, -5?",
+  "wrong": [
+   "-6",
+   "-1",
+   "5"
+  ],
+  "correct": "0",
+  "explanation": "Each term is 5 more than the one before it: -5 + 5 = 0.",
+  "subtopic": "Negative to zero",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v15-q092": {
+  "prompt": "What number comes next: 1, 7, 49, 343, ____?",
+  "wrong": [
+   "686",
+   "1,029",
+   "2,058"
+  ],
+  "correct": "2,401",
+  "explanation": "Each term is seven times the one before it: 343 x 7 = 2,401.",
+  "subtopic": "Powers of seven",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q092": {
+  "prompt": "Continue 1,000, 100, 10, 1, ____.",
+  "wrong": [
+   "0",
+   "0.5",
+   "0.01"
+  ],
+  "correct": "0.1",
+  "explanation": "Each term is one-tenth of the one before it: 1 / 10 = 0.1.",
+  "subtopic": "Dividing by ten",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v12-q094": {
+  "prompt": "What is the missing next number? 5, 6, 14, 15, 23, 24, _____.",
+  "wrong": [
+   "25",
+   "31",
+   "33"
+  ],
+  "correct": "32",
+  "explanation": "The additions repeat: 1, 8, 1, 8, 1. The next is 8, and 24 + 8 = 32.",
+  "subtopic": "Two repeating additions",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v05-q096": {
+  "prompt": "Extend the series 1, 6, 15, 28, 45, ____.",
+  "wrong": [
+   "58",
+   "62",
+   "70"
+  ],
+  "correct": "66",
+  "explanation": "The additions are 5, 9, 13, and 17, so the next is 21: 45 + 21 = 66.",
+  "subtopic": "Additions that grow by four",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v15-q094": {
+  "prompt": "Continue 3, 4, 7, 16, 43, ____.",
+  "wrong": [
+   "70",
+   "119",
+   "129"
+  ],
+  "correct": "124",
+  "explanation": "Each term is three times the one before it, minus 5: 43 x 3 - 5 = 124.",
+  "subtopic": "Triple minus five",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q094": {
+  "prompt": "Find the next value in 1, 2, 4, 7, 12, 20, _____.",
+  "wrong": [
+   "28",
+   "32",
+   "36"
+  ],
+  "correct": "33",
+  "explanation": "Each term is the sum of the two before it, plus 1: 12 + 20 + 1 = 33.",
+  "subtopic": "Sum of two plus one",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q095": {
+  "prompt": "Complete 50, 31, 19, 12, 7, _____.",
+  "wrong": [
+   "2",
+   "4",
+   "6"
+  ],
+  "correct": "5",
+  "explanation": "Each term is the difference of the two before it: 12 - 7 = 5.",
+  "subtopic": "Difference of two",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v05-q098": {
+  "prompt": "Find the next term in 2, 3, 10, 15, 26, 35, ____.",
+  "wrong": [
+   "44",
+   "48",
+   "54"
+  ],
+  "correct": "50",
+  "explanation": "The squares 1, 4, 9, 16, 25, and 36 are changed by plus 1, then minus 1, in turn. Next is 49 + 1 = 50.",
+  "subtopic": "Squares plus and minus one",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q094": {
+  "prompt": "Find the next term: 100, 99, 97, 93, 85, ____.",
+  "wrong": [
+   "77",
+   "73",
+   "53"
+  ],
+  "correct": "69",
+  "explanation": "The subtractions are 1, 2, 4, and 8, so the next one is 16: 85 - 16 = 69.",
+  "subtopic": "Doubling subtractions",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v09-q097": {
+  "prompt": "What is the next term? 480, 240, 80, 20, _____.",
+  "wrong": [
+   "5",
+   "10",
+   "0"
+  ],
+  "correct": "4",
+  "explanation": "The terms are divided by 2, 3, and 4, so the next divisor is 5: 20 / 5 = 4.",
+  "subtopic": "Growing divisors",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v11-q095": {
+  "prompt": "Find the sixth term of the pattern 2, 8, 18, 32, 50, _____.",
+  "wrong": [
+   "64",
+   "68",
+   "98"
+  ],
+  "correct": "72",
+  "explanation": "The terms are twice the squares 1, 4, 9, 16, and 25. Twice 36 is 72.",
+  "subtopic": "Twice a square",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v18-q093": {
+  "prompt": "Continue 60, 59, 57, 54, 50, ____.",
+  "wrong": [
+   "46",
+   "44",
+   "40"
+  ],
+  "correct": "45",
+  "explanation": "The subtractions are 1, 2, 3, and 4, so the next one is 5: 50 - 5 = 45.",
+  "subtopic": "Growing subtractions",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v07-q097": {
+  "prompt": "Find the seventh term: 20, 17, 25, 22, 30, 27, __.",
+  "wrong": [
+   "24",
+   "33",
+   "38"
+  ],
+  "correct": "35",
+  "explanation": "The steps repeat: subtract 3, then add 8. 27 + 8 = 35.",
+  "subtopic": "Back three, up eight",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v04-q094": {
+  "prompt": "Continue the series: 0, 7, 26, 63, 124, ____",
+  "wrong": [
+   "185",
+   "216",
+   "225"
+  ],
+  "correct": "215",
+  "explanation": "The terms are one less than the cubes 1, 8, 27, 64, and 125. The next is 216 - 1 = 215.",
+  "subtopic": "Cubes minus one",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v12-q097": {
+  "prompt": "What comes next? 15, 14, 16, 13, 17, _____.",
+  "wrong": [
+   "11",
+   "14",
+   "21"
+  ],
+  "correct": "12",
+  "explanation": "The steps are -1, +2, -3, and +4, so the next one is -5: 17 - 5 = 12.",
+  "subtopic": "Growing steps down and up",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v09-q098": {
+  "prompt": "Which number continues the sequence? 5, 3, 6, 4, 8, 6, _____.",
+  "wrong": [
+   "4",
+   "10",
+   "14"
+  ],
+  "correct": "12",
+  "explanation": "The steps repeat: subtract 2, then multiply by 2. 6 x 2 = 12.",
+  "subtopic": "Subtract two then double",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q097": {
+  "prompt": "Continue 1/2, 1/4, 1/6, 1/8, _____.",
+  "wrong": [
+   "1/9",
+   "1/12",
+   "1/16"
+  ],
+  "correct": "1/10",
+  "explanation": "The denominators go up by 2, so the next term is 1/10.",
+  "subtopic": "Fractions with even denominators",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v07-q096": {
+  "prompt": "Supply the next term: 10, 1, 9, 3, 8, 5, __.",
+  "wrong": [
+   "6",
+   "4",
+   "9"
+  ],
+  "correct": "7",
+  "explanation": "Two lists alternate: 10, 9, 8 and 1, 3, 5. The next term belongs to the first list, so it is 7.",
+  "subtopic": "Two mixed lists",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v08-q097": {
+  "prompt": "Find the missing term: 1, 1, 2, 4, 3, 9, 4, _____",
+  "wrong": [
+   "5",
+   "8",
+   "12"
+  ],
+  "correct": "16",
+  "explanation": "Each number is followed by its square: 4 is followed by 16.",
+  "subtopic": "Numbers and their squares",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q097": {
+  "prompt": "Continue 9, 3, 12, 4, 15, 5, ____.",
+  "wrong": [
+   "6",
+   "16",
+   "20"
+  ],
+  "correct": "18",
+  "explanation": "In each pair, the first number is three times the second. The first numbers are 9, 12, 15, so the next is 18.",
+  "subtopic": "Pairs with the same ratio",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v12-q091": {
+  "prompt": "What number comes next: 90, 80, 71, 63, 56, ____?",
+  "wrong": [
+   "48",
+   "49",
+   "51"
+  ],
+  "correct": "50",
+  "explanation": "The subtractions are 10, 9, 8, and 7, so the next one is 6: 56 - 6 = 50.",
+  "subtopic": "Shrinking subtractions",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v02-q097": {
+  "prompt": "Complete the sequence: 1, 2, 1, 3, 1, 4, ____.",
+  "wrong": [
+   "5",
+   "2",
+   "6"
+  ],
+  "correct": "1",
+  "explanation": "Every other term is 1. After 4, the next term is 1.",
+  "subtopic": "Ones between counting numbers",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q096": {
+  "prompt": "Continue 1, 3, 6, 11, 18, ____.",
+  "wrong": [
+   "25",
+   "27",
+   "31"
+  ],
+  "correct": "29",
+  "explanation": "The additions are the prime numbers 2, 3, 5, and 7. The next prime is 11: 18 + 11 = 29.",
+  "subtopic": "Adding prime numbers",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v05-q091": {
+  "prompt": "Continue: 1.25, 1.5, 1.75, 2, 2.25, ____.",
+  "wrong": [
+   "2.3",
+   "2.45",
+   "2.75"
+  ],
+  "correct": "2.5",
+  "explanation": "Each term is 0.25 more than the one before it: 2.25 + 0.25 = 2.5.",
+  "subtopic": "Adding a fourth",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v11-q093": {
+  "prompt": "Which value fills the blank? 6, 26, 46, _____, 86.",
+  "wrong": [
+   "56",
+   "60",
+   "76"
+  ],
+  "correct": "66",
+  "explanation": "Each term is 20 more than the one before it: 46 + 20 = 66, and 66 + 20 = 86.",
+  "subtopic": "Missing middle term",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q091": {
+  "prompt": "Continue 250, 225, 200, 175, _____.",
+  "wrong": [
+   "125",
+   "145",
+   "155"
+  ],
+  "correct": "150",
+  "explanation": "Each term is 25 less than the one before it: 175 - 25 = 150.",
+  "subtopic": "Subtracting twenty-five",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v10-q097": {
+  "prompt": "What number comes next: 8, 4, 12, 6, 18, 9, ____?",
+  "wrong": [
+   "4.5",
+   "18",
+   "36"
+  ],
+  "correct": "27",
+  "explanation": "The steps repeat: divide by 2, then multiply by 3. 9 x 3 = 27.",
+  "subtopic": "Halve then triple",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ }
+}

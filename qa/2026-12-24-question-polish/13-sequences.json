@@ -1,0 +1,392 @@
+{
+ "v08-q091": {
+  "prompt": "What number comes next? 9, 23, 37, 51, 65, _____",
+  "wrong": [
+   "74",
+   "77",
+   "81"
+  ],
+  "correct": "79",
+  "explanation": "The pattern adds 14 each time, so 65 + 14 = 79.",
+  "subtopic": "Arithmetic sequence",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v10-q091": {
+  "prompt": "Complete the sequence: 40, 37, 34, 31, _____.",
+  "wrong": [
+   "26",
+   "27",
+   "29"
+  ],
+  "correct": "28",
+  "explanation": "Each term is 3 less than the one before it, so 31 - 3 = 28.",
+  "subtopic": "Subtract the same number",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v14-q091": {
+  "prompt": "Continue 5, 21, 37, 53.",
+  "wrong": [
+   "59",
+   "68",
+   "71"
+  ],
+  "correct": "69",
+  "explanation": "Each term is 16 more than the one before it, so 53 + 16 = 69.",
+  "subtopic": "Arithmetic pattern",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q093": {
+  "prompt": "What number comes next: 130, 110, 90, 70, ____?",
+  "wrong": [
+   "40",
+   "45",
+   "60"
+  ],
+  "correct": "50",
+  "explanation": "Each term is 20 less than the one before it, so 70 - 20 = 50.",
+  "subtopic": "Subtract the same number",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v04-q093": {
+  "prompt": "Supply the missing next term: 500, 450, 400, 350, ____",
+  "wrong": [
+   "250",
+   "320",
+   "325"
+  ],
+  "correct": "300",
+  "explanation": "Each term is 50 less than the one before it, so 350 - 50 = 300.",
+  "subtopic": "Subtract the same number",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q093": {
+  "prompt": "Complete 75, 60, 45, 30, _____.",
+  "wrong": [
+   "0",
+   "10",
+   "20"
+  ],
+  "correct": "15",
+  "explanation": "Each term is 15 less than the one before it, so 30 - 15 = 15.",
+  "subtopic": "Subtract the same number",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v20-q093": {
+  "prompt": "Find the next term: 10, 16, 21, 25, 28, ____.",
+  "wrong": [
+   "29",
+   "31",
+   "32"
+  ],
+  "correct": "30",
+  "explanation": "The additions are 6, 5, 4, and 3, so the next is 2: 28 + 2 = 30.",
+  "subtopic": "Additions that shrink",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v04-q096": {
+  "prompt": "Which term follows? 2, 6, 10, 30, 34, 102, ____",
+  "wrong": [
+   "98",
+   "104",
+   "306"
+  ],
+  "correct": "106",
+  "explanation": "The pattern multiplies by 3, then adds 4, in turn. After 34 x 3 = 102, it adds 4: 106.",
+  "subtopic": "Add, then multiply",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v03-q094": {
+  "prompt": "Determine the missing next term: 4, 50, 8, 45, 12, 40, 16, ____.",
+  "wrong": [
+   "20",
+   "30",
+   "36"
+  ],
+  "correct": "35",
+  "explanation": "Every second number is 5 less: 50, 45, 40, so the next is 35. The others go up by 4.",
+  "subtopic": "Two lists in one",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q098": {
+  "prompt": "Each term from the third on is the sum of all the terms before it: 1, 2, 3, 6, 12, 24. What is next?",
+  "wrong": [
+   "36",
+   "42",
+   "96"
+  ],
+  "correct": "48",
+  "explanation": "1 + 2 + 3 + 6 + 12 + 24 = 48.",
+  "subtopic": "Sum of all terms before",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v20-q094": {
+  "prompt": "A sequence halves a number and adds 10: 100, 60, 40, 30. What follows?",
+  "wrong": [
+   "15",
+   "20",
+   "28"
+  ],
+  "correct": "25",
+  "explanation": "Half of 30 is 15, and 15 + 10 = 25.",
+  "subtopic": "Half plus ten",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v19-q096": {
+  "prompt": "What number comes next: 12, 21, 23, 32, 34, 43, ____?",
+  "wrong": [
+   "44",
+   "52",
+   "54"
+  ],
+  "correct": "45",
+  "explanation": "The additions repeat: 9, 2, 9, 2, 9. The next is 2, and 43 + 2 = 45.",
+  "subtopic": "Two repeating additions",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v14-q095": {
+  "prompt": "Continue 1, 2, 7, 14, 19, 38.",
+  "wrong": [
+   "33",
+   "41",
+   "76"
+  ],
+  "correct": "43",
+  "explanation": "The pattern doubles, then adds 5, in turn. After 19 x 2 = 38, it adds 5: 43.",
+  "subtopic": "Double, then add",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v05-q095": {
+  "prompt": "Select the next term: 1, 2, 3, 2, 4, 6, 3, 6, ____",
+  "wrong": [
+   "7",
+   "8",
+   "12"
+  ],
+  "correct": "9",
+  "explanation": "The numbers come in threes: 1, 2, 3, then 2, 4, 6, then 3, 6, 9.",
+  "subtopic": "Groups of three",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v11-q097": {
+  "prompt": "What follows 4, 5, 7, 10, 11, 13, 16, _____?",
+  "wrong": [
+   "18",
+   "19",
+   "20"
+  ],
+  "correct": "17",
+  "explanation": "The additions repeat: 1, 2, 3, 1, 2, 3. The next is 1, and 16 + 1 = 17.",
+  "subtopic": "Three repeating additions",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v11-q096": {
+  "prompt": "Continue 10, 11, 12, 14, 16, 19, _____.",
+  "wrong": [
+   "21",
+   "23",
+   "24"
+  ],
+  "correct": "22",
+  "explanation": "The additions are 1, 1, 2, 2, 3, so the next is another 3: 19 + 3 = 22.",
+  "subtopic": "Additions in pairs",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v14-q097": {
+  "prompt": "Continue 100, 80, 64, 52, 44.",
+  "wrong": [
+   "36",
+   "38",
+   "42"
+  ],
+  "correct": "40",
+  "explanation": "The subtractions are 20, 16, 12, and 8, so the next is 4: 44 - 4 = 40.",
+  "subtopic": "Subtractions that shrink",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q096": {
+  "prompt": "What comes next? 3, 1, 6, 2, 12, 3, 24, _____.",
+  "wrong": [
+   "5",
+   "36",
+   "48"
+  ],
+  "correct": "4",
+  "explanation": "Every second number is 1, 2, 3, so the next is 4. The others double: 3, 6, 12, 24.",
+  "subtopic": "Two lists in one",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v14-q096": {
+  "prompt": "What follows 1, 9, 25, 49?",
+  "wrong": [
+   "64",
+   "72",
+   "100"
+  ],
+  "correct": "81",
+  "explanation": "These are the squares of 1, 3, 5, and 7, so the next is 9 x 9 = 81.",
+  "subtopic": "Squares of odd numbers",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v15-q096": {
+  "prompt": "Find the next term: 2/3, 4/9, 8/27, ____.",
+  "wrong": [
+   "10/81",
+   "12/36",
+   "16/54"
+  ],
+  "correct": "16/81",
+  "explanation": "Each term is multiplied by 2/3: 8 x 2 = 16 and 27 x 3 = 81.",
+  "subtopic": "Powers of a fraction",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v12-q096": {
+  "prompt": "Complete 64, 16, 32, 8, 16, _____.",
+  "wrong": [
+   "2",
+   "3",
+   "8"
+  ],
+  "correct": "4",
+  "explanation": "The pattern divides by 4, then multiplies by 2, in turn. The next step is 16 / 4 = 4.",
+  "subtopic": "Divide, then double",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v21-q097": {
+  "prompt": "Find the next term: 2, 3, 4, 6, 6, 9, 8, ____.",
+  "wrong": [
+   "9",
+   "10",
+   "15"
+  ],
+  "correct": "12",
+  "explanation": "Every second number goes up by 3: 3, 6, 9, 12. The others go up by 2.",
+  "subtopic": "Two lists in one",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v10-q095": {
+  "prompt": "Which number follows 2, 5, 3, 7, 4, 9, 5, _____?",
+  "wrong": [
+   "6",
+   "10",
+   "12"
+  ],
+  "correct": "11",
+  "explanation": "Every second number goes up by 2: 5, 7, 9, 11. The others go up by 1.",
+  "subtopic": "Two lists in one",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v06-q097": {
+  "prompt": "Supply the next value: 10, 9.7, 9.4, 9.1, __.",
+  "wrong": [
+   "8.7",
+   "8.9",
+   "9.0"
+  ],
+  "correct": "8.8",
+  "explanation": "Each term is 0.3 less than the one before it, so 9.1 - 0.3 = 8.8.",
+  "subtopic": "Subtract a decimal",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v05-q097": {
+  "prompt": "Determine the missing continuation: 4, 8, 24, 48, 144, 288, ____.",
+  "wrong": [
+   "432",
+   "576",
+   "720"
+  ],
+  "correct": "864",
+  "explanation": "The pattern multiplies by 2, then by 3, in turn. After 144 x 2 = 288, it is 288 x 3 = 864.",
+  "subtopic": "Two multipliers in turn",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v15-q098": {
+  "prompt": "What follows 1, 4, 27, 256, ____?",
+  "wrong": [
+   "625",
+   "1,024",
+   "2,500"
+  ],
+  "correct": "3,125",
+  "explanation": "The terms are 1^1, 2^2, 3^3, and 4^4, so the next is 5^5 = 3,125.",
+  "subtopic": "Numbers to their own power",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ }
+}

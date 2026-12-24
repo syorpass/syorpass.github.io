@@ -1,0 +1,580 @@
+{
+ "v09-q016": {
+  "prompt": "Which two stages of life does UDHR Article 25 say are entitled to special care and assistance?",
+  "wrong": [
+   "Childhood and old age",
+   "Youth and retirement",
+   "Old age and widowhood"
+  ],
+  "correct": "Motherhood and childhood",
+  "explanation": "Article 25(2) says motherhood and childhood are entitled to special care and assistance. Old age and widowhood appear in Article 25(1), on security when a person loses a livelihood.",
+  "subtopic": "Special care and assistance",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 25(2)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v06-q016": {
+  "prompt": "How should higher education be made available according to the UDHR?",
+  "wrong": [
+   "Free of charge to every citizen",
+   "To those chosen by their government",
+   "To all who finish elementary school"
+  ],
+  "correct": "Equally to all, on the basis of merit",
+  "explanation": "Article 26(1) says higher education shall be equally accessible to all on the basis of merit. The Declaration promises free education only at least in the elementary and fundamental stages.",
+  "subtopic": "Access to higher education",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 26(1)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v07-q013": {
+  "prompt": "The UDHR was adopted in Paris in 1948, and Human Rights Day is held each year on the same date. Which date is it?",
+  "wrong": [
+   "October 24",
+   "November 20",
+   "March 8"
+  ],
+  "correct": "December 10",
+  "explanation": "The United Nations General Assembly proclaimed the UDHR on December 10, 1948. October 24 is United Nations Day, and March 8 is International Women's Day.",
+  "subtopic": "Date of the Declaration",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Introduction to the Declaration",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v07-q015": {
+  "prompt": "A person lives in a territory that another country governs. Does the UDHR cover her?",
+  "wrong": [
+   "No, because only independent countries are covered",
+   "Yes, but only if the governing country agrees",
+   "No, unless she becomes a citizen of the governing country"
+  ],
+  "correct": "Yes, because the status of a territory makes no difference",
+  "explanation": "Article 2 bars any distinction based on the political, jurisdictional, or international status of a person's country or territory, even if it is not self-governing.",
+  "subtopic": "People of dependent territories",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 2",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v19-q014": {
+  "prompt": "A husband takes all of his wife's salary and forbids her to work elsewhere, so she must depend on him for money. Which kind of violence under RA 9262 does this show most directly?",
+  "wrong": [
+   "Physical violence",
+   "Psychological violence",
+   "Sexual violence"
+  ],
+  "correct": "Economic abuse",
+  "explanation": "Section 3 describes economic abuse as acts that make or attempt to make a woman financially dependent, such as controlling her money or keeping her from work.",
+  "subtopic": "Economic abuse",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9262",
+   "locator": "Section 3(a)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2004/ra_9262_2004.html"
+  }
+ },
+ "v08-q015": {
+  "prompt": "Police officers threaten to hurt a detainee's children until he signs a confession. They never touch him. How does the Anti-Torture Act (RA 9745) treat this?",
+  "wrong": [
+   "It is not torture, because he has no injury",
+   "It is not torture, unless the threat is carried out",
+   "It is torture only if the confession is false"
+  ],
+  "correct": "It is torture, because the Act also covers mental torture",
+  "explanation": "Section 4(b) of RA 9745 includes threatening a person or a relative with bodily harm among the acts of mental or psychological torture.",
+  "subtopic": "Mental torture",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9745",
+   "locator": "Section 4(b)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2009/ra_9745_2009.html"
+  }
+ },
+ "v13-q013": {
+  "prompt": "In what spirit does Article 1 of the UDHR say human beings should act toward one another?",
+  "wrong": [
+   "Tolerance",
+   "Charity",
+   "Neutrality"
+  ],
+  "correct": "Brotherhood",
+  "explanation": "Article 1 says people are endowed with reason and conscience and should act toward one another in a spirit of brotherhood.",
+  "subtopic": "Spirit of brotherhood",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "udhr",
+   "locator": "Article 1",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  }
+ },
+ "v13-q014": {
+  "prompt": "An elder wants to sell part of the ancestral domain to pay for a road. What is the general rule under the Indigenous Peoples' Rights Act (RA 8371)?",
+  "wrong": [
+   "It may be sold if the council of elders agrees",
+   "It may be sold, but only to the government",
+   "It cannot be sold until a land title is issued"
+  ],
+  "correct": "It cannot be sold, because it belongs to all generations",
+  "explanation": "Section 5 says ancestral domains are private but community property that belongs to all generations and therefore cannot be sold, disposed of, or destroyed.",
+  "subtopic": "Sale of ancestral domain",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8371",
+   "locator": "Section 5",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1997/ra_8371_1997.html"
+  }
+ },
+ "v12-q013": {
+  "prompt": "How many days of paid leave may an employee who is a victim of violence take under RA 9262, besides her other paid leaves?",
+  "wrong": [
+   "Up to three days",
+   "Up to five days",
+   "Up to thirty days"
+  ],
+  "correct": "Up to ten days",
+  "explanation": "Section 43 gives victims a paid leave of absence of up to ten days in addition to other paid leaves. A protection order may extend it.",
+  "subtopic": "Leave for victims of violence",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9262",
+   "locator": "Section 43",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2004/ra_9262_2004.html"
+  }
+ },
+ "v14-q015": {
+  "prompt": "Which agency did the Indigenous Peoples' Rights Act (RA 8371) create to carry out policies for indigenous peoples?",
+  "wrong": [
+   "National Commission for Culture and the Arts",
+   "National Historical Commission of the Philippines",
+   "National Anti-Poverty Commission"
+  ],
+  "correct": "National Commission on Indigenous Peoples",
+  "explanation": "Sections 3(k) and 38 create the National Commission on Indigenous Peoples as the primary agency for policies, plans, and programs on the rights of indigenous peoples.",
+  "subtopic": "Agency for indigenous peoples",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8371",
+   "locator": "Sections 3(k) and 38",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1997/ra_8371_1997.html"
+  }
+ },
+ "v16-q016": {
+  "prompt": "Another country asks the Philippines to send back a suspect. There are strong reasons to believe he would be tortured there. What does the Anti-Torture Act (RA 9745) say?",
+  "wrong": [
+   "He must be sent back if there is a treaty",
+   "He may be sent back if the charge is serious",
+   "He may be sent back if he has a lawyer there"
+  ],
+  "correct": "He may not be sent back",
+  "explanation": "Section 17 says no person shall be expelled, returned, or extradited to another State where there are substantial grounds to believe that the person would be in danger of torture.",
+  "subtopic": "No return to torture",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9745",
+   "locator": "Section 17",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2009/ra_9745_2009.html"
+  }
+ },
+ "v13-q015": {
+  "prompt": "A war crime under RA 9851 is discovered forty years after it was committed. May the offender still be prosecuted?",
+  "wrong": [
+   "No, because crimes prescribe after twenty years",
+   "Yes, but only if the victims are still alive",
+   "No, unless a complaint was filed within ten years"
+  ],
+  "correct": "Yes, because these crimes never prescribe",
+  "explanation": "Section 11 says the crimes under RA 9851, their prosecution, and the execution of their sentences are not subject to any prescription.",
+  "subtopic": "No time limit for war crimes",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9851",
+   "locator": "Section 11",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2009/ra_9851_2009.html"
+  }
+ },
+ "v05-q013": {
+  "prompt": "A college expels a student only because she became pregnant outside marriage. What does the Magna Carta of Women (RA 9710) say?",
+  "wrong": [
+   "The expulsion is allowed in private colleges",
+   "The expulsion is allowed if the student handbook says so",
+   "The expulsion is allowed until she gives birth"
+  ],
+  "correct": "The expulsion is not allowed",
+  "explanation": "Section 13(c) says no school shall turn out or refuse admission to a female student solely because she became pregnant outside marriage during her term in school.",
+  "subtopic": "Pregnant students",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9710",
+   "locator": "Section 13(c)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2009/ra_9710_2009.html"
+  }
+ },
+ "v20-q016": {
+  "prompt": "Which statement is consistent with UDHR Article 27 on culture and science?",
+  "wrong": [
+   "Everyone may share in scientific progress, but authors lose their interests once a work is published.",
+   "Citizens may share in scientific progress, but its benefits go first to the State that paid for it.",
+   "Everyone may join in cultural life, as long as the work respects the values set by the State."
+  ],
+  "correct": "Everyone may share in scientific progress, and authors keep their moral and material interests.",
+  "explanation": "Article 27 lets everyone take part in cultural life and share in scientific advancement and its benefits, and it protects the moral and material interests of authors. It sets no condition in favor of the State."
+ },
+ "v18-q016": {
+  "prompt": "A family cannot afford food, housing, or medical care. Which UDHR right names these three needs?",
+  "wrong": [
+   "The right to own property",
+   "The right to social security",
+   "The right to just conditions of work"
+  ],
+  "correct": "The right to an adequate standard of living",
+  "explanation": "Article 25 names food, clothing, housing, medical care, and necessary social services as parts of an adequate standard of living. Article 22 on social security does not list them."
+ },
+ "v01-q016": {
+  "wrong": [
+   "Rights are given by law, so a new law may take them away.",
+   "People are born with rights, but only citizens may claim them.",
+   "People are born with rights, so no law may limit how they are used."
+  ],
+  "correct": "People are born with rights, but the law may set fair limits on their use.",
+  "explanation": "Human rights are inherent and do not depend on a grant by the State. UDHR Article 29 still allows limits set by law to respect the rights of others and meet the just requirements of a democratic society."
+ },
+ "v01-q017": {
+  "prompt": "Which of these is NOT counted as solid waste under RA 9003?",
+  "wrong": [
+   "Street sweepings",
+   "Construction debris",
+   "Waste from farms"
+  ],
+  "correct": "Waste from mining",
+  "explanation": "Section 3(kk) counts street sweepings, construction debris, and agricultural waste as solid waste, but it leaves out waste resulting from mining activities.",
+  "subtopic": "Coverage of solid waste",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 3(kk)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v02-q014": {
+  "prompt": "A developer wants to build shops near a sanitary landfill. Within what distance of the landfill does RA 9003 prohibit construction?",
+  "wrong": [
+   "50 meters",
+   "100 meters",
+   "500 meters"
+  ],
+  "correct": "200 meters",
+  "explanation": "Section 48(15) prohibits the construction of any establishment within 200 meters of an open dump, a controlled dump, or a sanitary landfill.",
+  "subtopic": "Distance from disposal sites",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 48(15)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v03-q014": {
+  "prompt": "A corporation violates RA 9003. Who is liable for the offense under the Act?",
+  "wrong": [
+   "The driver who hauled the waste",
+   "The stockholders, in proportion to their shares",
+   "Only the corporation itself, through a fine"
+  ],
+  "correct": "The president, manager, or officer in charge",
+  "explanation": "Section 49 says that when a corporation or partnership commits the offense, its chief executive officer, president, general manager, managing partner, or other officer in charge is liable.",
+  "subtopic": "Violations by companies",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 49",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v02-q013": {
+  "prompt": "A town starts building a waste facility that fits its land use plan. It has no Environmental Compliance Certificate yet. How does RA 9003 treat this?",
+  "wrong": [
+   "It is allowed, because the facility fits the land use plan",
+   "It is allowed, as long as the certificate comes before the facility opens",
+   "It is prohibited only if the facility pollutes a nearby river"
+  ],
+  "correct": "It is prohibited, because the certificate must come before construction",
+  "explanation": "Section 48(14) prohibits site preparation, construction, expansion, or operation of a waste management facility without the required Environmental Compliance Certificate.",
+  "subtopic": "Permit before construction",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 48(14)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v03-q019": {
+  "prompt": "A ship throws infectious medical waste into the sea. When does the Clean Water Act (RA 9275) excuse this?",
+  "wrong": [
+   "When the ship is far outside the municipal waters",
+   "When the waste is packed in sealed bags",
+   "When the next port has no waste facility"
+  ],
+  "correct": "When people on board are in great and immediate danger",
+  "explanation": "Section 27(d) prohibits this disposal unless the health or safety of people on board is threatened by a great and imminent peril.",
+  "subtopic": "Medical waste from ships",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9275",
+   "locator": "Section 27(d)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2004/ra_9275_2004.html"
+  }
+ },
+ "v01-q019": {
+  "prompt": "What may the Area Water Quality Management Fund under the Clean Water Act (RA 9275) be used for?",
+  "wrong": [
+   "Fines owed by dischargers that failed the standards",
+   "Loans to factories that want to expand",
+   "Pay for the governors on the area's board"
+  ],
+  "correct": "Rewards for dischargers that do better than the standards",
+  "explanation": "Section 10 uses the fund to keep up the water bodies in the area, including rewards and incentives for entities whose discharges are better than the target water quality criteria.",
+  "subtopic": "Fund for a water quality area",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9275",
+   "locator": "Section 10",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2004/ra_9275_2004.html"
+  }
+ },
+ "v07-q020": {
+  "prompt": "Repeated violations can count as a \"gross violation\" of the Clean Water Act (RA 9275). How many violations within two years are enough?",
+  "wrong": [
+   "Two",
+   "Three",
+   "Ten"
+  ],
+  "correct": "Five",
+  "explanation": "Section 28 defines gross violation to include five or more violations within a period of two years. A deliberate discharge of toxic pollutants in toxic amounts also counts.",
+  "subtopic": "Gross violation",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9275",
+   "locator": "Section 28",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2004/ra_9275_2004.html"
+  }
+ },
+ "v05-q019": {
+  "prompt": "Which pair does the Clean Air Act (RA 8749) name as ozone-depleting substances?",
+  "wrong": [
+   "Carbon dioxide and methane",
+   "Dioxins and furans",
+   "Lead and sulfur"
+  ],
+  "correct": "Chlorofluorocarbons and halons",
+  "explanation": "Section 5(r) names chlorofluorocarbons and halons as substances that deplete the ozone layer. Dioxins and furans are listed as persistent organic pollutants.",
+  "subtopic": "Ozone-depleting substances",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8749",
+   "locator": "Section 5(r)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1999/ra_8749_1999.html"
+  }
+ },
+ "v12-q019": {
+  "prompt": "A dealer imports a new car model. What proves that the model meets the emission standards of the Clean Air Act (RA 8749), so that it can be registered?",
+  "wrong": [
+   "An Environmental Compliance Certificate",
+   "A roadworthiness certificate",
+   "A certificate of public convenience"
+  ],
+  "correct": "A Certificate of Conformity",
+  "explanation": "Section 22 bars registration of a new motor vehicle unless a Certificate of Conformity from the environment department shows that it meets the emission standards.",
+  "subtopic": "New vehicles",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8749",
+   "locator": "Section 22",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1999/ra_8749_1999.html"
+  }
+ },
+ "v13-q019": {
+  "prompt": "How often must the environment department prepare the National Air Quality Status Report under the Clean Air Act (RA 8749)?",
+  "wrong": [
+   "Every six months",
+   "Every three years",
+   "Every five years"
+  ],
+  "correct": "Every year",
+  "explanation": "Section 6 requires an annual National Air Quality Status Report, which is the basis for the Integrated Air Quality Improvement Framework.",
+  "subtopic": "National air quality report",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8749",
+   "locator": "Section 6",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1999/ra_8749_1999.html"
+  }
+ },
+ "v06-q017": {
+  "prompt": "RA 9003 defines re-use as recovering a material without changing its physical or chemical form. Which one is re-use?",
+  "wrong": [
+   "Melting bottles to make new glass",
+   "Turning old paper into egg trays",
+   "Letting food scraps rot into compost"
+  ],
+  "correct": "Keeping rice in a washed glass jar",
+  "answer": "B",
+  "explanation": "The jar stays the same, so this is re-use under Section 3(ee). The other three change the material into something else.",
+  "subtopic": "Re-use and recycling",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 3(ee)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v07-q017": {
+  "prompt": "Under the Wildlife Act (RA 9147), which reason may excuse the killing of a wild animal?",
+  "wrong": [
+   "To protect a farmer's crops from damage",
+   "To feed a family during a poor harvest",
+   "To keep the animal from entering a village again"
+  ],
+  "correct": "To save a person from immediate danger",
+  "explanation": "Section 27(a) lists the exceptions, among them killing done to prevent an imminent danger to the life or limb of a human being. Crop damage and food are not on the list.",
+  "subtopic": "Killing of wildlife",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9147",
+   "locator": "Section 27(a)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9147_2001.html"
+  }
+ },
+ "v13-q018": {
+  "prompt": "Where are confiscated or abandoned wild animals placed for care under the Wildlife Act (RA 9147)?",
+  "wrong": [
+   "A private breeding farm",
+   "The nearest city zoo",
+   "The provincial veterinary office"
+  ],
+  "correct": "A wildlife rescue center",
+  "explanation": "Section 32 directs the Secretary to establish or designate wildlife rescue centers to take temporary custody and care of confiscated, abandoned, or donated wildlife.",
+  "subtopic": "Confiscated wildlife",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9147",
+   "locator": "Section 32",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9147_2001.html"
+  }
+ },
+ "v19-q018": {
+  "prompt": "For which group of animals does the Wildlife Act (RA 9147) set the heaviest penalty for illegal killing?",
+  "wrong": [
+   "Endangered species",
+   "Vulnerable species",
+   "Species raised for trade"
+  ],
+  "correct": "Critically endangered species",
+  "explanation": "Section 28 sets the longest imprisonment, six years and one day to twelve years, when the act is done against species listed as critical.",
+  "subtopic": "Penalties for killing wildlife",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9147",
+   "locator": "Section 28",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9147_2001.html"
+  }
+ },
+ "v19-q017": {
+  "prompt": "What must appear on every waste collection vehicle under RA 9003?",
+  "wrong": [
+   "The collection schedule and route of the week",
+   "The plate number and weight limit of the truck",
+   "The name and photograph of the city mayor"
+  ],
+  "correct": "The body number, name, and telephone number of the collector",
+  "explanation": "Section 24 requires vehicles to bear the body number, the name, and the telephone number of the contractor or agency collecting the waste, so that people can identify it.",
+  "subtopic": "Marking of collection vehicles",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 24",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v17-q017": {
+  "wrong": [
+   "To charge a different fee for each kind of waste",
+   "To let households store their waste for longer",
+   "To cut the number of trucks a town must buy"
+  ],
+  "correct": "To keep sorted waste from being mixed again",
+  "explanation": "Section 24 of RA 9003 calls for separate schedules or separate trucks for specific types of wastes, so that waste sorted at source stays sorted for recovery and disposal."
+ },
+ "v17-q019": {
+  "prompt": "Why does clean-air policy set rules for what fuels contain?",
+  "wrong": [
+   "Cleaner fuel lets engines skip emission tests",
+   "Uniform fuel keeps pump prices from rising",
+   "Some fuels leak into soil and ground water"
+  ],
+  "correct": "What a fuel contains affects what engines release",
+  "explanation": "Lead, sulfur, and other parts of a fuel come out in the exhaust, so controlling them lowers emissions. A leak into the soil is a water problem, not the reason for clean-air fuel rules."
+ },
+ "v14-q017": {
+  "wrong": [
+   "Regional offices of the environment department",
+   "State universities and colleges",
+   "Provincial offices of the weather bureau"
+  ]
+ },
+ "v18-q017": {
+  "prompt": "RA 9512 makes environmental education part of which college program?",
+  "wrong": [
+   "Physical education",
+   "The on-the-job training program",
+   "The college entrance program"
+  ]
+ },
+ "v10-q020": {
+  "prompt": "A contractor dumps untreated chemicals into a river at night. Which fact is enough to make this a violation of the Clean Water Act (RA 9275)?",
+  "wrong": [
+   "The chemicals killed fish or made people ill",
+   "A resident filed a written complaint",
+   "The contractor saved money by dumping"
+  ],
+  "correct": "The chemicals could pollute the water",
+  "explanation": "Section 27(a) prohibits discharging any material that could cause water pollution. Actual harm, a complaint, or a profit is not required."
+ }
+}

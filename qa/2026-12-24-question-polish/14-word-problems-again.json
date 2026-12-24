@@ -1,0 +1,1112 @@
+{
+ "v13-q115": {
+  "prompt": "A used van costs PHP 250,000, and repairs cost another PHP 30,000. At what price must it be sold to gain 15% of the total cost?",
+  "wrong": [
+   "PHP 287,500",
+   "PHP 317,500",
+   "PHP 325,000"
+  ],
+  "correct": "PHP 322,000",
+  "explanation": "The total cost is PHP 280,000, and 280,000 x 1.15 = PHP 322,000.",
+  "subtopic": "Price for a set gain",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q107": {
+  "prompt": "A wall is 6 m long and 3 m high. It has a door that is 2 m by 1 m. One liter of paint covers 8 square meters. How many liters will cover the wall but not the door?",
+  "wrong": [
+   "2.25 liters",
+   "2.5 liters",
+   "4 liters"
+  ],
+  "correct": "2 liters",
+  "explanation": "The wall is 18 sq m and the door is 2 sq m. That leaves 16 sq m, and 16 / 8 = 2 liters.",
+  "subtopic": "Paint for a wall",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v04-q100": {
+  "prompt": "Kiko works 3 hours, and Lan works 5 hours at the same hourly pay. Kiko gets PHP 240. How much does Lan get?",
+  "wrong": [
+   "PHP 300",
+   "PHP 360",
+   "PHP 480"
+  ],
+  "correct": "PHP 400",
+  "explanation": "One hour pays 240 / 3 = PHP 80, and 80 x 5 = PHP 400.",
+  "subtopic": "Pay by the hour",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v10-q103": {
+  "prompt": "A recipe uses 3 cups of flour for every 2 cups of milk. A cook has 12 cups of flour and uses all of her 7 cups of milk. How many cups of flour are left?",
+  "wrong": [
+   "1",
+   "2",
+   "4.5"
+  ],
+  "correct": "1.5",
+  "explanation": "Each cup of milk needs 1.5 cups of flour, so 7 cups need 10.5. That leaves 12 - 10.5 = 1.5 cups.",
+  "subtopic": "What runs out first",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v06-q100": {
+  "prompt": "Two clerks type a 72-page report. One types twice as many pages as the other. How many pages does the faster clerk type?",
+  "wrong": [
+   "24",
+   "36",
+   "54"
+  ],
+  "correct": "48",
+  "explanation": "There are 3 equal parts of 24 pages, and the faster clerk types 2 of them: 48.",
+  "subtopic": "Twice as many",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q103": {
+  "prompt": "Beads on a string repeat this way: 2 red, 1 white, 3 blue. How many of the first 50 beads are red?",
+  "wrong": [
+   "16",
+   "17",
+   "25"
+  ],
+  "correct": "18",
+  "explanation": "Each group has 6 beads. Eight groups make 48 beads with 16 red ones, and the next 2 beads are also red.",
+  "subtopic": "Repeating pattern",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v19-q103": {
+  "prompt": "Ana has 3 times as much money as Bea. After Ana gives Bea PHP 100, they have the same amount. How much did Ana have at first?",
+  "wrong": [
+   "PHP 150",
+   "PHP 200",
+   "PHP 250"
+  ],
+  "correct": "PHP 300",
+  "explanation": "If Bea had PHP 100 and Ana had PHP 300, both end with PHP 200.",
+  "subtopic": "Evening out",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v11-q103": {
+  "prompt": "Eggs are packed 12 to a carton, and cartons are packed 8 to a crate. How many crates are needed for 1,000 eggs?",
+  "wrong": [
+   "8",
+   "9",
+   "10"
+  ],
+  "correct": "11",
+  "explanation": "A crate holds 12 x 8 = 96 eggs. Ten crates hold only 960, so an 11th is needed.",
+  "subtopic": "Crates needed",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q104": {
+  "prompt": "A father is 40 years old. His children are 8 and 12. In how many years will his age equal the sum of their ages?",
+  "wrong": [
+   "10 years",
+   "18 years",
+   "24 years"
+  ],
+  "correct": "20 years",
+  "explanation": "The children's ages add up to 20, which is 20 less than 40. The sum gains 1 year on the father each year, so it takes 20 years.",
+  "subtopic": "Father and children",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v06-q109": {
+  "prompt": "Three winners share PHP 9,000. First place gets half. Second place gets twice as much as third place. How much does third place get?",
+  "wrong": [
+   "PHP 1,000",
+   "PHP 2,250",
+   "PHP 3,000"
+  ],
+  "correct": "PHP 1,500",
+  "explanation": "PHP 4,500 is left for second and third place. That is 3 equal parts of PHP 1,500, and third place gets 1 part.",
+  "subtopic": "Three prizes",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v06-q101": {
+  "prompt": "Five players have an average height of 170 cm. What is the sum of their heights?",
+  "wrong": [
+   "800 cm",
+   "900 cm",
+   "1,700 cm"
+  ],
+  "correct": "850 cm",
+  "explanation": "The sum is the average times the number of players: 170 x 5 = 850 cm.",
+  "subtopic": "Total from an average",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v11-q101": {
+  "prompt": "The temperature was 24 degrees at 6 a.m. It rose 2 degrees every hour. What was it at 11 a.m.?",
+  "wrong": [
+   "32 degrees",
+   "36 degrees",
+   "46 degrees"
+  ],
+  "correct": "34 degrees",
+  "explanation": "From 6 a.m. to 11 a.m. is 5 hours, and 24 + 5 x 2 = 34 degrees.",
+  "subtopic": "Steady rise",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q100": {
+  "prompt": "Parking costs PHP 40 for the first 2 hours and PHP 15 for each hour after that. How much is it for 5 hours?",
+  "wrong": [
+   "PHP 75",
+   "PHP 80",
+   "PHP 115"
+  ],
+  "correct": "PHP 85",
+  "explanation": "Three hours are charged at PHP 15: 40 + 45 = PHP 85.",
+  "subtopic": "Parking fee",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v14-q100": {
+  "prompt": "Gina has 42 stickers. She gives 8 stickers to each of 4 friends. How many does she have left?",
+  "wrong": [
+   "8",
+   "14",
+   "34"
+  ],
+  "correct": "10",
+  "explanation": "She gives away 8 x 4 = 32 stickers, and 42 - 32 = 10.",
+  "subtopic": "Giving away",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v20-q102": {
+  "prompt": "Lita is 5th in a line of 12 people. How many people are behind her?",
+  "wrong": [
+   "6",
+   "8",
+   "17"
+  ],
+  "correct": "7",
+  "explanation": "Five people are at or before Lita's place, and 12 - 5 = 7.",
+  "subtopic": "Place in line",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v08-q099": {
+  "prompt": "A bottle of water costs ₱18. Ben buys 3 bottles and pays with a ₱100 bill. How much change does he get?",
+  "wrong": [
+   "₱36",
+   "₱54",
+   "₱82"
+  ],
+  "correct": "₱46",
+  "explanation": "Three bottles cost ₱54, and 100 - 54 = ₱46.",
+  "subtopic": "Change from a bill",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v09-q099": {
+  "prompt": "A jeepney has 16 passengers. At a stop, 5 get off and 8 get on. How many passengers does it have now?",
+  "wrong": [
+   "3",
+   "13",
+   "29"
+  ],
+  "correct": "19",
+  "explanation": "16 - 5 = 11 passengers stay, and 11 + 8 = 19.",
+  "subtopic": "Getting on and off",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v10-q099": {
+  "prompt": "A roll of tape is 30 meters long. How many 6-meter strips can be cut from 4 rolls?",
+  "wrong": [
+   "5",
+   "15",
+   "24"
+  ],
+  "correct": "20",
+  "explanation": "One roll gives 30 / 6 = 5 strips, so 4 rolls give 20.",
+  "subtopic": "Cutting strips",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q099": {
+  "prompt": "Eighteen kilos of rice are shared equally by 4 families. How much rice does each family get?",
+  "wrong": [
+   "3.5 kilos",
+   "4 kilos",
+   "4.25 kilos"
+  ],
+  "correct": "4.5 kilos",
+  "explanation": "18 / 4 = 4.5 kilos for each family.",
+  "subtopic": "Sharing rice",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v14-q099": {
+  "prompt": "A store opens at 8:30 a.m. and closes at 5:00 p.m. How long is it open each day?",
+  "wrong": [
+   "7.5 hours",
+   "9 hours",
+   "9.5 hours"
+  ],
+  "correct": "8.5 hours",
+  "explanation": "From 8:30 a.m. to 4:30 p.m. is 8 hours, and half an hour more makes 8.5.",
+  "subtopic": "Hours open",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q100": {
+  "prompt": "A family spends PHP 125 a day on food. How much does it spend on food in June?",
+  "wrong": [
+   "PHP 3,500",
+   "PHP 3,625",
+   "PHP 3,875"
+  ],
+  "correct": "PHP 3,750",
+  "explanation": "June has 30 days, and 125 x 30 = PHP 3,750.",
+  "subtopic": "Cost for a month",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v08-q100": {
+  "prompt": "A ₱200 book and a ₱50 pen are sold together for ₱215. How much does a buyer save by getting them together?",
+  "wrong": [
+   "₱15",
+   "₱45",
+   "₱65"
+  ],
+  "correct": "₱35",
+  "explanation": "Bought separately, they cost ₱250, and 250 - 215 = ₱35.",
+  "subtopic": "Bundle price",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v15-q102": {
+  "prompt": "A phone costs PHP 5,000 in Store A and PHP 5,600 in Store B. How much is saved by buying 2 phones from Store A?",
+  "wrong": [
+   "PHP 600",
+   "PHP 1,000",
+   "PHP 1,100"
+  ],
+  "correct": "PHP 1,200",
+  "explanation": "Each phone costs PHP 600 less in Store A, and 2 x 600 = PHP 1,200.",
+  "subtopic": "Comparing two stores",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v05-q119": {
+  "prompt": "A club has 1,250 members. Each month, 40 people join and 15 leave. How many members will it have after 6 months?",
+  "wrong": [
+   "1,275",
+   "1,490",
+   "1,580"
+  ],
+  "correct": "1,400",
+  "explanation": "The club gains 40 - 15 = 25 members a month, or 150 in 6 months: 1,250 + 150 = 1,400.",
+  "subtopic": "Monthly gain and loss",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v06-q105": {
+  "prompt": "Thirty percent of a number is 45. What is 50% of the same number?",
+  "wrong": [
+   "60",
+   "90",
+   "150"
+  ],
+  "correct": "75",
+  "explanation": "The number is 45 / 0.3 = 150, and half of it is 75.",
+  "subtopic": "From one percent to another",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v12-q107": {
+  "prompt": "A help desk aims to answer 90% of its calls within a minute. It did so for 255 of 300 calls. How many more were needed to meet the goal?",
+  "wrong": [
+   "5",
+   "10",
+   "30"
+  ],
+  "correct": "15",
+  "explanation": "90% of 300 is 270, and 270 - 255 = 15.",
+  "subtopic": "Short of a goal",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q107": {
+  "prompt": "An office got 320 complaints in May. Each month after that, it got half as many as the month before. In which month did the number first fall below 50?",
+  "wrong": [
+   "July",
+   "September",
+   "October"
+  ],
+  "correct": "August",
+  "explanation": "June had 160, July had 80, and August had 40.",
+  "subtopic": "Halving each month",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v08-q109": {
+  "prompt": "Ben borrows ₱12,000 and pays back ₱1,100 a month for 12 months. The extra amount he pays is what percent of the loan?",
+  "wrong": [
+   "9%",
+   "12%",
+   "110%"
+  ],
+  "correct": "10%",
+  "explanation": "He pays ₱13,200, which is ₱1,200 more than the loan. 1,200 / 12,000 = 10%.",
+  "subtopic": "Cost of a loan",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q105": {
+  "prompt": "Carla splits PHP 24,000 between an account that pays 4% a year and one that pays 6%. She earns PHP 1,160 in one year. How much is in the 4% account?",
+  "wrong": [
+   "PHP 10,000",
+   "PHP 11,600",
+   "PHP 12,000"
+  ],
+  "correct": "PHP 14,000",
+  "explanation": "At 6%, all of it would earn PHP 1,440. Each peso in the 4% account earns 0.02 less, and 280 / 0.02 = PHP 14,000.",
+  "subtopic": "Two accounts",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v15-q106": {
+  "prompt": "A fund of PHP 25,000 earns PHP 900 a year and pays out PHP 1,500 a year. After how many years will it be down to PHP 19,000?",
+  "wrong": [
+   "4 years",
+   "6 years",
+   "8 years"
+  ],
+  "correct": "10 years",
+  "explanation": "The fund loses 1,500 - 900 = PHP 600 a year, and 6,000 / 600 = 10 years.",
+  "subtopic": "Shrinking fund",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q106": {
+  "prompt": "A late charge is PHP 500 plus 3% of the unpaid bill. Leo's late charge is PHP 860. How much is his unpaid bill?",
+  "wrong": [
+   "PHP 10,800",
+   "PHP 17,200",
+   "PHP 28,700"
+  ],
+  "correct": "PHP 12,000",
+  "explanation": "The 3% part is 860 - 500 = PHP 360, and 360 / 0.03 = PHP 12,000.",
+  "subtopic": "Late charge",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v11-q111": {
+  "prompt": "A ₱36,000 laptop is paid for in 12 equal monthly payments with no interest. After 5 payments, how much is still owed?",
+  "wrong": [
+   "₱15,000",
+   "₱18,000",
+   "₱24,000"
+  ],
+  "correct": "₱21,000",
+  "explanation": "Each payment is ₱3,000, and 7 payments are left: 7 x 3,000 = ₱21,000.",
+  "subtopic": "Balance after payments",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v07-q115": {
+  "prompt": "The average of five numbers is 20. One number is 40, and the other four are equal. What is each of the four?",
+  "wrong": [
+   "10",
+   "12",
+   "16"
+  ],
+  "correct": "15",
+  "explanation": "The five numbers add up to 100. The other four add up to 60, and 60 / 4 = 15.",
+  "subtopic": "Four equal numbers",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v08-q113": {
+  "prompt": "To pass a 50-item test, a trainee needs 80% correct. She got 27 of the first 35 items right. How many of the last 15 must she get right?",
+  "wrong": [
+   "10",
+   "12",
+   "14"
+  ],
+  "correct": "13",
+  "explanation": "She needs 80% of 50, or 40 items, and 40 - 27 = 13.",
+  "subtopic": "Score needed to pass",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v02-q117": {
+  "prompt": "Worker A packs a box every 6 minutes, and Worker B packs one every 10 minutes. They start at 8:00 a.m. When will they have packed 40 boxes in all?",
+  "wrong": [
+   "10:00 a.m.",
+   "10:40 a.m.",
+   "11:00 a.m."
+  ],
+  "correct": "10:30 a.m.",
+  "explanation": "In 30 minutes they pack 5 + 3 = 8 boxes. Forty boxes take 5 x 30 = 150 minutes, or 2 hours 30 minutes.",
+  "subtopic": "Time to a joint total",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v02-q106": {
+  "prompt": "Four clerks sort 60 boxes in a day. At the same rate, how many clerks are needed to sort 150 boxes in a day?",
+  "wrong": [
+   "8",
+   "12",
+   "15"
+  ],
+  "correct": "10",
+  "explanation": "Each clerk sorts 60 / 4 = 15 boxes a day, and 150 / 15 = 10.",
+  "subtopic": "Workers for a bigger job",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v05-q102": {
+  "prompt": "A job takes 15 hours. A worker spends 4 hours on it each day for 3 days. How many hours of work are left?",
+  "wrong": [
+   "2",
+   "5",
+   "8"
+  ],
+  "correct": "3",
+  "explanation": "The worker has done 4 x 3 = 12 hours, and 15 - 12 = 3.",
+  "subtopic": "Hours left",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v15-q109": {
+  "prompt": "A gate needs 5 guards at all times from 6:00 a.m. to 10:00 p.m. Each guard works 8 hours a day. How many guards are needed each day?",
+  "wrong": [
+   "8",
+   "12",
+   "15"
+  ],
+  "correct": "10",
+  "explanation": "The gate is open for 16 hours, or two 8-hour shifts. Two shifts of 5 guards need 10.",
+  "subtopic": "Workers for all shifts",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v06-q104": {
+  "prompt": "Seven clerks processed 840 forms in all. Six of them processed 110 each. How many did the seventh process?",
+  "wrong": [
+   "120",
+   "150",
+   "190"
+  ],
+  "correct": "180",
+  "explanation": "Six clerks processed 6 x 110 = 660 forms, and 840 - 660 = 180.",
+  "subtopic": "The seventh clerk",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v06-q116": {
+  "prompt": "A price of PHP 5,600 already includes 12% tax. The store takes off the tax and then gives a 10% discount. How much does the buyer pay?",
+  "wrong": [
+   "PHP 4,368",
+   "PHP 4,435",
+   "PHP 5,040"
+  ],
+  "correct": "PHP 4,500",
+  "explanation": "The price before tax is 5,600 / 1.12 = PHP 5,000. Taking off 10% leaves PHP 4,500.",
+  "subtopic": "Tax off, then discount",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v08-q114": {
+  "prompt": "A device costs ₱2,400 in cash. On installment, it costs ₱480 at once and ₱200 a month for 12 months. By what percent is the installment price higher?",
+  "wrong": [
+   "12%",
+   "16.7%",
+   "25%"
+  ],
+  "correct": "20%",
+  "explanation": "The installment price is 480 + 2,400 = ₱2,880. That is ₱480 more, and 480 / 2,400 = 20%.",
+  "subtopic": "Cash or installment",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v15-q112": {
+  "prompt": "A store's member card costs PHP 350 and gives 10% off. How much must a member buy for the discount to equal the cost of the card?",
+  "wrong": [
+   "PHP 385",
+   "PHP 3,150",
+   "PHP 3,850"
+  ],
+  "correct": "PHP 3,500",
+  "explanation": "10% of the amount bought must be PHP 350, and 350 / 0.1 = PHP 3,500.",
+  "subtopic": "Paying back a fee",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v10-q106": {
+  "prompt": "A store bought 50 shirts for ₱6,000 in all. It sold 30 of them at ₱200 each. At what price must it sell each of the rest to gain ₱3,000 in all?",
+  "wrong": [
+   "₱120",
+   "₱140",
+   "₱180"
+  ],
+  "correct": "₱150",
+  "explanation": "It needs ₱9,000 in sales and already has ₱6,000. The other 20 shirts must bring in ₱3,000, or ₱150 each.",
+  "subtopic": "Price of the rest",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q112": {
+  "prompt": "A seller gains PHP 40 on each umbrella and PHP 65 on each raincoat. She sells 12 umbrellas and gains PHP 1,000 in all. How many raincoats does she sell?",
+  "wrong": [
+   "6",
+   "7",
+   "10"
+  ],
+  "correct": "8",
+  "explanation": "The umbrellas bring in 12 x 40 = PHP 480. The other PHP 520 comes from 520 / 65 = 8 raincoats.",
+  "subtopic": "Two kinds of gain",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v07-q104": {
+  "prompt": "A cup that costs PHP 80 to make sells for PHP 100. The cost rises to PHP 90. What price keeps the gain at the same percent of cost?",
+  "wrong": [
+   "PHP 110",
+   "PHP 115",
+   "PHP 120"
+  ],
+  "correct": "PHP 112.50",
+  "explanation": "The gain is 20 / 80 = 25% of cost, and 90 x 1.25 = PHP 112.50.",
+  "subtopic": "Keeping the same rate of gain",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v11-q114": {
+  "prompt": "One-third of the 12 markers in a box are black. How many black markers must be added to make the chance of picking black 1/2?",
+  "wrong": [
+   "2",
+   "3",
+   "6"
+  ],
+  "correct": "4",
+  "explanation": "There are 4 black markers and 8 others. Adding 4 makes 8 black and 8 others.",
+  "subtopic": "Changing the chance",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q110": {
+  "prompt": "A spinner has 8 equal parts numbered 1 to 8. In 40 spins, about how many times should it stop on 7 or 8?",
+  "wrong": [
+   "5",
+   "7",
+   "8"
+  ],
+  "correct": "10",
+  "explanation": "The chance is 2/8, or 1/4, and one-fourth of 40 is 10.",
+  "subtopic": "Expected number",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q113": {
+  "prompt": "Two coins are tossed. What is the probability of getting one head and one tail?",
+  "wrong": [
+   "1/4",
+   "1/3",
+   "3/4"
+  ],
+  "correct": "1/2",
+  "explanation": "The four equal results are HH, HT, TH, and TT. Two of them have one head and one tail.",
+  "subtopic": "Two coins",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q113": {
+  "prompt": "One letter is picked at random from the word PAMPANGA. What is the probability that it is a vowel?",
+  "wrong": [
+   "1/3",
+   "2/5",
+   "5/8"
+  ],
+  "correct": "3/8",
+  "explanation": "The word has 8 letters, and 3 of them are vowels, all A.",
+  "subtopic": "Letter from a word",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v08-q117": {
+  "prompt": "Of 80 applicants, 45 are women and 50 are college graduates. What is the smallest possible number of women graduates?",
+  "wrong": [
+   "5",
+   "30",
+   "45"
+  ],
+  "correct": "15",
+  "explanation": "There are 35 men. Even if all 35 are graduates, the other 50 - 35 = 15 graduates must be women.",
+  "subtopic": "Smallest overlap",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v07-q102": {
+  "prompt": "An elevator goes up 3 floors every 10 seconds. How long does it take to go up 12 floors?",
+  "wrong": [
+   "30 seconds",
+   "36 seconds",
+   "120 seconds"
+  ],
+  "correct": "40 seconds",
+  "explanation": "12 floors is 4 times 3 floors, and 4 x 10 = 40 seconds.",
+  "subtopic": "Elevator",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v08-q103": {
+  "prompt": "A car's meter reads 24,580 km before a trip and 24,815 km after it. How long is the trip?",
+  "wrong": [
+   "135 km",
+   "225 km",
+   "245 km"
+  ],
+  "correct": "235 km",
+  "explanation": "Subtract the first reading from the second: 24,815 - 24,580 = 235 km.",
+  "subtopic": "Distance from a meter",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v11-q112": {
+  "prompt": "How many whole numbers from 1 to 100 can be divided evenly by 7?",
+  "wrong": [
+   "12",
+   "13",
+   "15"
+  ],
+  "correct": "14",
+  "explanation": "7 x 14 = 98 is the last one, so there are 14.",
+  "subtopic": "Counting multiples",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v15-q111": {
+  "prompt": "Two whole numbers add up to 14, and their product is 48. What is the larger number?",
+  "wrong": [
+   "6",
+   "12",
+   "16"
+  ],
+  "correct": "8",
+  "explanation": "6 + 8 = 14 and 6 x 8 = 48, so the larger number is 8.",
+  "subtopic": "Sum and product",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v15-q107": {
+  "prompt": "A rectangular lot has a wall along one of its 18-m sides. The other three sides need 58 m of fence in all. How wide is the lot?",
+  "wrong": [
+   "11 m",
+   "29 m",
+   "40 m"
+  ],
+  "correct": "20 m",
+  "explanation": "One 18-m side needs fence. The two widths need 58 - 18 = 40 m, or 20 m each.",
+  "subtopic": "Fence on three sides",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q116": {
+  "prompt": "PHP 55,000 is split between two funds. One gains 20%, and the other loses 10%. Together they are now worth PHP 57,000. How much was put in the fund that gained?",
+  "wrong": [
+   "PHP 20,000",
+   "PHP 22,500",
+   "PHP 30,000"
+  ],
+  "correct": "PHP 25,000",
+  "explanation": "PHP 25,000 becomes 30,000, and the other PHP 30,000 becomes 27,000. The total is PHP 57,000.",
+  "subtopic": "Two funds",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v20-q115": {
+  "prompt": "A salary rises by 10% each year. After how many raises is it first more than 40% above its starting amount?",
+  "wrong": [
+   "2",
+   "3",
+   "5"
+  ],
+  "correct": "4",
+  "explanation": "The salary becomes 1.1, 1.21, 1.331, and then 1.4641 times the first amount. The fourth raise is the first to pass 1.4.",
+  "subtopic": "Yearly raises",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v12-q115": {
+  "prompt": "The number of users of a service triples every year. It has 8,100 users now. How many did it have 3 years ago?",
+  "wrong": [
+   "270",
+   "900",
+   "2,700"
+  ],
+  "correct": "300",
+  "explanation": "Divide by 3 three times: 8,100, 2,700, 900, 300.",
+  "subtopic": "Tripling each year",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v18-q116": {
+  "prompt": "In a town of 40,000 people, 55% are adults. Of the adults, 40% are over 50. How many people are over 50?",
+  "wrong": [
+   "8,000",
+   "13,200",
+   "16,000"
+  ],
+  "correct": "8,800",
+  "explanation": "There are 0.55 x 40,000 = 22,000 adults, and 40% of 22,000 is 8,800.",
+  "subtopic": "Part of a part",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v05-q104": {
+  "prompt": "An agent may take PHP 6,000 a month or 5% of sales. How much must the sales be for the 5% to pay PHP 2,000 more than the fixed amount?",
+  "wrong": [
+   "PHP 80,000",
+   "PHP 120,000",
+   "PHP 400,000"
+  ],
+  "correct": "PHP 160,000",
+  "explanation": "The 5% must equal PHP 8,000, and 8,000 / 0.05 = PHP 160,000.",
+  "subtopic": "Fixed pay or commission",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v10-q117": {
+  "prompt": "A 40-liter tank is half full of a drink that is 30% juice. It is filled up with water, and then 10 liters are drained. How much pure juice is left in the tank?",
+  "wrong": [
+   "1.5 liters",
+   "3 liters",
+   "4 liters"
+  ],
+  "correct": "4.5 liters",
+  "explanation": "The tank has 0.3 x 20 = 6 liters of juice. Draining 10 of 40 liters removes one-fourth of it, which leaves 4.5.",
+  "subtopic": "Watered down, then drained",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v04-q117": {
+  "prompt": "Fresh fruit is 80% water. When 10 kg of it is dried, only 2.5 kg is left. What percent of the dried fruit is water?",
+  "wrong": [
+   "25%",
+   "32%",
+   "55%"
+  ],
+  "correct": "20%",
+  "explanation": "The fruit has 2 kg that is not water. In 2.5 kg of dried fruit, 0.5 kg is water, and 0.5 / 2.5 = 20%.",
+  "subtopic": "Dried fruit",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v12-q109": {
+  "prompt": "Nine liters of syrup are mixed with 27 liters of water. How much water is needed for 5 liters of syrup to make the same mix?",
+  "wrong": [
+   "12 liters",
+   "14 liters",
+   "23 liters"
+  ],
+  "correct": "15 liters",
+  "explanation": "The mix uses 27 / 9 = 3 liters of water for each liter of syrup, and 5 x 3 = 15.",
+  "subtopic": "Keeping the same mix",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v14-q109": {
+  "prompt": "A fish tank holds 80 liters. Each week, a quarter of the water is replaced with fresh water. How much fresh water is used in 6 weeks?",
+  "wrong": [
+   "20 liters",
+   "80 liters",
+   "100 liters"
+  ],
+  "correct": "120 liters",
+  "explanation": "A quarter of 80 is 20 liters, and 20 x 6 = 120 liters.",
+  "subtopic": "Weekly water change",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v20-q114": {
+  "prompt": "A truck can carry 1,500 kg. It has 25 bags of 40 kg each and 15 bags of 25 kg each. How many more 25-kg bags can it carry?",
+  "wrong": [
+   "3",
+   "4",
+   "6"
+  ],
+  "correct": "5",
+  "explanation": "The load is 1,000 + 375 = 1,375 kg. That leaves 125 kg, or 5 bags of 25 kg.",
+  "subtopic": "Room for more",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v05-q100": {
+  "prompt": "A seminar has 240 participants in groups of 8. Each group needs one facilitator. How many facilitators are needed?",
+  "wrong": [
+   "24",
+   "28",
+   "32"
+  ],
+  "correct": "30",
+  "explanation": "240 / 8 = 30 groups, with one facilitator each.",
+  "subtopic": "One for each group",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v14-q103": {
+  "prompt": "Every 15th customer of a store gets a free bag. How many free bags are given to the first 450 customers?",
+  "wrong": [
+   "15",
+   "35",
+   "45"
+  ],
+  "correct": "30",
+  "explanation": "450 / 15 = 30, so 30 customers get a free bag.",
+  "subtopic": "Every 15th customer",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v09-q104": {
+  "prompt": "A ₱72,000 budget is for one year, from January to December. By the end of March, ₱27,000 has been spent. How much is left for each of the other months?",
+  "wrong": [
+   "₱3,750",
+   "₱4,500",
+   "₱6,000"
+  ],
+  "correct": "₱5,000",
+  "explanation": "₱45,000 is left for 9 months, and 45,000 / 9 = ₱5,000.",
+  "subtopic": "Monthly amount left",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v08-q104": {
+  "prompt": "A project has spent ₱19,200, which is 40% of its budget. How much of the budget is left?",
+  "wrong": [
+   "₱11,520",
+   "₱30,720",
+   "₱48,000"
+  ],
+  "correct": "₱28,800",
+  "explanation": "The budget is 19,200 / 0.4 = ₱48,000, and 48,000 - 19,200 = ₱28,800.",
+  "subtopic": "Rest of the budget",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v01-q119": {
+  "prompt": "A team has 216 records to check. It checks 15 an hour for the first 4 hours and then 13 an hour. How long does it take in all?",
+  "wrong": [
+   "12 hours",
+   "14 hours",
+   "15 hours"
+  ],
+  "correct": "16 hours",
+  "explanation": "It checks 60 records in 4 hours. The other 156 take 156 / 13 = 12 hours, and 4 + 12 = 16.",
+  "subtopic": "Two speeds of work",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v05-q109": {
+  "prompt": "A photocopier is set to make 225 copies, but it stops after 148. How many copies are still to be made?",
+  "wrong": [
+   "67",
+   "73",
+   "83"
+  ],
+  "correct": "77",
+  "explanation": "225 - 148 = 77 copies are still to be made.",
+  "subtopic": "Copies still to make",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v10-q100": {
+  "prompt": "Nena's watch is 7 minutes slow. It shows 8:35 a.m. What is the correct time?",
+  "wrong": [
+   "8:28 a.m.",
+   "8:32 a.m.",
+   "8:40 a.m."
+  ],
+  "correct": "8:42 a.m.",
+  "explanation": "A slow watch is behind the correct time, so add 7 minutes: 8:42 a.m.",
+  "subtopic": "Slow watch",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v15-q105": {
+  "prompt": "Five judges each give a score from 1 to 10. The average is 8.4. What is the lowest score that any one judge could have given?",
+  "wrong": [
+   "1",
+   "4",
+   "6"
+  ],
+  "correct": "2",
+  "explanation": "The scores add up to 8.4 x 5 = 42. If four judges gave 10, the fifth gave 42 - 40 = 2.",
+  "subtopic": "Lowest possible score",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v02-q111": {
+  "prompt": "A test has 40 items worth 2 points each and 20 items worth 1 point each. Lito gets 36 of the 2-point items and 12 of the 1-point items right. What percent of the points does he get?",
+  "wrong": [
+   "80%",
+   "82%",
+   "90%"
+  ],
+  "correct": "84%",
+  "explanation": "He gets 72 + 12 = 84 points out of 80 + 20 = 100.",
+  "subtopic": "Items with different points",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ }
+}

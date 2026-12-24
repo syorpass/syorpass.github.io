@@ -1,0 +1,603 @@
+{
+ "v04-q007": {
+  "prompt": "What is the highest administrative fine that RA 6713 allows for a violation?",
+  "wrong": [
+   "One month's salary",
+   "Three months' salary",
+   "One year's salary"
+  ],
+  "correct": "Six months' salary",
+  "explanation": "Section 11(a) allows a fine of up to the equivalent of six months' salary, suspension of up to one year, or removal, depending on how serious the offense is.",
+  "subtopic": "Administrative fine",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 11(a)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v13-q007": {
+  "prompt": "Two government employees sit on the Committee on Awards created by RA 6713. Who appoints them?",
+  "wrong": [
+   "The Ombudsman",
+   "The Chairman of the Civil Service Commission",
+   "The Speaker of the House"
+  ],
+  "correct": "The President",
+  "explanation": "Section 6 says the two government employees on the Committee are appointed by the President. The Ombudsman and the Civil Service Commission Chairman are its Co-Chairmen.",
+  "subtopic": "Members of the Committee on Awards",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 6",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v02-q009": {
+  "prompt": "A newspaper gets a copy of a governor's filed SALN and reports its contents to its readers. How does RA 6713 treat this use?",
+  "wrong": [
+   "It is prohibited, because a newspaper is a business",
+   "It is allowed, but only with the governor's written consent",
+   "It is prohibited until the governor leaves office"
+  ],
+  "correct": "It is allowed, because news media may report it to the public",
+  "explanation": "Section 8(D) bans the use of a SALN for a commercial purpose other than by news and communications media for dissemination to the general public.",
+  "subtopic": "News use of SALNs",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(D)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v04-q009": {
+  "prompt": "An official lists her car and jewelry in her SALN. Which value does RA 6713 require for personal property?",
+  "wrong": [
+   "Current market value",
+   "Assessed value",
+   "Insured value"
+  ],
+  "correct": "Acquisition cost",
+  "explanation": "Section 8(A) asks for the acquisition cost of personal property. Assessed value and current fair market value are asked only for real property.",
+  "subtopic": "Personal property in the SALN",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(A)(b)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v19-q008": {
+  "prompt": "The Civil Service Commission finds that a violation of RA 6713 should also be tried as a crime. What does the Act direct it to do?",
+  "wrong": [
+   "Try the criminal case itself",
+   "Close its administrative case first",
+   "Ask Congress to approve the filing"
+  ],
+  "correct": "Send the case to the proper authorities",
+  "explanation": "Section 12 directs the Commission to transmit all cases for prosecution arising from violations of the Act to the proper authorities for appropriate action. It does not try criminal cases itself.",
+  "subtopic": "Cases for prosecution",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 12",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v08-q008": {
+  "prompt": "A resident sends a request to a city office by e-mail, not by letter. Does the fifteen-working-day rule of RA 6713 cover it?",
+  "wrong": [
+   "No, because the rule covers only signed letters",
+   "Yes, but only if the resident also visits the office",
+   "No, because e-mail must be answered within one day"
+  ],
+  "correct": "Yes, because the rule covers other means of communication",
+  "explanation": "Section 5(a) covers letters, telegrams, or other means of communications sent by the public.",
+  "subtopic": "Requests sent by e-mail",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 5(a)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v16-q008": {
+  "prompt": "A trial court clerk is nominated for an award under RA 6713. May she receive one?",
+  "wrong": [
+   "No, because the awards are only for executive offices",
+   "No, because only the Supreme Court may reward court staff",
+   "Yes, but only if her judge is also nominated"
+  ],
+  "correct": "Yes, because the awards cover all branches of government",
+  "explanation": "Section 6 directs the Committee to review the performance of public officials and employees in all the branches and agencies of Government.",
+  "subtopic": "Awards for court employees",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 6",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v08-q009": {
+  "prompt": "In what form must officials submit their SALN under RA 6713?",
+  "wrong": [
+   "Certified by an accountant",
+   "Signed by two co-workers",
+   "Approved by the office head"
+  ],
+  "correct": "Under oath",
+  "explanation": "Section 8 requires declarations under oath of assets, liabilities, net worth, and financial and business interests. It does not require an accountant, a witness, or an approval.",
+  "subtopic": "SALN under oath",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v14-q008": {
+  "prompt": "Which office does RA 6713 tell to make the rules on reporting gifts from foreign governments?",
+  "wrong": [
+   "The Civil Service Commission",
+   "The Department of Foreign Affairs",
+   "The Commission on Audit"
+  ],
+  "correct": "The Office of the Ombudsman",
+  "explanation": "Section 7(d) says the Ombudsman shall prescribe the regulations needed for the rule on gifts, including reporting and disclosure requirements.",
+  "subtopic": "Rules on foreign gifts",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 7(d)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v11-q007": {
+  "prompt": "Officials who file a SALN under RA 6713 must file a second sworn document with it. Which one?",
+  "wrong": [
+   "A copy of the latest income tax return",
+   "A list of all gifts received during the year",
+   "A medical certificate from a government doctor"
+  ],
+  "correct": "A disclosure of business interests and financial connections",
+  "explanation": "Section 8(A) requires two documents: the Statement of Assets, Liabilities and Net Worth, and a Disclosure of Business Interests and Financial Connections.",
+  "subtopic": "Disclosure of business interests",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(A)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v04-q010": {
+  "prompt": "A retired nurse wants to give free volunteer service to a public hospital. Which body does RA 6713 authorize to issue guidelines for such volunteers?",
+  "wrong": [
+   "The Office of the Ombudsman",
+   "The Department of Labor and Employment",
+   "The Committee on Awards"
+  ],
+  "correct": "The Civil Service Commission",
+  "explanation": "Section 12 lets the Civil Service Commission issue the rules for the Act, including guidelines for people who give free voluntary service to the Government.",
+  "subtopic": "Volunteers in government",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 12",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v09-q008": {
+  "prompt": "A cashier handles large sums daily and has never had a shortage. Why may the nature of her job itself help her win an award under RA 6713?",
+  "wrong": [
+   "The Committee ranks nominees by the amount of money they handle",
+   "The Committee gives extra points to employees in finance units",
+   "The Committee favors jobs that deal with the public every day"
+  ],
+  "correct": "The Committee weighs the temptations that come with the work",
+  "explanation": "Section 6 lists the factors for awards, among them the risks or temptations inherent in the work.",
+  "subtopic": "Factors for awards",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 6",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v12-q009": {
+  "prompt": "A permit applicant lets the permit officer use his car for six months, free of charge. How does RA 6713 treat this?",
+  "wrong": [
+   "It is allowed, because the car will be returned",
+   "It is allowed, because no money changed hands",
+   "It is prohibited only if the officer pays rent"
+  ],
+  "correct": "It is a prohibited loan, even though it is free",
+  "explanation": "Section 3(e) says \"loan\" covers commodatum, which is lending a thing for free use. Section 7(d) bars officials from accepting a loan from a person with business before their office.",
+  "subtopic": "Free use of property as a loan",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Sections 3(e) and 7(d)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v11-q009": {
+  "prompt": "A Senate committee gives a Senator a written opinion on what RA 6713 means. Whose approval does the opinion need?",
+  "wrong": [
+   "The Senate President alone",
+   "The Secretary of Justice",
+   "The Office of the Ombudsman"
+  ],
+  "correct": "A majority of the Senate",
+  "explanation": "Section 10(b) makes each opinion subject to approval by the affirmative vote of the majority of the House concerned. The Secretary of Justice approves opinions only in the Executive Department.",
+  "subtopic": "Opinions for Members of Congress",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 10(b)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v05-q009": {
+  "prompt": "Which of these must an official list as an asset in the SALN?",
+  "wrong": [
+   "A service vehicle assigned by the office",
+   "A house owned by a married brother",
+   "Next year's expected salary"
+  ],
+  "correct": "Shares of stock in a private company",
+  "explanation": "Section 8(A)(c) includes investments, cash on hand or in banks, stocks, and bonds. Office property, a brother's house, and income not yet earned are not the official's assets.",
+  "subtopic": "What counts as an asset",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(A)(c)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v20-q012": {
+  "prompt": "An agency head reads a complaint under RA 6713 and suspends the employee the same day, without asking for an answer. Which step was skipped?",
+  "wrong": [
+   "A court conviction",
+   "Approval by the Ombudsman",
+   "Payment of the fine"
+  ],
+  "correct": "Notice and a hearing",
+  "explanation": "Section 11(a) allows a penalty only after due notice and hearing by the appropriate body or agency. A court conviction is not needed for an administrative penalty.",
+  "subtopic": "Due notice and hearing",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 11(a)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v19-q010": {
+  "prompt": "A company with a pending permit treats the permit officer to a concert instead of giving him an item. Does the gift ban in RA 6713 reach this?",
+  "wrong": [
+   "No, because he brought nothing home",
+   "No, unless the ticket cost more than his daily pay",
+   "Yes, but only if he asked for the ticket"
+  ],
+  "correct": "Yes, because the ban also covers entertainment",
+  "explanation": "Section 7(d) bars officials from soliciting or accepting any gift, gratuity, favor, entertainment, loan, or anything of monetary value in connection with a transaction their office handles.",
+  "subtopic": "Entertainment as a favor",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 7(d)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v23-q007": {
+  "prompt": "An employee gives secret raid plans to the target of the raid. She earns nothing from it. Does this break the RA 6713 rule on confidential information?",
+  "wrong": [
+   "No, because she gained nothing",
+   "No, because no document was sold",
+   "Yes, but only if the plans were in writing"
+  ],
+  "correct": "Yes, because it harms the public interest",
+  "explanation": "Section 7(c) bars using or divulging confidential information either to further private interests or give undue advantage, or to prejudice the public interest. Personal gain is not required.",
+  "subtopic": "Leaks that harm the public",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 7(c)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v05-q012": {
+  "prompt": "An employee commits a very serious violation of RA 6713. No criminal case is filed. What is the heaviest penalty the agency itself may impose?",
+  "wrong": [
+   "Suspension for one year",
+   "A fine equal to six months' salary",
+   "Imprisonment for up to five years"
+  ],
+  "correct": "Removal from the service",
+  "explanation": "Section 11(a) allows a fine, suspension, or removal, depending on the gravity of the offense. Imprisonment is a criminal penalty that only a court may impose.",
+  "subtopic": "Heaviest administrative penalty",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 11(a)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v18-q010": {
+  "prompt": "An employee argues that an act is allowed because Section 7 of RA 6713 does not list it. What does the Act say about its list?",
+  "wrong": [
+   "It is complete, so any act not listed is allowed",
+   "It is a guide, and each agency writes its own list",
+   "It applies only to officials who handle public funds"
+  ],
+  "correct": "It only adds to the acts already banned by other laws",
+  "explanation": "Section 7 opens by saying its list is in addition to acts already prohibited in the Constitution and existing laws, so an act missing from the list may still be unlawful.",
+  "subtopic": "Other prohibited acts",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 7",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v03-q009": {
+  "prompt": "Which of these is one of the eight norms of conduct in Section 4 of RA 6713?",
+  "wrong": [
+   "Obedience to superiors",
+   "Loyalty to the agency",
+   "Punctuality and attendance"
+  ],
+  "correct": "Justness and sincerity",
+  "explanation": "The eight norms are commitment to public interest, professionalism, justness and sincerity, political neutrality, responsiveness to the public, nationalism and patriotism, commitment to democracy, and simple living.",
+  "subtopic": "The eight norms",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(A)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v13-q008": {
+  "prompt": "A barangay councilor says RA 6713 covers only national employees. Is he right?",
+  "wrong": [
+   "Yes, because barangay officials are elected",
+   "Yes, because he receives only an honorarium",
+   "No, but the Act covers only local officials who handle money"
+  ],
+  "correct": "No, because the Act also covers local governments",
+  "explanation": "Section 3(a) includes local governments in the term \"Government\", and Section 3(b) covers elective officials whether or not they receive compensation.",
+  "subtopic": "Coverage of local officials",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 3(a)-(b)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v06-q010": {
+  "prompt": "According to RA 6713, how should offices explain their policies and procedures to the public?",
+  "wrong": [
+   "In the exact words of the law",
+   "In Filipino only",
+   "In English and one local language"
+  ],
+  "correct": "In clear and understandable language",
+  "explanation": "Section 4(A)(e) requires offices to give information on their policies and procedures in clear and understandable language. It does not name a particular language.",
+  "subtopic": "Plain language",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 4(A)(e)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v17-q009": {
+  "prompt": "An official's shares alone cannot elect a director, but she is a party to a voting trust with other owners. What does RA 6713 consider her?",
+  "wrong": [
+   "An ordinary shareholder",
+   "A partner in a partnership",
+   "A member of the board"
+  ],
+  "correct": "A substantial stockholder",
+  "explanation": "Section 3(f) applies the term \"substantial stockholder\" to any person whose shares can elect a director and also to the parties to a voting trust.",
+  "subtopic": "Voting trust",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 3(f)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v14-q012": {
+  "prompt": "An inspector asks an applicant for a cash gift, but the applicant refuses. Did the inspector still violate RA 6713?",
+  "wrong": [
+   "No, because he received nothing",
+   "No, because the applicant did not complain",
+   "Yes, but only if he later delays the permit"
+  ],
+  "correct": "Yes, because asking is itself prohibited",
+  "explanation": "Section 7(d) says officials shall not solicit or accept any gift in the course of their duties. Soliciting alone is already a violation.",
+  "subtopic": "Asking for a favor",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 7(d)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v14-q010": {
+  "prompt": "An official's SALN lists her land, car, bank deposits, and stocks. Which required item is still missing?",
+  "wrong": [
+   "Her monthly expenses",
+   "Her past employers",
+   "Her insurance beneficiaries"
+  ],
+  "correct": "Her debts",
+  "explanation": "Section 8(A) requires real property, personal property, other assets, liabilities, and all business interests and financial connections. Debts are liabilities.",
+  "subtopic": "Contents of the SALN",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(A)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v10-q010": {
+  "prompt": "A driver hands a licensing clerk a ten-peso snack so that his papers will be moved ahead of others. Is this excused as a gift of small value?",
+  "wrong": [
+   "Yes, because its value is insignificant",
+   "Yes, unless the clerk accepts a second one",
+   "No, because clerks may never accept food"
+  ],
+  "correct": "No, because it is given in exchange for a favor",
+  "explanation": "Under Section 3(c) and (d), a small gift is excused only when it is not given in anticipation of, or in exchange for, a favor.",
+  "subtopic": "Small gift for a favor",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 3(c)-(d)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v07-q008": {
+  "prompt": "A committee of Congress reviews the SALNs of its Members under Section 10 of RA 6713. What does it check?",
+  "wrong": [
+   "Whether each asset was bought with lawful income",
+   "Whether each net worth is lower than the year before",
+   "Whether each Member has paid the right taxes"
+  ],
+  "correct": "Whether each one is on time, complete, and in proper form",
+  "explanation": "Section 10(a) asks the committees to determine whether statements were submitted on time, are complete, and are in proper form.",
+  "subtopic": "Review of filed statements",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 10(a)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v21-q011": {
+  "prompt": "To solve a conflict of interest, an official \"sells\" her shares to a friend, but he secretly agrees to return them after her term. Is this divestment under RA 6713?",
+  "wrong": [
+   "Yes, because the friend is not her relative",
+   "Yes, because her name is no longer on the shares",
+   "No, because shares may be sold only to the government"
+  ],
+  "correct": "No, because she has not completely given up the shares",
+  "explanation": "Section 3(j) defines divestment as voluntarily, completely, and actually giving up one's right to the property. A secret promise to return the shares means she still has an interest in them.",
+  "subtopic": "Complete divestment",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 3(j)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v16-q010": {
+  "prompt": "When may an official hold a job in a private company that her own office supervises?",
+  "wrong": [
+   "Only when the job is unpaid",
+   "Only when the work is done on weekends",
+   "Only when the office head agrees"
+  ],
+  "correct": "Only when a law expressly allows it",
+  "explanation": "Section 7(b)(1) bars such work during incumbency unless expressly allowed by law. Unpaid work, weekend work, or the office head's consent is not enough.",
+  "subtopic": "Posts in regulated companies",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 7(b)(1)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v23-q009": {
+  "prompt": "A city health inspector owns a restaurant that her own office licenses. She lets a manager run it. How does RA 6713 apply?",
+  "wrong": [
+   "It is allowed, because she does not run it herself",
+   "It is allowed, as long as she pays the license fees",
+   "It is prohibited only if she inspects it herself"
+  ],
+  "correct": "It is prohibited, because owning the business is enough",
+  "explanation": "Section 7(b)(1) says officials shall not own, control, manage, or accept employment in a private enterprise licensed by their office unless a law expressly allows it. Any one of these acts is enough.",
+  "subtopic": "Ownership through a manager",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 7(b)(1)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v06-q009": {
+  "wrong": [
+   "Political neutrality",
+   "Commitment to democracy",
+   "Responsiveness to the public"
+  ],
+  "correct": "Professionalism"
+ },
+ "v12-q007": {
+  "wrong": [
+   "A tax refund for the year",
+   "Double pay for the year",
+   "A lot in a government housing project"
+  ]
+ },
+ "v15-q012": {
+  "wrong": [
+   "It is allowed only if it is done after office hours and away from the workplace.",
+   "It is allowed only if the head of office is told in writing before it starts.",
+   "It is allowed only if the clients are not charged for the service."
+  ],
+  "correct": "It is allowed only if the Constitution or a law authorizes it and it does not conflict with official duties.",
+  "explanation": "Section 7(b)(2) prohibits private practice during incumbency unless authorized by the Constitution or law, and only if it will not conflict or tend to conflict with official functions."
+ },
+ "v17-q011": {
+  "prompt": "A permit officer borrows money from a company whose permit she handles. She pays it back on time, with interest. How does RA 6713 treat the loan?",
+  "wrong": [
+   "It is allowed, because she paid it back with interest",
+   "It is allowed, as long as she lists it in her SALN",
+   "It is prohibited only if the company asks for a favor"
+  ],
+  "correct": "It is prohibited, because her office regulates the company",
+  "explanation": "Section 7(d) bars officials from accepting a loan from any person in connection with an operation regulated by their office. Paying it back or listing it does not make it lawful.",
+  "subtopic": "Loan from a regulated company"
+ },
+ "v23-q010": {
+  "wrong": [
+   "Authority to open their bank deposits without a court order",
+   "Authority to audit the private businesses of their relatives",
+   "Authority to hold their salaries while a case is pending"
+  ],
+  "correct": "Authority to get documents on their finances from government agencies, including the BIR"
+ }
+}

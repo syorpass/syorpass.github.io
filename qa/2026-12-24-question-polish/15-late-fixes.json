@@ -1,0 +1,162 @@
+{
+ "v03-q008": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 8(A)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v15-q012": {
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra6713",
+   "locator": "Section 7(b)(2)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1989/ra_6713_1989.html"
+  }
+ },
+ "v20-q012": {
+  "prompt": "An agency head reads a complaint under RA 6713 and fines the employee the same day. Which step does the Act require first?",
+  "wrong": [
+   "A court conviction",
+   "Approval by the Ombudsman",
+   "Approval by the Civil Service Commission"
+  ],
+  "correct": "Notice and a hearing"
+ },
+ "v22-q106": {
+  "prompt": "A bus and a car leave a terminal at the same time and go the same way. The bus goes at 45 km/h and the car at 70 km/h. How far apart are they after 2 hours?"
+ },
+ "v05-q035": {
+  "prompt": "The residents had grown used to _____ water from the well before the pipes were laid."
+ },
+ "v02-q013": {
+  "prompt": "A company brings in toxic waste from abroad in containers marked \"recyclable\". How does RA 9003 treat this?",
+  "wrong": [
+   "It is allowed, because recyclable imports are exempt from the Act",
+   "It is allowed, as long as the waste is recycled here",
+   "It is prohibited only if the waste harms someone"
+  ],
+  "correct": "It is prohibited, because the label hides toxic waste",
+  "explanation": "Section 48(12) prohibits importing toxic wastes misrepresented as recyclable or as having recyclable content. Harm is not required.",
+  "subtopic": "Toxic waste labeled as recyclable",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9003",
+   "locator": "Section 48(12)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html"
+  }
+ },
+ "v18-q003": {
+  "prompt": "Article VI bars the use of public money to pay a priest or minister as such. Which one is an exception?",
+  "wrong": [
+   "One who runs a private school",
+   "One who leads Mass at a town fiesta",
+   "One who teaches in a seminary"
+  ],
+  "correct": "One assigned to the armed forces",
+  "explanation": "Article VI, Section 29(2) makes an exception for a priest or minister assigned to the armed forces, a penal institution, or a government orphanage or leprosarium.",
+  "subtopic": "Public money for a priest",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article VI, Section 29(2)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v22-q006": {
+  "prompt": "Mayor Villaruel won three elections in a row. She resigned during her second term, and the vice mayor finished it. She now wants to run for a fourth term in a row, saying that her resignation broke her service. Is she right under Article X, Section 8?",
+  "wrong": [
+   "Yes, because her resignation broke her service in the second term",
+   "Yes, because the vice mayor served the rest of that second term",
+   "No, because a mayor who resigns may never run for that office again"
+  ],
+  "correct": "No, because giving up the office by choice does not break her service",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "constitution",
+   "locator": "Article X, Section 8",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/consti/cons1987.html"
+  }
+ },
+ "v03-q013": {
+  "prompt": "A food plant will release treated wastewater into a river. Under the Clean Water Act (RA 9275), what must it get first?",
+  "wrong": [
+   "A business clearance from the barangay",
+   "A sanitary permit from the city health office",
+   "A water quality certificate from a private laboratory"
+  ],
+  "correct": "A discharge permit from the environment department",
+  "explanation": "Section 14 requires owners of facilities that discharge regulated effluents to secure a discharge permit. Treating the wastewater first does not remove this duty.",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra9275",
+   "locator": "Section 14",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra2004/ra_9275_2004.html"
+  }
+ },
+ "v05-q013": {
+  "wrong": [
+   "The expulsion is allowed in private colleges",
+   "The expulsion is allowed if the student handbook says so",
+   "The expulsion is not allowed until she has given birth"
+  ],
+  "correct": "The expulsion is not allowed in any school"
+ },
+ "v05-q014": {
+  "prompt": "Officers keep a suspect awake and without food for days to make him confess. Which UDHR protection does this violate most directly?"
+ },
+ "v14-q015": {
+  "prompt": "Under which office did the Indigenous Peoples' Rights Act (RA 8371) place the National Commission on Indigenous Peoples?",
+  "wrong": [
+   "The Department of Agrarian Reform",
+   "The Department of the Interior and Local Government",
+   "The Department of Social Welfare and Development"
+  ],
+  "correct": "The Office of the President",
+  "explanation": "Section 3(k) says the Commission shall be under the Office of the President and is the primary agency for the rights of indigenous peoples.",
+  "subtopic": "Where the commission belongs",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8371",
+   "locator": "Section 3(k)",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1997/ra_8371_1997.html"
+  }
+ },
+ "v16-q016": {
+  "wrong": [
+   "He must be sent back if there is a treaty",
+   "He may be sent back if the charge is serious",
+   "He may not be sent back without a court order"
+  ],
+  "correct": "He may not be sent back to that country"
+ },
+ "v14-q017": {
+  "prompt": "Which bodies does the Climate Change Act (RA 9729) make the frontline agencies in planning and carrying out climate change action plans?"
+ },
+ "v07-q019": {
+  "prompt": "Before a company may sell a new fuel additive, with which office must it be registered under the Clean Air Act (RA 8749)?",
+  "wrong": [
+   "The Department of Transportation",
+   "The Department of Trade and Industry",
+   "The Department of Environment and Natural Resources"
+  ],
+  "correct": "The Department of Energy",
+  "explanation": "Section 27 bars the import or sale of a fuel or fuel additive unless it is registered with the Department of Energy, which works with the environment department.",
+  "subtopic": "Registration of fuels",
+  "provenance": {
+   "kind": "primary_source",
+   "sourceId": "ra8749",
+   "locator": "Section 27",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://lawphil.net/statutes/repacts/ra1999/ra_8749_1999.html"
+  }
+ }
+}
