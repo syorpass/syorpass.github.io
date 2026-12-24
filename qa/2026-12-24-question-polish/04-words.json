@@ -1,0 +1,661 @@
+{
+ "v02-q121": {
+  "prompt": "BOTANY is to PLANTS as ZOOLOGY is to ____.",
+  "wrong": [
+   "stars",
+   "rocks",
+   "weather"
+  ],
+  "correct": "animals",
+  "explanation": "Botany is the study of plants, and zoology is the study of animals. The other choices belong to astronomy, geology, and meteorology.",
+  "subtopic": "Field of study",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v10-q121": {
+  "prompt": "COW is to HERD as WOLF is to _____.",
+  "wrong": [
+   "DEN",
+   "HOWL",
+   "CUB"
+  ],
+  "correct": "PACK",
+  "explanation": "A group of cows is a herd, and a group of wolves is a pack. A den is a home, a howl is a sound, and a cub is a young animal.",
+  "subtopic": "Animal and group",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q121": {
+  "prompt": "SILKWORM is to SILK as SHEEP is to _____.",
+  "wrong": [
+   "GRASS",
+   "LAMB",
+   "FLOCK"
+  ],
+  "correct": "WOOL",
+  "explanation": "Silk fiber comes from a silkworm, and wool fiber comes from a sheep. Grass is its food, a lamb is its young, and a flock is its group.",
+  "subtopic": "Animal and product",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v19-q121": {
+  "prompt": "LEOPARD is to SPOTS as TIGER is to _____.",
+  "wrong": [
+   "claws",
+   "jungle",
+   "roar"
+  ],
+  "correct": "stripes",
+  "explanation": "Spots are the markings on a leopard's coat, and stripes are the markings on a tiger's coat. The others name a body part, a home, and a sound.",
+  "subtopic": "Animal and marking",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v06-q128": {
+  "prompt": "PESO is to CENTAVO as CENTURY is to ____.",
+  "wrong": [
+   "decade",
+   "month",
+   "calendar"
+  ],
+  "correct": "year",
+  "explanation": "A peso is made of one hundred centavos, and a century is made of one hundred years. A century has only ten decades.",
+  "subtopic": "Whole and equal parts",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v08-q126": {
+  "prompt": "ILLITERATE is to READ as MUTE is to _____.",
+  "wrong": [
+   "HEAR",
+   "SEE",
+   "WRITE"
+  ],
+  "correct": "SPEAK",
+  "explanation": "An illiterate person cannot read, and a mute person cannot speak.",
+  "subtopic": "Missing ability",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v02-q123": {
+  "prompt": "BRAVE is to COURAGEOUS as HONEST is to ____.",
+  "wrong": [
+   "generous",
+   "polite",
+   "clever"
+  ],
+  "correct": "truthful",
+  "explanation": "The words in each pair mean nearly the same thing. Honest means truthful. The other choices are good traits but have different meanings.",
+  "subtopic": "Synonym analogy",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v06-q125": {
+  "prompt": "CHILLY is to FREEZING as HUNGRY is to ____.",
+  "wrong": [
+   "full",
+   "thirsty",
+   "eating"
+  ],
+  "correct": "starving",
+  "explanation": "The second word is the stronger degree of the first. Freezing is extremely chilly, and starving is extremely hungry.",
+  "subtopic": "Degree",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v10-q124": {
+  "prompt": "SURPLUS is to DEFICIT as PROFIT is to _____.",
+  "wrong": [
+   "INCOME",
+   "SALES",
+   "TAX"
+  ],
+  "correct": "LOSS",
+  "explanation": "A surplus is the opposite of a deficit, and a profit is the opposite of a loss.",
+  "subtopic": "Opposite results",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v05-q122": {
+  "prompt": "OAR is to ROWBOAT as PEDAL is to ____.",
+  "wrong": [
+   "rider",
+   "road",
+   "foot"
+  ],
+  "correct": "bicycle",
+  "explanation": "A person moves a rowboat by working the oars and a bicycle by working the pedals. The foot works the pedal, but it is not the vehicle.",
+  "subtopic": "Part that moves a vehicle",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v06-q123": {
+  "prompt": "MILK is to CHEESE as GRAPE is to ____.",
+  "wrong": [
+   "vine",
+   "seed",
+   "farm"
+  ],
+  "correct": "wine",
+  "explanation": "Milk is made into cheese, and grapes are made into wine. The vine is where the grape grows.",
+  "subtopic": "Raw material and drink",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v15-q123": {
+  "prompt": "WIDOW is to HUSBAND as ORPHAN is to _____.",
+  "wrong": [
+   "CHILDREN",
+   "GUARDIAN",
+   "SIBLINGS"
+  ],
+  "correct": "PARENTS",
+  "explanation": "A widow is a woman who has lost her husband. An orphan is a child who has lost the parents.",
+  "subtopic": "Person and loss",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v07-q128": {
+  "prompt": "SUMMIT is to MOUNTAIN as CREST is to ____.",
+  "wrong": [
+   "ocean",
+   "sand",
+   "beach"
+  ],
+  "correct": "wave",
+  "explanation": "The summit is the top of a mountain, and the crest is the top of a wave.",
+  "subtopic": "Highest part",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q126": {
+  "prompt": "TRESPASS is to LAND as PLAGIARIZE is to _____.",
+  "wrong": [
+   "LIBRARY",
+   "TEACHER",
+   "PENCIL"
+  ],
+  "correct": "WRITING",
+  "explanation": "To trespass is to enter another person's land without permission. To plagiarize is to use another person's writing without credit.",
+  "subtopic": "Wrongful act and its object",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v08-q123": {
+  "prompt": "MARATHON is to SPRINT as NOVEL is to _____.",
+  "wrong": [
+   "CHAPTER",
+   "AUTHOR",
+   "BOOKSTORE"
+  ],
+  "correct": "SHORT STORY",
+  "explanation": "A marathon is the long form and a sprint the short form of a race. A novel is the long form and a short story the short form of fiction. A chapter is only a part of a novel.",
+  "subtopic": "Longer and shorter form",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q121": {
+  "prompt": "BLINDFOLD is to SIGHT as GAG is to _____.",
+  "wrong": [
+   "MOUTH",
+   "HEARING",
+   "CLOTH"
+  ],
+  "correct": "SPEECH",
+  "explanation": "A blindfold blocks sight, and a gag blocks speech. The mouth is where a gag is placed, not what it stops.",
+  "subtopic": "Thing that blocks",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v19-q123": {
+  "prompt": "DEAFENING is to SOUND as BLINDING is to _____.",
+  "wrong": [
+   "eyes",
+   "darkness",
+   "color"
+  ],
+  "correct": "light",
+  "explanation": "A sound that is too strong is deafening, and a light that is too strong is blinding. The eyes are what the light affects.",
+  "subtopic": "Overpowering sense",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v06-q130": {
+  "prompt": "NOVICE is to EXPERIENCE as PAUPER is to ____.",
+  "wrong": [
+   "poverty",
+   "charity",
+   "hunger"
+  ],
+  "correct": "wealth",
+  "explanation": "A novice lacks experience, and a pauper lacks wealth. Poverty is what a pauper has, not what a pauper lacks.",
+  "subtopic": "Person and what is lacking",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v05-q126": {
+  "prompt": "DEHYDRATED is to WATER as BANKRUPT is to ____.",
+  "wrong": [
+   "debt",
+   "bank",
+   "court"
+  ],
+  "correct": "money",
+  "explanation": "A dehydrated person has too little water, and a bankrupt person has too little money. Debt is what a bankrupt person has too much of.",
+  "subtopic": "State and what is lacking",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v11-q128": {
+  "prompt": "AMNESIA is to MEMORY as INSOMNIA is to _____.",
+  "wrong": [
+   "DREAM",
+   "BED",
+   "FATIGUE"
+  ],
+  "correct": "SLEEP",
+  "explanation": "Amnesia is the loss of memory, and insomnia is the inability to sleep. Fatigue is a result of insomnia.",
+  "subtopic": "Condition and what is lost",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v07-q129": {
+  "prompt": "SKEPTIC is to DOUBT as OPTIMIST is to ____.",
+  "wrong": [
+   "worry",
+   "truth",
+   "luck"
+  ],
+  "correct": "hope",
+  "explanation": "A skeptic tends to doubt, and an optimist tends to hope. The tie is between a kind of person and that person's usual attitude.",
+  "subtopic": "Person and attitude",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v10-q128": {
+  "prompt": "LIBEL is to WRITTEN as SLANDER is to _____.",
+  "wrong": [
+   "FALSE",
+   "PRINTED",
+   "PUBLIC"
+  ],
+  "correct": "SPOKEN",
+  "explanation": "Libel is a damaging false statement in written form, and slander is one in spoken form. Both are false, so FALSE does not show the difference.",
+  "subtopic": "Form of the act",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q127": {
+  "prompt": "NOCTURNAL is to NIGHT as DIURNAL is to _____.",
+  "wrong": [
+   "WEEK",
+   "SLEEP",
+   "DARKNESS"
+  ],
+  "correct": "DAY",
+  "explanation": "Nocturnal animals are active at night, and diurnal animals are active during the day.",
+  "subtopic": "Time of activity",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q126": {
+  "prompt": "MEDIATOR is to DISPUTE as MECHANIC is to _____.",
+  "wrong": [
+   "GARAGE",
+   "WRENCH",
+   "DRIVER"
+  ],
+  "correct": "BREAKDOWN",
+  "explanation": "A mediator works to settle a dispute, and a mechanic works to fix a breakdown. A garage is the workplace, and a wrench is a tool.",
+  "subtopic": "Worker and what is fixed",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v20-q129": {
+  "prompt": "HERMIT is to SOLITUDE as GLUTTON is to _____.",
+  "wrong": [
+   "hunger",
+   "kitchen",
+   "diet"
+  ],
+  "correct": "food",
+  "explanation": "A hermit seeks solitude, and a glutton seeks food. A glutton keeps eating even without hunger.",
+  "subtopic": "Person and what is craved",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v14-q130": {
+  "prompt": "CROWDED is to PEOPLE as VERBOSE is to _____.",
+  "wrong": [
+   "VOICES",
+   "SPEAKERS",
+   "BOOKS"
+  ],
+  "correct": "WORDS",
+  "explanation": "A crowded place has too many people, and a verbose text has too many words. It need not have many speakers or voices.",
+  "subtopic": "Too much of something",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v18-q129": {
+  "prompt": "ZENITH is to NADIR as PEAK is to _____.",
+  "wrong": [
+   "SUMMIT",
+   "SLOPE",
+   "CLIMBER"
+  ],
+  "correct": "VALLEY",
+  "explanation": "The zenith is the highest point and the nadir the lowest. A peak is a high point of land and a valley a low one. A summit is the same as a peak.",
+  "subtopic": "Highest and lowest points",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v11-q124": {
+  "prompt": "AFFLUENT is to WEALTHY as DESTITUTE is to _____.",
+  "wrong": [
+   "GREEDY",
+   "THRIFTY",
+   "LONELY"
+  ],
+  "correct": "POOR",
+  "explanation": "Affluent means wealthy, and destitute means poor. The pairs are synonyms, not opposites.",
+  "subtopic": "Synonym analogy",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v07-q126": {
+  "prompt": "NEEDLE is to SEW as SHOVEL is to ____.",
+  "wrong": [
+   "soil",
+   "garden",
+   "plant"
+  ],
+  "correct": "dig",
+  "explanation": "A needle is used to sew, and a shovel is used to dig. Soil is what the shovel moves.",
+  "subtopic": "Tool and action",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v11-q123": {
+  "prompt": "WING is to BIRD as FIN is to _____.",
+  "wrong": [
+   "FEATHER",
+   "OCEAN",
+   "SCALE"
+  ],
+  "correct": "FISH",
+  "explanation": "A bird moves with its wings, and a fish moves with its fins.",
+  "subtopic": "Body part used to move",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q124": {
+  "prompt": "COMPLIMENT is to PLEASE as INSULT is to _____.",
+  "wrong": [
+   "FLATTER",
+   "APOLOGIZE",
+   "EXPLAIN"
+  ],
+  "correct": "OFFEND",
+  "explanation": "A compliment usually pleases a person, and an insult usually offends one. To flatter is to please, which is the opposite effect.",
+  "subtopic": "Act and its effect on a person",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v08-q130": {
+  "prompt": "BRIDGE is to RIVER as TUNNEL is to _____.",
+  "wrong": [
+   "TRAIN",
+   "ROAD",
+   "DARKNESS"
+  ],
+  "correct": "MOUNTAIN",
+  "explanation": "A bridge lets a road pass over a river, and a tunnel lets it pass through a mountain. The road is what passes, not the obstacle.",
+  "subtopic": "Passage and obstacle",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v05-q129": {
+  "wrong": [
+   "election",
+   "citizen",
+   "amendment"
+  ]
+ },
+ "v19-q128": {
+  "wrong": [
+   "power supply",
+   "safety switch",
+   "heavy demand"
+  ]
+ },
+ "v02-q129": {
+  "wrong": [
+   "unfair pay",
+   "labor union",
+   "picket sign"
+  ]
+ },
+ "v03-q129": {
+  "wrong": [
+   "reward",
+   "employer",
+   "salary"
+  ]
+ },
+ "v05-q124": {
+  "wrong": [
+   "trainer",
+   "workshop",
+   "schedule"
+  ]
+ },
+ "v01-q130": {
+  "wrong": [
+   "blank form",
+   "applicant",
+   "list of requirements"
+  ]
+ },
+ "v01-q129": {
+  "wrong": [
+   "handwriting",
+   "document",
+   "witness"
+  ]
+ },
+ "v10-q024": {
+  "prompt": "The heirs reached an AMICABLE settlement and shook hands afterward. AMICABLE means",
+  "wrong": [
+   "Quick",
+   "Legal",
+   "Temporary"
+  ],
+  "correct": "Friendly",
+  "explanation": "Amicable means friendly and without quarrel. The handshake shows good feeling; nothing says the settlement was quick or temporary.",
+  "subtopic": "Contextual meaning - amicable",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v18-q025": {
+  "prompt": "Heavy rain did not deter the volunteers, who set out for the village as planned. Deter means _____.",
+  "wrong": [
+   "soak from head to foot",
+   "divide into smaller groups",
+   "warn ahead of time"
+  ],
+  "correct": "stop by discouraging",
+  "explanation": "To deter is to keep someone from acting by causing doubt or fear. The volunteers still set out, so the rain did not discourage them.",
+  "subtopic": "Deter",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v07-q023": {
+  "prompt": "The two clinics are ADJACENT, so patients simply walk next door. ADJACENT means ____.",
+  "wrong": [
+   "Open at the same hours",
+   "Owned by the same family",
+   "Equal in size"
+  ],
+  "correct": "Right beside each other",
+  "explanation": "Adjacent means next to or adjoining. The clue is that patients only walk next door.",
+  "subtopic": "English vocabulary - adjacent",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v10-q030": {
+  "prompt": "GANID ang negosyanteng nagtago ng bigas upang maibenta ito nang mas mahal sa panahon ng bagyo. Ang GANID ay",
+  "wrong": [
+   "Matalas mag-isip",
+   "Maingat sa pera",
+   "Mabilis magalit"
+  ],
+  "correct": "Lubhang gahaman",
+  "explanation": "Ang ganid ay lubhang matakaw at gahaman. Ipinakikita ito ng pagtatago ng bigas para lamang kumita nang mas malaki habang nangangailangan ang iba.",
+  "subtopic": "Kahulugan sa konteksto - ganid",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na tanong; pinalitan noong 2026-12-24 dahil kahawig ng tanong sa ibang mock",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/ganid"
+  }
+ },
+ "v14-q030": {
+  "prompt": "Dinarayo ng mga turista ang tahanan ng bantog na pintor. Ang bantog ay _____.",
+  "wrong": [
+   "mahusay magturo",
+   "matanda na",
+   "mahirap kausapin"
+  ],
+  "correct": "kilala ng marami",
+  "explanation": "Ang bantog ay may malaganap na pagkilala, karaniwan dahil sa mahusay na nagawa. Kaya dinarayo ng mga turista ang tahanan niya.",
+  "subtopic": "Bantog",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na tanong; pinalitan noong 2026-12-24 dahil kahawig ng tanong sa ibang mock",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/bantog"
+  }
+ },
+ "v04-q027": {
+  "prompt": "Sumigaw ng SAKLOLO ang batang naipit sa baha. Ang SAKLOLO ay pinakamalapit sa ____.",
+  "wrong": [
+   "babala",
+   "paalam",
+   "reklamo"
+  ],
+  "correct": "tulong",
+  "explanation": "Ang saklolo ay pagtulong sa taong nasa panganib. Ang batang naipit sa baha ay humihingi ng tulong, hindi nagbibigay ng babala.",
+  "subtopic": "Kahulugan sa konteksto",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na tanong; pinalitan noong 2026-12-24 dahil kahawig ng tanong sa ibang mock",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/saklolo"
+  }
+ },
+ "v19-q027": {
+  "prompt": "Naghahanap ng lunas ang konseho sa paulit-ulit na pagbaha sa palengke. Ang lunas ay _____.",
+  "wrong": [
+   "sanhi",
+   "pondo",
+   "katibayan"
+  ],
+  "correct": "kalutasan",
+  "explanation": "Ang lunas ay gamot o kalutasan. Sa pangungusap, nais ng konseho na matigil ang pagbaha, kaya kalutasan ang hinahanap nito.",
+  "subtopic": "Lunas",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na tanong; pinalitan noong 2026-12-24 dahil kahawig ng tanong sa ibang mock",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/lunas"
+  }
+ },
+ "v14-q029": {
+  "prompt": "Ginawang huwaran ng ibang bayan ang malinis na palengke ng Santa Rita. Ang huwaran ay _____.",
+  "wrong": [
+   "pook na pinagtitipunan",
+   "proyektong pinopondohan",
+   "tuntuning ipinatutupad"
+  ],
+  "correct": "modelong tinutularan",
+  "explanation": "Ang huwaran ay modelo o uliran. Tinularan ng ibang bayan ang palengke ng Santa Rita dahil malinis ito.",
+  "subtopic": "Huwaran",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na tanong; pinalitan noong 2026-12-24 dahil kahawig ng tanong sa ibang mock",
+   "checkedOn": "2026-12-24",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/huwaran"
+  }
+ }
+}

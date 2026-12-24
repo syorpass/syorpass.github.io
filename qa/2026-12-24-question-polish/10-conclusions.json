@@ -1,0 +1,1917 @@
+{
+ "v13-q150": {
+  "prompt": "A box holds 4 red pens and 6 blue pens. How many must you take without looking to be sure of getting a red one?",
+  "wrong": [
+   "4",
+   "5",
+   "6"
+  ],
+  "correct": "7",
+  "explanation": "The first 6 pens could all be blue. The 7th must be red.",
+  "subtopic": "Worst case",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v14-q150": {
+  "prompt": "Twenty people join a fair in teams of at least 3. Nobody is on two teams. What is the greatest possible number of teams?",
+  "wrong": [
+   "3",
+   "5",
+   "7"
+  ],
+  "correct": "6",
+  "explanation": "Six teams need at least 18 people. Seven teams would need at least 21.",
+  "subtopic": "Greatest possible number",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v15-q150": {
+  "prompt": "A room has 13 people. Which statement must be true?",
+  "wrong": [
+   "At least one was born in January.",
+   "At least three were born in the same month.",
+   "No month has more than two birthdays."
+  ],
+  "correct": "At least two were born in the same month.",
+  "explanation": "There are only 12 months, so 13 people cannot all have different birth months.",
+  "subtopic": "Certain by counting",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q150": {
+  "prompt": "A motion passes if more than half of the 7 members vote yes. Three voted no, and everyone voted. What must be true?",
+  "wrong": [
+   "The motion failed.",
+   "The vote was tied.",
+   "A second vote is needed."
+  ],
+  "correct": "The motion passed.",
+  "explanation": "The other 4 members voted yes, and 4 is more than half of 7.",
+  "subtopic": "Majority vote",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q150": {
+  "prompt": "Folders are numbered 1 to 10. Even-numbered ones are for review, and those above 7 are urgent. How many are for review but not urgent?",
+  "wrong": [
+   "2",
+   "4",
+   "5"
+  ],
+  "correct": "3",
+  "explanation": "The even numbers that are not above 7 are 2, 4, and 6.",
+  "subtopic": "Two conditions",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v18-q150": {
+  "prompt": "Of 15 applicants, 12 passed the typing test and 9 passed the written test. What is the smallest number who could have passed both?",
+  "wrong": [
+   "3",
+   "5",
+   "9"
+  ],
+  "correct": "6",
+  "explanation": "Only 3 applicants failed the typing test, so at least 9 - 3 = 6 of those who passed the written test also passed typing.",
+  "subtopic": "Smallest overlap",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v08-q144": {
+  "prompt": "A clinic is closed on Sundays. Dr. Reyes works only when it is open, but never on Mondays. At most how many days a week does Dr. Reyes work?",
+  "wrong": [
+   "7",
+   "6",
+   "4"
+  ],
+  "correct": "5",
+  "explanation": "The clinic is open 6 days. Without Monday, 5 days are left.",
+  "subtopic": "Limits from two rules",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v09-q144": {
+  "prompt": "If the guard is absent, the gate stays locked. If the gate stays locked, deliveries go to the back door. Today no delivery went to the back door, though several came. What follows?",
+  "wrong": [
+   "The guard was absent.",
+   "The back door was locked.",
+   "The gate stayed locked."
+  ],
+  "correct": "The guard was not absent.",
+  "explanation": "Deliveries did not go to the back door, so the gate was not locked, and so the guard was not absent.",
+  "subtopic": "Contrapositive chain",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v10-q143": {
+  "prompt": "A shop gives free bags only to members and to buyers who spend at least PHP 1,000. Lila is not a member but got a free bag. If the rule was followed, what must be true?",
+  "wrong": [
+   "She spent less than PHP 1,000.",
+   "She became a member that day.",
+   "She was the only one who got a bag."
+  ],
+  "correct": "She spent at least PHP 1,000.",
+  "explanation": "There are two ways to get a bag. She is not a member, so she must have spent at least PHP 1,000.",
+  "subtopic": "Either condition",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q143": {
+  "prompt": "Rey says, 'I have never missed a flag ceremony.' Which fact would prove him wrong?",
+  "wrong": [
+   "He was late for two ceremonies this year.",
+   "He attended the ceremony this week.",
+   "Some workers often miss the ceremony."
+  ],
+  "correct": "He was absent from one ceremony last year.",
+  "explanation": "One missed ceremony is enough to show that 'never' is false. Being late is not the same as missing it.",
+  "subtopic": "Counterexample",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v14-q143": {
+  "prompt": "Every item in Box A is new. Box B has some new items and some used ones. Nena takes a used item from one of the boxes. What must be true?",
+  "wrong": [
+   "She took it from Box A.",
+   "Most items in Box B are used.",
+   "Box B now has only new items."
+  ],
+  "correct": "She took it from Box B.",
+  "explanation": "Box A has no used items, so the item came from Box B.",
+  "subtopic": "Finding the source",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v15-q143": {
+  "prompt": "A meeting needs at least 5 of its 8 members. Four are present, and two have said they cannot come. How many of the other two must arrive?",
+  "wrong": [
+   "Both",
+   "Neither",
+   "The meeting cannot be held."
+  ],
+  "correct": "At least one",
+  "explanation": "Four are present, so one more makes 5.",
+  "subtopic": "Meeting a minimum",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q143": {
+  "prompt": "Three clerks handle 60 forms a day. Their chief says six clerks would handle 120. What does the chief assume?",
+  "wrong": [
+   "The number of forms will fall next month.",
+   "The present clerks are the fastest in the agency.",
+   "Clerks prefer to work in larger groups."
+  ],
+  "correct": "New clerks will work about as fast as the present ones.",
+  "explanation": "Doubling the clerks doubles the output only if the new clerks work at about the same speed.",
+  "subtopic": "Hidden assumption",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q143": {
+  "prompt": "Mang Ben says his rooster makes the sun rise, because the sun always comes up soon after it crows. What is wrong with his reasoning?",
+  "wrong": [
+   "It relies on what most people believe.",
+   "It uses one word with two meanings.",
+   "It attacks a person instead of a claim."
+  ],
+  "correct": "It treats what comes first as the cause.",
+  "explanation": "One event coming before another does not show that it caused the other.",
+  "subtopic": "False cause",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v18-q143": {
+  "prompt": "No one on the team is both a driver and a cook. Sami is a cook, and Tess is a driver. What must be true?",
+  "wrong": [
+   "Tess is the only driver.",
+   "The team has only two members.",
+   "Everyone on the team is a driver or a cook."
+  ],
+  "correct": "Sami is not a driver.",
+  "explanation": "A cook on this team cannot be a driver, so Sami is not a driver.",
+  "subtopic": "No shared members",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v07-q141": {
+  "prompt": "A store opens only on weekdays, from 8 a.m. to 5 p.m. Ana found it open. What must be true?",
+  "wrong": [
+   "It was a Monday.",
+   "It was morning.",
+   "It was almost closing time."
+  ],
+  "correct": "It was a weekday.",
+  "explanation": "The store opens only on weekdays, so the day she found it open was a weekday.",
+  "subtopic": "Reading a schedule",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v10-q141": {
+  "prompt": "Dina is older than Karl. Karl and Leo are the same age. What must be true?",
+  "wrong": [
+   "Leo is older than Karl.",
+   "Karl is older than Dina.",
+   "Leo and Dina are the same age."
+  ],
+  "correct": "Dina is older than Leo.",
+  "explanation": "Leo is the same age as Karl, and Dina is older than Karl.",
+  "subtopic": "Comparing ages",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q141": {
+  "prompt": "An office is closed on Thursdays and weekends. It is open today, and today is not Monday. Which day could it be?",
+  "wrong": [
+   "Monday",
+   "Thursday",
+   "Sunday"
+  ],
+  "correct": "Friday",
+  "explanation": "The office is open on Fridays. Monday is ruled out, and it is closed on Thursday and Sunday.",
+  "subtopic": "Ruling out days",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v14-q141": {
+  "prompt": "Every seat on a boat is taken. Two more people want to board, and no one is getting off. What follows?",
+  "wrong": [
+   "The boat is about to leave.",
+   "Two people will be asked to get off.",
+   "The boat has more people than seats."
+  ],
+  "correct": "There are no free seats for the two.",
+  "explanation": "All the seats are taken, and none will become free.",
+  "subtopic": "Reading a situation",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v15-q141": {
+  "prompt": "A label says, 'Keep frozen.' The pack was left on a warm table overnight. What is certain?",
+  "wrong": [
+   "The food is no longer safe.",
+   "The freezer was broken.",
+   "The pack had been opened."
+  ],
+  "correct": "The label was not followed.",
+  "explanation": "A pack left on a warm table was not kept frozen. The other statements could be true but are not certain.",
+  "subtopic": "What a fact shows",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q141": {
+  "prompt": "Contract T was signed in March, two months after it was written. When was it written?",
+  "wrong": [
+   "February",
+   "April",
+   "May"
+  ],
+  "correct": "January",
+  "explanation": "Two months before March is January.",
+  "subtopic": "Counting back",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q141": {
+  "prompt": "A lamp does not light. With a new bulb in the same socket, it lights at once. What was the most likely problem?",
+  "wrong": [
+   "The power was out.",
+   "The socket was broken.",
+   "The switch was off."
+  ],
+  "correct": "The old bulb was burned out.",
+  "explanation": "Only the bulb was changed, and the lamp then worked.",
+  "subtopic": "Best explanation",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v18-q141": {
+  "prompt": "Ben is taller than everyone in his class except Tony. What must be true?",
+  "wrong": [
+   "Tony is the shortest in the class.",
+   "Ben is the tallest in the class.",
+   "Tony is taller than his teacher."
+  ],
+  "correct": "Tony is at least as tall as Ben.",
+  "explanation": "Ben is not taller than Tony, so Tony is as tall as Ben or taller.",
+  "subtopic": "Meaning of 'except'",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v19-q149": {
+  "prompt": "A farmer planted late and had a poor harvest. Which question would help most in deciding whether late planting was the cause?",
+  "wrong": [
+   "How much did the seeds cost?",
+   "How long has the farmer owned the land?",
+   "How many kinds of seeds does the store sell?"
+  ],
+  "correct": "How did nearby farms that planted on time do?",
+  "explanation": "If farms that planted on time also had poor harvests, late planting is probably not the cause.",
+  "subtopic": "Useful comparison",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v20-q149": {
+  "prompt": "A dashboard is updated every day, but its figures have not changed for two weeks. Which explanation fits both facts?",
+  "wrong": [
+   "The dashboard is updated once a month.",
+   "The daily updates stopped two weeks ago.",
+   "The dashboard was removed two weeks ago."
+  ],
+  "correct": "No new cases were recorded in those two weeks.",
+  "explanation": "Daily updates can show the same figures if there is nothing new to add. The other choices go against the first fact.",
+  "subtopic": "Explaining two facts",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v12-q142": {
+  "prompt": "A memo went to all the staff except the drivers. Nilo is on the staff and was not sent the memo. What follows?",
+  "wrong": [
+   "Nilo lost his copy.",
+   "Nilo is the only driver.",
+   "Nilo was absent that day."
+  ],
+  "correct": "Nilo is a driver.",
+  "explanation": "Only the drivers were left out, so Nilo must be one of them.",
+  "subtopic": "Meaning of 'except'",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q142": {
+  "prompt": "A bus always stops at Cubao before it reaches Quiapo. It is now at Quiapo. What must be true?",
+  "wrong": [
+   "Its next stop is Cubao.",
+   "It is running late.",
+   "Quiapo is its last stop."
+  ],
+  "correct": "It has already stopped at Cubao.",
+  "explanation": "Cubao comes before Quiapo on every trip.",
+  "subtopic": "Fixed order",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v14-q142": {
+  "prompt": "Adults pay PHP 50 for a boat ride, and children ride free. Mila paid PHP 100 for her group. How many adults were in it?",
+  "wrong": [
+   "One",
+   "Three",
+   "It cannot be known."
+  ],
+  "correct": "Two",
+  "explanation": "Only adults pay, and 100 / 50 = 2.",
+  "subtopic": "Working from a total",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v15-q142": {
+  "prompt": "Some of the vouchers on the desk are unsigned. Which statement must be true?",
+  "wrong": [
+   "At least one voucher there is signed.",
+   "Most vouchers there are unsigned.",
+   "No voucher there has been approved."
+  ],
+  "correct": "At least one voucher there is unsigned.",
+  "explanation": "'Some' means at least one. It does not tell us about the other vouchers.",
+  "subtopic": "Meaning of 'some'",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q142": {
+  "prompt": "Sample R is heavier than Sample S but lighter than Sample T. Which sample is the lightest?",
+  "wrong": [
+   "Sample R",
+   "Sample T",
+   "It cannot be known."
+  ],
+  "correct": "Sample S",
+  "explanation": "The order from heaviest to lightest is T, R, S.",
+  "subtopic": "Comparing weights",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v18-q142": {
+  "prompt": "An office closes at 5:00 p.m. but serves everyone already in line by then. Rosa joined the line at 4:50 p.m., and it is now 5:10. What should happen?",
+  "wrong": [
+   "She should come back the next day.",
+   "She should go to the front of the line.",
+   "She should pay a late fee."
+  ],
+  "correct": "She should be served.",
+  "explanation": "She was in line before 5:00 p.m., so the rule says she will be served.",
+  "subtopic": "Applying a rule",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v19-q142": {
+  "prompt": "One box has only rice, one has only corn, and one has both. The box you open has no corn. What is in it?",
+  "wrong": [
+   "Only corn",
+   "Rice and corn",
+   "It cannot be known."
+  ],
+  "correct": "Only rice",
+  "explanation": "Two of the boxes have corn, so the box without corn is the one with only rice.",
+  "subtopic": "Ruling out boxes",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v20-q142": {
+  "prompt": "Case Q was filed on a day before Case R. Case R was filed on May 10. When was Case Q filed?",
+  "wrong": [
+   "On May 10",
+   "After May 10",
+   "It cannot be known."
+  ],
+  "correct": "Before May 10",
+  "explanation": "Case Q came on an earlier day than Case R, which was filed on May 10.",
+  "subtopic": "Dates in order",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v06-q142": {
+  "prompt": "Page 2 of a form is only for married applicants. Carlo is single. What should he do?",
+  "wrong": [
+   "Fill out both pages.",
+   "Fill out page 2 only.",
+   "Ask for a new form."
+  ],
+  "correct": "Leave page 2 blank.",
+  "explanation": "Page 2 does not apply to him, because he is not married.",
+  "subtopic": "Following an instruction",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v07-q144": {
+  "prompt": "The corridor lights are off, but every other light in the building is on. Which cause can be ruled out?",
+  "wrong": [
+   "A burned-out corridor lamp",
+   "A loose wire in the corridor",
+   "A corridor switch that is off"
+  ],
+  "correct": "A power failure in the whole building",
+  "explanation": "The other lights are on, so the building has power.",
+  "subtopic": "Ruling out a cause",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v10-q144": {
+  "prompt": "A guard checks a gate at 6 a.m., 9 a.m., 12 noon, and 3 p.m. The lock was fine at noon but broken at 3 p.m. When was it broken?",
+  "wrong": [
+   "Between 6 a.m. and 9 a.m.",
+   "Between 9 a.m. and 12 noon",
+   "After 3 p.m."
+  ],
+  "correct": "Between 12 noon and 3 p.m.",
+  "explanation": "It was fine at the noon check and broken by the next one.",
+  "subtopic": "Narrowing the time",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q144": {
+  "prompt": "A freezer alarm rang ten times last month. Each time, the temperature was normal. What is the most reasonable conclusion?",
+  "wrong": [
+   "The freezer is about to break down.",
+   "The alarm will miss a real problem.",
+   "Someone left the freezer open ten times."
+  ],
+  "correct": "The alarm itself needs to be checked.",
+  "explanation": "The alarm rang when nothing was wrong, so the problem is most likely in the alarm.",
+  "subtopic": "Reasonable conclusion",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v14-q144": {
+  "prompt": "A panel has a red, a green, and a blue light. At least one is always on. Red and green are never on together. Blue is now off. What must be true?",
+  "wrong": [
+   "Red is on.",
+   "Green is on.",
+   "Red and green are both off."
+  ],
+  "correct": "Either red or green is on, but not both.",
+  "explanation": "With blue off, red or green must be on, and they cannot both be on.",
+  "subtopic": "Combining conditions",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v15-q144": {
+  "prompt": "If it rains, the game moves to the gym. If the gym is also being used, the game is cancelled. It is raining, and the gym is free. What happens?",
+  "wrong": [
+   "The game is cancelled.",
+   "The game is played outdoors.",
+   "The game is moved to another day."
+  ],
+  "correct": "The game moves to the gym.",
+  "explanation": "It is raining, so the game moves indoors, and the gym is free, so it is not cancelled.",
+  "subtopic": "Applying two rules",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q144": {
+  "prompt": "Ferries may leave only when waves are below 2 meters. Waves were 2.5 meters at 8 a.m. and dropped by half a meter every hour. At which hourly check could a ferry first leave?",
+  "wrong": [
+   "8 a.m.",
+   "9 a.m.",
+   "11 a.m."
+  ],
+  "correct": "10 a.m.",
+  "explanation": "Waves were 2 meters at 9 a.m., which is not below 2. At 10 a.m. they were 1.5 meters.",
+  "subtopic": "Rule with a limit",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v18-q144": {
+  "prompt": "At a crossing, whenever the walk signal is red, the car light is green. Each signal is always either red or green. The car light is now red. What must be true?",
+  "wrong": [
+   "The walk signal is red.",
+   "Both signals are red.",
+   "One of the signals is broken."
+  ],
+  "correct": "The walk signal is green.",
+  "explanation": "If the walk signal were red, the car light would be green. It is red, so the walk signal must be green.",
+  "subtopic": "Two linked signals",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v06-q144": {
+  "prompt": "Each of 20 volunteers got either a cap or a shirt, but not both. Twelve got caps. How many got shirts?",
+  "wrong": [
+   "10",
+   "12",
+   "32"
+  ],
+  "correct": "8",
+  "explanation": "Everyone got one of the two, so the other 20 - 12 = 8 got shirts.",
+  "subtopic": "Two groups",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v12-q145": {
+  "prompt": "Most of the volunteers are nurses, and most of the volunteers are women. Which statement must be true?",
+  "wrong": [
+   "Most of the nurses are women.",
+   "All of the women are nurses.",
+   "Some of the volunteers are men."
+  ],
+  "correct": "Some of the volunteers are women nurses.",
+  "explanation": "Two groups that are each more than half of the volunteers must share at least one person.",
+  "subtopic": "Two majorities",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q145": {
+  "prompt": "Which statement means the same as 'Not every researcher uses the software'?",
+  "wrong": [
+   "No researcher uses it.",
+   "Most researchers do not use it.",
+   "At least one researcher uses it."
+  ],
+  "correct": "At least one researcher does not use it.",
+  "explanation": "'Not every' means that there is at least one who does not.",
+  "subtopic": "Meaning of 'not every'",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v14-q145": {
+  "prompt": "If 4 volunteers move from Shelter A to Shelter B, the two will have the same number. How many more does A have now?",
+  "wrong": [
+   "4",
+   "6",
+   "12"
+  ],
+  "correct": "8",
+  "explanation": "A loses 4 and B gains 4, so the gap shrinks by 8. It becomes zero, so it was 8.",
+  "subtopic": "Equal after a move",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v15-q145": {
+  "prompt": "Ana and Ben share only one language, English. Ben and Cora share only one, Ilocano. Which statement must be true?",
+  "wrong": [
+   "Ana speaks Ilocano.",
+   "Cora speaks English.",
+   "Ana and Cora share no language."
+  ],
+  "correct": "Ben speaks both English and Ilocano.",
+  "explanation": "Ben uses English with Ana and Ilocano with Cora. Ana and Cora might share another language.",
+  "subtopic": "Shared languages",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q145": {
+  "prompt": "Each nurse works either mornings or nights. Every night nurse has a driver. Liza is a nurse with no driver. What must be true?",
+  "wrong": [
+   "Liza works nights.",
+   "Morning nurses have drivers.",
+   "Liza is the only morning nurse."
+  ],
+  "correct": "Liza works mornings.",
+  "explanation": "If she worked nights, she would have a driver. So she works mornings.",
+  "subtopic": "Two shifts",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q145": {
+  "prompt": "Only 5 of 100 portal users complained. The office says the other 95 are satisfied. What does the office assume?",
+  "wrong": [
+   "The five complaints were about one problem.",
+   "Satisfied users visit the portal more often.",
+   "The portal will soon have more users."
+  ],
+  "correct": "Users who are not satisfied would complain.",
+  "explanation": "The office treats not complaining as being satisfied. That works only if unhappy users complain.",
+  "subtopic": "Silence as approval",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v18-q145": {
+  "prompt": "A notice went to every household with a child under 7. The Lims were correctly not sent one. Which of these could be true?",
+  "wrong": [
+   "The Lims have a child aged 3.",
+   "The Lims have twins aged 6.",
+   "The Lims have a baby and a son aged 10."
+  ],
+  "correct": "The Lims have children aged 9 and 12.",
+  "explanation": "They have no child under 7. Only the first choice fits that.",
+  "subtopic": "What could be true",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v12-q151": {
+  "prompt": "The prize is in Box 2 or Box 4. If it is in Box 4, the only key is in Box 3. The only key is in Box 1. Where is the prize?",
+  "wrong": [
+   "Box 1",
+   "Box 3",
+   "Box 4"
+  ],
+  "correct": "Box 2",
+  "explanation": "The key is not in Box 3, so the prize is not in Box 4. It must be in Box 2.",
+  "subtopic": "Two linked clues",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q151": {
+  "prompt": "Payments K, L, and M are for different amounts. K is not the largest. L is neither the largest nor the smallest. What is the order from largest to smallest?",
+  "wrong": [
+   "K, L, M",
+   "L, M, K",
+   "M, K, L"
+  ],
+  "correct": "M, L, K",
+  "explanation": "L is in the middle. K is not the largest, so it is the smallest, and M is the largest.",
+  "subtopic": "Finding the order",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v15-q151": {
+  "prompt": "To delete a file, one person must ask, and a different person must approve. Rico asked, and the file was properly deleted. What must be true?",
+  "wrong": [
+   "Rico approved it.",
+   "Two people asked for it.",
+   "Rico no longer needs the file."
+  ],
+  "correct": "Someone other than Rico approved it.",
+  "explanation": "The person who approves must be different from the person who asks.",
+  "subtopic": "Two-person rule",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q151": {
+  "prompt": "Records are destroyed after 5 years unless they are part of a court case. An 8-year-old record is still properly kept. What must be true?",
+  "wrong": [
+   "It will be destroyed this year.",
+   "It was put in the wrong place.",
+   "It is a copy of another record."
+  ],
+  "correct": "It is part of a court case.",
+  "explanation": "The only reason to keep a record beyond 5 years is a court case.",
+  "subtopic": "Rule with an exception",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q151": {
+  "prompt": "An alert was read in three languages. Each of 60 people understood at least one, but no language was understood by all 60. What must be true?",
+  "wrong": [
+   "Each language was understood by 20 people.",
+   "Everyone understood at least two languages.",
+   "One language was understood by no one."
+  ],
+  "correct": "Reaching everyone took at least two languages.",
+  "explanation": "No single language reached all 60, so at least two were needed.",
+  "subtopic": "Covering a group",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v18-q151": {
+  "prompt": "Shipment P left before Shipment Q. Shipment R arrived before Shipment Q. What can be concluded from these facts alone?",
+  "wrong": [
+   "P arrived before Q.",
+   "R left before Q.",
+   "R was the first to arrive."
+  ],
+  "correct": "P was not the last to leave.",
+  "explanation": "Q left after P, so P was not the last to leave. The facts do not tell us when P arrived or when R left.",
+  "subtopic": "Limits of given facts",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v20-q150": {
+  "prompt": "A document may be marked 'final' only after two reviews. Document T has had one review and is marked 'final.' What follows?",
+  "wrong": [
+   "Document T was reviewed twice.",
+   "Document T has no mistakes.",
+   "One review is enough for Document T."
+  ],
+  "correct": "Document T was marked too early.",
+  "explanation": "The rule requires two reviews before the mark, and Document T has had only one.",
+  "subtopic": "Finding an error",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v12-q148": {
+  "prompt": "Packing takes 2 hours, and loading takes 1 hour. Loading starts only after packing ends. The truck must leave by 4:00 p.m. What is the latest time packing can start?",
+  "wrong": [
+   "12:00 noon",
+   "2:00 p.m.",
+   "3:00 p.m."
+  ],
+  "correct": "1:00 p.m.",
+  "explanation": "The two steps take 3 hours in all, and 3 hours before 4:00 p.m. is 1:00 p.m.",
+  "subtopic": "Latest starting time",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q148": {
+  "prompt": "A report needs data from both the field team and the lab. The field team finishes on Tuesday, and the lab finishes on Thursday. When can all the data be ready?",
+  "wrong": [
+   "On Monday",
+   "On Tuesday",
+   "On Wednesday"
+  ],
+  "correct": "On Thursday",
+  "explanation": "The report needs both sets of data, and the later one comes on Thursday.",
+  "subtopic": "Waiting for two inputs",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v14-q148": {
+  "prompt": "A map from last month shows that Road 1 is closed. What should a driver do before giving up on Road 1?",
+  "wrong": [
+   "Take it as open by now.",
+   "Drive there without asking.",
+   "Wait for next month's map."
+  ],
+  "correct": "Check whether it is still closed.",
+  "explanation": "The map may be out of date, so its information should be checked.",
+  "subtopic": "Old information",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v15-q148": {
+  "prompt": "A draft was changed three times. The second change only undid the first. What is still different from the original?",
+  "wrong": [
+   "Nothing",
+   "What the first change altered",
+   "What all three changes altered"
+  ],
+  "correct": "What the third change altered",
+  "explanation": "The first two changes cancel each other, so only the third one remains.",
+  "subtopic": "Tracking changes",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q148": {
+  "prompt": "Record A was filed on a Thursday. Record B was filed at least two days earlier in the same week. On which day could Record B have been filed?",
+  "wrong": [
+   "Wednesday",
+   "Thursday",
+   "Friday"
+  ],
+  "correct": "Tuesday",
+  "explanation": "Tuesday is two days before Thursday. Wednesday is only one day before it.",
+  "subtopic": "Possible day",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q148": {
+  "prompt": "Two reports give different totals for April. One was printed on May 3 and the other on May 20. What is the most likely reason?",
+  "wrong": [
+   "One printer was newer than the other.",
+   "One report was filed on a holiday.",
+   "The second report used larger type."
+  ],
+  "correct": "Late entries were added after May 3.",
+  "explanation": "Both cover the same month, so the later one probably includes entries that came in late.",
+  "subtopic": "Likely explanation",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v18-q148": {
+  "prompt": "A medicine box must be opened within 4 hours of sealing. It was sealed at 9:00 a.m. and opened at 2:00 p.m. What is certain?",
+  "wrong": [
+   "The medicine no longer works.",
+   "The box was not sealed well.",
+   "The delivery truck was slow."
+  ],
+  "correct": "The time limit was not met.",
+  "explanation": "From 9:00 a.m. to 2:00 p.m. is 5 hours, which is more than 4.",
+  "subtopic": "Checking a time limit",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v07-q154": {
+  "prompt": "Boxes P, Q, R, and S hold 1, 2, 3, and 4 coins, in some order. P has twice as many as Q. S has more than P. R has an odd number. How many coins are in R?",
+  "wrong": [
+   "One",
+   "Two",
+   "Four"
+  ],
+  "correct": "Three",
+  "explanation": "P and Q hold 2 and 1, or 4 and 2. S has more than P, so P is 2 and Q is 1. R is odd, so R is 3, and S is 4.",
+  "subtopic": "Number clues",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v12-q152": {
+  "prompt": "Q, R, S, and T each chose a different color: red, blue, green, or white. R chose white. Q chose neither red nor blue. T did not choose red. Who chose red?",
+  "wrong": [
+   "Q",
+   "R",
+   "T"
+  ],
+  "correct": "S",
+  "explanation": "R has white, Q must have green, and T must have blue. That leaves red for S.",
+  "subtopic": "Matching by elimination",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q152": {
+  "prompt": "Two of the guards H, J, K, and L work each night. H and J never work together. K works only when L works. Which pair is allowed?",
+  "wrong": [
+   "H and J",
+   "H and K",
+   "J and K"
+  ],
+  "correct": "J and L",
+  "explanation": "H and J cannot be together, and K needs L. Only J and L follows both rules.",
+  "subtopic": "Allowed pair",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v14-q152": {
+  "prompt": "Kim, Lou, Mia, and Nel each work on one day, from Monday to Thursday. Kim works two days after Lou. Nel works on Thursday. When does Mia work?",
+  "wrong": [
+   "Monday",
+   "Wednesday",
+   "Thursday"
+  ],
+  "correct": "Tuesday",
+  "explanation": "Nel has Thursday, so Lou has Monday and Kim has Wednesday. That leaves Tuesday for Mia.",
+  "subtopic": "Fitting a schedule",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q152": {
+  "prompt": "Three rooms hold files, maps, and photos. Every door has the wrong sign. The room marked 'Maps' does not hold photos. What is in the room marked 'Files'?",
+  "wrong": [
+   "Maps",
+   "Files",
+   "It cannot be known."
+  ],
+  "correct": "Photos",
+  "explanation": "The room marked 'Maps' must hold files. The room marked 'Photos' cannot hold photos, so it holds maps. The room marked 'Files' holds photos.",
+  "subtopic": "Wrong labels",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q152": {
+  "prompt": "W, X, Y, and Z share two rooms, two in each. W will not share with X. Y will not share with X. Who shares with X?",
+  "wrong": [
+   "W",
+   "Y",
+   "It cannot be known."
+  ],
+  "correct": "Z",
+  "explanation": "X cannot share with W or Y, so X shares with Z.",
+  "subtopic": "Sharing rooms",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v11-q149": {
+  "prompt": "Towns with more firefighters also have more fires. Someone says that firefighters cause fires. What is a better explanation?",
+  "wrong": [
+   "Fires are smaller in large towns.",
+   "Firefighters in small towns work longer.",
+   "Some fires are never reported."
+  ],
+  "correct": "Larger towns have more of both.",
+  "explanation": "The size of a town can raise both numbers, so neither one has to cause the other.",
+  "subtopic": "Common cause",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q149": {
+  "prompt": "Errors fell from 40 to 20 a month after a checklist was introduced. What should be checked before the checklist gets the credit?",
+  "wrong": [
+   "Whether staff liked the checklist",
+   "Whether the checklist fits on one page",
+   "Whether other offices use a checklist"
+  ],
+  "correct": "Whether the number of cases stayed the same",
+  "explanation": "If only half as many cases were handled, fewer errors would be expected even without the checklist.",
+  "subtopic": "Count or rate",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v14-q149": {
+  "prompt": "Complaints at a station fell to zero after its only complaint box was removed. What is the best conclusion?",
+  "wrong": [
+   "The service has become perfect.",
+   "The box was causing the complaints.",
+   "Riders now complain at other stations."
+  ],
+  "correct": "The count no longer shows how riders feel.",
+  "explanation": "With no box, riders cannot complain, so zero complaints does not mean that they are satisfied.",
+  "subtopic": "What a number shows",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v15-q149": {
+  "prompt": "Ten pupils who took a review class passed an exam. The owner says this proves that the class works. What information is most needed?",
+  "wrong": [
+   "How long the class has been open",
+   "Which schools the ten pupils attend",
+   "How much the ten pupils paid"
+  ],
+  "correct": "How many pupils took the class and failed",
+  "explanation": "Ten passers out of 10 and ten out of 200 mean very different things.",
+  "subtopic": "Missing information",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q149": {
+  "prompt": "A town raised its parking fee, and its traffic fell. Traffic also fell by the same share in the next town, which kept its old fee. What does this suggest?",
+  "wrong": [
+   "The fee cut traffic in both towns.",
+   "A higher fee would increase traffic.",
+   "The two towns had the same traffic."
+  ],
+  "correct": "Something other than the fee cut traffic.",
+  "explanation": "The same drop happened without a higher fee, so the fee is probably not the reason.",
+  "subtopic": "Comparison place",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q149": {
+  "prompt": "A fish seller says a new ice box cut spoilage in half. Which finding best supports this?",
+  "wrong": [
+   "The new box cost twice as much as the old one.",
+   "The seller sold more fish that month than before.",
+   "Other sellers in the market plan to buy the same box."
+  ],
+  "correct": "Fish kept in the old box that month spoiled as much as before.",
+  "explanation": "The old box showed no change in the same month, so the new box is a likely reason for the drop.",
+  "subtopic": "Supporting a claim",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v18-q149": {
+  "prompt": "After a new signal was installed, 8 of 10 people said they felt safer. The city says the crossing is now safer. What is missing?",
+  "wrong": [
+   "The names of the ten people",
+   "The price of the new signal",
+   "The date the signal was made"
+  ],
+  "correct": "A count of accidents before and after",
+  "explanation": "Feeling safer is not the same as being safer. Accident counts would show whether the crossing changed.",
+  "subtopic": "Feeling or fact",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v09-q147": {
+  "prompt": "This year, 60 of 100 users surveyed said a website was easy to use. Last year, 40 of 100 did. What must be true?",
+  "wrong": [
+   "The website was changed this year.",
+   "The same people answered both times.",
+   "Even more will say 'easy' next year."
+  ],
+  "correct": "More of those surveyed said 'easy' this year.",
+  "explanation": "Sixty is more than 40. The surveys do not tell us why the number rose or who answered.",
+  "subtopic": "Comparing two surveys",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v10-q147": {
+  "prompt": "A poll asked, 'Do you agree that our excellent library should stay open longer?' What is the main problem with this question?",
+  "wrong": [
+   "It can be answered with yes or no.",
+   "It asks about only one topic.",
+   "It uses fewer than 15 words."
+  ],
+  "correct": "Its wording pushes people to agree.",
+  "explanation": "Words such as 'do you agree' and 'excellent' lead people toward one answer.",
+  "subtopic": "Leading question",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v11-q147": {
+  "prompt": "In a survey of 120 people, 84 chose digital notices and 60 chose printed ones. How can both numbers be right?",
+  "wrong": [
+   "Some people gave no answer.",
+   "Printed notices cost less.",
+   "Digital notices are more popular."
+  ],
+  "correct": "Some people chose both.",
+  "explanation": "The two numbers add up to 144, which is more than 120, so some people were counted twice.",
+  "subtopic": "Totals above the count",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v12-q147": {
+  "prompt": "A new map was tested only by tour guides, who found it easy to use. The office says visitors will find it easy too. What is the weak point?",
+  "wrong": [
+   "Some guides may own other maps.",
+   "The map may cost more than the old one.",
+   "Guides were not asked where they live."
+  ],
+  "correct": "Guides know the area better than visitors do.",
+  "explanation": "A map can be easy for people who already know the place and still be hard for visitors.",
+  "subtopic": "Wrong test group",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q147": {
+  "prompt": "Of 140 fire extinguishers checked, 126 passed. Ten of those that failed were later repaired. How many still need action?",
+  "wrong": [
+   "10",
+   "14",
+   "24"
+  ],
+  "correct": "4",
+  "explanation": "140 - 126 = 14 failed, and 14 - 10 = 4 have not been repaired.",
+  "subtopic": "Counting what is left",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v14-q147": {
+  "prompt": "In a drill, 80% of the people on Route A and 60% of those on Route B were on time. What must you know to tell which route had more people on time?",
+  "wrong": [
+   "How long each route is",
+   "What time the drill started",
+   "How many people missed the drill"
+  ],
+  "correct": "How many people took each route",
+  "explanation": "A percentage gives a number of people only when the total is known.",
+  "subtopic": "Percent without a base",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v15-q147": {
+  "prompt": "A radio host asked listeners to call in, and 90% of the callers opposed a new road. Which group is this result most likely to miss?",
+  "wrong": [
+   "People who strongly oppose the road",
+   "People who listen to the program",
+   "People who like calling radio shows"
+  ],
+  "correct": "People with no strong opinion about it",
+  "explanation": "People who care little about the road have less reason to call.",
+  "subtopic": "Who is left out",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q147": {
+  "prompt": "Two surveys of a few hundred shoppers each found 65% and 63% support for a program. What is the best conclusion?",
+  "wrong": [
+   "Support is falling quickly.",
+   "The second survey was done badly.",
+   "Exactly 64% of shoppers support it."
+  ],
+  "correct": "The surveys gave about the same result.",
+  "explanation": "A gap of two points between small samples is normal and does not show a real change.",
+  "subtopic": "Small differences",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q147": {
+  "prompt": "In this year's drill, 171 of 225 people chose the right exit. Last year, 150 of 180 did. Which statement is supported?",
+  "wrong": [
+   "The share who chose correctly went up.",
+   "Fewer people joined the drill this year.",
+   "The same number chose correctly both times."
+  ],
+  "correct": "The share who chose correctly went down.",
+  "explanation": "This year's share is 171 / 225 = 76%. Last year's was 150 / 180, or about 83%.",
+  "subtopic": "Share or count",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v18-q147": {
+  "prompt": "Of 200 people timed at a crossing, the slowest took 28 seconds. What must be true?",
+  "wrong": [
+   "No one will ever take more than 28 seconds.",
+   "Most of the 200 took about 28 seconds.",
+   "The average time was 28 seconds."
+  ],
+  "correct": "None of the 200 took more than 28 seconds.",
+  "explanation": "The slowest time is the longest one, so all the others took 28 seconds or less.",
+  "subtopic": "Reading a maximum",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v10-q154": {
+  "prompt": "One class used a new form, and another used the old one. The class with the new form made fewer mistakes. What should be checked before the form gets the credit?",
+  "wrong": [
+   "How much paper the new form uses",
+   "How long ago the old form was made",
+   "How many copies of each form are left"
+  ],
+  "correct": "How many mistakes each class usually made before",
+  "explanation": "If the first class was already more careful, the form may not be the reason for the difference.",
+  "subtopic": "Fair starting point",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v11-q154": {
+  "prompt": "Offices could choose whether to try a new system. Those that did were faster than the rest. Why is this weak evidence for the system?",
+  "wrong": [
+   "Offices that choose to try it may report more often.",
+   "The other offices may try the system next year.",
+   "The system may be cheaper than the old one."
+  ],
+  "correct": "Offices that choose to try it may already be faster.",
+  "explanation": "If well-run offices were the ones that joined, they could be faster even without the system.",
+  "subtopic": "Self-selected groups",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q154": {
+  "prompt": "To test a flood warning, an agency asks people what they would do if they heard it. What is the main limit of this test?",
+  "wrong": [
+   "People may give more than one answer.",
+   "People may ask what the warning means.",
+   "People may have heard other warnings before."
+  ],
+  "correct": "People may not do what they say they would do.",
+  "explanation": "The test records what people say, not what they do in a real flood.",
+  "subtopic": "Words and actions",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v14-q154": {
+  "prompt": "A town wants to know whether a new map works better than the old one at night. Which pair of drills would show this best?",
+  "wrong": [
+   "New map at night and old map in daytime",
+   "New map in daytime and old map at night",
+   "New map at night and new map in daytime"
+  ],
+  "correct": "New map at night and old map at night",
+  "explanation": "Only the map should differ between the two drills, and both should be at night.",
+  "subtopic": "Matched conditions",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v15-q154": {
+  "prompt": "Kiosk users who press the audio button finish more often than those who do not. What else, besides the audio itself, could explain this?",
+  "wrong": [
+   "The audio button may be easy to see.",
+   "Some users may finish without any audio.",
+   "The kiosk may offer two languages."
+  ],
+  "correct": "Those who press it may be more patient users.",
+  "explanation": "Patient users could be more likely both to press the button and to finish.",
+  "subtopic": "Other explanation",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q154": {
+  "prompt": "A bench in the shade was measured at 9 a.m. and a bench in the sun at noon. The one in the sun was hotter. Why is this a poor test of shade?",
+  "wrong": [
+   "The readings were taken by one person.",
+   "The benches were near the same road.",
+   "The bench in the sun was hotter."
+  ],
+  "correct": "The readings were taken at different times.",
+  "explanation": "The air is usually hotter at noon than at 9 a.m., so the shade may not explain all of the difference.",
+  "subtopic": "Unequal conditions",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q154": {
+  "prompt": "One group read an alert in Filipino, and another read it in Cebuano. Each group then answered a different set of questions. Why can their scores not be compared?",
+  "wrong": [
+   "Both alerts were about the same flood.",
+   "Some people in each group scored low.",
+   "The groups had the same number of people."
+  ],
+  "correct": "One set of questions may have been harder.",
+  "explanation": "A score depends on the questions as well as on the alert, so both groups should get the same questions.",
+  "subtopic": "Unequal tests",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v18-q154": {
+  "prompt": "A longer signal was tried for one week, and near misses fell from 3 to 2. Why is this weak support for the longer signal?",
+  "wrong": [
+   "Near misses are less serious than crashes.",
+   "The signal could have been made even longer.",
+   "Some drivers may not like a longer wait."
+  ],
+  "correct": "So small a change could happen by chance.",
+  "explanation": "Counts this small go up and down from week to week without any cause.",
+  "subtopic": "Too little data",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v06-q145": {
+  "prompt": "A city will ban cars from its main street, saying shops will earn more because more people will walk there. What must be assumed?",
+  "wrong": [
+   "Most shop owners walk to work.",
+   "Cars will be banned on other streets too.",
+   "The street is the longest in the city."
+  ],
+  "correct": "People who walk there will buy from the shops.",
+  "explanation": "More walkers help the shops only if some of them buy something.",
+  "subtopic": "Program assumption",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v09-q153": {
+  "prompt": "Thefts rose after a guard left, so a manager wants to hire a new one. What does the manager assume?",
+  "wrong": [
+   "The guard who left was a thief.",
+   "New guards will ask for higher pay.",
+   "Thefts are rising in other stores too."
+  ],
+  "correct": "Losing the guard led to the rise in thefts.",
+  "explanation": "Replacing the guard helps only if the guard's absence is a reason for the thefts.",
+  "subtopic": "Hidden cause",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v11-q153": {
+  "prompt": "Sales rose by 20% after a store cut prices by 10%. The manager expects another 10% cut to raise sales by 20% again. What is assumed?",
+  "wrong": [
+   "The store earned less after the first cut than before it.",
+   "Other stores nearby will not change their prices this year.",
+   "Buyers did not notice the first cut until it had ended."
+  ],
+  "correct": "Buyers will react to the second cut as they did to the first.",
+  "explanation": "The forecast copies the first result, so it needs buyers to behave the same way again.",
+  "subtopic": "Repeating a result",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v12-q146": {
+  "prompt": "A clinic will close its old branch. It says patients will not be affected because the new branch is bigger. What does it assume?",
+  "wrong": [
+   "The new branch cost more to build.",
+   "The old branch will become an office.",
+   "Patients like the look of the new branch."
+  ],
+  "correct": "Patients of the old branch can get to the new one.",
+  "explanation": "A bigger branch does not help patients who cannot reach it.",
+  "subtopic": "Hidden assumption",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q146": {
+  "prompt": "A worker types a project's title into a search box and finds nothing. She decides that the project does not exist. What does she assume?",
+  "wrong": [
+   "The project has a small budget.",
+   "The project began this year.",
+   "Other workers have looked for the file."
+  ],
+  "correct": "The title she typed matches the one on file.",
+  "explanation": "If the title on file is written another way, the project could exist and still not show up.",
+  "subtopic": "Failed search",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v14-q146": {
+  "prompt": "Ben plans his route around a bridge that he sees on an old map. What does he assume?",
+  "wrong": [
+   "The river has only one bridge.",
+   "The map was made by the town.",
+   "The bridge is older than the map."
+  ],
+  "correct": "The bridge can still be used.",
+  "explanation": "The plan fails if the bridge has been closed or removed since the map was made.",
+  "subtopic": "Outdated source",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v15-q146": {
+  "prompt": "A town will put its only permit kiosk in a mall so that people can use it 'at any time.' Which fact goes against this reason?",
+  "wrong": [
+   "The kiosk can print receipts.",
+   "The mall has three floors.",
+   "Some permits cost more than others."
+  ],
+  "correct": "The mall is closed at night.",
+  "explanation": "People cannot use the kiosk while the mall is closed.",
+  "subtopic": "Fact against a plan",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q146": {
+  "prompt": "White roofs cut cooling bills in a hot city. An adviser says they will do the same in a cold mountain town. What does the adviser wrongly assume?",
+  "wrong": [
+   "The town has fewer houses than the city.",
+   "White paint costs less than other colors.",
+   "The city was the first to use white roofs."
+  ],
+  "correct": "The two places need the same amount of cooling.",
+  "explanation": "A cold town uses little cooling, so there is little to save.",
+  "subtopic": "Weak comparison",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q146": {
+  "prompt": "A store announces its sale only by text message and says that all its customers will know. What does it assume?",
+  "wrong": [
+   "Most customers prefer texts to calls.",
+   "Customers buy more during a sale.",
+   "Its texts are shorter than its letters."
+  ],
+  "correct": "It has a working number for every customer.",
+  "explanation": "A customer whose number is missing or wrong will not get the message.",
+  "subtopic": "Hidden assumption",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v18-q146": {
+  "prompt": "A driver says a trip used less fuel because he drove more slowly. Which fact weakens this claim most?",
+  "wrong": [
+   "He bought fuel at the usual station.",
+   "He took the same road as before.",
+   "He checks his tires every month."
+  ],
+  "correct": "His load was much lighter on that trip.",
+  "explanation": "A lighter load also saves fuel, so the slower speed may not be the reason.",
+  "subtopic": "Weakening a claim",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v12-q153": {
+  "prompt": "Road A has 12 dark spots, and Road B has 3. A barangay plans to light Road A first. Which fact gives the best reason to light Road B first?",
+  "wrong": [
+   "Road B was built after Road A.",
+   "Road A has more houses with fences.",
+   "Lamps cost the same on both roads."
+  ],
+  "correct": "Far more people walk on Road B at night.",
+  "explanation": "Lighting helps most where the most people are in danger, not only where there are more dark spots.",
+  "subtopic": "Choosing what comes first",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q153": {
+  "prompt": "A library bought 100 new books, and monthly visits then rose by 100. The librarian says each new book brought one visitor. What is wrong with this?",
+  "wrong": [
+   "The number of visits did not really rise that month.",
+   "The library should have bought fewer new books.",
+   "New books are borrowed less often than old ones."
+  ],
+  "correct": "Equal numbers do not show that one caused the other.",
+  "explanation": "The two numbers may match only by chance. Some books may have brought many visitors and others none.",
+  "subtopic": "Matching numbers",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v14-q153": {
+  "prompt": "A shelter holds 200 people. Planners say this is enough because 150 came during the last storm. What do they assume?",
+  "wrong": [
+   "The shelter was built after the last storm.",
+   "Every family will bring its own food.",
+   "People will leave as soon as the rain stops."
+  ],
+  "correct": "The next storm will not send many more people there.",
+  "explanation": "The plan uses the last storm as a guide, so it fails if the next one is much worse.",
+  "subtopic": "Relying on the past",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v15-q153": {
+  "prompt": "To speed up service, an office will post how many cases each worker finishes a day. Which result would work against this goal?",
+  "wrong": [
+   "Workers look at their own numbers every day.",
+   "Some workers finish more cases than others do.",
+   "The public finds the posted list easy to read."
+  ],
+  "correct": "Workers take the easy cases and leave the hard ones.",
+  "explanation": "The numbers would look better while people with hard cases wait longer.",
+  "subtopic": "Unwanted effect",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q153": {
+  "prompt": "An office wants to delete half of its old files so that searches will be faster. What must be true for this to be safe?",
+  "wrong": [
+   "Most searches are done in the morning.",
+   "Its files are larger than those of other offices.",
+   "Searches have become slower every year."
+  ],
+  "correct": "The files it deletes are no longer needed.",
+  "explanation": "Faster searches are no help if needed files are gone.",
+  "subtopic": "Condition for a plan",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q153": {
+  "prompt": "Two offices bought the same chairs. One paid PHP 1,500 each, and the other paid PHP 1,900. Which fact best explains the higher price?",
+  "wrong": [
+   "It was paid in cash by the office.",
+   "It was for chairs in a new building.",
+   "It was approved by the head of the office."
+  ],
+  "correct": "It included delivery to a faraway island.",
+  "explanation": "Delivery to a distant place adds a cost that the first office may not have paid.",
+  "subtopic": "Unfair comparison",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v18-q153": {
+  "prompt": "A town moved its meeting online, and more people joined, but nearly all were from the town center. The mayor says the meeting now speaks for the whole town. What is the best reply?",
+  "wrong": [
+   "Online meetings are too short.",
+   "People in the center should not join.",
+   "Fewer people should join next time."
+  ],
+  "correct": "The other areas are still hardly heard.",
+  "explanation": "A larger group does not speak for the whole town if most of it comes from one area.",
+  "subtopic": "More is not the same as all",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v07-q149": {
+  "prompt": "Route A is shorter than Route B, but driving on Route A takes longer. What must be true?",
+  "wrong": [
+   "Route A has more traffic lights.",
+   "Route B is the newer road.",
+   "Route A has heavier traffic."
+  ],
+  "correct": "The average speed on Route A is lower.",
+  "explanation": "A shorter distance in a longer time means a lower average speed. The reason is not given.",
+  "subtopic": "Distance and time",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v07-q153": {
+  "prompt": "Lia, Omar, and Pia each chair one session: morning, afternoon, or evening. Lia does not chair the morning session. Pia chairs the session right after Lia's. Who chairs the morning session?",
+  "wrong": [
+   "Lia",
+   "Pia",
+   "It cannot be known."
+  ],
+  "correct": "Omar",
+  "explanation": "Lia must have the afternoon, so that Pia can have the evening. That leaves the morning for Omar.",
+  "subtopic": "Order by elimination",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v20-q146": {
+  "prompt": "Nia says, 'If I pass, I will treat you all.' She does not pass. Which act would break her promise?",
+  "wrong": [
+   "Treating no one",
+   "Treating them all anyway",
+   "Treating only her family"
+  ],
+  "correct": "None, because she did not pass",
+  "explanation": "She promised a treat only if she passed. Since she did not, nothing she does can break the promise.",
+  "subtopic": "Breaking a promise",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v20-q147": {
+  "prompt": "A sign says, 'No parking from 8 a.m. to 5 p.m., except on Sundays.' When is parking allowed?",
+  "wrong": [
+   "Monday at 9 a.m.",
+   "Saturday at noon",
+   "Friday at 4 p.m."
+  ],
+  "correct": "Sunday at 10 a.m.",
+  "explanation": "The ban does not apply on Sundays. The other times fall within the ban.",
+  "subtopic": "Reading an exception",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v20-q148": {
+  "prompt": "Vendor M made the cheapest offer, but another vendor properly won the contract. What must be true?",
+  "wrong": [
+   "The winner made the fastest offer.",
+   "Vendor M broke one of the rules.",
+   "Price was not considered at all."
+  ],
+  "correct": "Price was not the only basis for choosing.",
+  "explanation": "If only price had counted, the cheapest offer would have won.",
+  "subtopic": "What a result shows",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v20-q152": {
+  "prompt": "After leaks were fixed, a city used 10% less water, but its water bill stayed the same. What would explain this?",
+  "wrong": [
+   "More leaks were found.",
+   "The repairs cost very little.",
+   "People used more water at night."
+  ],
+  "correct": "The price of water went up.",
+  "explanation": "Using less water at a higher price can give the same total bill.",
+  "subtopic": "Explaining two facts",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v03-q154": {
+  "prompt": "A memo says, 'Appointments made one branch's lines shorter, so a branch without appointments must have long lines.' What is wrong with this?",
+  "wrong": [
+   "Appointments never shorten lines.",
+   "One branch cannot have long lines.",
+   "Some clients dislike appointments."
+  ],
+  "correct": "Lines can be short for other reasons.",
+  "explanation": "A branch could have short lines because it has few clients or many counters, even without appointments.",
+  "subtopic": "Faulty reversal",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v03-q149": {
+  "prompt": "A claim needs a receipt. If it is above PHP 5,000, it also needs a signature. Pia's claim for PHP 4,200 has a receipt but no signature. What follows?",
+  "wrong": [
+   "It needs a supervisor's signature.",
+   "It needs a second receipt.",
+   "It is above the allowed amount."
+  ],
+  "correct": "It meets the stated requirements.",
+  "explanation": "PHP 4,200 is not above PHP 5,000, so a receipt is enough.",
+  "subtopic": "Rule with a limit",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v06-q151": {
+  "prompt": "A report is due within 10 days after a visit. A report sent on June 14 was on time. What must be true about the visit?",
+  "wrong": [
+   "It was before June 4.",
+   "It was exactly on June 4.",
+   "It was after June 14."
+  ],
+  "correct": "It was on June 4 or later.",
+  "explanation": "A visit before June 4 would make June 14 more than 10 days later.",
+  "subtopic": "Working back from a deadline",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v03-q147": {
+  "prompt": "The week new software came in, errors fell by half. That week, the office also handled half as many forms as usual. What is the best conclusion?",
+  "wrong": [
+   "The software cut the rate of errors by half.",
+   "The software doubled the rate of errors.",
+   "The software made each form take longer."
+  ],
+  "correct": "The rate of errors stayed about the same.",
+  "explanation": "Half the errors on half the forms is the same rate as before.",
+  "subtopic": "Count or rate",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v08-q149": {
+  "prompt": "One branch handles fewer requests than others. Its manager wants faster computers to fix this. Which fact goes most against the plan?",
+  "wrong": [
+   "New computers cost more than the old ones did.",
+   "The staff already know how to use new computers.",
+   "Other branches bought their computers last year."
+  ],
+  "correct": "Fewer people send requests to that branch.",
+  "explanation": "If few requests come in, faster computers will not raise the number handled.",
+  "subtopic": "Fact against a plan",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v12-q154": {
+  "prompt": "Near misses fell by 20% on streets with new lights and by 18% on similar streets without them. What is the best conclusion about the lights?",
+  "wrong": [
+   "They cut near misses by 20%.",
+   "They made the streets more dangerous.",
+   "They worked only on the darkest streets."
+  ],
+  "correct": "Most of the drop would have happened without them.",
+  "explanation": "The streets without new lights improved almost as much, so the lights explain little of the drop.",
+  "subtopic": "Difference from the comparison group",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v02-q146": {
+  "prompt": "In a voluntary online survey, 90% of 200 respondents favored a traffic plan. Which conclusion is safe?",
+  "wrong": [
+   "Most residents favor the plan.",
+   "About 90% of drivers favor the plan.",
+   "The plan will work well."
+  ],
+  "correct": "Most of the respondents favored the plan.",
+  "explanation": "The survey tells us about the people who answered. Those who chose not to answer may think differently."
+ },
+ "v02-q148": {
+  "prompt": "If the emergency alarm is active, a red light flashes. The red light is flashing. What do these facts tell us about the alarm?",
+  "wrong": [
+   "It is active.",
+   "It is not active.",
+   "It is out of order."
+  ],
+  "correct": "It may or may not be active.",
+  "explanation": "The rule does not say that only the alarm makes the light flash, so there may be another cause."
+ },
+ "v02-q154": {
+  "prompt": "Three small offices tested a filing system with success. A presenter says it will work perfectly in every government office. What is the main weakness?",
+  "wrong": [
+   "The three offices tested it together.",
+   "The system has not been given a name.",
+   "The presenter did not work in the offices."
+  ],
+  "correct": "Other offices may differ from the three.",
+  "explanation": "A result from three small offices may not hold in offices with other sizes, staff, and work."
+ },
+ "v03-q146": {
+  "prompt": "After successful calls, 80% of callers surveyed rated a hotline positively. What is the main limit of this result?",
+  "wrong": [
+   "It leaves out how long each call lasted.",
+   "It includes some callers who were unhappy.",
+   "It was done after the calls, not before."
+  ],
+  "correct": "It leaves out callers who never got through.",
+  "explanation": "People who could not get through are likely to be less satisfied, and they were not asked."
+ },
+ "v03-q152": {
+  "prompt": "All urgent folders have a red sticker. Folder X has a red sticker. What can be concluded about Folder X?",
+  "wrong": [
+   "It is urgent.",
+   "It is not urgent.",
+   "It has the wrong sticker."
+  ],
+  "correct": "It may or may not be urgent.",
+  "explanation": "The rule does not say that only urgent folders have red stickers."
+ },
+ "v08-q154": {
+  "prompt": "A city says its reminders cut missed inspections. Which evidence would support this best?",
+  "wrong": [
+   "Owners who got reminders said in a survey that the messages had helped them.",
+   "Fewer inspections were missed this year than in the year before the reminders.",
+   "Records show that every reminder was sent on the right day and at the right time."
+  ],
+  "correct": "Owners picked by lot to get reminders missed fewer than owners who got none.",
+  "explanation": "Picking by lot makes the two groups alike, so the reminders are the likely reason for the difference."
+ },
+ "v09-q154": {
+  "prompt": "Which test would best show whether a checklist cuts errors?",
+  "wrong": [
+   "Count the errors in the month before and the month after the checklist.",
+   "Ask the workers whether the checklist helped them make fewer errors.",
+   "Give the checklist to new workers and compare them with experienced ones."
+  ],
+  "correct": "Give similar cases to workers with the checklist and to workers without it.",
+  "explanation": "With similar cases done at the same time, the checklist is the main difference between the groups."
+ }
+}

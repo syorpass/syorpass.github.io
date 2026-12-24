@@ -1,0 +1,4648 @@
+{
+ "v01-q016": {
+  "problem": "easy to guess",
+  "why": "the answer is the only careful choice"
+ },
+ "v01-q017": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q017"
+  ]
+ },
+ "v01-q019": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q013"
+  ],
+  "alsoFixed": "the correct choice was clearly longer than the others"
+ },
+ "v01-q024": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v01-q032": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q056"
+  ]
+ },
+ "v01-q043": {
+  "problem": "easy to guess",
+  "why": "'ornamental' could never describe a report"
+ },
+ "v01-q119": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q112"
+  ]
+ },
+ "v01-q129": {
+  "problem": "easy to guess",
+  "why": "wrong choices are unrelated words"
+ },
+ "v01-q130": {
+  "problem": "easy to guess",
+  "why": "wrong choices are office objects"
+ },
+ "v02-q002": {
+  "problem": "easy to guess",
+  "why": "the prompt repeats the answer"
+ },
+ "v02-q009": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q012"
+  ]
+ },
+ "v02-q013": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q020"
+  ],
+  "alsoFixed": "the law text allowed a second reading"
+ },
+ "v02-q014": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q017"
+  ]
+ },
+ "v02-q017": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v02-q019": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v02-q096": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q095"
+  ]
+ },
+ "v02-q097": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q096"
+  ]
+ },
+ "v02-q104": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q099"
+  ]
+ },
+ "v02-q106": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q102"
+  ]
+ },
+ "v02-q111": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q108"
+  ]
+ },
+ "v02-q117": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v05-q112"
+  ]
+ },
+ "v02-q121": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q121"
+  ]
+ },
+ "v02-q123": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q125"
+  ]
+ },
+ "v02-q129": {
+  "problem": "easy to guess",
+  "why": "wrong choices do not fit a strike"
+ },
+ "v02-q136": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q136"
+  ]
+ },
+ "v02-q146": {
+  "problem": "easy to guess",
+  "why": "The correct choice was the only long, careful one."
+ },
+ "v02-q148": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v02-q154": {
+  "problem": "easy to guess",
+  "why": "The correct choice was the only long, careful one."
+ },
+ "v03-q006": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q006",
+   "v20-q003"
+  ]
+ },
+ "v03-q008": {
+  "problem": "other fix",
+  "why": "wrong section number in the source note"
+ },
+ "v03-q009": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q009"
+  ]
+ },
+ "v03-q013": {
+  "problem": "easy to guess",
+  "why": "found by the solver without the key: the question itself pointed to a permit"
+ },
+ "v03-q014": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q020",
+   "v15-q017"
+  ]
+ },
+ "v03-q019": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q013"
+  ],
+  "alsoFixed": "the correct choice was clearly longer than the others"
+ },
+ "v03-q093": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q095"
+  ]
+ },
+ "v03-q094": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q093"
+  ]
+ },
+ "v03-q129": {
+  "problem": "easy to guess",
+  "why": "wrong choices are unrelated words"
+ },
+ "v03-q146": {
+  "problem": "easy to guess",
+  "why": "The correct choice was the only long, careful one."
+ },
+ "v03-q147": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q147"
+  ]
+ },
+ "v03-q149": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q151"
+  ]
+ },
+ "v03-q152": {
+  "problem": "easy to guess",
+  "why": "The correct choice was the only long, careful one."
+ },
+ "v03-q154": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q154"
+  ]
+ },
+ "v04-q003": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q002"
+  ]
+ },
+ "v04-q005": {
+  "problem": "easy to guess",
+  "why": "one joke choice"
+ },
+ "v04-q007": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q011",
+   "v01-q007"
+  ]
+ },
+ "v04-q009": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q007"
+  ]
+ },
+ "v04-q010": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q010"
+  ]
+ },
+ "v04-q023": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v04-q027": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q028"
+  ]
+ },
+ "v04-q041": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v07-q041"
+  ]
+ },
+ "v04-q042": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v06-q042"
+  ]
+ },
+ "v04-q064": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v05-q064"
+  ]
+ },
+ "v04-q093": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q092"
+  ]
+ },
+ "v04-q094": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q091"
+  ]
+ },
+ "v04-q096": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q093"
+  ]
+ },
+ "v04-q097": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q095"
+  ]
+ },
+ "v04-q100": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q100"
+  ]
+ },
+ "v04-q101": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q103"
+  ]
+ },
+ "v04-q103": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q108"
+  ]
+ },
+ "v04-q104": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q107"
+  ]
+ },
+ "v04-q112": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q113"
+  ]
+ },
+ "v04-q117": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q109"
+  ]
+ },
+ "v04-q120": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q116"
+  ]
+ },
+ "v05-q009": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q012"
+  ]
+ },
+ "v05-q010": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v05-q012": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v09-q009",
+   "v12-q012"
+  ]
+ },
+ "v05-q013": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q018"
+  ],
+  "alsoFixed": "found by the solver without the key: it was the only choice that did not allow the act"
+ },
+ "v05-q014": {
+  "problem": "easy to guess",
+  "why": "found by the solver without the key: the question used the same words as the answer"
+ },
+ "v05-q017": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v05-q019": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v18-q019"
+  ]
+ },
+ "v05-q035": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q033"
+  ],
+  "alsoFixed": "a second choice could also be read as correct"
+ },
+ "v05-q091": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q091"
+  ]
+ },
+ "v05-q095": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q095"
+  ]
+ },
+ "v05-q096": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q093"
+  ]
+ },
+ "v05-q097": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v09-q098"
+  ]
+ },
+ "v05-q098": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q097"
+  ]
+ },
+ "v05-q100": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q100"
+  ]
+ },
+ "v05-q102": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q102"
+  ]
+ },
+ "v05-q104": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q118"
+  ]
+ },
+ "v05-q109": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q112"
+  ]
+ },
+ "v05-q119": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q112"
+  ]
+ },
+ "v05-q122": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q124"
+  ]
+ },
+ "v05-q124": {
+  "problem": "easy to guess",
+  "why": "wrong choices are unrelated words"
+ },
+ "v05-q126": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q129"
+  ]
+ },
+ "v05-q129": {
+  "problem": "easy to guess",
+  "why": "one joke choice"
+ },
+ "v05-q131": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v21-q133"
+  ]
+ },
+ "v06-q009": {
+  "problem": "easy to guess",
+  "why": "wrong choices with silly reasons"
+ },
+ "v06-q010": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v20-q008"
+  ]
+ },
+ "v06-q016": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q016"
+  ]
+ },
+ "v06-q017": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v05-q017"
+  ]
+ },
+ "v06-q043": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q044"
+  ]
+ },
+ "v06-q052": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v23-q055"
+  ]
+ },
+ "v06-q063": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q063"
+  ]
+ },
+ "v06-q064": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v05-q064"
+  ]
+ },
+ "v06-q092": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q092"
+  ]
+ },
+ "v06-q095": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q095"
+  ]
+ },
+ "v06-q097": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v05-q092"
+  ]
+ },
+ "v06-q099": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q099"
+  ]
+ },
+ "v06-q100": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q103"
+  ]
+ },
+ "v06-q101": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q101"
+  ]
+ },
+ "v06-q103": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q107"
+  ]
+ },
+ "v06-q104": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q106"
+  ]
+ },
+ "v06-q105": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q112"
+  ]
+ },
+ "v06-q107": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q107"
+  ]
+ },
+ "v06-q109": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v21-q114"
+  ]
+ },
+ "v06-q112": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v05-q112"
+  ]
+ },
+ "v06-q116": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q099"
+  ]
+ },
+ "v06-q118": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v05-q116"
+  ]
+ },
+ "v06-q119": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q117"
+  ]
+ },
+ "v06-q123": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q124"
+  ]
+ },
+ "v06-q125": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q125"
+  ]
+ },
+ "v06-q128": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q126"
+  ]
+ },
+ "v06-q130": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q122"
+  ]
+ },
+ "v06-q142": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q144"
+  ]
+ },
+ "v06-q144": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q142"
+  ]
+ },
+ "v06-q145": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q146"
+  ]
+ },
+ "v06-q151": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q152"
+  ]
+ },
+ "v06-q154": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q152"
+  ]
+ },
+ "v07-q001": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q001"
+  ]
+ },
+ "v07-q006": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v05-q001"
+  ]
+ },
+ "v07-q008": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q009"
+  ]
+ },
+ "v07-q013": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q014"
+  ]
+ },
+ "v07-q015": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q014"
+  ]
+ },
+ "v07-q017": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q017"
+  ]
+ },
+ "v07-q019": {
+  "problem": "easy to guess",
+  "why": "found by the solver without the key: only one choice was a bad practice"
+ },
+ "v07-q020": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q013",
+   "v09-q020"
+  ]
+ },
+ "v07-q023": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v07-q021"
+  ]
+ },
+ "v07-q044": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q043"
+  ]
+ },
+ "v07-q092": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v05-q092"
+  ]
+ },
+ "v07-q093": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q092"
+  ]
+ },
+ "v07-q094": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q095"
+  ]
+ },
+ "v07-q096": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q095"
+  ]
+ },
+ "v07-q097": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v20-q093"
+  ]
+ },
+ "v07-q101": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v06-q101"
+  ]
+ },
+ "v07-q102": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q103"
+  ]
+ },
+ "v07-q104": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q104"
+  ]
+ },
+ "v07-q105": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q111"
+  ]
+ },
+ "v07-q106": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q108"
+  ]
+ },
+ "v07-q108": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q110"
+  ]
+ },
+ "v07-q115": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q111"
+  ]
+ },
+ "v07-q120": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v11-q110"
+  ]
+ },
+ "v07-q126": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q130"
+  ]
+ },
+ "v07-q128": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q127"
+  ]
+ },
+ "v07-q129": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q126"
+  ]
+ },
+ "v07-q141": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q141"
+  ]
+ },
+ "v07-q144": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q143"
+  ]
+ },
+ "v07-q149": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q149"
+  ]
+ },
+ "v07-q153": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v06-q153"
+  ]
+ },
+ "v07-q154": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v06-q154"
+  ]
+ },
+ "v08-q002": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v18-q001"
+  ]
+ },
+ "v08-q003": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q001"
+  ]
+ },
+ "v08-q004": {
+  "problem": "easy to guess",
+  "why": "wrong choices no one would pick"
+ },
+ "v08-q006": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q005"
+  ]
+ },
+ "v08-q008": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v06-q009"
+  ]
+ },
+ "v08-q009": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q008"
+  ]
+ },
+ "v08-q015": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q017"
+  ]
+ },
+ "v08-q016": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v08-q017": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v08-q019": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v08-q041": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q054"
+  ]
+ },
+ "v08-q053": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v09-q043"
+  ]
+ },
+ "v08-q091": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q091"
+  ]
+ },
+ "v08-q097": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q098"
+  ]
+ },
+ "v08-q099": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q102"
+  ]
+ },
+ "v08-q100": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q099"
+  ]
+ },
+ "v08-q103": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q103"
+  ]
+ },
+ "v08-q104": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q113"
+  ]
+ },
+ "v08-q106": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v06-q120"
+  ]
+ },
+ "v08-q107": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q106"
+  ]
+ },
+ "v08-q108": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q110"
+  ]
+ },
+ "v08-q109": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q107"
+  ]
+ },
+ "v08-q110": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v11-q110"
+  ]
+ },
+ "v08-q113": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q111"
+  ]
+ },
+ "v08-q114": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q099"
+  ]
+ },
+ "v08-q117": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v05-q116"
+  ]
+ },
+ "v08-q118": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v21-q108"
+  ]
+ },
+ "v08-q123": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v05-q121"
+  ]
+ },
+ "v08-q126": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q126"
+  ]
+ },
+ "v08-q130": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q128"
+  ]
+ },
+ "v08-q134": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q136"
+  ]
+ },
+ "v08-q144": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v06-q147"
+  ]
+ },
+ "v08-q149": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q154"
+  ]
+ },
+ "v08-q154": {
+  "problem": "easy to guess",
+  "why": "The correct choice was the only long, careful one."
+ },
+ "v09-q004": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v06-q005"
+  ]
+ },
+ "v09-q008": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v05-q007"
+  ]
+ },
+ "v09-q010": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q010"
+  ]
+ },
+ "v09-q012": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v09-q014": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v09-q016": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q013"
+  ]
+ },
+ "v09-q020": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v09-q021": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v09-q035": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q031"
+  ]
+ },
+ "v09-q054": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v05-q053"
+  ]
+ },
+ "v09-q061": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q061"
+  ]
+ },
+ "v09-q092": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v05-q092"
+  ]
+ },
+ "v09-q097": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q094"
+  ]
+ },
+ "v09-q098": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v05-q095"
+  ]
+ },
+ "v09-q099": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q102"
+  ]
+ },
+ "v09-q103": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q102"
+  ]
+ },
+ "v09-q104": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q113"
+  ]
+ },
+ "v09-q105": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q105"
+  ]
+ },
+ "v09-q109": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q104"
+  ]
+ },
+ "v09-q110": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q110"
+  ]
+ },
+ "v09-q113": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q113"
+  ]
+ },
+ "v09-q115": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q117"
+  ]
+ },
+ "v09-q117": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q117"
+  ]
+ },
+ "v09-q118": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q118"
+  ]
+ },
+ "v09-q119": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q119"
+  ]
+ },
+ "v09-q120": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q120"
+  ]
+ },
+ "v09-q140": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q140"
+  ]
+ },
+ "v09-q144": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v06-q147"
+  ]
+ },
+ "v09-q147": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v06-q146"
+  ],
+  "alsoFixed": "the correct choice was clearly longer than the others"
+ },
+ "v09-q152": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v05-q152"
+  ]
+ },
+ "v09-q153": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q147"
+  ]
+ },
+ "v09-q154": {
+  "problem": "easy to guess",
+  "why": "The correct choice was the only long, careful one."
+ },
+ "v10-q010": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q008"
+  ]
+ },
+ "v10-q011": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v10-q019": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v10-q020": {
+  "problem": "easy to guess",
+  "why": "wrong choices use odd conditions"
+ },
+ "v10-q024": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q025"
+  ]
+ },
+ "v10-q030": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q026"
+  ]
+ },
+ "v10-q033": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v05-q034"
+  ]
+ },
+ "v10-q041": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q051"
+  ]
+ },
+ "v10-q054": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q055"
+  ]
+ },
+ "v10-q091": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q091"
+  ]
+ },
+ "v10-q095": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v07-q095"
+  ]
+ },
+ "v10-q097": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q096"
+  ]
+ },
+ "v10-q099": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v06-q106"
+  ]
+ },
+ "v10-q100": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q111"
+  ]
+ },
+ "v10-q101": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v06-q101"
+  ]
+ },
+ "v10-q103": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q100"
+  ]
+ },
+ "v10-q104": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q106"
+  ]
+ },
+ "v10-q105": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q101"
+  ]
+ },
+ "v10-q106": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v09-q108"
+  ]
+ },
+ "v10-q109": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q106"
+  ]
+ },
+ "v10-q111": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q109"
+  ]
+ },
+ "v10-q114": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q108"
+  ]
+ },
+ "v10-q116": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q117"
+  ]
+ },
+ "v10-q117": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v07-q117"
+  ]
+ },
+ "v10-q121": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v06-q121"
+  ]
+ },
+ "v10-q124": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q125"
+  ]
+ },
+ "v10-q128": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q126"
+  ]
+ },
+ "v10-q132": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q131"
+  ]
+ },
+ "v10-q141": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q141"
+  ]
+ },
+ "v10-q143": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q151"
+  ]
+ },
+ "v10-q144": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q143"
+  ]
+ },
+ "v10-q147": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v06-q146"
+  ]
+ },
+ "v10-q154": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v09-q154"
+  ],
+  "alsoFixed": "the correct choice was clearly longer than the others"
+ },
+ "v11-q001": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v11-q002": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v11-q007": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q010"
+  ],
+  "alsoFixed": "the correct choice was clearly longer than the others"
+ },
+ "v11-q009": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v06-q007"
+  ]
+ },
+ "v11-q011": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v11-q012": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v11-q062": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q062"
+  ]
+ },
+ "v11-q093": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q091"
+  ]
+ },
+ "v11-q095": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v21-q093"
+  ]
+ },
+ "v11-q096": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q095"
+  ]
+ },
+ "v11-q097": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q095"
+  ]
+ },
+ "v11-q100": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q100"
+  ]
+ },
+ "v11-q101": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q101"
+  ]
+ },
+ "v11-q102": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q102"
+  ]
+ },
+ "v11-q103": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q101"
+  ]
+ },
+ "v11-q104": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q104"
+  ]
+ },
+ "v11-q105": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q102"
+  ]
+ },
+ "v11-q108": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q108"
+  ]
+ },
+ "v11-q111": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q107"
+  ]
+ },
+ "v11-q112": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q116"
+  ]
+ },
+ "v11-q113": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v05-q112"
+  ]
+ },
+ "v11-q114": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q116"
+  ]
+ },
+ "v11-q116": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q116"
+  ]
+ },
+ "v11-q118": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q118"
+  ]
+ },
+ "v11-q120": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q120"
+  ]
+ },
+ "v11-q123": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q123"
+  ]
+ },
+ "v11-q124": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v09-q124"
+  ]
+ },
+ "v11-q128": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q129"
+  ]
+ },
+ "v11-q147": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q146"
+  ]
+ },
+ "v11-q149": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v05-q146"
+  ]
+ },
+ "v11-q153": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q141"
+  ]
+ },
+ "v11-q154": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q154"
+  ]
+ },
+ "v12-q002": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q001"
+  ]
+ },
+ "v12-q004": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q004"
+  ]
+ },
+ "v12-q007": {
+  "problem": "easy to guess",
+  "why": "wrong choices no one would pick"
+ },
+ "v12-q009": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v05-q007"
+  ]
+ },
+ "v12-q010": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v12-q013": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v06-q013"
+  ]
+ },
+ "v12-q016": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v12-q019": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v14-q019"
+  ]
+ },
+ "v12-q035": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v11-q031"
+  ]
+ },
+ "v12-q041": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q051"
+  ]
+ },
+ "v12-q042": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v07-q042"
+  ]
+ },
+ "v12-q044": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v06-q043"
+  ]
+ },
+ "v12-q053": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q052"
+  ]
+ },
+ "v12-q055": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q057"
+  ]
+ },
+ "v12-q091": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q098"
+  ]
+ },
+ "v12-q093": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v05-q092"
+  ]
+ },
+ "v12-q094": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q093"
+  ]
+ },
+ "v12-q096": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q091"
+  ]
+ },
+ "v12-q097": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q095"
+  ]
+ },
+ "v12-q101": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q099"
+  ]
+ },
+ "v12-q102": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q103"
+  ]
+ },
+ "v12-q104": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q104"
+  ]
+ },
+ "v12-q107": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q112"
+  ]
+ },
+ "v12-q109": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q105"
+  ]
+ },
+ "v12-q113": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q116"
+  ]
+ },
+ "v12-q114": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v07-q109"
+  ]
+ },
+ "v12-q115": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q115"
+  ]
+ },
+ "v12-q117": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q119"
+  ]
+ },
+ "v12-q118": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q117"
+  ]
+ },
+ "v12-q119": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q120"
+  ]
+ },
+ "v12-q131": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q131"
+  ]
+ },
+ "v12-q142": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v06-q143"
+  ]
+ },
+ "v12-q145": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q142"
+  ],
+  "alsoFixed": "the correct choice was clearly longer than the others"
+ },
+ "v12-q146": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q146"
+  ]
+ },
+ "v12-q147": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q147"
+  ]
+ },
+ "v12-q148": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q148"
+  ]
+ },
+ "v12-q151": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q151"
+  ]
+ },
+ "v12-q152": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q152"
+  ]
+ },
+ "v12-q153": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q146"
+  ]
+ },
+ "v12-q154": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v09-q154"
+  ]
+ },
+ "v13-q005": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v13-q007": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q007"
+  ]
+ },
+ "v13-q008": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q010"
+  ]
+ },
+ "v13-q013": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v09-q015"
+  ]
+ },
+ "v13-q014": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v06-q015"
+  ],
+  "alsoFixed": "the correct choice was clearly longer than the others"
+ },
+ "v13-q015": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v17-q014"
+  ]
+ },
+ "v13-q018": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q018"
+  ]
+ },
+ "v13-q019": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v19-q019"
+  ]
+ },
+ "v13-q042": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q042"
+  ]
+ },
+ "v13-q043": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v20-q042"
+  ]
+ },
+ "v13-q044": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q043"
+  ]
+ },
+ "v13-q046": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q049"
+  ]
+ },
+ "v13-q051": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v06-q051"
+  ]
+ },
+ "v13-q053": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q055"
+  ]
+ },
+ "v13-q062": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q064"
+  ]
+ },
+ "v13-q089": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q089"
+  ]
+ },
+ "v13-q091": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v09-q091"
+  ]
+ },
+ "v13-q093": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q097"
+  ]
+ },
+ "v13-q094": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q094"
+  ]
+ },
+ "v13-q095": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q094"
+  ]
+ },
+ "v13-q096": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q095"
+  ]
+ },
+ "v13-q097": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v05-q095"
+  ]
+ },
+ "v13-q098": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q097"
+  ]
+ },
+ "v13-q099": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q099"
+  ]
+ },
+ "v13-q100": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q101"
+  ]
+ },
+ "v13-q101": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q099"
+  ]
+ },
+ "v13-q104": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q114"
+  ]
+ },
+ "v13-q105": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q108"
+  ]
+ },
+ "v13-q107": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q117"
+  ]
+ },
+ "v13-q108": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q108"
+  ]
+ },
+ "v13-q109": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v06-q115"
+  ]
+ },
+ "v13-q110": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q116"
+  ]
+ },
+ "v13-q111": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q111"
+  ]
+ },
+ "v13-q112": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q110"
+  ]
+ },
+ "v13-q113": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q120"
+  ]
+ },
+ "v13-q114": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q114"
+  ]
+ },
+ "v13-q115": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v05-q110"
+  ]
+ },
+ "v13-q116": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v09-q115"
+  ]
+ },
+ "v13-q117": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q117"
+  ]
+ },
+ "v13-q119": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q119"
+  ]
+ },
+ "v13-q120": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q120"
+  ]
+ },
+ "v13-q121": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v05-q121"
+  ]
+ },
+ "v13-q126": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q127"
+  ]
+ },
+ "v13-q127": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v05-q124"
+  ]
+ },
+ "v13-q141": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v05-q141"
+  ]
+ },
+ "v13-q142": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q142"
+  ]
+ },
+ "v13-q143": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v07-q147"
+  ]
+ },
+ "v13-q144": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q144"
+  ]
+ },
+ "v13-q145": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v11-q145"
+  ]
+ },
+ "v13-q146": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v09-q146"
+  ]
+ },
+ "v13-q147": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v07-q146"
+  ]
+ },
+ "v13-q148": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v11-q148"
+  ]
+ },
+ "v13-q149": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q149"
+  ]
+ },
+ "v13-q150": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q150"
+  ]
+ },
+ "v13-q151": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v11-q151"
+  ]
+ },
+ "v13-q152": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q152"
+  ]
+ },
+ "v13-q153": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v11-q146"
+  ]
+ },
+ "v13-q154": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q154"
+  ]
+ },
+ "v13-q158": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q158"
+  ]
+ },
+ "v13-q161": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q161"
+  ]
+ },
+ "v13-q162": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q162"
+  ]
+ },
+ "v13-q164": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q164"
+  ]
+ },
+ "v13-q166": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q166"
+  ]
+ },
+ "v14-q001": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v06-q003"
+  ]
+ },
+ "v14-q003": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v06-q004"
+  ]
+ },
+ "v14-q008": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q010"
+  ]
+ },
+ "v14-q010": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q012"
+  ]
+ },
+ "v14-q012": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q012"
+  ]
+ },
+ "v14-q015": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q013"
+  ],
+  "alsoFixed": "found by the solver without the key: only one choice named indigenous peoples"
+ },
+ "v14-q017": {
+  "problem": "easy to guess",
+  "why": "found by the solver without the key: the question used the same word as the answer"
+ },
+ "v14-q029": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q030"
+  ]
+ },
+ "v14-q030": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q028"
+  ]
+ },
+ "v14-q046": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v21-q047"
+  ]
+ },
+ "v14-q053": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q054"
+  ]
+ },
+ "v14-q063": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q063"
+  ]
+ },
+ "v14-q088": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q083"
+  ]
+ },
+ "v14-q091": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v07-q091"
+  ]
+ },
+ "v14-q092": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q092"
+  ]
+ },
+ "v14-q095": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v20-q096"
+  ]
+ },
+ "v14-q096": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q095"
+  ]
+ },
+ "v14-q097": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q095"
+  ]
+ },
+ "v14-q099": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q099"
+  ]
+ },
+ "v14-q100": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q101"
+  ]
+ },
+ "v14-q101": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q101"
+  ]
+ },
+ "v14-q102": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q102"
+  ]
+ },
+ "v14-q103": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v13-q103"
+  ]
+ },
+ "v14-q104": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v13-q104"
+  ]
+ },
+ "v14-q105": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v06-q103"
+  ]
+ },
+ "v14-q106": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v13-q106"
+  ]
+ },
+ "v14-q107": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v13-q107"
+  ]
+ },
+ "v14-q109": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q105"
+  ]
+ },
+ "v14-q110": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v13-q110"
+  ]
+ },
+ "v14-q111": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q111"
+  ]
+ },
+ "v14-q112": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q107"
+  ]
+ },
+ "v14-q113": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v11-q112"
+  ]
+ },
+ "v14-q114": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q114"
+  ]
+ },
+ "v14-q117": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q119"
+  ]
+ },
+ "v14-q118": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v13-q118"
+  ]
+ },
+ "v14-q119": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q119"
+  ]
+ },
+ "v14-q120": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v13-q120"
+  ]
+ },
+ "v14-q130": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v13-q130"
+  ]
+ },
+ "v14-q133": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v20-q133"
+  ]
+ },
+ "v14-q134": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v19-q134"
+  ]
+ },
+ "v14-q141": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v11-q141"
+  ]
+ },
+ "v14-q142": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v11-q142"
+  ]
+ },
+ "v14-q143": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v11-q143"
+  ]
+ },
+ "v14-q144": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v11-q144"
+  ],
+  "alsoFixed": "the correct choice was clearly longer than the others"
+ },
+ "v14-q145": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q142"
+  ]
+ },
+ "v14-q146": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v09-q146"
+  ]
+ },
+ "v14-q147": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q147"
+  ]
+ },
+ "v14-q148": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q148"
+  ]
+ },
+ "v14-q149": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v09-q149"
+  ]
+ },
+ "v14-q150": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q150"
+  ]
+ },
+ "v14-q152": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v05-q152"
+  ]
+ },
+ "v14-q153": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v06-q150"
+  ]
+ },
+ "v14-q154": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q154"
+  ]
+ },
+ "v14-q161": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q161"
+  ]
+ },
+ "v14-q162": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q162"
+  ]
+ },
+ "v14-q164": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q164"
+  ]
+ },
+ "v14-q166": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q166"
+  ]
+ },
+ "v14-q168": {
+  "problem": "easy to guess",
+  "why": "The correct choice was the only one written in a different way."
+ },
+ "v15-q001": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q001"
+  ]
+ },
+ "v15-q002": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q002"
+  ]
+ },
+ "v15-q010": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v15-q012": {
+  "problem": "other fix",
+  "why": "wrong section number in the source note"
+ },
+ "v15-q014": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v15-q015": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v15-q025": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v15-q032": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v11-q034"
+  ]
+ },
+ "v15-q042": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v20-q045"
+  ]
+ },
+ "v15-q043": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v21-q041"
+  ]
+ },
+ "v15-q046": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v19-q046"
+  ]
+ },
+ "v15-q055": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q045"
+  ]
+ },
+ "v15-q092": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q092"
+  ]
+ },
+ "v15-q093": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q092"
+  ]
+ },
+ "v15-q094": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q093"
+  ]
+ },
+ "v15-q096": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q094"
+  ]
+ },
+ "v15-q098": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v14-q098"
+  ]
+ },
+ "v15-q099": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q099"
+  ]
+ },
+ "v15-q101": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v13-q103"
+  ]
+ },
+ "v15-q102": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q099"
+  ]
+ },
+ "v15-q104": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v06-q102"
+  ]
+ },
+ "v15-q105": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q108"
+  ]
+ },
+ "v15-q106": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q107"
+  ]
+ },
+ "v15-q107": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q112"
+  ]
+ },
+ "v15-q109": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q102"
+  ]
+ },
+ "v15-q111": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q112"
+  ]
+ },
+ "v15-q112": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q099"
+  ]
+ },
+ "v15-q113": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v13-q110"
+  ]
+ },
+ "v15-q114": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v14-q117"
+  ]
+ },
+ "v15-q119": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v13-q118"
+  ]
+ },
+ "v15-q120": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v13-q120"
+  ]
+ },
+ "v15-q123": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q126"
+  ]
+ },
+ "v15-q133": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v19-q133"
+  ]
+ },
+ "v15-q134": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v19-q134"
+  ]
+ },
+ "v15-q141": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q141"
+  ]
+ },
+ "v15-q142": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v11-q142"
+  ]
+ },
+ "v15-q143": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q143"
+  ]
+ },
+ "v15-q144": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q144"
+  ]
+ },
+ "v15-q145": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q145"
+  ]
+ },
+ "v15-q146": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v07-q145"
+  ]
+ },
+ "v15-q147": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v06-q146"
+  ]
+ },
+ "v15-q148": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v09-q148"
+  ]
+ },
+ "v15-q149": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v09-q149"
+  ]
+ },
+ "v15-q150": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q150"
+  ]
+ },
+ "v15-q151": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v14-q151"
+  ]
+ },
+ "v15-q153": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q153"
+  ]
+ },
+ "v15-q154": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v09-q154"
+  ]
+ },
+ "v15-q165": {
+  "problem": "easy to guess",
+  "why": "The correct choice was the only one written in a different way."
+ },
+ "v16-q008": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q008"
+  ]
+ },
+ "v16-q009": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v16-q010": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q008"
+  ]
+ },
+ "v16-q012": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v16-q016": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v20-q016"
+  ],
+  "alsoFixed": "found by the solver without the key: it was the only choice that did not allow the act"
+ },
+ "v16-q018": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v16-q021": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v16-q031": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q032"
+  ]
+ },
+ "v16-q032": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v14-q033"
+  ]
+ },
+ "v16-q034": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q033"
+  ]
+ },
+ "v16-q041": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v06-q041"
+  ]
+ },
+ "v16-q043": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q046"
+  ]
+ },
+ "v16-q044": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q044"
+  ]
+ },
+ "v16-q045": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q045"
+  ]
+ },
+ "v16-q051": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q051"
+  ]
+ },
+ "v16-q063": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v11-q064"
+  ]
+ },
+ "v16-q081": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q081"
+  ]
+ },
+ "v16-q082": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q082"
+  ]
+ },
+ "v16-q085": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q085"
+  ]
+ },
+ "v16-q093": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q092"
+  ]
+ },
+ "v16-q094": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q097"
+  ]
+ },
+ "v16-q096": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v14-q098"
+  ]
+ },
+ "v16-q099": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q099"
+  ]
+ },
+ "v16-q100": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q102"
+  ]
+ },
+ "v16-q101": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v13-q103"
+  ]
+ },
+ "v16-q103": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q101"
+  ]
+ },
+ "v16-q104": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q104"
+  ]
+ },
+ "v16-q105": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q105"
+  ]
+ },
+ "v16-q106": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q107"
+  ]
+ },
+ "v16-q108": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q108"
+  ]
+ },
+ "v16-q109": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q109"
+  ]
+ },
+ "v16-q110": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q110"
+  ]
+ },
+ "v16-q111": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q112"
+  ]
+ },
+ "v16-q112": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q112"
+  ]
+ },
+ "v16-q113": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v09-q116"
+  ]
+ },
+ "v16-q115": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v05-q112"
+  ]
+ },
+ "v16-q117": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q117"
+  ]
+ },
+ "v16-q118": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q118"
+  ]
+ },
+ "v16-q119": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v13-q118"
+  ]
+ },
+ "v16-q120": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q120"
+  ]
+ },
+ "v16-q133": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q133"
+  ]
+ },
+ "v16-q134": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v11-q137"
+  ]
+ },
+ "v16-q141": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v11-q141"
+  ]
+ },
+ "v16-q142": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q142"
+  ]
+ },
+ "v16-q143": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v20-q144"
+  ]
+ },
+ "v16-q145": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v11-q145"
+  ]
+ },
+ "v16-q146": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v06-q150"
+  ]
+ },
+ "v16-q147": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v07-q146"
+  ]
+ },
+ "v16-q148": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v11-q148"
+  ]
+ },
+ "v16-q149": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q149"
+  ]
+ },
+ "v16-q150": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q150"
+  ]
+ },
+ "v16-q151": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q151"
+  ]
+ },
+ "v16-q152": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v09-q152"
+  ]
+ },
+ "v16-q153": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q153"
+  ]
+ },
+ "v16-q154": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q154"
+  ]
+ },
+ "v16-q163": {
+  "problem": "easy to guess",
+  "why": "The correct choice was the only one written in a different way."
+ },
+ "v16-q168": {
+  "problem": "easy to guess",
+  "why": "The correct choice was the only one written in a different way."
+ },
+ "v17-q003": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v17-q009": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q012"
+  ]
+ },
+ "v17-q011": {
+  "problem": "easy to guess",
+  "why": "the answer is the only choice that names the permit"
+ },
+ "v17-q017": {
+  "problem": "easy to guess",
+  "why": "one choice breaks another law"
+ },
+ "v17-q019": {
+  "problem": "easy to guess",
+  "why": "only one choice is about air"
+ },
+ "v17-q033": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v14-q033"
+  ]
+ },
+ "v17-q035": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q035"
+  ]
+ },
+ "v17-q041": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q041"
+  ]
+ },
+ "v17-q042": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q042"
+  ]
+ },
+ "v17-q044": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v20-q043"
+  ]
+ },
+ "v17-q045": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q043"
+  ]
+ },
+ "v17-q046": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v19-q046"
+  ]
+ },
+ "v17-q052": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q052"
+  ]
+ },
+ "v17-q053": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q053"
+  ]
+ },
+ "v17-q054": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q054"
+  ]
+ },
+ "v17-q055": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q055"
+  ]
+ },
+ "v17-q081": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q081"
+  ]
+ },
+ "v17-q082": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q082"
+  ]
+ },
+ "v17-q084": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q084"
+  ]
+ },
+ "v17-q085": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v20-q085"
+  ]
+ },
+ "v17-q087": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q087"
+  ]
+ },
+ "v17-q088": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q088"
+  ]
+ },
+ "v17-q089": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q089"
+  ]
+ },
+ "v17-q090": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q090"
+  ]
+ },
+ "v17-q092": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q092"
+  ]
+ },
+ "v17-q097": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q097"
+  ]
+ },
+ "v17-q099": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q099"
+  ]
+ },
+ "v17-q100": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q100"
+  ]
+ },
+ "v17-q101": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q101"
+  ]
+ },
+ "v17-q102": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q102"
+  ]
+ },
+ "v17-q104": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q104"
+  ]
+ },
+ "v17-q105": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q105"
+  ]
+ },
+ "v17-q106": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q106"
+  ]
+ },
+ "v17-q107": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q110"
+  ]
+ },
+ "v17-q108": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q108"
+  ]
+ },
+ "v17-q109": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q109"
+  ]
+ },
+ "v17-q110": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q110"
+  ]
+ },
+ "v17-q111": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q111"
+  ]
+ },
+ "v17-q112": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q110"
+  ]
+ },
+ "v17-q113": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v09-q116"
+  ]
+ },
+ "v17-q114": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q114"
+  ]
+ },
+ "v17-q115": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q115"
+  ]
+ },
+ "v17-q116": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q112"
+  ]
+ },
+ "v17-q117": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q117"
+  ]
+ },
+ "v17-q118": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q118"
+  ]
+ },
+ "v17-q119": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v20-q116"
+  ]
+ },
+ "v17-q120": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v20-q120"
+  ]
+ },
+ "v17-q121": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q121"
+  ]
+ },
+ "v17-q124": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q124"
+  ]
+ },
+ "v17-q126": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q130"
+  ]
+ },
+ "v17-q131": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q131"
+  ]
+ },
+ "v17-q141": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q141"
+  ]
+ },
+ "v17-q143": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v07-q147"
+  ]
+ },
+ "v17-q144": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q144"
+  ]
+ },
+ "v17-q145": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q142"
+  ]
+ },
+ "v17-q146": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v05-q145"
+  ]
+ },
+ "v17-q147": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q147"
+  ]
+ },
+ "v17-q148": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q148"
+  ]
+ },
+ "v17-q149": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q149"
+  ]
+ },
+ "v17-q150": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v11-q150"
+  ]
+ },
+ "v17-q151": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v14-q151"
+  ]
+ },
+ "v17-q152": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q152"
+  ]
+ },
+ "v17-q153": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v09-q146"
+  ]
+ },
+ "v17-q154": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q154"
+  ]
+ },
+ "v18-q003": {
+  "problem": "easy to guess",
+  "why": "found by the solver without the key: only one choice mentioned religion"
+ },
+ "v18-q008": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q008"
+  ]
+ },
+ "v18-q010": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v06-q011"
+  ]
+ },
+ "v18-q011": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v18-q016": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v18-q017": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v18-q018": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v18-q025": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v06-q025"
+  ]
+ },
+ "v18-q031": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v11-q034"
+  ]
+ },
+ "v18-q033": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v14-q033"
+  ]
+ },
+ "v18-q041": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v19-q041"
+  ]
+ },
+ "v18-q043": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v14-q043"
+  ]
+ },
+ "v18-q044": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v19-q044",
+   "v14-q044"
+  ]
+ },
+ "v18-q045": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v14-q045"
+  ]
+ },
+ "v18-q046": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v19-q046"
+  ]
+ },
+ "v18-q052": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v17-q052",
+   "v16-q052"
+  ]
+ },
+ "v18-q064": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q062"
+  ]
+ },
+ "v18-q081": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q081"
+  ]
+ },
+ "v18-q082": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q082"
+  ]
+ },
+ "v18-q084": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v20-q084"
+  ]
+ },
+ "v18-q085": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v20-q085"
+  ]
+ },
+ "v18-q087": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q087"
+  ]
+ },
+ "v18-q088": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q088"
+  ]
+ },
+ "v18-q089": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q089"
+  ]
+ },
+ "v18-q090": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q090"
+  ]
+ },
+ "v18-q093": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q093"
+  ]
+ },
+ "v18-q099": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q099"
+  ]
+ },
+ "v18-q100": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q100"
+  ]
+ },
+ "v18-q101": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q101"
+  ]
+ },
+ "v18-q102": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q102"
+  ]
+ },
+ "v18-q103": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q103"
+  ]
+ },
+ "v18-q104": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v20-q104"
+  ]
+ },
+ "v18-q105": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q105"
+  ]
+ },
+ "v18-q106": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q106"
+  ]
+ },
+ "v18-q108": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q108"
+  ]
+ },
+ "v18-q109": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q109"
+  ]
+ },
+ "v18-q110": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q110"
+  ]
+ },
+ "v18-q111": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q111"
+  ]
+ },
+ "v18-q114": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v20-q117"
+  ]
+ },
+ "v18-q115": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q115"
+  ]
+ },
+ "v18-q116": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v23-q113"
+  ]
+ },
+ "v18-q117": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v20-q118"
+  ]
+ },
+ "v18-q118": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q118"
+  ]
+ },
+ "v18-q119": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v20-q116"
+  ]
+ },
+ "v18-q120": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q120"
+  ]
+ },
+ "v18-q129": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q129"
+  ]
+ },
+ "v18-q132": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q132"
+  ]
+ },
+ "v18-q134": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v19-q134"
+  ]
+ },
+ "v18-q138": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v20-q138"
+  ]
+ },
+ "v18-q141": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v05-q141"
+  ]
+ },
+ "v18-q142": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v07-q142"
+  ]
+ },
+ "v18-q143": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v11-q143"
+  ]
+ },
+ "v18-q144": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q143"
+  ]
+ },
+ "v18-q145": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q145"
+  ]
+ },
+ "v18-q146": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v07-q145"
+  ]
+ },
+ "v18-q147": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v07-q146"
+  ]
+ },
+ "v18-q148": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q148"
+  ]
+ },
+ "v18-q149": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q149"
+  ],
+  "alsoFixed": "the correct choice was clearly longer than the others"
+ },
+ "v18-q150": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v11-q150"
+  ]
+ },
+ "v18-q151": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v11-q151"
+  ]
+ },
+ "v18-q153": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v07-q145"
+  ]
+ },
+ "v18-q154": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v09-q154"
+  ]
+ },
+ "v19-q001": {
+  "problem": "easy to guess",
+  "why": "wrong choices with silly reasons"
+ },
+ "v19-q003": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q003"
+  ]
+ },
+ "v19-q008": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q007"
+  ]
+ },
+ "v19-q009": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v19-q010": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q011"
+  ]
+ },
+ "v19-q014": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v13-q016"
+  ]
+ },
+ "v19-q017": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v19-q018": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q017"
+  ]
+ },
+ "v19-q027": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v06-q027"
+  ]
+ },
+ "v19-q033": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v14-q033"
+  ]
+ },
+ "v19-q041": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v18-q041",
+   "v15-q041"
+  ]
+ },
+ "v19-q042": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q042"
+  ]
+ },
+ "v19-q043": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v17-q043"
+  ]
+ },
+ "v19-q044": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v18-q044",
+   "v14-q044"
+  ]
+ },
+ "v19-q045": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v14-q045"
+  ]
+ },
+ "v19-q053": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v18-q053"
+  ]
+ },
+ "v19-q054": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v18-q054"
+  ]
+ },
+ "v19-q055": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v18-q055"
+  ]
+ },
+ "v19-q081": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q081"
+  ]
+ },
+ "v19-q082": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q082"
+  ]
+ },
+ "v19-q084": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v20-q084"
+  ]
+ },
+ "v19-q085": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v20-q085"
+  ]
+ },
+ "v19-q087": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q087"
+  ]
+ },
+ "v19-q088": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q089"
+  ]
+ },
+ "v19-q089": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q089"
+  ]
+ },
+ "v19-q090": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q090"
+  ]
+ },
+ "v19-q096": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q094"
+  ]
+ },
+ "v19-q099": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q099"
+  ]
+ },
+ "v19-q100": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q100"
+  ]
+ },
+ "v19-q101": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v20-q100"
+  ]
+ },
+ "v19-q102": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q102"
+  ]
+ },
+ "v19-q103": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q101"
+  ]
+ },
+ "v19-q104": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v20-q104"
+  ]
+ },
+ "v19-q105": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q105"
+  ]
+ },
+ "v19-q106": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v20-q105"
+  ]
+ },
+ "v19-q108": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v20-q108"
+  ]
+ },
+ "v19-q109": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v20-q107"
+  ]
+ },
+ "v19-q111": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q111"
+  ]
+ },
+ "v19-q112": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q112"
+  ]
+ },
+ "v19-q114": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v20-q117"
+  ]
+ },
+ "v19-q115": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q115"
+  ]
+ },
+ "v19-q117": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v20-q118"
+  ]
+ },
+ "v19-q118": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q118"
+  ]
+ },
+ "v19-q119": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v20-q116"
+  ]
+ },
+ "v19-q120": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v20-q120"
+  ]
+ },
+ "v19-q121": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q121"
+  ]
+ },
+ "v19-q123": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q122"
+  ]
+ },
+ "v19-q128": {
+  "problem": "easy to guess",
+  "why": "wrong choices are good things that no one would pick"
+ },
+ "v19-q142": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q142"
+  ]
+ },
+ "v19-q149": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v20-q141"
+  ]
+ },
+ "v19-q154": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q149"
+  ]
+ },
+ "v20-q002": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v18-q003"
+  ]
+ },
+ "v20-q007": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v20-q009": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v22-q011"
+  ]
+ },
+ "v20-q012": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q011"
+  ],
+  "alsoFixed": "found by the solver without the key: the question described the missing step"
+ },
+ "v20-q014": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v20-q016": {
+  "problem": "easy to guess",
+  "why": "long wrong choices with obvious false parts"
+ },
+ "v20-q032": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q032"
+  ]
+ },
+ "v20-q035": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q032"
+  ]
+ },
+ "v20-q041": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q051"
+  ]
+ },
+ "v20-q042": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v13-q043"
+  ]
+ },
+ "v20-q045": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q042"
+  ]
+ },
+ "v20-q052": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v06-q052"
+  ]
+ },
+ "v20-q053": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q056"
+  ]
+ },
+ "v20-q054": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v06-q054",
+   "v04-q054"
+  ]
+ },
+ "v20-q093": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q093"
+  ]
+ },
+ "v20-q094": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v18-q094"
+  ]
+ },
+ "v20-q099": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q099"
+  ]
+ },
+ "v20-q100": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v13-q103"
+  ]
+ },
+ "v20-q102": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q101"
+  ]
+ },
+ "v20-q103": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q103"
+  ]
+ },
+ "v20-q104": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v06-q102"
+  ]
+ },
+ "v20-q105": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v21-q115"
+  ]
+ },
+ "v20-q106": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q107"
+  ]
+ },
+ "v20-q107": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q109"
+  ]
+ },
+ "v20-q108": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q108"
+  ]
+ },
+ "v20-q110": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q105"
+  ]
+ },
+ "v20-q111": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q111"
+  ]
+ },
+ "v20-q112": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v08-q114"
+  ]
+ },
+ "v20-q114": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q108"
+  ]
+ },
+ "v20-q115": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v22-q114"
+  ]
+ },
+ "v20-q116": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v13-q118"
+  ]
+ },
+ "v20-q117": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v21-q120"
+  ]
+ },
+ "v20-q118": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q117"
+  ]
+ },
+ "v20-q119": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v15-q118"
+  ]
+ },
+ "v20-q120": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q120"
+  ]
+ },
+ "v20-q129": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q130"
+  ]
+ },
+ "v20-q132": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v16-q132"
+  ]
+ },
+ "v20-q134": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v12-q134"
+  ]
+ },
+ "v20-q142": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q153"
+  ]
+ },
+ "v20-q146": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v19-q146"
+  ]
+ },
+ "v20-q147": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v19-q147"
+  ]
+ },
+ "v20-q148": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v19-q148"
+  ]
+ },
+ "v20-q149": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v20-q141"
+  ]
+ },
+ "v20-q150": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v19-q150"
+  ]
+ },
+ "v20-q152": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v19-q152"
+  ]
+ },
+ "v21-q011": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v20-q011"
+  ]
+ },
+ "v21-q028": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v21-q085": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v01-q085"
+  ]
+ },
+ "v21-q097": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q094"
+  ]
+ },
+ "v22-q003": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v22-q001",
+   "v23-q002"
+  ]
+ },
+ "v22-q006": {
+  "problem": "easy to guess",
+  "why": "found by the solver without the key: it was the only No among four choices"
+ },
+ "v22-q019": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v22-q042": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v14-q042"
+  ]
+ },
+ "v22-q043": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v06-q045"
+  ]
+ },
+ "v22-q058": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v21-q052"
+  ]
+ },
+ "v22-q078": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v07-q077"
+  ]
+ },
+ "v22-q080": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v07-q080"
+  ]
+ },
+ "v22-q099": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v21-q099"
+  ]
+ },
+ "v22-q106": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v21-q120"
+  ],
+  "alsoFixed": "says that both vehicles go the same way"
+ },
+ "v22-q120": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v02-q119"
+  ]
+ },
+ "v22-q131": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v21-q131"
+  ]
+ },
+ "v22-q139": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v05-q134"
+  ]
+ },
+ "v23-q007": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q008"
+  ]
+ },
+ "v23-q009": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v10-q012"
+  ]
+ },
+ "v23-q010": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v23-q013": {
+  "problem": "easy to guess",
+  "why": "the correct choice was clearly longer than the others"
+ },
+ "v23-q041": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v20-q042"
+  ]
+ },
+ "v23-q055": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v20-q052",
+   "v21-q056"
+  ]
+ },
+ "v23-q131": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v07-q137"
+  ]
+ },
+ "v23-q132": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v04-q131"
+  ]
+ },
+ "v23-q133": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v21-q133"
+  ]
+ },
+ "v23-q134": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v22-q133"
+  ]
+ },
+ "v23-q138": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v22-q138"
+  ]
+ },
+ "v23-q139": {
+  "problem": "look-alike",
+  "tooCloseTo": [
+   "v03-q136"
+  ]
+ }
+}

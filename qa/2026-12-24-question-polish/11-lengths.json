@@ -1,0 +1,447 @@
+{
+ "v22-q078": {
+  "prompt": "According to the passage, why do many reefs no longer heal after bleaching?",
+  "wrong": [
+   "Their algae have stopped making sugars.",
+   "Polluted water keeps new algae away from them.",
+   "Their limestone skeletons have become thin."
+  ],
+  "correct": "Bleaching events now come too close together.",
+  "explanation": "The last paragraph says that bleaching events now come closer together, so many reefs have no time to heal before the next one.",
+  "subtopic": "Cause given in the text",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v22-q080": {
+  "prompt": "The writer says that a bleached coral is not dead, \"at least not yet.\" What do these last words add?",
+  "wrong": [
+   "A promise that it will recover in a few weeks",
+   "A hint that scientists disagree about bleaching",
+   "A sign that the writer cannot tell if it is alive"
+  ],
+  "correct": "A warning that it may die if the heat goes on",
+  "explanation": "The next sentences explain that the coral can recover if the water cools soon, but it slowly starves if the heat lasts longer.",
+  "subtopic": "Meaning of a phrase",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v23-q010": {
+  "wrong": [
+   "Authority to open their bank deposits here and abroad without first getting a court order",
+   "Authority to audit the private businesses of their relatives",
+   "Authority to hold their salaries while a case is pending"
+  ]
+ },
+ "v15-q012": {
+  "wrong": [
+   "It is allowed only if it is done after office hours and away from the workplace.",
+   "It is allowed only if the head of office is told in writing and all the fees earned are listed in the yearly SALN.",
+   "It is allowed only if the clients are not charged for the service."
+  ]
+ },
+ "v11-q011": {
+  "wrong": [
+   "No, because a conflict requires ownership of shares",
+   "Yes, even if the corporation has nothing at all to do with the employee's duty",
+   "No, because board members are not employees of a corporation"
+  ],
+  "correct": "Yes, if its interest may be affected by the faithful performance of duty"
+ },
+ "v11-q007": {
+  "wrong": [
+   "A copy of the latest income tax return, with proof of payment",
+   "A list of all gifts received during the year",
+   "A medical certificate from a government doctor"
+  ]
+ },
+ "v03-q008": {
+  "wrong": [
+   "Elected officials whose terms are shorter than three years",
+   "Employees whose monthly salary is below the minimum wage for private workers in the region",
+   "Officials who have served in government for less than one year"
+  ]
+ },
+ "v20-q007": {
+  "wrong": [
+   "Commitment to public interest",
+   "Justness and sincerity",
+   "Professionalism"
+  ]
+ },
+ "v10-q011": {
+  "wrong": [
+   "It allows such programs only for scientists who are about to retire from the service",
+   "It forbids such programs whenever a foreign government pays",
+   "It allows such programs only if Congress passes a special law"
+  ]
+ },
+ "v16-q012": {
+  "wrong": [
+   "Acquisition cost only, as shown in the deed of sale",
+   "Assessed value only, as shown in the tax declaration",
+   "Current fair market value and the rental income expected each year"
+  ]
+ },
+ "v18-q011": {
+  "wrong": [
+   "The employee earned no money from sharing it",
+   "The employee shared it with only one friend outside the office",
+   "The employee learned it while on official duty"
+  ]
+ },
+ "v11-q012": {
+  "wrong": [
+   "The promotion is cancelled and replaced with a cash bonus",
+   "The person in the higher position is transferred to another office to make room",
+   "The awardee waits until the next higher position becomes vacant"
+  ]
+ },
+ "v09-q012": {
+  "wrong": [
+   "Immunity from every law that the activity might violate",
+   "Exemption from filing sworn statements for as long as the opinion stands",
+   "A reduced fine if the opinion later proves mistaken"
+  ]
+ },
+ "v15-q010": {
+  "wrong": [
+   "It is allowed, because the work is done outside office hours",
+   "It is allowed, because a consultant is not a regular employee of the company",
+   "It is prohibited only if the regulator signs the company's license"
+  ]
+ },
+ "v16-q009": {
+  "wrong": [
+   "It is allowed, because the neighbor is not a relative of the officer",
+   "It is allowed, as long as the officer receives no payment for it",
+   "It is prohibited only if the neighbor is actually hired by the company for full pay"
+  ]
+ },
+ "v19-q009": {
+  "wrong": [
+   "The document waits, unsigned, until the signatory returns from leave",
+   "The document is sent to the regional office for signature",
+   "The document takes effect without any signature"
+  ]
+ },
+ "v05-q010": {
+  "wrong": [
+   "It is a prohibited gift, because its value is more than nominal",
+   "It is a prohibited gift, unless it is reported to the mayor's office within thirty days",
+   "It is allowed only if the nurse gives a present of equal value in return"
+  ]
+ },
+ "v12-q010": {
+  "wrong": [
+   "It disqualifies her, since the awards are meant for managers and supervisors",
+   "It must be ignored, since only length of service counts",
+   "It matters only if two nominees have the same score"
+  ]
+ },
+ "v05-q014": {
+  "wrong": [
+   "Freedom from arbitrary arrest, detention, or exile from the country",
+   "The right to a fair and public hearing",
+   "The right to recognition before the law"
+  ]
+ },
+ "v23-q013": {
+  "wrong": [
+   "Persons below fifteen, or older persons still under the custody of a parent, a legal guardian, or a government home for needy children",
+   "Persons below eighteen only, with no exception for any person who is older",
+   "Persons below twenty-one, or older persons who are still enrolled as full-time students"
+  ]
+ },
+ "v20-q014": {
+  "wrong": [
+   "The victim was held for more than thirty days without any contact with family or a lawyer",
+   "The abductors demanded a ransom from the victim's family",
+   "The victim was brought from one province to another"
+  ]
+ },
+ "v15-q015": {
+  "wrong": [
+   "A physical examination by the police doctor on duty, with an officer in the room",
+   "The presence of a television crew during the questioning",
+   "A transfer to a hospital for the whole investigation"
+  ]
+ },
+ "v13-q014": {
+  "wrong": [
+   "It may be sold if the council of elders agrees and the price is fair",
+   "It may be sold, but only to the government",
+   "It cannot be sold until a land title is issued"
+  ]
+ },
+ "v18-q016": {
+  "wrong": [
+   "The right to own property",
+   "The right to social security",
+   "The right to just and favorable conditions of work"
+  ]
+ },
+ "v15-q014": {
+  "wrong": [
+   "Voting by all adults on the same day",
+   "Voting through chosen representatives of each family in town",
+   "Voting only after a public debate"
+  ]
+ },
+ "v12-q016": {
+  "wrong": [
+   "A trader who loses all his savings in a risky stock market bet",
+   "An employee who resigns to take a long vacation",
+   "A shop owner who earns less than a competitor"
+  ]
+ },
+ "v09-q014": {
+  "wrong": [
+   "Land titles issued by the Spanish crown to native chiefs",
+   "Public land awarded to indigenous farmers under the agrarian reform program",
+   "The right of every natural-born Filipino to own land"
+  ]
+ },
+ "v08-q016": {
+  "wrong": [
+   "Preparation of citizens for steady employment and growth in the national economy",
+   "Promotion of the State religion and national culture",
+   "Instruction in the duties citizens owe to the government"
+  ]
+ },
+ "v02-q017": {
+  "wrong": [
+   "Guaranteed employment in the public sector for every qualified citizen",
+   "Free choice of employment, but without protection against unemployment",
+   "Equal pay for equal work, but limited to citizens who live and work in the employing state"
+  ]
+ },
+ "v19-q017": {
+  "wrong": [
+   "The collection schedule and route of the week",
+   "The plate number and weight limit of the truck",
+   "The name and photograph of the city mayor who provided the truck"
+  ]
+ },
+ "v08-q017": {
+  "wrong": [
+   "Gas released when buried waste breaks down under the soil cover",
+   "Soil spread daily over newly dumped waste",
+   "Ash left after waste has been burned"
+  ]
+ },
+ "v18-q018": {
+  "wrong": [
+   "It was brought here from another country long ago and now breeds in our forests",
+   "It is close to dying out in the wild in the near future",
+   "It is raised mainly for trade or for food"
+  ]
+ },
+ "v10-q019": {
+  "wrong": [
+   "It is allowed, because the households have already thrown this material away for good",
+   "It is allowed, because the material will still be recycled",
+   "It is prohibited only if the passerby sells the material"
+  ]
+ },
+ "v22-q019": {
+  "wrong": [
+   "Replacing every plastic package with a paper, glass, or metal package within five years",
+   "Banning the sale of single-use plastic products in all cities",
+   "Paying a tax equal to the value of the plastic a producer sells"
+  ]
+ },
+ "v02-q019": {
+  "wrong": [
+   "Biodegradable wastes, such as leaves and food scraps",
+   "Reusable containers and packaging",
+   "All waste, whatever its type"
+  ]
+ },
+ "v08-q019": {
+  "wrong": [
+   "The company must pay the emission fee for five years in advance",
+   "The standard for the area must be raised to make room for the plant",
+   "The company must build a taller smokestack than those of all the existing plants in the area"
+  ]
+ },
+ "v18-q017": {
+  "wrong": [
+   "Physical education",
+   "The on-the-job training program of each course",
+   "The college entrance program"
+  ]
+ },
+ "v07-q019": {
+  "wrong": [
+   "Treating hospital waste with steam sterilization before it is finally disposed of in a sanitary landfill",
+   "Recovering energy from methane collected at a properly managed sanitary landfill",
+   "Operating a materials recovery facility that bales paper and plastic for recyclers"
+  ]
+ },
+ "v09-q020": {
+  "wrong": [
+   "It is allowed, because the wastewater now meets the standards",
+   "It is allowed, as long as the plant applies for a new permit within thirty days",
+   "It is prohibited only if the wastewater harms fish or residents"
+  ]
+ },
+ "v16-q018": {
+  "wrong": [
+   "To set the fees that households must pay for collection according to the income of each barangay",
+   "To decide how much waste the municipality may burn each year without violating any of the national air quality rules",
+   "To determine which barangays may keep using open dumps until the national landfill is completed"
+  ]
+ },
+ "v01-q019": {
+  "wrong": [
+   "Fines owed by dischargers that failed the standards",
+   "Loans to factories that want to expand or move to another area",
+   "Pay for the governors on the area's board"
+  ]
+ },
+ "v03-q013": {
+  "wrong": [
+   "Obtain a barangay business clearance and notify the nearest residents before the first discharge",
+   "Treat the wastewater until it is clear and has no odor, without need of any permit or approval from the regulator",
+   "Pay the annual environmental fee to the municipality and record discharge volumes once a year"
+  ]
+ },
+ "v03-q019": {
+  "wrong": [
+   "When the ship is already far outside the municipal waters of any town",
+   "When the waste is packed in sealed bags",
+   "When the next port has no waste facility"
+  ]
+ },
+ "v05-q017": {
+  "wrong": [
+   "Chemicals added to speed up drying",
+   "High heat from a closed furnace",
+   "Pressure from the layers of soil that cover the pile"
+  ]
+ },
+ "v21-q028": {
+  "wrong": [
+   "too tired to keep going on with the work",
+   "eager to try even harder",
+   "too proud to accept help"
+  ]
+ },
+ "v01-q024": {
+  "wrong": [
+   "Too costly to maintain",
+   "Slow to respond",
+   "Damaged by many years of misuse"
+  ]
+ },
+ "v16-q021": {
+  "wrong": [
+   "too shy to be seen by others",
+   "rude or impatient",
+   "not allowed"
+  ]
+ },
+ "v04-q023": {
+  "wrong": [
+   "long and detailed",
+   "short and informal",
+   "lively, with many funny examples"
+  ]
+ },
+ "v09-q021": {
+  "wrong": [
+   "Afraid",
+   "Angry",
+   "Unprepared"
+  ]
+ },
+ "v15-q025": {
+  "wrong": [
+   "worry",
+   "disappointment",
+   "surprise"
+  ]
+ },
+ "v11-q001": {
+  "wrong": [
+   "To try and punish public officers who violate the human rights of other people",
+   "To issue warrants of arrest against suspected violators",
+   "To reverse court decisions that violate human rights"
+  ]
+ },
+ "v11-q002": {
+  "wrong": [
+   "It is allowed, because the designation is temporary and unpaid",
+   "It is allowed if the Commission on Appointments gives its consent",
+   "It is not allowed, unless the whole country is under a state of emergency declared by Congress"
+  ]
+ },
+ "v17-q003": {
+  "wrong": [
+   "The written consent of the governor and the provincial board of the province concerned",
+   "A two-thirds vote of the councils of the two towns",
+   "A majority of the votes cast in a nationwide plebiscite"
+  ]
+ },
+ "v22-q006": {
+  "wrong": [
+   "Yes, because her resignation interrupted the continuity of her service",
+   "Yes, because the vice mayor, not she, served out the whole remaining part of that second term",
+   "Yes, because the three-term limit applies only to barangay officials"
+  ]
+ },
+ "v13-q005": {
+  "wrong": [
+   "It is exempt, because the owner is a charitable institution",
+   "It is exempt, as long as the rent from the building is spent on the charity's patients",
+   "It is not exempt, because charities enjoy no tax exemption at all"
+  ]
+ },
+ "v14-q144": {
+  "wrong": [
+   "Red is on.",
+   "Green is on.",
+   "Red and green are both off."
+  ],
+  "correct": "Either red or green is on."
+ },
+ "v02-q148": {
+  "wrong": [
+   "It is active.",
+   "It is not active.",
+   "It is not working as it should."
+  ]
+ },
+ "v18-q149": {
+  "wrong": [
+   "The full names and ages of the ten people",
+   "The price of the new signal",
+   "The date the signal was made"
+  ]
+ },
+ "v10-q154": {
+  "wrong": [
+   "How much paper the new form uses",
+   "How long ago the old form was first made and used",
+   "How many copies of each form are left"
+  ]
+ },
+ "v12-q145": {
+  "wrong": [
+   "Most of the nurses in the group are women.",
+   "All of the women are nurses.",
+   "Some of the volunteers are men."
+  ]
+ },
+ "v09-q147": {
+  "wrong": [
+   "The website became much easier to use this year.",
+   "The same people answered both times.",
+   "Even more will say 'easy' next year."
+  ]
+ }
+}

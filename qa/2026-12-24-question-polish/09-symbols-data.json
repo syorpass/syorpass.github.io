@@ -1,0 +1,529 @@
+{
+ "v02-q136": {
+  "prompt": "A code puts the letters of a word in alphabetical order. How is CHAIR written?",
+  "wrong": [
+   "ACIHR",
+   "CAHIR",
+   "RIHCA"
+  ],
+  "correct": "ACHIR",
+  "explanation": "In alphabetical order, the letters of CHAIR are A, C, H, I, R.",
+  "subtopic": "Alphabetical order code",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v14-q133": {
+  "prompt": "What comes next: PLANTS, LANTS, ANTS, ____?",
+  "wrong": [
+   "ANT",
+   "TS",
+   "PLA"
+  ],
+  "correct": "NTS",
+  "explanation": "The first letter is dropped each time, so ANTS becomes NTS.",
+  "subtopic": "Shrinking string",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v23-q139": {
+  "prompt": "In a certain code, RIVER is written as R3V2R and TOP is written as T4P. How is SUGAR written?",
+  "wrong": [
+   "S1G5R",
+   "S4G1R",
+   "S5G2R"
+  ],
+  "correct": "S5G1R",
+  "explanation": "The vowels are numbered in order: A is 1, E is 2, I is 3, O is 4, and U is 5. SUGAR becomes S5G1R.",
+  "subtopic": "Coded language - vowels as numbers",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v22-q139": {
+  "prompt": "In a certain code, TABLE is written as E5T and DESK is written as K4D. How is MARKET written?",
+  "wrong": [
+   "M6T",
+   "T5M",
+   "K6M"
+  ],
+  "correct": "T6M",
+  "explanation": "The code is the last letter, the number of letters, and the first letter: T, 6, M.",
+  "subtopic": "Coded language - letters and length",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v15-q133": {
+  "prompt": "What comes next: 1A1, 2B2, 3C3, ____?",
+  "wrong": [
+   "4C4",
+   "3D3",
+   "4D3"
+  ],
+  "correct": "4D4",
+  "explanation": "The number and the letter both go up by one, and the number is written on both sides.",
+  "subtopic": "Letter and number pattern",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q133": {
+  "prompt": "In which word are the letters already in alphabetical order?",
+  "wrong": [
+   "DESK",
+   "GATE",
+   "ROPE"
+  ],
+  "correct": "BELT",
+  "explanation": "B, E, L, T follow the order of the alphabet. In the other words, at least one letter is out of order.",
+  "subtopic": "Letters in order",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v14-q134": {
+  "prompt": "In a code, 4 is written as 15, 6 as 35, and 9 as 80. How is 11 written?",
+  "wrong": [
+   "99",
+   "110",
+   "121"
+  ],
+  "correct": "120",
+  "explanation": "The rule is to square the number and subtract 1: 11 x 11 - 1 = 120.",
+  "subtopic": "Number rule",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v15-q134": {
+  "prompt": "In the sum 4A + A3 = 98, A stands for the same digit in both numbers. What digit is A?",
+  "wrong": [
+   "4",
+   "6",
+   "7"
+  ],
+  "correct": "5",
+  "explanation": "If A is 5, the sum is 45 + 53 = 98.",
+  "subtopic": "Missing digit",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v16-q134": {
+  "prompt": "The same rule links each word to a code: TABLE is 3-2, SCHOOL is 4-2, and IDEA is 1-3. What is the code for ORANGE?",
+  "wrong": [
+   "2-4",
+   "4-2",
+   "3-2"
+  ],
+  "correct": "3-3",
+  "explanation": "The code gives the number of consonants and then the number of vowels. ORANGE has three of each.",
+  "subtopic": "Word-to-number rule",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v18-q134": {
+  "prompt": "A lamp lights only when an odd number of its four switches are up. Which setting lights the lamp?",
+  "wrong": [
+   "up, up, down, down",
+   "up, up, up, up",
+   "down, down, down, down"
+  ],
+  "correct": "up, up, down, up",
+  "explanation": "Three switches are up in this setting, and 3 is odd. The others have 2, 4, and 0 switches up.",
+  "subtopic": "Odd and even switches",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v20-q134": {
+  "prompt": "By one rule, 8 and 3 give 115, 9 and 4 give 135, and 7 and 1 give 86. What do 10 and 6 give?",
+  "wrong": [
+   "416",
+   "160",
+   "604"
+  ],
+  "correct": "164",
+  "explanation": "The rule writes the sum and then the difference: 10 + 6 = 16 and 10 - 6 = 4, so the result is 164.",
+  "subtopic": "Joined results rule",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v18-q138": {
+  "prompt": "The same rule changes 12 to 3, 45 to 9, and 60 to 6. What does it change 83 to?",
+  "wrong": [
+   "5",
+   "8",
+   "24"
+  ],
+  "correct": "11",
+  "explanation": "The rule adds the digits: 8 + 3 = 11.",
+  "subtopic": "Digit rule",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v18-q132": {
+  "prompt": "Write ▲○■ twice in a row, and then remove the last symbol. What is left?",
+  "wrong": [
+   "▲○■▲○■",
+   "○■▲○■",
+   "▲○■▲■"
+  ],
+  "correct": "▲○■▲○",
+  "explanation": "Writing it twice gives ▲○■▲○■. Without the last symbol, it is ▲○■▲○.",
+  "subtopic": "Following an instruction",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v20-q132": {
+  "prompt": "Which symbol appears exactly three times in ▲ ● ■ ● ▲ ◇ ● ■ ▲ ● ◇?",
+  "wrong": [
+   "●",
+   "■",
+   "◇"
+  ],
+  "correct": "▲",
+  "explanation": "There are three ▲, four ●, two ■, and two ◇.",
+  "subtopic": "Counting symbols",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v12-q131": {
+  "prompt": "Which letters are missing from A, B, __, D, E, __, G?",
+  "wrong": [
+   "B and F",
+   "C and H",
+   "D and F"
+  ],
+  "correct": "C and F",
+  "explanation": "C comes between B and D, and F comes between E and G.",
+  "subtopic": "Missing letters",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v17-q131": {
+  "prompt": "Which letter is exactly in the middle of the letters from C to K?",
+  "wrong": [
+   "F",
+   "H",
+   "I"
+  ],
+  "correct": "G",
+  "explanation": "C, D, E, F come before G, and H, I, J, K come after it.",
+  "subtopic": "Middle letter",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v22-q131": {
+  "prompt": "Which letter is as far from the start of the alphabet as W is from the end?",
+  "wrong": [
+   "C",
+   "E",
+   "F"
+  ],
+  "correct": "D",
+  "explanation": "W is the fourth letter from the end, and D is the fourth letter from the start.",
+  "subtopic": "Matching positions",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v23-q132": {
+  "prompt": "What letter comes next: A, C, B, D, C, E, ____?",
+  "wrong": [
+   "F",
+   "G",
+   "B"
+  ],
+  "correct": "D",
+  "explanation": "The steps repeat: two letters forward, then one letter back. One letter back from E is D.",
+  "subtopic": "Letter series - forward and back",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v23-q131": {
+  "prompt": "What comes next: A, BB, CCC, DDDD, ____?",
+  "wrong": [
+   "EEEE",
+   "FFFFF",
+   "DDDDD"
+  ],
+  "correct": "EEEEE",
+  "explanation": "Each group uses the next letter and has one more letter than the group before it.",
+  "subtopic": "Growing letter groups",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v09-q140": {
+  "prompt": "Three coins show heads, tails, heads. In each move, you must turn over exactly two coins. Which row can you get?",
+  "wrong": [
+   "heads, heads, heads",
+   "tails, tails, heads",
+   "heads, tails, tails"
+  ],
+  "correct": "tails, tails, tails",
+  "explanation": "Turning over two coins changes the number of tails by 0 or 2. It starts at 1, so it is always odd. Only the row with three tails fits.",
+  "subtopic": "Reachable result",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v23-q133": {
+  "prompt": "What comes next: A2B, C4D, E6F, G8H, ____?",
+  "wrong": [
+   "I9J",
+   "H10I",
+   "J10K"
+  ],
+  "correct": "I10J",
+  "explanation": "The letters go on in order, two at a time, and the number goes up by 2.",
+  "subtopic": "Letter-number series - even numbers",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v23-q134": {
+  "prompt": "If ▲ + ▲ = 14 and ▲ + ● = 12, what is ● x ●?",
+  "wrong": [
+   "10",
+   "19",
+   "49"
+  ],
+  "correct": "25",
+  "explanation": "▲ is 7, so ● is 12 - 7 = 5, and 5 x 5 = 25.",
+  "subtopic": "Symbol values",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v08-q134": {
+  "prompt": "One ★ weighs the same as three ◆. One ◆ weighs the same as two ●. How many ● weigh the same as two ★?",
+  "wrong": [
+   "6",
+   "10",
+   "18"
+  ],
+  "correct": "12",
+  "explanation": "Two ★ weigh the same as six ◆, and six ◆ weigh the same as 6 x 2 = 12 ●.",
+  "subtopic": "Equal weights",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v23-q138": {
+  "prompt": "In a number language, 'sa' is 3, 'mi' is 6, 'sa ro' is 30, and 'sa ro mi' is 36. What is 'mi ro sa'?",
+  "wrong": [
+   "36",
+   "69",
+   "90"
+  ],
+  "correct": "63",
+  "explanation": "The word 'ro' makes the number before it ten times larger. 'mi ro' is 60, and 'sa' adds 3.",
+  "subtopic": "Coded language - number words",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q158": {
+  "prompt": "At Central, about what percentage of the people served received a second dose?",
+  "wrong": [
+   "58.2%",
+   "60.8%",
+   "64.0%"
+  ],
+  "correct": "62.7%",
+  "explanation": "At Central, 64 of the 102 people served received a second dose: 64 / 102 is about 62.7%.",
+  "subtopic": "Part-to-whole percent",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q161": {
+  "prompt": "Which facility cut its water use by exactly 15%?",
+  "wrong": [
+   "Workshop",
+   "Dormitory",
+   "Canteen"
+  ],
+  "correct": "Administration",
+  "explanation": "Administration saved 920 - 782 = 138, and 138 / 920 = 15%. Workshop and Canteen saved 10%, and Dormitory saved 20%.",
+  "subtopic": "Exact percent change",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q162": {
+  "prompt": "How much more water would have been saved in all if every facility had cut its use by 20%?",
+  "wrong": [
+   "220 cubic meters",
+   "500 cubic meters",
+   "688 cubic meters"
+  ],
+  "correct": "188 cubic meters",
+  "explanation": "Total use before was 3,440, and 20% of that is 688. The actual saving was 3,440 - 2,940 = 500. The difference is 188.",
+  "subtopic": "What-if comparison",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q164": {
+  "prompt": "What was the average number of complaints resolved per week?",
+  "wrong": [
+   "70",
+   "72",
+   "78"
+  ],
+  "correct": "75",
+  "explanation": "The resolved counts add up to 60 + 72 + 78 + 85 + 80 = 375, and 375 / 5 = 75.",
+  "subtopic": "Average from a graph",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v13-q166": {
+  "prompt": "In which week was the number resolved exactly 80% of the number opened?",
+  "wrong": [
+   "Week 2",
+   "Week 3",
+   "Week 5"
+  ],
+  "correct": "Week 1",
+  "explanation": "In Week 1, 60 of 75 is 80%. In the other weeks, the share is above 90%.",
+  "subtopic": "Rate for one period",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v14-q161": {
+  "prompt": "Which two buildings cut their use by the same percentage?",
+  "wrong": [
+   "Hall and Library",
+   "Clinic and Depot",
+   "Depot and Library"
+  ],
+  "correct": "Hall and Clinic",
+  "explanation": "Hall saved 780 / 5,200 = 15%, and Clinic saved 720 / 4,800 = 15%. Depot saved 20%, and Library saved 10%.",
+  "subtopic": "Equal percent change",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v14-q162": {
+  "prompt": "Depot's savings were about what percentage of all the electricity saved?",
+  "wrong": [
+   "20.0%",
+   "25.0%",
+   "29.6%"
+  ],
+  "correct": "38.5%",
+  "explanation": "Depot saved 1,220 of the 20,600 - 17,430 = 3,170 kilowatt-hours saved: 1,220 / 3,170 is about 38.5%.",
+  "subtopic": "Share of the total change",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v14-q164": {
+  "prompt": "In Weeks 1 and 2 together, how many more requests were opened than completed?",
+  "wrong": [
+   "4",
+   "8",
+   "14"
+  ],
+  "correct": "12",
+  "explanation": "Opened: 46 + 54 = 100. Completed: 38 + 50 = 88. The difference is 12.",
+  "subtopic": "Difference over two periods",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v14-q166": {
+  "prompt": "By about what percentage did completed inspections rise from Week 1 to Week 5?",
+  "wrong": [
+   "25.0%",
+   "39.7%",
+   "60.3%"
+  ],
+  "correct": "65.8%",
+  "explanation": "Completions rose from 38 to 63, an increase of 25, and 25 / 38 is about 65.8%.",
+  "subtopic": "Percent increase",
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item; rewritten 2026-12-24 to replace a near-copy of an item in another mock"
+  }
+ },
+ "v15-q165": {
+  "wrong": [
+   "Actual was 3 thousand lower.",
+   "Actual was 30 thousand higher.",
+   "The totals were equal."
+  ],
+  "correct": "Actual was 3 thousand higher."
+ },
+ "v16-q168": {
+  "wrong": [
+   "It decreased by 5.",
+   "It increased by 15.",
+   "It did not change."
+  ],
+  "correct": "It increased by 5."
+ },
+ "v16-q163": {
+  "wrong": [
+   "Main and East",
+   "Main and Riverside",
+   "Riverside and Market"
+  ],
+  "correct": "East and Market"
+ },
+ "v14-q168": {
+  "wrong": [
+   "Coastal and Highland",
+   "Coastal and Market",
+   "Highland and Airport"
+  ],
+  "correct": "Market and Airport"
+ }
+}
