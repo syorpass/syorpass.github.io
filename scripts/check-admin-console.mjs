@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 
 const read = (file) => readFile(file, "utf8").then((text) => text.replaceAll("\r\n", "\n"));
-const [page, html, config, app, sql, deleteSql] = await Promise.all(["app/admin.js", "app/admin.html", "app/supabase-config.js", "app/app.js", "supabase/admin_page.sql", "supabase/admin_attempt_delete.sql"].map(read));
+const [page, html, app, sql, deleteSql] = await Promise.all(["app/admin.js", "app/admin.html", "app/app.js", "supabase/admin_page.sql", "supabase/admin_attempt_delete.sql"].map(read));
 const everySql = (await Promise.all((await readdir("supabase")).filter((name) => name.endsWith(".sql")).map((name) => read(`supabase/${name}`)))).join("\n");
 const body = (name) => {
   const found = new RegExp(`create or replace function ${name.replace(".", "\\.")}\\([^$]*?\\$\\$([\\s\\S]*?)\\$\\$;`).exec(sql);
@@ -22,7 +22,8 @@ assert.match(page, /storage: sessionStorage/);
 const policy = /Content-Security-Policy" content="([^"]+)"/.exec(html)?.[1] || "";
 const rule = (name) => new RegExp(`(?:^|; )${name} ([^;]+)`).exec(policy)?.[1];
 assert.equal(rule("default-src"), "'none'");
-assert.equal(rule("connect-src"), `'self' ${/url: "([^"]+)"/.exec(config)[1]}`);
+// Written out because app/supabase-config.js is not in the repository, so GitHub's check cannot read it.
+assert.equal(rule("connect-src"), "'self' https://nifkdqhlwrztigitttfh.supabase.co");
 assert.equal(rule("script-src"), "'self' https://cdn.jsdelivr.net/npm/@supabase/");
 for (const tag of html.match(/<script[^>]*>/g)) {
   assert.match(tag, /src="/, "a script written inside admin.html would be blocked");
