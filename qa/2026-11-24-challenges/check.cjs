@@ -1,7 +1,7 @@
 // Friends' challenge checks in Microsoft Edge. Screens use the app's own fixtures; the save tests run the real code path
 // against a fake Supabase that enforces the same rules as supabase/challenges.sql.
 //   node qa/2026-11-24-challenges/check.cjs [d|t|m|saves|room|fit|draw] [d|t|m: one size, for fit]      screenshots: qa/2026-11-24-challenges/shots (not committed)
-const path = require("path"), fs = require("fs"), http = require("http"), os = require("os"), cp = require("child_process");
+const path = require("path"), fs = require("fs"), http = require("http"), cp = require("child_process");
 const { chromium } = require(path.join(process.env.LOCALAPPDATA, "csc-reviewer/qa-deps/node_modules/playwright"));
 const APP = path.join(__dirname, "../../app");
 const SHOTS = path.join(__dirname, "shots");
@@ -98,7 +98,7 @@ function measure() {
 
 (async () => {
   const port = 9700 + Math.floor(Math.random() * 200);
-  const profile = fs.mkdtempSync(path.join(os.tmpdir(), "csc-ch-"));
+  const profile = require("../../scripts/qa-profile.cjs")();
   cp.spawn("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", ["--headless=new", "--mute-audio", `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, "--no-first-run", "--hide-scrollbars", "--autoplay-policy=document-user-activation-required", "about:blank"], { stdio: "ignore" });
   // The spawned msedge.exe hands off to another process, so kill() leaves the browser running; stop it by profile folder.
   process.on("exit", () => { try { cp.execFileSync("powershell", ["-NoProfile", "-Command", `Get-CimInstance Win32_Process -Filter "Name='msedge.exe'" | Where-Object { $_.CommandLine -like '*${path.basename(profile)}*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }`], { stdio: "ignore" }); } catch { /* already gone */ } });

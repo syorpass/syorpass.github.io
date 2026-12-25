@@ -2,17 +2,25 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Syorpass Administration</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- This page can read and change everyone's data and shows text other people typed: it may only load and talk to these. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://nifkdqhlwrztigitttfh.supabase.co; base-uri 'none'; form-action 'none'" />
+    <title>Syorpass admin</title>
     <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#111827" />
     <link rel="icon" href="assets/icon.png?v=20261124-01" />
-    <link rel="stylesheet" href="admin.css?v=20261124-01" />
+    <link rel="stylesheet" href="admin.css?v=20261225-01" />
   </head>
   <body>
-    <main id="admin-app"></main>
+    <img class="town" src="assets/challenge/town.webp" alt="" />
+    <div id="app"></div>
+    <div id="tip" hidden></div>
+    <div id="toast" role="status" hidden></div>
+    <noscript>This page needs JavaScript.</noscript>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
     <script src="supabase-config.js?v=20260713-02"></script>
-    <script src="captcha.js?v=20261124-01"></script>
-    <script src="admin.js?v=20261222-01"></script>
+    <script src="progression.js?v=20261130-02"></script>
+    <script src="locker.js?v=20261217-01"></script>
+    <script src="admin.js?v=20261225-01"></script>
   </body>
 </html>

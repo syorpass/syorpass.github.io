@@ -1,7 +1,7 @@
 // Sign-in, guest and "Save my progress" checks in Microsoft Edge. The screens use the app's fixtures. The flows run the
 // real supabase-js against a fake Supabase server that follows the rules of supabase/guests.sql.
 //   node qa/2026-11-24-challenges/auth.cjs [screens|flows]      screenshots: qa/2026-11-24-challenges/shots (not committed)
-const path = require("path"), fs = require("fs"), http = require("http"), os = require("os"), cp = require("child_process");
+const path = require("path"), fs = require("fs"), http = require("http"), cp = require("child_process");
 const { chromium } = require(path.join(process.env.LOCALAPPDATA, "csc-reviewer/qa-deps/node_modules/playwright"));
 const APP = process.env.APP_DIR || path.join(__dirname, "../../app"), SHOTS = path.join(__dirname, "shots");
 fs.mkdirSync(SHOTS, { recursive: true });
@@ -114,7 +114,7 @@ function measure() {
 
 (async () => {
   const port = 9900 + Math.floor(Math.random() * 90);
-  const edge = cp.spawn("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", ["--headless=new", "--mute-audio", `--remote-debugging-port=${port}`, `--user-data-dir=${fs.mkdtempSync(path.join(os.tmpdir(), "csc-au-"))}`, "--no-first-run", "--hide-scrollbars", "about:blank"], { stdio: "ignore" });
+  const edge = cp.spawn("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", ["--headless=new", "--mute-audio", `--remote-debugging-port=${port}`, `--user-data-dir=${require("../../scripts/qa-profile.cjs")()}`, "--no-first-run", "--hide-scrollbars", "about:blank"], { stdio: "ignore" });
   process.on("exit", () => edge.kill());
   let browser;
   for (let i = 0; i < 60 && !browser; i += 1) { try { browser = await chromium.connectOverCDP(`http://127.0.0.1:${port}`); } catch { await new Promise((r) => setTimeout(r, 250)); } }

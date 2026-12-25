@@ -135,6 +135,7 @@
     attempts: [],
     draft: null,
     updates: [],
+    reports: {},
     view: { name: "boot" },
     modal: null,
     dialogTarget: null,
@@ -342,7 +343,6 @@
     app.profile = fixtureProfile();
     app.attempts = fixtureAttempts();
     app.draft = { user_id: "fixture-user", options: { ...DEFAULT_OPTIONS, versionId: examVersions[0]?.id || "fixture-version-1" } };
-    app.updates = [{ title: "Two reviewer updates", body: "Visual QA fixture notification." }, { title: "Practice reminders", body: "Continue recent drills." }];
     app.modal = null;
     app.toast = null;
     app.dialogTarget = null;
@@ -1474,6 +1474,7 @@
         app.attempts = [];
         app.dirtyAttempts.clear();
         app.dirtyAnswers.clear();
+        app.reports = {};
         app.enteredUser = user.id;
       }
       app.authNotice = "";
@@ -3322,6 +3323,7 @@
                 <span>${isPaperAttempt(attempt) ? "Answered on <b>paper</b>" : `Answer changes <b>${answer.answer_changes || 0}</b>`}</span>
                 ${answer.flagged ? `<span class="gx-accent">Flagged</span>` : ""}
               </div>
+              ${reportBox(answer.question_id)}
             </section>
           </div>
         </div>`;
@@ -5081,7 +5083,7 @@
       <div class="chx-awards">${awards.map(([who, title, text]) => `<div class="chx-award">${who ? chFace(challenge, who) : `<img class="chx-face" src="assets/challenge/trophy.webp" alt="" />`}<div><b>${title}</b><span>${escapeHtml(text)}</span></div></div>`).join("")}</div>
       ${rounds.length ? `<section class="chx-sheet chx-answers" aria-labelledby="rc-all"><h2 id="rc-all">All ${chCount(rounds.length, "question")}</h2><ol>${rounds.map((round) => {
         const mine = round.picks[chUserId()];
-        return `<li><details class="chx-qa ${mine?.correct ? "is-right" : "is-wrong"}"><summary><i aria-hidden="true">${mine?.correct ? "✓" : "✗"}</i><span>${round.index + 1}. ${escapeHtml(round.prompt)}</span><b>${ids.length > 1 ? `${got(round)} of ${ids.length} right` : mine?.correct ? "Right" : "Wrong"}</b></summary><div><p>${round.answer}</p><ul class="rc-picks" data-picks="${round.index}"></ul></div></details></li>`;
+        return `<li><details class="chx-qa ${mine?.correct ? "is-right" : "is-wrong"}"><summary><i aria-hidden="true">${mine?.correct ? "✓" : "✗"}</i><span>${round.index + 1}. ${escapeHtml(round.prompt)}</span><b>${ids.length > 1 ? `${got(round)} of ${ids.length} right` : mine?.correct ? "Right" : "Wrong"}</b></summary><div><p>${round.answer}</p><ul class="rc-picks" data-picks="${round.index}"></ul>${round.question ? reportBox(round.question.id) : ""}</div></details></li>`;
       }).join("")}</ol></section>` : ""}`;
   }
 
@@ -5245,6 +5247,7 @@
       ["is-mint", "mode-exam", "Real Exam", examLine, exam ? "CONTINUE" : "START", `data-action="${exam ? "resume-exam" : "open-setup"}"`]
     ];
     const body = `<main class="chx-main chx-hub">
+        ${hubNews()}
         <div class="chx-hubtop">
           <section class="chx-sheet chx-quick" aria-labelledby="hub-quick">
             <img class="chx-quickart" src="assets/challenge/quick.webp" alt="" />
@@ -5267,6 +5270,19 @@
         ${CH_NOTE}
       </main>`;
     hubWorld("hub", hubTop("dashboard"), body);
+  }
+
+  // The owner's message, written on the admin page. It stays until this device closes it.
+  function hubNews() {
+    const news = app.updates[0];
+    let closed = "";
+    try {
+      closed = localStorage.getItem("csc-news-closed");
+    } catch {
+      // Shown again when this browser blocks storage.
+    }
+    if (!news || news.id === closed) return "";
+    return `<section class="chx-sheet chx-news" aria-label="Message from Syorpass"><img src="assets/challenge/trophy.webp" alt="" /><p>${escapeHtml(news.body)}</p>${chIconButton('data-action="news-close"', "Close this message", CH_X)}</section>`;
   }
 
   // The hub's Today strip: this week's answers, the weakest section and the last Real Exam, all from saved attempts.
@@ -5511,7 +5527,7 @@
         <ol>${list.map((answer, index) => {
           const good = answer.selected_choice === answer.correct_choice;
           return `<li><details class="chx-qa ${good ? "is-right" : "is-wrong"}"><summary><i>${index + 1}</i><span>${escapeHtml(answer.prompt)}</span><b>${fix ? (good ? "Fixed" : "Not yet") : good ? "Right" : answer.selected_choice ? "Wrong" : "Time up"}</b></summary>
-            <div>${good ? "" : `<p>${answer.selected_choice ? `You picked: ${escapeHtml(choiceText(answer, answer.selected_choice))}. ` : ""}Answer: <b>${escapeHtml(choiceText(answer, answer.correct_choice))}</b></p>`}<p>${escapeHtml(answer.explanation || "")}</p></div></details></li>`;
+            <div>${good ? "" : `<p>${answer.selected_choice ? `You picked: ${escapeHtml(choiceText(answer, answer.selected_choice))}. ` : ""}Answer: <b>${escapeHtml(choiceText(answer, answer.correct_choice))}</b></p>`}<p>${escapeHtml(answer.explanation || "")}</p>${reportBox(answer.question_id)}</div></details></li>`;
         }).join("")}</ol>
         <p class="chx-hint">${!missed ? "Open any one for its explanation." : fix ? `Open any one for its explanation. The ${missed === 1 ? "one" : missed} you missed ${missed === 1 ? "stays" : "stay"} in the pile and ${missed === 1 ? "comes" : "come"} back later.` : `Open any one for its explanation. The ${missed === 1 ? "one" : missed} you missed ${missed === 1 ? "goes" : "go"} to Fix my mistakes.`}</p>
       </section>
@@ -6672,6 +6688,16 @@
         app.modal = null;
         return gotoQuestion(index < total - 1 ? index + 1 : index - 1);
       }
+      if (action?.startsWith("report-")) return await reportClick(target, action);
+      if (action === "news-close") {
+        try {
+          localStorage.setItem("csc-news-closed", app.updates[0].id);
+        } catch {
+          // Without storage the message comes back on the next visit.
+        }
+        app.updates = [];
+        return render();
+      }
       if (await soHandleClick(target, action)) return;
       if (await chHandleClick(target, action)) return;
       if (await auHandleClick(target, action)) return;
@@ -7052,7 +7078,8 @@
       pauses: await rows("pause_events", ["paused_at", "id"]),
       challenges_hosted: await rows("challenges", ["created_at", "id"], "host_id"),
       challenges_played: await rows("challenge_players", ["joined_at", "challenge_id"]),
-      challenge_answers: await rows("challenge_answers", ["challenge_id", "question_index"])
+      challenge_answers: await rows("challenge_answers", ["challenge_id", "question_index"]),
+      question_reports: await rows("question_reports", ["created_at", "id"])
     };
     const link = document.createElement("a");
     link.href = URL.createObjectURL(new Blob([JSON.stringify(file, null, 2)], { type: "application/json" }));
@@ -8110,6 +8137,49 @@
       label: answer.stimulus?.label || (items.length > 1 ? `${presentation.noun[0].toUpperCase()}${presentation.noun.slice(1)} for Items ${items[0].display_number}-${items[items.length - 1].display_number}` : "Reference"),
       items
     };
+  }
+
+  // "Something's wrong?" under an answer: in the review, at the end of a set and in a friends' game. What is sent lands
+  // on the admin page. Guests don't get the button: the server takes reports from accounts only.
+  const REPORT_REASONS = [["typo", "Typo"], ["wrong", "Wrong answer"], ["confusing", "Confusing"], ["two", "Two answers"]];
+
+  function reportBox(questionId) {
+    if (isGuest()) return "";
+    const report = app.reports[questionId] || {};
+    const step = report.sent
+      ? `<p tabindex="-1">Sent. Salamat!</p>${report.note ? "" : `<label>Want to tell us more?<textarea maxlength="300" rows="2"></textarea></label><button data-action="report-note" type="button">Send</button>`}`
+      : report.open ? REPORT_REASONS.map(([key, label]) => `<button data-action="report-send" data-reason="${key}" type="button">${label}</button>`).join("")
+        : `<button data-action="report-open" type="button">Something's wrong?</button>`;
+    return `<div class="gx-report" data-report="${escapeAttr(questionId)}" role="group" aria-label="Report this question">${step}${report.error ? `<p role="alert">${escapeHtml(report.error)}</p>` : ""}</div>`;
+  }
+
+  async function reportClick(target, action) {
+    const box = target.closest("[data-report]");
+    const id = box.dataset.report;
+    const report = { ...app.reports[id], error: "" };
+    if (action === "report-open") report.open = true;
+    else {
+      const note = box.querySelector("textarea")?.value.trim() || "";
+      if (action === "report-note" && !note) return box.querySelector("textarea").focus();
+      const reason = target.dataset.reason || report.reason;
+      box.querySelectorAll("button").forEach((button) => { button.disabled = true; });
+      const { error } = app.fixtureMode ? {} : await app.client.rpc("report_question", { p_question_id: id, p_reason: reason, p_note: note });
+      if (error) report.error = error.code === "PT429" ? readableError(error) : `${note ? "Your note wasn't sent" : "Not sent"}. Check your connection and try again.`;
+      else Object.assign(report, { sent: true, reason, note });
+      if (error && note) return reportDraw(id, report, note);
+    }
+    reportDraw(id, report);
+  }
+
+  // Only this box is redrawn: a full render would close the open question and lose the place on the page.
+  function reportDraw(id, report, typed = "") {
+    app.reports[id] = report;
+    const box = root.querySelector(`[data-report="${CSS.escape(id)}"]`);
+    if (!box) return;
+    box.outerHTML = reportBox(id);
+    const fresh = root.querySelector(`[data-report="${CSS.escape(id)}"]`);
+    if (typed) fresh.querySelector("textarea").value = typed;
+    fresh.querySelector(typed ? "textarea" : "[tabindex], button").focus({ preventScroll: true });
   }
 
   function filteredReviewAnswers(attempt, filter) {

@@ -1,35 +1,64 @@
+// The promises the admin page's safety rests on, read from the files. The rules themselves run in admin_page_check.sql
+// (npm run check:sql), the page in qa/2026-12-25-admin-page/check.cjs.
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 
-const [app, sql, deleteSql, html] = await Promise.all([
-  readFile("app/admin.js", "utf8"),
-  readFile("supabase/admin_console.sql", "utf8"),
-  readFile("supabase/admin_attempt_delete.sql", "utf8"),
-  readFile("app/admin.html", "utf8")
-]);
+const read = (file) => readFile(file, "utf8").then((text) => text.replaceAll("\r\n", "\n"));
+const [page, html, config, app, sql, deleteSql] = await Promise.all(["app/admin.js", "app/admin.html", "app/supabase-config.js", "app/app.js", "supabase/admin_page.sql", "supabase/admin_attempt_delete.sql"].map(read));
+const everySql = (await Promise.all((await readdir("supabase")).filter((name) => name.endsWith(".sql")).map((name) => read(`supabase/${name}`)))).join("\n");
+const body = (name) => {
+  const found = new RegExp(`create or replace function ${name.replace(".", "\\.")}\\([^$]*?\\$\\$([\\s\\S]*?)\\$\\$;`).exec(sql);
+  assert.ok(found, `${name} is missing from admin_page.sql`);
+  return found[0];
+};
 
-assert.match(html, /admin\.js/);
-assert.match(app, /storageKey:\s*"csc-reviewer-admin-auth"/);
-assert.match(app, /\.from\("app_admins"\)/);
-assert.doesNotMatch(app, /\.\s*(insert|update|upsert|delete)\s*\(/);
-assert.doesNotMatch(app + html, /service[_-]?role/i);
-assert.match(sql, /alter table public\.app_admins enable row level security/i);
-assert.match(sql, /private\.is_app_admin\(\)/i);
-assert.match(sql, /administrators can read all profiles/i);
-assert.match(sql, /administrators can read all attempts/i);
-assert.match(sql, /administrators can read all attempt answers/i);
-assert.doesNotMatch(sql, /grant\s+(insert|update|delete).*app_admins/i);
-assert.match(app, /data-action="open-delete"/);
-assert.match(app, /DELETE ATTEMPT/);
-assert.match(app, /rpc\("admin_delete_attempt"/);
-assert.match(deleteSql, /create table if not exists public\.admin_attempt_deletions/i);
+// The page only asks: no writing to tables from the browser, no master key, nothing that outlives the tab.
+assert.doesNotMatch(page, /\.\s*(insert|update|upsert|delete)\s*\(/);
+assert.doesNotMatch(page + html, /service[_-]?role/i);
+assert.doesNotMatch(page, /signInWithPassword|localStorage\.setItem/);
+assert.match(page, /storage: sessionStorage/);
+
+// It may only load our own scripts and one pinned library, and only talk to our own project.
+const policy = /Content-Security-Policy" content="([^"]+)"/.exec(html)?.[1] || "";
+const rule = (name) => new RegExp(`(?:^|; )${name} ([^;]+)`).exec(policy)?.[1];
+assert.equal(rule("default-src"), "'none'");
+assert.equal(rule("connect-src"), `'self' ${/url: "([^"]+)"/.exec(config)[1]}`);
+assert.equal(rule("script-src"), "'self' https://cdn.jsdelivr.net/npm/@supabase/");
+for (const tag of html.match(/<script[^>]*>/g)) {
+  assert.match(tag, /src="/, "a script written inside admin.html would be blocked");
+  if (/src="https:/.test(tag)) assert.match(tag, /integrity="sha384-/);
+}
+assert.match(html, /noindex/);
+
+// Being the administrator needs the phone code, and every privileged function asks first.
+assert.match(body("private.is_app_admin"), /'aal'[^\n]*= 'aal2'[\s\S]*app_admins/);
+const privileged = [...sql.matchAll(/create or replace function (private\.\w+_for_admin)\(/g)].map((match) => match[1]);
+assert.ok(privileged.length >= 12);
+for (const name of privileged) {
+  assert.match(body(name), /security definer\nset search_path = ''/, `${name} needs a fixed search path`);
+  assert.match(body(name), /\nbegin\n  perform private\.require_app_admin\(\);/, `${name} must check the administrator first`);
+}
+for (const [, name] of sql.matchAll(/create or replace function (public\.\w+)\([^\n]*/g)) assert.match(sql, new RegExp(`function ${name.replace(".", "\\.")}\\([^\\n]*security invoker`), `${name} only forwards`);
+for (const [, name] of page.matchAll(/ask\("(\w+)"/g)) assert.ok((sql + deleteSql).includes(`function public.${name}(`), `the page calls ${name}, which no file makes`);
+
+// A backup that forgets a table looks fine until the day it is needed.
+const tables = [...new Set([...everySql.matchAll(/^create table if not exists public\.(\w+)/gm)].map((match) => match[1]))].sort();
+const held = [.../const TABLES = \{([\s\S]*?)\n  \};/.exec(page)[1].matchAll(/(\w+): "/g)].map((match) => match[1]);
+assert.deepEqual([...held, "invite_codes"].sort(), tables);
+
+// The same words and limits on both sides.
+const reasons = (text, pattern) => [...pattern.exec(text)[1].matchAll(/\b(typo|wrong|confusing|two)\b(?=["':])/g)].map((match) => match[1]);
+assert.deepEqual(reasons(page, /const REASONS = \{([^}]+)\}/), reasons(sql, /reason in \(([^)]+)\)/));
+assert.deepEqual(reasons(app, /const REPORT_REASONS = \[(.+)\];/), reasons(sql, /reason in \(([^)]+)\)/));
+assert.match(app, /<textarea maxlength="300"/);
+assert.match(sql, /char_length\(note\) <= 300/);
+assert.match(page, /id="message" maxlength="120"/);
+assert.match(sql, /char_length\(btrim\(p_body\)\) not between 1 and 120/);
+
+// Deleting a run keeps a copy (supabase/admin_attempt_delete.sql).
+assert.match(page, /ask\("admin_delete_attempt"/);
 assert.match(deleteSql, /security definer/i);
-assert.match(deleteSql, /create or replace function public\.admin_delete_attempt/i);
-assert.match(deleteSql, /delete from public\.attempts/i);
-assert.match(deleteSql, /answer_snapshots/i);
-assert.match(deleteSql, /pause_snapshots/i);
-assert.match(deleteSql, /drop function if exists public\.admin_reset_attempt/i);
-assert.doesNotMatch(deleteSql, /insert into public\.attempts/i);
+assert.match(deleteSql, /answer_snapshots[\s\S]*pause_snapshots[\s\S]*delete from public\.attempts/i);
 assert.doesNotMatch(deleteSql, /grant\s+(insert|update|delete)\s+on\s+public\.attempts/i);
 
-console.log("Admin console security contract: pass");
+console.log(`Admin page: ${privileged.length} privileged functions ask first, ${held.length} tables in a backup, only our own project reachable.`);

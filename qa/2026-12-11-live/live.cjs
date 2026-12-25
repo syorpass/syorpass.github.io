@@ -6,7 +6,7 @@
 //   node qa/2026-12-11-live/live.cjs big     a full room: 20 players with long names, 100 questions, over 1,000 answers,
 //                                            ended early; desktop and phone
 // Screenshots: qa/2026-12-11-live/shots (not committed).
-const path = require("path"), fs = require("fs"), http = require("http"), os = require("os"), cp = require("child_process");
+const path = require("path"), fs = require("fs"), http = require("http"), cp = require("child_process");
 const { chromium } = require(path.join(process.env.LOCALAPPDATA, "csc-reviewer/qa-deps/node_modules/playwright"));
 const APP = path.join(__dirname, "../../app"), SHOTS = path.join(__dirname, "shots");
 fs.mkdirSync(SHOTS, { recursive: true });
@@ -132,7 +132,7 @@ const fake = (uid, name) => `window.supabase = { createClient() {
 } };`;
 
 (async () => {
-  const port = 9500 + Math.floor(Math.random() * 300), profile = fs.mkdtempSync(path.join(os.tmpdir(), "live-"));
+  const port = 9500 + Math.floor(Math.random() * 300), profile = require("../../scripts/qa-profile.cjs")();
   cp.spawn("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", ["--headless=new", "--mute-audio", `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, "--no-first-run", "--hide-scrollbars", "about:blank"], { stdio: "ignore" });
   // The spawned msedge.exe hands off to another process, so kill() leaves the browser running; stop it by profile folder.
   process.on("exit", () => { try { cp.execFileSync("powershell", ["-NoProfile", "-Command", `Get-CimInstance Win32_Process -Filter "Name='msedge.exe'" | Where-Object { $_.CommandLine -like '*${path.basename(profile)}*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }`], { stdio: "ignore" }); } catch { /* already gone */ } });

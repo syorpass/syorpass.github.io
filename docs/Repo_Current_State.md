@@ -84,13 +84,30 @@ Path:
   check.
 - The Pages workflow packages the static app without reinstalling Node or
   repeating question-bank validation.
-- A separate administrator console is available at `admin.html`. Cross-user
-  reads require explicit administrator enrollment and are enforced by Supabase
-  RLS; the static app contains no service-role credential. Administrators can
-  perform a typed-confirmation attempt deletion through a server-checked RPC.
-  The original attempt, answers, pauses, administrator ID, reason, and
-  timestamp are preserved in the deletion audit table; no replacement attempt
-  is created. The production migration is `supabase/admin_attempt_delete.sql`.
+- Admin page rebuilt (released 2026-12-26, `supabase/admin_page.sql` first; before that the
+  update ran on a throwaway local copy of the live backup: 47/47, no row changed).
+  `app/admin.html`, `admin.js` and `admin.css` are new; the approved mockup is
+  `qa/2026-12-25-admin-plan/mock.html`. Sign-in is Google plus a 6-digit phone code,
+  checked by the database (`private.is_app_admin()` needs `aal2`), kept for one tab. Tabs:
+  Today (what needs you, who plays now, 14 days, a message on players' Home), People
+  (score line, sections, a coloured map of every run; delete with Undo, download, rename,
+  delete account), Questions (players' reports, answer keys most people disagree with, most
+  missed; a fix list to copy into a chat), Safety (backup, space, deleted runs to put
+  back, a log). The page only calls functions; every one asks for the administrator first.
+  `levelOf` and `standings` in `admin.js` repeat the app's XP and points rules: change them
+  together with `gxXpParts` and `chTally` in `app.js` (the check compares the two pages).
+- Players' side of it: "Something's wrong?" (`reportBox` in `app.js`) in the answer
+  review, a set's answer list and a friends' game, not for guests; the owner's message
+  (`hubNews`) on Home until that device closes it; reports are in Download my data.
+- Checks for both: `node qa/2026-12-25-admin-page/check.cjs [part ...]` clicks through the
+  real pages on `scripts/qa-supabase.cjs`, a pretend Supabase that runs every SQL file with
+  the real rules and no Docker. `node qa/2026-12-25-admin-page/demo.cjs` opens the page on
+  made-up people to look at. Setup, lost phone and taking rights away:
+  `docs/Supabase_Online_Setup.md`.
+- Test clean-up (2026-12-25): browser checks take their throwaway profile from
+  `scripts/qa-profile.cjs`, which clears old ones. 714 leftovers were removed that day and the
+  PC went from 75 to 182 GB free. The test database (`scripts/data/supabase-stub.sql`) now also
+  has Supabase's default permissions, so a file that forgets to take them back fails its check.
 - Active exams now checkpoint to Supabase at least every 3.5 seconds and keep a
   per-account browser recovery snapshot for unsynced answers/current position.
 - Fractional wall-clock precision is retained in memory but converted to whole

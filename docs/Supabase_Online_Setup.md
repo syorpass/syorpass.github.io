@@ -23,17 +23,30 @@ This creates:
 
 The public app stores the static question bank in JavaScript and stores per-attempt question snapshots in `attempt_answers`.
 
-Administrator attempt deletion controls:
+Admin page (`admin.html`, rebuilt and applied to the live project 2026-12-26):
 
-- Run `supabase/admin_console.sql` first to create the administrator enrollment
-  and read policies.
-- Run `supabase/admin_attempt_reset.sql` only when upgrading an older deployment
-  that used the retired reset-and-replace action, then run
-  `supabase/admin_attempt_delete.sql`. The current administrator console can
-  delete either active or completed attempts only through the typed-confirmation
-  action; the complete attempt, answer, timing, and pause snapshots remain in
-  `admin_attempt_deletions`, and no replacement attempt is created.
-- Never grant the browser a service-role key or direct cross-user delete access.
+- Run `supabase/admin_console.sql`, then `supabase/admin_attempt_delete.sql`
+  (`supabase/admin_attempt_reset.sql` before it only when upgrading an older
+  deployment), and `supabase/admin_page.sql` **after every other file**. Check with
+  `supabase/admin_page_check.sql`: it rolls itself back and must report
+  `ADMIN PAGE CHECK: 47/47 passed` (as an error).
+- Signing in is Google plus a 6-digit code from an authenticator app. Both are needed:
+  the database gives an administrator nothing until the code was typed (`aal2`). App
+  codes must be on under Authentication > Multi-Factor (they are by default). The bot
+  check does not apply to this sign-in, and `https://syorpass.github.io/**` already
+  covers its return address.
+- **Use a Google account that does not play Syorpass.** Each good code signs that same
+  account out of the player app everywhere, because Supabase ends its sessions that have
+  no code.
+- Make an account the administrator: sign in once on `admin.html` with it (the page says
+  it isn't the admin), then run this in the SQL editor with the real address, and do not
+  save it in this public repository:
+  `insert into public.app_admins (user_id, label) select id, 'Owner' from auth.users where email = 'ADDRESS';`
+  Sign in again and scan the code.
+- Lost phone: Authentication > Users > the account > "Remove MFA factors", then sign in
+  again and scan a new code.
+- Take the rights away: `delete from public.app_admins where user_id = '...';`
+- Never grant the browser a service-role key or direct cross-user write access.
 
 Friends' challenge (added 2026-11-23):
 
@@ -114,8 +127,8 @@ signing in. New email accounts still need an invite code. The order matters:
    as the GitHub repository *variable* `TURNSTILE_SITE_KEY` (it is public) and the secret
    key only in Supabase (Authentication > Attack Protection).
 6. Merge and deploy the new screens, then check that log in works.
-7. Only now turn **CAPTCHA protection ON** in Supabase. It also covers password sign-in,
-   the admin console and password reset, so turning it on before step 6 locks everyone out.
+7. Only now turn **CAPTCHA protection ON** in Supabase. It also covers password sign-in
+   and password reset, so turning it on before step 6 locks everyone out.
 
 Rollback: turn CAPTCHA and anonymous sign-ins off first, then follow the block at the
 bottom of `supabase/guests.sql`.

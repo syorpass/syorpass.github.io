@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syorpass Admin (mockup)</title>
+<!-- A clickable plan for the new admin page. Every person, score and message here is made up. Nothing talks to the real database. -->
+<style>
+@font-face{font-family:F;src:url(../../app/assets/fonts/fredoka-latin.woff2) format("woff2");font-weight:300 700;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:F;src:url(../../app/assets/fonts/fredoka-latin-ext.woff2) format("woff2");font-weight:300 700;unicode-range:U+0100-02BA,U+20A0-20C0}
+:root{--bg:#111827;--card:#1d2940;--card2:#24324f;--track:#141d30;--line:#33456a;--text:#fff7ea;--text2:#d6dcea;--muted:#b9c2d6;--paper:#efddb8;--paper2:#e2cd9f;--ink:#2b2a3a;--ink2:#55496a;--dark:#1f2433;--gold:#ffc93c;--mint:#3ee0a8;--coral:#ff9a7a;--blue:#7faaff;--bad:#ff8f9c;--g:#ffc93c;--v:#ff9a7a;--n:#2bbfa4;--a:#7fc4ff}
+*{box-sizing:border-box;margin:0}
+html{scrollbar-color:#4a5f8f #111827;scrollbar-width:thin;scrollbar-gutter:stable}
+body{background:radial-gradient(1200px 520px at 70% 0,#1d2a44,#111827 70%) #111827 fixed;color:var(--text);font:500 16px/1.4 F,system-ui,sans-serif;min-height:100dvh;caret-color:var(--gold)}
+::selection{background:var(--gold);color:var(--dark)}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;text-align:inherit}
+:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+.paper :focus-visible{outline-color:var(--ink)}
+img{display:block}
+h1,h2,h3{font-weight:700;line-height:1.15;text-wrap:balance}
+h2{font-size:21px}h3{font-size:18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.town{position:fixed;left:50%;bottom:0;width:max(100%,1180px);transform:translateX(-50%);filter:hue-rotate(-40deg) saturate(.75);opacity:.4;z-index:-1}
+
+/* The strip belongs to the mockup, not to the design. */
+.strip{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 12px;padding:6px 8px;background:#0a101d;color:var(--muted);font-size:14px}
+.strip label{display:inline-flex;align-items:center;gap:8px;min-height:32px;color:var(--text);cursor:pointer;font-weight:600}
+
+.sw{appearance:none;position:relative;flex:none;width:46px;height:26px;margin:0;border-radius:13px;background:#4a5f8f;cursor:pointer;transition:background .18s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff7ea;transition:transform .2s cubic-bezier(.2,1.4,.4,1)}
+.sw:checked{background:var(--mint)}.sw:checked::after{transform:translateX(20px)}
+
+.top{display:flex;align-items:center;gap:14px;max-width:1240px;margin:0 auto;padding:12px 30px 8px}
+.brand{display:flex;align-items:center;gap:10px;flex:1}
+.brand img{height:52px}
+.brand span{padding:3px 11px 5px;border-radius:10px;background:var(--paper);color:var(--ink);font-weight:700;font-size:15px}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:19px;background:var(--card);box-shadow:inset 0 -4px 0 rgba(4,8,20,.25)}
+.tab{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px 3px;border-radius:15px;color:var(--text2);font-size:17px;font-weight:600}
+.tab:hover{background:var(--card2);color:var(--text)}
+.tab[aria-current]{background:var(--gold);color:var(--dark);box-shadow:inset 0 -4px 0 rgba(20,20,40,.2)}
+.tab svg{width:20px;height:20px}
+.dot{min-width:20px;padding:0 6px;border-radius:10px;background:var(--bad);color:var(--dark);font-size:13px;line-height:20px;font-weight:700;text-align:center}
+.right{flex:1;display:flex;justify-content:flex-end;align-items:center;gap:12px}
+.icon{display:grid;place-items:center;width:50px;height:50px;border-radius:17px;background:var(--line);box-shadow:inset 0 -5px 0 rgba(20,20,40,.22)}
+.icon:hover{background:#3d5280}.icon[aria-pressed=true]{background:var(--gold);color:var(--dark)}
+.me{width:52px;height:52px;border-radius:50%;border:3px solid var(--text);background:#2bbfa4;overflow:hidden}.me img{width:100%}
+
+main{max-width:1240px;margin:0 auto;padding:14px 30px 60px;display:grid;gap:20px;animation:in .28s cubic-bezier(.2,.9,.3,1)}
+@keyframes in{from{opacity:.25;transform:translateY(8px)}}
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px}
+.flip{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}
+.card{position:relative;padding:22px 24px 26px;border-radius:28px;background:var(--card);box-shadow:inset 0 -7px 0 rgba(4,8,20,.25),0 14px 30px rgba(2,6,18,.36);display:flex;flex-direction:column;gap:14px;min-width:0}
+.paper{background:var(--paper);color:var(--ink);box-shadow:inset 0 -8px 0 rgba(120,84,40,.2),0 16px 34px rgba(2,6,18,.4)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.muted{color:var(--muted);font-size:15px}.paper .muted{color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px 4px;border-radius:16px;background:var(--gold);color:var(--dark);font-weight:700;font-size:16px;text-align:center;white-space:nowrap;box-shadow:inset 0 -5px 0 rgba(20,20,40,.2);transition:transform .08s}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:translateY(2px)}
+.btn:disabled{opacity:.55;cursor:default;transform:none}
+.btn.mint{background:var(--mint)}.btn.quiet{background:var(--line);color:var(--text)}.paper .btn.quiet{background:var(--paper2);color:var(--ink)}.btn.dark{background:var(--dark);color:var(--text)}.btn.danger{background:var(--bad)}
+.btn svg{flex:none}
+
+/* New / changed tags, shown by the switch in the strip */
+.tag{display:none;padding:2px 10px 3px;border-radius:9px;font-size:14px;font-weight:700;color:var(--dark);background:var(--mint)}
+.tag.mod{background:var(--gold)}.paper .tag.mod{background:var(--blue)}
+.tags .tag{display:inline-block;animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.3)}}
+.gone{display:none}.tags .gone{display:flex}
+.gone ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px}
+.gone li{display:grid;grid-template-columns:22px 1fr;gap:10px;color:var(--text2)}.gone b{display:block;color:var(--text);text-decoration:line-through;text-decoration-color:var(--bad);text-decoration-thickness:2px}
+.gone svg{margin-top:3px;color:var(--bad)}
+
+/* Needs you */
+.needs h1{font-size:32px}
+.need{display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:14px;padding:10px 14px 13px 12px;border-radius:20px;background:var(--paper2);transition:opacity .3s,transform .35s}
+.need img{width:58px;height:58px;object-fit:contain}
+.need b{display:block;font-size:18px;font-weight:700;line-height:1.2}.need small{display:block;margin-top:2px;font-size:15px;color:var(--ink2)}
+.needs .need{flex:1}.need .btn svg{display:none}
+.clear{flex:1;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}.clear img{width:150px}.clear p{font-size:18px;color:var(--ink2)}
+
+/* This week */
+.big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.big b{font-size:46px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}.big span{color:var(--text2);font-size:17px}
+.up{display:inline-flex;align-items:center;gap:6px;color:#7ff0c6;font-weight:600;font-size:15px}
+.bars{display:grid;grid-template-columns:repeat(14,1fr);align-items:end;height:112px;border-bottom:1px solid #4a5f8f}
+.bar{height:100%;display:flex;align-items:end;justify-content:center;outline-offset:-2px}
+.bar i{width:min(20px,72%);height:max(3px,calc(var(--h)*100%));border-radius:4px 4px 0 0;background:#8199d1;transform-origin:bottom;animation:grow .6s cubic-bezier(.2,.9,.3,1) both;animation-delay:calc(var(--i)*22ms)}
+.bar.now i{background:var(--gold)}.bar:hover i{filter:brightness(1.18)}
+@keyframes grow{from{transform:scaleY(0)}}
+.days{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.facts div{padding:8px 12px 10px;border-radius:16px;background:var(--card2)}.facts b{display:block;font-size:21px;font-weight:700;font-variant-numeric:tabular-nums}.facts span{font-size:14px;color:var(--muted)}
+
+/* Right now */
+.feed{display:grid;gap:4px}
+.ev{display:grid;grid-template-columns:46px 1fr auto;align-items:center;gap:12px;width:100%;padding:7px 10px;border-radius:16px;font-weight:500}
+button.ev:hover{background:var(--card2)}
+.ev img,.face{width:46px;height:46px;object-fit:contain}
+.ev b{font-weight:700}.ev time{color:var(--muted);font-size:14px;white-space:nowrap}
+.ev.live{background:var(--card2)}
+.ev.fresh,.qrow.fresh{animation:fresh .55s cubic-bezier(.2,.9,.3,1)}
+@keyframes fresh{from{opacity:0;transform:translateY(-26px);background:#4a5f8f}}
+.prog{display:block;height:9px;margin-top:6px;border-radius:5px;background:var(--track);overflow:hidden}.prog i{display:block;height:100%;border-radius:5px;background:var(--mint);transition:width .5s}
+.on{display:inline-flex;align-items:center;gap:6px;color:#7ff0c6;font-weight:600;font-size:14px;white-space:nowrap}.on::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--mint);animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{50%{opacity:.35}}
+.note{flex:1;display:grid;grid-template-columns:64px 1fr;align-items:center;gap:14px;padding:14px 16px 18px;border-radius:18px;background:var(--paper);color:var(--ink);font-size:17px;font-weight:600;box-shadow:inset 0 -5px 0 rgba(120,84,40,.2);transition:opacity .2s,filter .2s}
+.note.off{opacity:.45;filter:saturate(.3)}
+textarea,input[type=text],input[type=search]{width:100%;min-height:50px;padding:12px 16px;border:0;border-radius:16px;background:#fff7ea;color:var(--dark);caret-color:var(--dark)}
+textarea{resize:none;min-height:92px}::placeholder{color:#6f667c;opacity:1}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.push{margin-top:auto}
+
+/* People */
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{min-height:40px;padding:0 14px 2px;border-radius:13px;background:var(--card2);color:var(--text2);font-weight:600;font-size:15px}.chip:hover{background:var(--line)}.chip[aria-pressed=true]{background:var(--text);color:var(--dark)}
+.list{display:grid;gap:4px}
+.per{display:grid;grid-template-columns:50px 1fr auto;gap:12px;align-items:center;width:100%;padding:8px 12px 9px 8px;border-radius:18px}
+.per:hover{background:var(--card2)}.per[aria-current]{background:var(--line)}
+.per img{width:50px;height:50px;object-fit:contain}
+.per b{display:block;font-size:17px;font-weight:700;line-height:1.2}.per small{color:var(--muted);font-size:14px}
+.per .sc{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.per .sc small{display:block;font-weight:500}
+.tick{display:inline-block;vertical-align:-4px;margin-right:4px}
+.hero{display:grid;grid-template-columns:118px 1fr;gap:20px;align-items:center}
+.hero .pic{width:118px;height:118px;border-radius:50%;background:#2bbfa4;border:5px solid #fff7ea;overflow:hidden}.hero .pic img{width:100%}
+.hero h1{font-size:30px}.lead{font-size:18px;font-weight:600}.paper .facts{grid-column:1/-1;grid-template-columns:repeat(3,1fr) auto}.paper .facts div{background:var(--paper2)}.paper .facts span{color:var(--ink2)}.paper .facts .btn{min-height:0;min-width:150px}
+.half{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.stack{display:grid;gap:20px;min-width:0}
+.met{display:grid;grid-template-columns:88px 1fr 46px;align-items:center;gap:10px;font-weight:600}
+.met strong{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.tr{position:relative;height:16px;border-radius:8px;background:var(--track)}.tr i{display:block;height:100%;width:calc(var(--w)*100%);border-radius:8px;background:var(--c);animation:wide .6s cubic-bezier(.2,.9,.3,1)}.tr b{position:absolute;left:80%;top:-4px;bottom:-4px;width:3px;border-radius:2px;background:var(--text)}
+@keyframes wide{from{width:0}}
+.line{width:100%;max-width:400px;margin:0 auto;height:auto;overflow:visible}.line text{fill:var(--muted);font:500 14px F}.line .val{fill:var(--text);font-weight:700;font-size:16px}
+.line path{animation:draw .8s ease-out both}@keyframes draw{from{stroke-dashoffset:1}}
+.runrow{display:grid;grid-template-columns:44px 1fr auto auto;align-items:center;gap:12px;width:100%;padding:7px 10px 8px;border-radius:16px}
+.runrow:hover{background:var(--card2)}.runrow img{width:44px;height:44px;object-fit:contain}.runrow b{font-weight:700}.runrow small{display:block;color:var(--muted);font-size:14px}
+.runrow strong{font-weight:700;font-variant-numeric:tabular-nums}
+.back{display:inline-flex;align-items:center;gap:12px;font-size:18px;font-weight:700;width:fit-content}.back span{display:grid;place-items:center;width:44px;height:44px;border-radius:15px;background:var(--line);box-shadow:inset 0 -4px 0 rgba(20,20,40,.22)}
+
+/* One run's answers */
+.grp{display:grid;gap:6px}.grp>div:first-child{display:flex;justify-content:space-between;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px}
+.t{height:32px;padding:0;border-radius:8px;background:var(--c);color:var(--dark);font-size:13px;font-weight:600;text-align:center;font-variant-numeric:tabular-nums;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2);animation:tile .3s both;animation-delay:calc(var(--i)*3ms)}
+.t.no{background:#33415f;color:#d6dcea}.t:hover{filter:brightness(1.12)}.t[aria-pressed=true]{outline:3px solid var(--text);outline-offset:1px}
+@keyframes up{from{transform:translateY(60px);opacity:.3}}
+@keyframes tile{from{opacity:0;transform:scale(.5)}}
+.stick{position:sticky;top:14px}.shut{width:40px;height:40px;place-items:center;justify-content:center;border-radius:13px;background:var(--paper2)}
+@media(max-width:1199px){.tiles{grid-template-columns:repeat(10,minmax(0,1fr))}}
+
+/* Questions */
+.qrow{display:grid;grid-template-columns:1fr auto;gap:4px 12px;width:100%;padding:12px 14px 14px;border-radius:18px}
+.qrow:hover{background:var(--card2)}.qrow[aria-current]{background:var(--line)}
+.qrow b{font-weight:700;font-size:17px}.qrow small{color:var(--muted);font-size:14px}.qrow p{grid-column:1/-1;color:var(--text2);font-size:15px}
+.ask{font-size:21px;font-weight:600;line-height:1.35;text-wrap:pretty}
+.ch{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:12px;position:relative;padding:11px 14px 13px 11px;border-radius:16px;background:var(--paper2);overflow:hidden;isolation:isolate}
+.ch>i{position:absolute;z-index:-1;inset:0 auto 0 0;width:calc(var(--w)*100%);background:#cfb67f;animation:wide .6s cubic-bezier(.2,.9,.3,1)}
+.ch.key>i{background:#7fd6b4}.ch.odd>i{background:#f3a97f}
+.ch u{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#fff7ea;text-decoration:none;font-weight:700}
+.ch span{font-weight:600}.ch em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;font-size:15px}
+.ch em small{display:block;font-weight:600;font-size:14px}
+.say{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:center;padding:8px 12px 10px 8px;border-radius:16px;background:#fff7ea}.say img{width:40px}.say small{display:block;color:var(--ink2);font-size:14px}
+.mini{display:grid;gap:12px;justify-items:start;padding:14px 16px 16px;border-radius:18px;background:#fff7ea;color:var(--ink)}.mini .btn{background:var(--paper);color:var(--ink)}.mini .chip{background:var(--paper);color:var(--ink)}.mini .chip:hover{background:var(--gold)}.mini .sent{font-weight:700}
+.warn{display:flex;gap:10px;align-items:center;padding:10px 14px 12px;border-radius:16px;background:#f3a97f;font-weight:600}
+.warn svg{flex:none}
+.tray{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* Safety */
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.week i{height:16px;border-radius:6px;background:var(--paper2)}.week i.f{background:#e9964a}.week i.ok{background:#35b98a}
+.ok{display:grid;grid-template-columns:30px 1fr;gap:4px 12px;align-items:start}.ok small{color:var(--muted);font-size:15px}.ok b{font-weight:700}
+.bks{display:grid;gap:6px}.bks div{display:flex;align-items:center;gap:8px;padding:8px 14px 10px 10px;border-radius:14px;background:var(--paper2);font-weight:600}.bks time{margin-left:auto;color:var(--ink2);font-size:15px;font-weight:500}
+.space{height:14px;border-radius:7px;background:var(--track);margin-top:8px;overflow:hidden}.space i{display:block;height:100%;border-radius:7px;background:var(--mint);animation:wide .7s}
+.log{display:grid;gap:10px}.log div{display:grid;grid-template-columns:1fr auto;gap:12px}.log time{color:var(--muted);font-size:14px;white-space:nowrap}
+.del{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:9px 12px 11px 10px;border-radius:18px;background:var(--card2)}.del img{width:44px}.del small{display:block;color:var(--muted);font-size:14px}
+
+/* Door */
+.door{min-height:calc(100dvh - 46px);display:grid;place-items:center;padding:20px}
+.door .card{width:min(440px,100%);padding:34px 30px 40px;align-items:center;text-align:center;gap:18px}
+.door img{height:70px}.door h1{font-size:30px}
+.door .btn{width:100%;min-height:58px;font-size:18px}
+.code{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;width:100%}.code i{display:grid;place-items:center;height:60px;border-radius:15px;background:#fff7ea;font:700 28px F;font-style:normal}.code i.in{animation:pop .22s}
+
+#tip{position:fixed;z-index:20;padding:6px 12px 8px;border-radius:12px;background:var(--text);color:var(--dark);font-weight:600;font-size:15px;pointer-events:none;transform:translate(-50%,-100%);white-space:nowrap}
+#toast{position:fixed;z-index:19;left:50%;bottom:26px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;max-width:calc(100vw - 28px);padding:11px 18px 13px;border-radius:18px;background:var(--text);color:var(--dark);font-weight:600;box-shadow:0 14px 30px rgba(2,6,18,.5);animation:rise .3s cubic-bezier(.2,1.4,.4,1)}
+#toast[hidden],#tip[hidden]{display:none}#toast button{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@keyframes rise{from{opacity:0;transform:translate(-50%,24px)}}
+.only-ph{display:none}
+
+@media(max-width:900px){
+ .top{padding:8px 14px 4px}.brand img{height:42px}.right{flex:none}.icon{width:44px;height:44px;border-radius:15px}.me{width:46px;height:46px}
+ .tabs{position:fixed;z-index:10;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px 8px calc(10px + env(safe-area-inset-bottom));border-radius:0;box-shadow:none}
+ .tab{flex-direction:column;justify-content:center;gap:2px;min-height:56px;padding:0 2px 2px;font-size:14px}.dot{position:absolute;top:2px;left:calc(50% + 8px)}
+ main{padding:8px 14px 110px;gap:14px}.two,.flip{grid-template-columns:minmax(0,1fr);gap:14px}.half{gap:14px}.stack{gap:14px}
+ .card{padding:18px 16px 22px;border-radius:24px}.needs h1{font-size:27px}
+ .need{grid-template-columns:50px 1fr 46px;gap:10px;padding:10px 10px 13px}.need img{width:50px;height:50px}.need .btn{width:46px;padding:0 0 4px}.need .btn span{display:none}.need .btn svg{display:block}.right .tag{display:none!important}
+ .hide-ph{display:none!important}.only-ph{display:inline-flex}
+ .hero{grid-template-columns:84px 1fr;gap:14px}.hero .pic{width:84px;height:84px}.hero h1{font-size:25px}.paper .facts{grid-template-columns:repeat(3,1fr)}.paper .facts .btn{grid-column:1/-1;min-height:46px}
+ .gone ul{grid-template-columns:1fr}#qpanel{position:fixed;top:auto;z-index:9;left:8px;right:8px;bottom:calc(82px + env(safe-area-inset-bottom));max-height:calc(100dvh - 150px);overflow-y:auto;overscroll-behavior:contain;border-radius:24px;box-shadow:0 -10px 40px rgba(2,6,18,.6);animation:up .28s cubic-bezier(.2,.9,.3,1)}#qpanel:empty{display:none}#qpanel .card{gap:10px;padding:14px 14px 20px}#qpanel .ask{font-size:18px}#qpanel .ch{padding:7px 12px 9px 8px}#toast{bottom:92px;width:max-content}
+ .clear{grid-template-columns:104px 1fr}.clear img{width:104px}.runrow{grid-template-columns:40px 1fr auto}.runrow .go{display:none}
+ .big b{font-size:40px}
+}
+@media(max-width:620px){.half{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:360px){.top{gap:8px;padding-inline:10px}.brand{gap:6px}.brand img{height:34px}.brand span{padding:2px 8px 4px}.right{gap:8px}main{padding-inline:10px}.del{grid-template-columns:44px 1fr}.del .btn{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<img class="town" src="../../app/assets/challenge/town.webp" alt="">
+<div class="strip"><span>Mockup, all made up</span><label><input class="sw" type="checkbox" id="tags" checked>Show changes</label></div>
+<div id="app"></div>
+<div id="tip" hidden></div>
+<div id="toast" role="status" hidden></div>
+<script>
+const A="../../app/assets/",C=A+"challenge/",L=A+"locker/";
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const ART={chick:C+"chick",cat:C+"cat",owl:C+"owl",fox:C+"fox",hamster:C+"hamster",carabao:L+"carabao",ghost:L+"ghost",brain:L+"brain"};
+const I={
+ today:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+ people:'<circle cx="9" cy="8" r="3.6"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 5.2a3.2 3.2 0 0 1 0 6M18 14.6c2.2.7 3.5 2.6 3.5 5.4"/>',
+ questions:'<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.6M12 16.6v.1"/>',
+ safety:'<path d="M12 3l7.5 2.6v5.6c0 4.8-3.2 8.2-7.5 9.8-4.300-1.600-7.500-5-7.500-9.800V5.600z"/><path d="M8.600 12l2.400 2.400 4.400-4.800"/>',
+ eye:'<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>',go:'<path d="M9 5l7 7-7 7"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',up:'<path d="M12 19V6M6 11.500L12 5.500l6 6"/>',down:'<path d="M12 4v11M6.500 10.500L12 16l5.500-5.500M5 20h14"/>',warn:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.1"/>',copy:'<rect x="8.500" y="8.500" width="12" height="12" rx="3"/><path d="M15.500 5.500a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/>'};
+const ic=(n,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
+const tick=(s=20)=>`<svg class="tick" width="${s}" height="${s}" viewBox="0 0 24 24" role="img" aria-label="Passed"><circle cx="12" cy="12" r="11" fill="#3ee0a8"/><path d="M6.500 12.500l3.600 3.600 7.400-8" fill="none" stroke="#1f2433" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const NEW='<span class="tag">New</span>',CH='<span class="tag mod">Changed</span>';
+const SEC=[["General","g",20],["Verbal","v",60],["Numerical","n",40],["Analytical","a",50]];
+
+const P=[
+ {id:"mara",name:"Mara Santos",av:"chick",lvl:11,join:"Oct 12",last:"Just now",days:0,m:[["01",61],["03",68],["04",74],["05",81],["07",82]],s:[88,86,71,83],runs:[["m","Mock 07","Today",82],["q","Quick Play","Today",90,10],["m","Mock 05","Dec 21",81],["p","Practice: Numerical","Dec 19",70,20],["m","Mock 04","Dec 14",74]]},
+ {id:"jun",name:"Jun Reyes",av:"cat",lvl:6,join:"Nov 2",last:"Playing now",days:0,live:1,m:[["01",58],["02",66]],s:[74,69,52,61],runs:[["m","Mock 02","Dec 22",66],["f","Fix my mistakes","Dec 22",80,15],["m","Mock 01","Dec 10",58]]},
+ {id:"lito",name:"Lito Cruz",av:"owl",lvl:9,join:"Oct 20",last:"2 hours ago",days:0,m:[["02",70],["04",74],["06",77],["08",78]],s:[91,80,66,79],runs:[["m","Mock 08","Today",78],["m","Mock 06","Dec 20",77],["p","Practice: Numerical","Dec 18",60,20],["m","Mock 04","Dec 9",74]]},
+ {id:"bea",name:"Bea Ramos",av:"fox",lvl:8,join:"Nov 9",last:"Yesterday",days:1,m:[["01",69],["03",73],["05",76]],s:[70,85,72,71],runs:[["m","Mock 05","Yesterday",76],["g","Merienda quiz, with 3 friends","Yesterday",80,10],["m","Mock 03","Dec 12",73]]},
+ {id:"carlo",name:"Carlo Mendoza",av:"hamster",lvl:2,join:"Dec 22",last:"3 days ago",days:3,m:[],s:[60,70,40,50],runs:[["q","Quick Play","Dec 22",60,10],["q","Quick Play","Dec 22",50,10]]},
+ {id:"ana",name:"Ana Dela Rosa",av:"carabao",lvl:3,join:"Nov 28",last:"9 days ago",days:9,m:[["01",52]],s:[65,55,38,50],runs:[["m","Mock 01","Dec 16",52],["q","Quick Play","Dec 15",70,10]]},
+ {id:"paolo",name:"Paolo Garcia",av:"ghost",lvl:4,join:"Nov 3",last:"16 days ago",days:16,m:[["01",63],["02",60]],s:[72,61,55,57],runs:[["m","Mock 02","Dec 9",60],["m","Mock 01","Nov 20",63]]},
+ {id:"nena",name:"Nena Flores",av:"brain",lvl:1,join:"Nov 30",last:"21 days ago",days:21,m:[],s:[50,48,30,42],runs:[["p","Practice: Verbal","Dec 4",45,20]]}];
+const who=(id)=>P.find((p)=>p.id===id);
+const RUNART={m:C+"mode-exam",p:C+"mode-topic",q:C+"quick",f:C+"mode-fix",g:C+"mode-friends"};
+
+const Q=[
+ {id:"r1",f:"reported",at:"Mock 03, No. 12",sec:"General",text:"Under RA 6713, an office must act on a letter from the public within how many days?",c:["5","10","15","30"],k:2,n:[1,2,3,1],why:"“Working days or calendar days?”",by:"lito",say:"Is it working days or calendar days?",kind:"Confusing"},
+ {id:"r2",f:"reported",at:"Mock 12, No. 96",sec:"Numerical",text:"A jeepney travels 36 km in 45 minute. What is its average speed?",c:["42 km/h","45 km/h","48 km/h","54 km/h"],k:2,n:[0,1,5,0],why:"“Typo: 45 minute”",by:"mara",say:"45 minute should be 45 minutes",kind:"Typo"},
+ {id:"r3",f:"reported",at:"Mock 06, No. 45",sec:"Verbal",text:"Alin ang wastong gamit ng NANG?",c:["Kumain siya nang mabilis.","Bumili siya nang tinapay.","Malaki ang bahay nang lolo.","Pula ang kotse nang guro."],k:0,n:[5,2,0,0],why:"“Two answers look right to me”",by:"bea",say:"Two answers look right to me",kind:"Two answers"},
+ {id:"k1",f:"key",at:"Mock 15, No. 33",sec:"Verbal",text:"Choose the word closest in meaning to FRUGAL.",c:["thrifty","generous","careless","wealthy"],k:3,n:[6,0,0,1],why:"6 of 7 people picked A, but the answer key says D"},
+ {id:"m1",f:"missed",at:"Mock 09, No. 131",sec:"Analytical",text:"What number comes next? 3, 7, 15, 31, __",c:["47","55","62","63"],k:3,n:[4,1,1,1],why:"1 of 7 got it right"},
+ {id:"m2",f:"missed",at:"Mock 18, No. 88",sec:"Numerical",text:"A shirt costs ₱480 after a 20% discount. What was its price before?",c:["₱576","₱600","₱580","₱500"],k:1,n:[5,2,0,0],why:"2 of 7 got it right"},
+ {id:"m3",f:"missed",at:"Mock 02, No. 150",sec:"Analytical",text:"All clerks are employees. Some employees are drivers. Which must be true?",c:["All clerks are drivers.","Some clerks are drivers.","All drivers are clerks.","Every clerk is an employee."],k:3,n:[0,5,0,2],why:"2 of 7 got it right"}];
+const FILTERS=[["reported","Reported"],["key","Maybe wrong answer"],["missed","Most missed"]];
+const SAMPLE={General:[["Which branch of government can declare a law unconstitutional?",["Executive","Legislative","Judicial","Ombudsman"],2],["Under RA 6713, an office must act on a letter from the public within how many working days?",["5","10","15","30"],2]],
+ Verbal:[["Which sentence is correct?",["Each of the clerks has a desk.","Each of the clerks have a desk.","Each of the clerk has a desk.","Each of the clerks having a desk."],0],["Alin ang wastong gamit ng NANG?",["Kumain siya nang mabilis.","Bumili siya nang tinapay.","Malaki ang bahay nang lolo.","Pula ang kotse nang guro."],0]],
+ Numerical:[["A jeepney travels 36 km in 45 minutes. What is its average speed?",["42 km/h","45 km/h","48 km/h","54 km/h"],2],["What is 15% of 240?",["24","32","36","40"],2]],
+ Analytical:[["What number comes next? 3, 7, 15, 31, __",["47","55","62","63"],3],["All clerks are employees. Some employees are drivers. Which must be true?",["All clerks are drivers.","Some clerks are drivers.","All drivers are clerks.","Every clerk is an employee."],3]]};
+
+const url=new URLSearchParams(location.search);
+const S={in:url.has("tab"),tab:url.get("tab")||"today",who:url.get("who"),run:url.has("run")?Number(url.get("run")):null,tile:null,q:url.get("q"),qf:"reported",chip:"all",find:"",hide:false,email:false,wipe:false,
+ needs:["reported","key","backup"],settled:{},fix:[],msg:{on:true,edit:false,text:"New: watch your mock as a 15-second replay on the results page."},backup:6,packing:0,rep:0,backups:[["Dec 19","7 people, 54 runs"],["Dec 12","7 people, 47 runs"],["Dec 5","7 people, 39 runs"]],
+ trash:[{who:"nena",t:"Mock 03, 41%",d:"Deleted Dec 20",r:["m","Mock 03","Dec 2",41],i:1,k:0,m:["03",41]},{who:"paolo",t:"Mock 05, 12 of 170 answered",d:"Deleted Dec 11",r:["m","Mock 05","Dec 9",7],i:0}],
+ log:[["You deleted Mock 03 of {nena}","Dec 20"],["You made a backup","Dec 19"],["You fixed the name of {bea}","Dec 13"]],
+ q12:64,feed:[["lito","finished <b>Mock 08</b>. 78%, 3 right answers from a pass","2 h"],["bea","won <b>Merienda quiz</b> against 3 friends","1 day"],["jun","finished <b>Mock 02</b>. 66%","3 days"],["carlo","joined with Google","3 days"]],
+ next:[["mara","finished <b>Mock 07</b>. 82%, passed "+tick(18),"now"],["lito","fixed <b>12 mistakes</b>","now"],["bea","started <b>Mock 07</b>","now"],["mara","reported a question","now"]]};
+const nm=(p)=>S.hide?`Player ${P.indexOf(p)+1}`:p.name,first=(p)=>S.hide?nm(p):p.name.split(" ")[0];
+const pic=(p,a="")=>`<img src="${ART[p.av]}${a}.webp" alt="">`;
+const left=(f)=>Q.filter((q)=>q.f===f&&!S.settled[q.id]);
+const pctRun=(r)=>r[3],need80=(v)=>v>=80;
+
+function door(step){
+ return `<div class="door"><section class="card paper"><img src="${C}logo-ink.webp" alt="Syorpass">
+ ${step?`<h1>Type the code from your phone</h1><p class="muted">Your authenticator app shows 6 numbers.</p><div class="code" aria-label="6-digit code">${"<i></i>".repeat(6)}</div>`
+ :`<h1>Admin</h1><p>Use your own Google account. ${NEW}</p><button class="btn dark" data-a="google">Sign in with Google</button><p class="muted">Then a 6-digit code from your phone. No admin password to remember.</p>`}</section></div>`;
+}
+const TABS=[["today","Today"],["people","People"],["questions","Questions"],["safety","Safety"]];
+function shell(body){
+ const n=left("reported").length+left("key").length;
+ return `<header class="top"><div class="brand"><img src="${C}logo.webp" alt="Syorpass"><span>Admin</span></div>
+ <nav class="tabs" aria-label="Main">${TABS.map(([k,t])=>`<button class="tab" data-a="tab" data-k="${k}" ${S.tab===k?'aria-current="page"':""}>${ic(k,20)}<span>${t}</span>${k==="questions"&&n?`<span class="dot" aria-label="${n} waiting">${n}</span>`:""}</button>`).join("")}</nav>
+ <div class="right">${NEW}<button class="icon" data-a="hide" aria-pressed="${S.hide}" aria-label="Hide names, for screenshots" data-tip="${S.hide?"Show names":"Hide names, for screenshots"}">${ic("eye",24)}</button><span class="me"><img src="${ART.owl}.webp" alt="You"></span></div></header><main>${body}</main>`;
+}
+
+const go=(a,t,f="")=>`<button class="btn dark" data-a="${a}" data-f="${f}" aria-label="${t}"><span>${t}</span>${ic("go",20)}</button>`;
+const NEEDS={
+ reported:()=>{const l=left("reported"),k=l.map((q)=>q.kind.toLowerCase()).join(", ");return [C+"mode-topic",`${l.length} question${l.length===1?"":"s"} reported by players`,k[0].toUpperCase()+k.slice(1),go("goq","Check them","reported")]},
+ key:()=>[C+"mode-fix","1 question may have the wrong answer","6 of 7 people picked the same “wrong” choice",go("goq","Look","key")],
+ backup:()=>[L+"lock",`Last backup was ${S.backup} days ago`,"One a week keeps everyone's progress safe",go("gosafe","Back up now")]};
+function today(){
+ const v=[60,120,45,0,210,90,175,130,40,220,185,260,150,255],max=260,day=(i)=>i===13?"today":i===12?"yesterday":`Dec ${12+i}`;
+ const n=S.needs.length;
+ return `<div class="two"><section class="card paper needs"><div class="head"><h1>${n?`${n} thing${n===1?"":"s"} need${n===1?"s":""} you`:"All clear"}</h1>${NEW}</div>
+ ${n?S.needs.map((k)=>{const [img,b,s,btn]=NEEDS[k]();return `<div class="need" data-need="${k}"><img src="${img}.webp" alt=""><div><b>${b}</b><small>${s}</small></div>${btn}</div>`}).join(""):`<div class="clear"><img src="${L}sloth-a.webp" alt=""><p>Nothing needs you today. This page tells you when something does.</p></div>`}</section>
+ <section class="card"><div class="head"><h2>This week</h2>${CH}</div><div class="big"><b data-n="1240">1,240</b><span>questions answered</span></div><span class="up">${ic("up",18)}540 more than the week before</span>
+ <div><div class="bars" role="group" aria-label="Questions answered each day, last 14 days">${v.map((x,i)=>`<span class="bar ${i===13?"now":""}" tabindex="0" style="--h:${x/max};--i:${i}" aria-label="${x} ${day(i)}" data-tip="${x} ${day(i)}"><i></i></span>`).join("")}</div><div class="days"><span>Dec 12</span><span>Today</span></div></div>
+ <div class="facts"><div><b data-n="5">5</b><span>of 8 played</span></div><div><b data-n="6">6</b><span>mocks done</span></div><div><b data-n="2">2</b><span>passed</span></div></div></section></div>
+ <div class="two"><section class="card"><div class="head"><h2>What's happening</h2>${NEW}</div><div class="feed" id="feed"><button class="ev live" data-a="who" data-k="jun">${pic(who("jun"),"-a")}<span><b>${first(who("jun"))}</b> is on question <b id="q12">${S.q12}</b> of Mock 12<span class="prog"><i id="p12" style="width:${S.q12/1.7}%"></i></span></span><span class="on">Playing</span></button>${S.feed.map((e)=>ev(e)).join("")}</div></section>
+ <section class="card"><div class="head"><h2>Message to players</h2>${NEW}</div>
+ ${S.msg.edit?`<label class="sr" for="msg">Your message</label><textarea id="msg" maxlength="120" placeholder="Short and friendly, up to 120 letters"></textarea><div class="row"><button class="btn" data-a="post">Show it to everyone</button><button class="btn quiet" data-a="nomsg">Cancel</button></div>`
+ :`<p class="muted">This is how it looks on their Home page:</p><p class="note ${S.msg.on?"":"off"}"><img src="${C}trophy.webp" alt="" style="width:64px"><span>${S.msg.text}</span></p><label class="row"><input class="sw" type="checkbox" data-a="msgon" ${S.msg.on?"checked":""}><span>${S.msg.on?"Players see this now":"Off. Nobody sees this"}</span></label><button class="btn quiet push" data-a="write">Write a new one</button>`}</section></div>
+ <section class="card gone"><h2>Gone from the old page</h2><ul>${[["The admin username and password","Your Google account and a phone code replace them."],["The Cloudflare check that stopped you","Google sign-in doesn't use it."],["One average score for everything","It mixed 10-question practice with full mocks."],["The table with 170 rows of text","Now it's a map you tap."],["Typing DELETE ATTEMPT with a reason","Deleted runs can be put back instead."],["The Refresh button","The page updates itself."]].map(([a,b])=>`<li>${ic("x",20)}<span><b>${a}</b>${b}</span></li>`).join("")}</ul></section>`;
+}
+const ev=([id,t,when],fresh)=>`<button class="ev ${fresh?"fresh":""}" data-a="who" data-k="${id}">${pic(who(id))}<span><b>${first(who(id))}</b> ${t}</span><time>${when}</time></button>`;
+
+const CHIPS=[["all","Everyone",()=>1],["week","This week",(p)=>p.days<7],["near","Near a pass",(p)=>{const b=best(p);return b>=75&&b<80}],["quiet","Gone quiet",(p)=>p.days>=14]];
+const best=(p)=>p.m.length?Math.max(...p.m.map((x)=>x[1])):0;
+const lead=(p)=>{const w=SEC[p.s.indexOf(Math.min(...p.s))][0],b=best(p);return `${!b?"No mocks yet":need80(b)?"Passing now":`${136-Math.round(b*1.7)} more right answers to pass`}. ${w} is the weak spot.`};
+function rows(){
+ const f=CHIPS.find((c)=>c[0]===S.chip)[2],t=S.find.toLowerCase(),l=P.filter((p)=>f(p)&&(!t||nm(p).toLowerCase().includes(t)));
+ return l.map((p)=>`<button class="per" data-a="who" data-k="${p.id}" ${S.who===p.id?"aria-current=true":""}>${pic(p)}<span><b>${nm(p)}</b>${p.live?'<span class="on">Playing now</span>':`<small>${p.last}</small>`}</span><span class="sc">${p.m.length?`${need80(best(p))?tick():""}${best(p)}%<small>best mock</small>`:"<small>No mocks yet</small>"}</span></button>`).join("")||'<p class="muted">Nobody here. Try another name or filter.</p>';
+}
+function people(){
+ const p=who(S.who)||(innerWidth>900?P[0]:null);if(p&&!S.who&&innerWidth>900)S.who=p.id;
+ const list=`<section class="card ${p?"hide-ph":""}" style="position:sticky;top:14px"><div class="head"><h2>${P.length} people</h2>${CH}</div><label class="sr" for="find">Find someone</label><input type="search" id="find" placeholder="Find someone" value="${S.find}"><div class="chips">${CHIPS.map(([k,t,f])=>`<button class="chip" data-a="chip" data-k="${k}" aria-pressed="${S.chip===k}">${t} ${P.filter(f).length}</button>`).join("")}</div><div class="list" id="rows">${rows()}</div></section>`;
+ return S.run!==null&&p?answers(p):`<div class="two flip">${list}${p?`<div class="stack">${person(p)}</div>`:""}</div>`;
+}
+const back=(a,t,ph)=>`<button class="back ${ph?"only-ph":""}" data-a="${a}"><span>${ic("back")}</span>${t}</button>`;
+function person(p){
+ return `${back("people","People",1)}<section class="card paper"><div class="hero"><span class="pic">${pic(p,"-a")}</span><div><div class="row"><h1>${nm(p)}</h1>${CH}</div><p class="lead">${lead(p)}</p><p class="muted">Level ${p.lvl}. Joined ${p.join}. ${p.live?"Playing Mock 12 now":`Last played: ${p.last.toLowerCase()}`}</p></div>
+ <div class="facts"><div><b>${p.m.length?best(p)+"%":"None"}</b><span>best mock</span></div><div><b>${p.m.length}</b><span>mocks done</span></div><div><b>${p.m.filter((x)=>need80(x[1])).length}</b><span>passed</span></div><button class="btn quiet" data-a="email">${S.email&&!S.hide?`${p.id}@example.com`:"Show email"}</button></div></div></section>
+ <div class="half"><section class="card"><div class="head"><h2>Mock scores</h2>${NEW}</div>${scores(p)}</section><section class="card"><div class="head"><h2>By section</h2>${NEW}</div>${SEC.map(([t,c],i)=>`<div class="met" style="--c:var(--${c})"><span>${t}</span><div class="tr"><i style="--w:${p.s[i]/100}"></i><b></b></div><strong>${p.s[i]}%</strong></div>`).join("")}<p class="muted">White line: the 80% pass mark</p></section></div>
+ <section class="card"><div class="head"><h2>What ${first(p)} played</h2>${CH}</div><div class="list">${p.runs.map((r,i)=>`<button class="runrow" data-a="run" data-k="${i}"><img src="${RUNART[r[0]]}.webp" alt=""><span><b>${r[1]}</b><small>${r[2]}</small></span><strong>${r[0]==="m"&&need80(r[3])?tick():""}${r[4]?`${Math.round(r[3]*r[4]/100)} of ${r[4]}`:`${r[3]}%`}</strong><span class="go">${ic("go",18)}</span></button>`).join("")}</div></section>
+ <section class="card"><div class="head"><h2>If ${first(p)} asks you</h2>${NEW}</div><div class="row"><button class="btn quiet" data-a="say" data-t="Saved a file with everything about ${first(p)}">Download their data</button><button class="btn quiet" data-a="say" data-t="Type the new name here">Change name</button><button class="btn quiet" data-a="wipe">Delete account</button></div>
+ ${S.wipe?`<p>This removes the account and all ${p.runs.length} runs for good. Only a backup can bring them back.</p><label class="sr" for="sure">Type the name</label><div class="row"><input type="text" id="sure" placeholder="Type ${first(p)} to be sure" style="flex:1 1 200px;width:auto"><button class="btn danger" id="sureb" data-a="wiped" disabled>Delete account</button></div>`:'<p class="muted">People can already do these in their own settings. This is for someone who is locked out.</p>'}</section>`;
+}
+function scores(p){
+ if(!p.m.length)return `<p class="muted">No mocks yet. The line starts with the first one.</p>`;
+ const W=300,H=176,x=(i)=>p.m.length===1?W/2:22+i*(W-46)/(p.m.length-1),y=(v)=>14+(100-v)*(H-46)/60,pts=p.m.map((m,i)=>[x(i),y(m[1]),m]);
+ return `<svg class="line" viewBox="0 0 ${W} ${H}" role="group" aria-label="Mock scores: ${p.m.map((m)=>`Mock ${m[0]} ${m[1]}%`).join(", ")}"><line x1="0" x2="${W}" y1="${y(40)}" y2="${y(40)}" stroke="#4a5f8f"/><line x1="0" x2="${W}" y1="${y(80)}" y2="${y(80)}" stroke="#d6dcea" stroke-width="1.5" stroke-dasharray="6 4"/><text x="0" y="${y(80)-7}">Pass 80%</text>
+ <path d="M${pts.map((q)=>q[0]+" "+q[1]).join("L")}" pathLength="1" stroke-dasharray="1" fill="none" stroke="#7faaff" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/>
+ ${pts.map((q,i)=>`<g tabindex="0" data-tip="Mock ${q[2][0]}: ${q[2][1]}%" aria-label="Mock ${q[2][0]}, ${q[2][1]}%"><circle cx="${q[0]}" cy="${q[1]}" r="16" fill="transparent"/><circle cx="${q[0]}" cy="${q[1]}" r="6.500" fill="#7faaff" stroke="#1d2940" stroke-width="2.500"/></g><text x="${q[0]}" y="${H-8}" text-anchor="middle">${q[2][0]}</text>${i===pts.length-1?`<text class="val" x="${q[0]}" y="${q[1]+(q[2][1]>=80?-14:26)}" text-anchor="middle">${q[2][1]}%</text>`:""}`).join("")}</svg>`;
+}
+function mapOf(p,r){
+ let seed=p.id.charCodeAt(1)*97+r[1].length*31+r[3];const R=()=>(seed=(seed*16807)%2147483647)/2147483647;R();
+ const total=r[4]||170,secs=r[4]?[[r[1].includes("Verbal")?"Verbal":"Numerical",r[1].includes("Verbal")?"v":"n",total]]:SEC;
+ const all=[];secs.forEach(([t,c,n],i)=>{for(let k=0;k<n;k++)all.push({t,c,w:R()*(r[4]?1:1.3-p.s[i]/100)});});
+ const miss=[...all].sort((a,b)=>b.w-a.w).slice(0,total-Math.round(total*r[3]/100));
+ all.forEach((q,i)=>{q.n=i+1;q.ok=!miss.includes(q);q.s=20+Math.round(R()*85);q.p=Math.floor(R()*3);});
+ return {all,secs};
+}
+function answers(p){
+ const r=p.runs[S.run],{all,secs}=mapOf(p,r);
+ if(S.tile===null&&innerWidth>900)S.tile=Math.max(0,all.findIndex((q)=>!q.ok));
+ return `<div class="stack">${back("person",first(p))}<div class="two" style="align-items:start"><section class="card"><div class="head"><div class="row"><h2>${r[1]}</h2>${CH}</div><button class="btn quiet" data-a="del" data-k="${p.id}">Delete</button></div><p class="muted">${all.filter((q)=>q.ok).length} of ${all.length} right. Dark means missed. Tap one to read it.</p>
+ ${secs.map(([t,ch])=>{const l=all.filter((q)=>q.t===t);return `<div class="grp" style="--c:var(--${ch})"><div><span>${t}</span><span>${l.filter((q)=>q.ok).length} of ${l.length}</span></div><div class="tiles">${l.map((q)=>`<button class="t ${q.ok?"":"no"}" style="--i:${q.n}" data-a="tile" data-k="${q.n-1}" aria-pressed="${q.n-1===S.tile}" aria-label="Question ${q.n}, ${q.ok?"right":"missed"}">${q.n}</button>`).join("")}</div></div>`}).join("")}</section>
+ <div class="stick" id="qpanel">${panel(p)}</div></div></div>`;
+}
+function panel(p){
+ if(S.tile===null)return "";
+ const r=p.runs[S.run],{all}=mapOf(p,r),pick=all[S.tile],[text,c,k]=SAMPLE[pick.t][pick.n%2],mine=pick.ok?k:(k+1+pick.p)%4;
+ return `<section class="card paper"><div class="head"><h2>Question ${pick.n}</h2><span class="muted">${pick.s} seconds</span><button class="shut only-ph" data-a="shut" aria-label="Close">${ic("x",20)}</button></div><p class="ask">${text}</p>${c.map((t,i)=>`<div class="ch ${i===k?"key":i===mine?"odd":""}" style="--w:${i===k||i===mine?1:0}"><i></i><u>${"ABCD"[i]}</u><span>${t}</span><em>${i===k?(pick.ok?`${first(p)} got it`:"Right answer"):i===mine?`${first(p)} picked`:""}</em></div>`).join("")}
+ <div class="row"><button class="btn dark" data-a="next">Next missed</button><button class="btn quiet" data-a="mark" data-t="${r[1]}, No. ${pick.n}">Needs a fix</button></div></section>`;
+}
+function showTile(){$$(".t").forEach((t)=>t.setAttribute("aria-pressed",+t.dataset.k===S.tile));$("#qpanel").innerHTML=panel(who(S.who))}
+
+function questions(){
+ const l=left(S.qf),q=Q.find((x)=>x.id===S.q&&!S.settled[x.id])||(innerWidth>900?l[0]:null),sum=q?q.n.reduce((a,b)=>a+b):0,top=q?q.n.indexOf(Math.max(...q.n)):0;
+ const list=`<div class="stack ${q?"hide-ph":""}"><section class="card"><div class="head"><h2>Questions to check</h2>${NEW}</div><div class="chips">${FILTERS.map(([k,t])=>`<button class="chip" data-a="qf" data-k="${k}" aria-pressed="${S.qf===k}">${t} ${left(k).length}</button>`).join("")}</div>
+ <div class="list">${l.map((x)=>`<button class="qrow" data-a="q" data-k="${x.id}" ${q===x?"aria-current=true":""}><b>${x.at}</b><small>${x.sec}</small><p>${x.why}</p></button>`).join("")||'<p class="muted">Nothing left here.</p>'}</div></section>
+ <section class="card"><div class="tray"><div><h2>${S.fix.length} to fix</h2><p class="muted">${S.fix.length?S.fix.join("<br>"):"Mark a question and it waits here."}</p></div><button class="btn" data-a="copy" ${S.fix.length?"":"disabled"}>${ic("copy",20)}Copy for Claude</button></div></section>
+ <section class="card"><div class="head"><h2>What players get</h2>${NEW}</div><div class="mini"><p><b>Answer: C. 36</b><br>15% of 240 is 240 × 0.15 = 36.</p>${S.rep===2?`<p class="sent">${tick(22)}Sent. Salamat!</p>`:S.rep?`<div class="chips">${["Typo","Wrong answer","Confusing","Two answers"].map((t)=>`<button class="chip" data-a="send" data-t="${t}">${t}</button>`).join("")}</div>`:`<button class="btn quiet" data-a="rep">Something's wrong?</button>`}</div><p class="muted">${S.rep===2?"It landed in your list, at the top.":"Shown when they review an answer. Try it."}</p></section></div>`;
+ return `<div class="two flip">${list}${q?`<div class="stack">${back("qlist","Questions",1)}<section class="card paper"><div class="head"><h2>${q.at}</h2><span class="muted">${sum} people answered</span></div>
+ ${q.f==="key"?`<p class="warn">${ic("warn",24)}${q.why}</p>`:""}<p class="ask">${q.text}</p>
+ ${q.c.map((t,i)=>`<div class="ch ${i===q.k?"key":i===top&&q.n[i]>q.n[q.k]?"odd":""}" style="--w:${q.n[i]/sum}"><i></i><u>${"ABCD"[i]}</u><span>${t}</span><em>${q.n[i]} picked it${i===q.k?"<small>Answer key</small>":""}</em></div>`).join("")}
+ ${q.by?`<div class="say">${pic(who(q.by))}<span>“${q.say}”<small>${first(who(q.by))}: ${q.kind}</small></span></div>`:""}
+ <div class="row"><button class="btn mint" data-a="fix" data-k="${q.id}">Needs a fix</button><button class="btn quiet" data-a="fine" data-k="${q.id}">It's fine</button></div></section>
+</div>`:""}</div>`;
+}
+
+function safety(){
+ const okd=S.backup===0;
+ return `<div class="two"><section class="card paper"><div class="head"><h1 style="font-size:28px">${okd?"Backed up just now":`${S.backup} days since your last backup`}</h1>${NEW}</div>
+ <div class="week" role="img" aria-label="${okd?"Backed up today":`${S.backup} of 7 days used`}">${Array.from({length:7},(_,i)=>`<i class="${okd?"ok":i<S.backup?"f":""}"></i>`).join("")}</div>
+ <p>${S.packing?`<span id="pack">Packing…</span>`:okd?"Saved in your Downloads. The next one is due in a week.":"One file with everyone's names, runs and answers. Keep it private."}</p>
+ <div class="bks">${S.backups.slice(0,3).map(([d,t])=>`<div>${tick(22).replace("Passed","Saved")}<span>${t}</span><time>${d}</time></div>`).join("")}</div>
+ <div class="row push"><button class="btn dark" data-a="backup" ${S.packing?"disabled":""}>${ic("down",20)}${S.packing?"Packing…":"Download a backup"}</button><span class="muted">Delete copies older than 60 days.</span></div></section>
+ <section class="card"><div class="head"><h2>Is everything working?</h2>${NEW}</div>${[["Website","Open, updated today"],["Signing in","Someone got in 2 hours ago"],["Saving answers","Last one saved a minute ago"]].map(([a,b])=>`<div class="ok">${tick(26).replace("Passed","Working")}<div><b>${a}</b><br><small>${b}</small></div></div>`).join("")}
+ <div class="ok">${tick(26).replace("Passed","Working")}<div><b>Space</b><br><small>41 of 500 MB used. Room for about 2,200 more mocks</small><div class="space"><i style="--w:.082;width:8.2%"></i></div></div></div></section></div>
+ <div class="two"><section class="card"><div class="head"><h2>Deleted runs</h2>${NEW}</div>${S.trash.map((t,i)=>`<div class="del">${pic(who(t.who))}<div><b>${t.t}</b><small>${first(who(t.who))}. ${t.d}</small></div><button class="btn quiet" data-a="undel" data-k="${i}">Put back</button></div>`).join("")||'<p class="muted">Nothing here. Runs you delete wait here in case it was a mistake.</p>'}</section>
+ <section class="card"><div class="head"><h2>What you did</h2>${NEW}</div><div class="log">${S.log.slice(0,6).map(([t,d])=>`<div><span>${t.replace(/\{(\w+)\}/g,(m,id)=>first(who(id)))}</span><time>${d}</time></div>`).join("")}</div><div class="row push"><button class="btn quiet" data-a="out">Sign out</button><span class="muted">Google + phone code</span></div></section></div>`;
+}
+
+let clock=[];
+function draw(keep){
+ clock.forEach(clearInterval);clock=[];
+ document.body.classList.toggle("tags",$("#tags").checked);
+ if(!S.in){$("#app").innerHTML=door(S.step);return}
+ $("#app").innerHTML=shell({today,people,questions,safety}[S.tab]());
+ if(keep)$("main").style.animation="none";else{scrollTo(0,0);count()}
+ if(S.tab==="today")clock=[setInterval(arrive,4200),setInterval(()=>{if(S.q12<170){S.q12++;$("#q12").textContent=S.q12;$("#p12").style.width=S.q12/1.7+"%"}},2300)];
+}
+function count(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;$$("[data-n]").forEach((e)=>{const n=+e.dataset.n,t0=performance.now(),f=(t)=>{const x=Math.min(1,(t-t0)/650);e.textContent=Math.round(n*(1-(1-x)**3)).toLocaleString("en-US");if(x<1&&e.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+function arrive(){const e=S.next.shift(),f=$("#feed");if(!e||!f)return;S.feed.unshift(e);S.feed=S.feed.slice(0,4);f.firstElementChild.insertAdjacentHTML("afterend",ev(e,true));while(f.children.length>5)f.lastElementChild.remove()}
+let tt;function toast(t,undo){const b=$("#toast");b.hidden=true;b.innerHTML="";b.append(t);if(undo){const u=document.createElement("button");u.textContent="Undo";u.onclick=()=>{undo();b.hidden=true;draw(1)};b.append(u)}void b.offsetWidth;b.hidden=false;clearTimeout(tt);tt=setTimeout(()=>b.hidden=true,4200)}
+function met(k){S.needs=S.needs.filter((x)=>x!==k)}
+function settle(id,fix){const q=Q.find((x)=>x.id===id),before=[...S.needs];S.settled[id]=1;if(fix)S.fix.push(q.at);if(!left(q.f).length&&S.needs.includes(q.f))met(q.f);S.q=null;if(!left(S.qf).length){const n=FILTERS.find(([k])=>left(k).length);if(n)S.qf=n[0]}toast(fix?`${q.at} is on your fix list`:"Marked as fine",()=>{delete S.settled[id];S.fix=S.fix.filter((x)=>x!==q.at);S.needs=before;S.qf=q.f;S.q=id});draw(1)}
+function pack(){
+ S.packing=1;draw(1);const steps=["Packing 8 people…","Packing 61 runs…","Packing 4,310 answers…","Packing 9 friends' games…"];let i=0;
+ const t=setInterval(()=>{const e=$("#pack");if(i<steps.length){if(e)e.textContent=steps[i++];return}clearInterval(t);S.packing=0;S.backup=0;S.backups.unshift(["Today","8 people, 61 runs"]);met("backup");S.log.unshift(["You made a backup","Now"]);toast("Backup saved. That clears one thing from Today.");if(S.tab==="safety"||S.tab==="today")draw(1)},620);
+}
+function drop(p,i){const [r]=p.runs.splice(i,1),k=p.m.findIndex((x)=>r[1]==="Mock "+x[0]);return {who:p.id,t:`${r[1]}, ${r[3]}%`,d:"Deleted now",r,i,k,m:k<0?null:p.m.splice(k,1)[0]}}
+function putBack(t){const p=who(t.who);p.runs.splice(t.i,0,t.r);if(t.m)p.m.splice(t.k,0,t.m)}
+const act={
+ google(){S.step=1;draw();const n="482913";[...n].forEach((d,i)=>setTimeout(()=>{const c=$$(".code i")[i];if(c){c.textContent=d;c.classList.add("in")}if(i===5)setTimeout(()=>{S.in=true;S.step=0;S.tab="today";draw()},520)},700+i*170))},
+ out(){S.in=false;S.step=0;draw()},
+ tab(b){Object.assign(S,{tab:b.dataset.k,who:null,run:null,tile:null,q:null,email:false,wipe:false});draw()},
+ hide(){S.hide=!S.hide;draw(1)},
+ goq(b){Object.assign(S,{tab:"questions",qf:b.dataset.f,q:null});draw()},gosafe(){S.tab="safety";draw()},
+ who(b){Object.assign(S,{tab:"people",who:b.dataset.k,run:null,tile:null,email:false,wipe:false});draw()},
+ people(){S.who=null;draw()},person(){S.run=null;S.tile=null;draw()},chip(b){S.chip=b.dataset.k;draw(1)},email(){S.email=!S.email;draw(1)},wipe(){S.wipe=!S.wipe;draw(1);$("#sure")?.focus()},
+ wiped(){S.wipe=false;draw(1);toast("In the real page the account would be gone now")},
+ run(b){S.run=+b.dataset.k;S.tile=null;draw()},
+ tile(b){S.tile=+b.dataset.k;showTile()},shut(){S.tile=null;showTile()},
+ next(){const l=$$(".t.no").map((t)=>+t.dataset.k);S.tile=l.find((k)=>k>S.tile)??l[0]??S.tile;showTile()},
+ mark(b){S.fix.push(b.dataset.t);toast(`${b.dataset.t} is on your fix list`,()=>S.fix.pop())},
+ del(b){const p=who(b.dataset.k),t=drop(p,S.run);S.trash.unshift(t);S.log.unshift([`You deleted ${t.r[1]} of {${p.id}}`,"Now"]);S.run=null;S.tile=null;draw();toast(`${t.r[1]} deleted`,()=>{putBack(t);S.trash=S.trash.filter((x)=>x!==t);S.log.shift()})},
+ undel(b){const [t]=S.trash.splice(+b.dataset.k,1);putBack(t);S.log.unshift([`You put back ${t.r[1]} of {${t.who}}`,"Now"]);draw(1);toast(`Back in ${first(who(t.who))}'s Progress`)},
+ qf(b){S.qf=b.dataset.k;S.q=null;draw(1)},q(b){S.q=b.dataset.k;draw(1);if(innerWidth<=900)scrollTo(0,0)},qlist(){S.q=null;draw()},
+ rep(){S.rep=1;draw(1)},
+ send(b){const t=b.dataset.t;S.rep=2;Q.unshift({id:"r9",f:"reported",at:"Mock 04, No. 101",sec:"Numerical",text:"What is 15% of 240?",c:["24","32","36","40"],k:2,n:[1,1,4,0],why:`“${t}”`,by:"bea",say:t,kind:t});if(!S.needs.includes("reported"))S.needs.unshift("reported");S.qf="reported";S.q=innerWidth>900?"r9":null;draw(1);$(".qrow").classList.add("fresh")},
+ fix(b){settle(b.dataset.k,true)},fine(b){settle(b.dataset.k)},
+ copy(){toast(`Copied ${S.fix.length} question${S.fix.length===1?"":"s"}. Paste the list in our chat.`)},
+ write(){S.msg.edit=true;draw(1);$("#msg").focus()},nomsg(){S.msg.edit=false;draw(1)},
+ post(){const v=$("#msg").value.trim();if(!v){$("#msg").focus();return}const d=document.createElement("i");d.textContent=v;S.msg={on:true,edit:false,text:d.innerHTML};draw(1);toast("Players see it the next time they open Home")},
+ msgon(b){S.msg.on=b.checked;draw(1)},backup:pack,say(b){toast(b.dataset.t)}
+};
+document.addEventListener("click",(e)=>{const b=e.target.closest("[data-a]");if(b&&!b.disabled)act[b.dataset.a](b)});
+document.addEventListener("input",(e)=>{if(e.target.id==="find"){S.find=e.target.value;$("#rows").innerHTML=rows()}if(e.target.id==="sure")$("#sureb").disabled=e.target.value.trim().toLowerCase()!==first(who(S.who)).toLowerCase()});
+$("#tags").onchange=()=>document.body.classList.toggle("tags",$("#tags").checked);
+const tip=(e)=>{const t=e.target.closest?.("[data-tip]"),b=$("#tip");if(!t){b.hidden=true;return}const r=t.getBoundingClientRect(),low=r.top<70;b.textContent=t.dataset.tip;b.hidden=false;const w=b.offsetWidth/2+8;b.style.left=Math.max(w,Math.min(innerWidth-w,r.left+r.width/2))+"px";b.style.top=(low?r.bottom+44:r.top-6)+"px"};
+document.addEventListener("pointerover",tip);document.addEventListener("focusin",tip);document.addEventListener("focusout",()=>$("#tip").hidden=true);
+if(url.has("plain"))$("#tags").checked=false;
+let wide=innerWidth>900;addEventListener("resize",()=>{if(wide!==innerWidth>900){wide=innerWidth>900;draw(1)}});
+draw();
+</script>
+</body>
+</html>

@@ -1,5 +1,15 @@
 # Tickets
 
+## T0052 - Admin Page Rebuilt
+
+Status: done; SQL applied and app released 2026-12-26. Open: the owner's first sign-in, then removing the old administrator account
+
+- Google plus a phone code instead of a username, password and bot check.
+- Today, People, Questions and Safety, on phone and PC (`docs/Repo_Current_State.md`).
+- Players can report a question; the owner can put a message on Home.
+- After the release: sign in once on `admin.html`, make that account the administrator, sign in again and
+  scan the code (`docs/Supabase_Online_Setup.md`), then remove the old administrator account.
+
 ## T0051 - Safety And Reliability
 
 Status: built and tested on a branch; done: backup made, SQL applied and app released 2026-12-22
