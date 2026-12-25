@@ -2,7 +2,7 @@
 
 ## T0052 - Admin Page Rebuilt
 
-Status: done; SQL applied and app released 2026-12-26. Open: the owner's first sign-in, then removing the old administrator account
+Status: done; SQL applied and app released 2026-12-26. The owner signed in with a phone code and the old password administrator was deleted the same day
 
 - Google plus a phone code instead of a username, password and bot check.
 - Today, People, Questions and Safety, on phone and PC (`docs/Repo_Current_State.md`).
@@ -11,6 +11,8 @@ Status: done; SQL applied and app released 2026-12-26. Open: the owner's first s
   scan the code (`docs/Supabase_Online_Setup.md`), then remove the old administrator account.
 - The first phone codes were refused (2026-12-26): every reload made a new square code, and the page could not say
   why. Now the square code survives a reload and a refused code gives its reason.
+- Seen on the first real visit (2026-12-26): Questions opened on an empty list while another one had questions, and a
+  window whose sign-in ended because a code was typed in another window said to check the connection. Both fixed.
 
 ## T0051 - Safety And Reliability
 

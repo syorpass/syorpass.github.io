@@ -86,6 +86,17 @@ const PARTS = {
     await google();
     await page.getByText("Type the code from your phone").waitFor();
     ok("the second time only asks for the code", await page.locator(".qr").count() === 0);
+    const elsewhere = async () => (await p.open("pc")).context().close(); // a code typed in another window ends this one's sign-in
+    await elsewhere();
+    await type(supabase.phone(second));
+    ok("a window signed out by another one says so", await says("You were signed out"));
+    await google();
+    await page.getByText("Type the code from your phone").waitFor();
+    await elsewhere();
+    await page.reload();
+    ok("also when it is opened again", await says("You were signed out"));
+    await google();
+    await page.getByText("Type the code from your phone").waitFor();
     await type("111115");
     ok("a wrong code is refused, and names the line to use", await says("Syorpass admin"));
     await type(supabase.phone(second));
@@ -381,6 +392,11 @@ const PARTS = {
     await page.getByRole("button", { name: "It's fine" }).click();
     await toast(page, "Marked as fine");
     ok("fine takes it off the list", (await chips())[1] === "Maybe wrong answer 0");
+    const fresh = await p.open("pc");
+    await tab(fresh, "questions");
+    await fresh.locator('.chip[aria-pressed="true"]').waitFor();
+    ok("the tab opens on the first list that has something", (await fresh.locator('.chip[aria-pressed="true"]').innerText()) === "Most missed 20", await fresh.locator('.chip[aria-pressed="true"]').innerText());
+    await fresh.context().close();
     await page.locator(".fixes .shut").first().click();
     await toast(page, "is off your list");
     ok("a fixed question leaves the list", await page.locator(".fixes div").count() === 1);
@@ -542,7 +558,7 @@ const PARTS = {
     try {
       const p = await P.project(s.browser, s.base, { evil: name === "looks" });
       await PARTS[name](p, (what, good, detail) => { if (good) passed += 1; else bad.push(`${label}: ${what}${detail === undefined ? "" : ` ${JSON.stringify(detail).slice(0, 700)}`}`); }, size);
-      const errors = p.errors.filter((text) => !/Failed to fetch|JWT expired|MFA|AuthApiError|administrator account|factors\/[\w-]+\/challenge/i.test(text));
+      const errors = p.errors.filter((text) => !/Failed to fetch|JWT expired|MFA|AuthApiError|AuthSessionMissing|administrator account|factors\/[\w-]+\/challenge/i.test(text));
       if (errors.length) bad.push(`${label}: errors on the page ${JSON.stringify(errors.slice(0, 5))}`); else passed += 1;
     } catch (error) { bad.push(`${label}: stopped at ${error.message.slice(0, 500)} ${(error.stack || "").split("\n").find((line) => line.includes("check.cjs")) || ""}`); }
     console.log(`${label} done at ${((Date.now() - began) / 1000).toFixed(0)} s`);

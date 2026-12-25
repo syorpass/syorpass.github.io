@@ -43,8 +43,9 @@
     copy: '<rect x="8.5" y="8.5" width="12" height="12" rx="3"/><path d="M15.5 5.5a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/>'
   };
 
-  // What is on screen. tab, who, run, q and qf are the place; the browser's Back button steps through them.
-  const S = { step: "wait", error: "", tab: "today", who: null, run: null, tile: null, q: null, qf: "reported", chip: "all", find: "", hide: false, email: false, tool: "", all: false, writing: false, packing: "" };
+  // What is on screen. tab, who, run, q and qf are the place; the browser's Back button steps through them. qf is the list of
+  // questions, "" for the first one that has any.
+  const S = { step: "wait", error: "", tab: "today", who: null, run: null, tile: null, q: null, qf: "", chip: "all", find: "", hide: false, email: false, tool: "", all: false, writing: false, packing: "" };
   // What the database said last. check is the question list by ID, arranged from admin_questions().
   const D = { people: [], today: null, check: null, fixes: [], safety: null, site: null, person: null, answers: null };
   const BANK = new Map();
@@ -254,6 +255,7 @@
     const { error } = await db.auth.mfa.challengeAndVerify({ factorId: S.factor, code: input.value }).catch((failure) => ({ error: failure }));
     if (!error) return open();
     if (error.code === "mfa_factor_not_found") return enter(); // removed since the page opened, so there is a new one to scan
+    if (error.name === "AuthSessionMissingError") throw error;
     const wrong = ["mfa_verification_failed", "mfa_challenge_expired"].includes(error.code);
     step(S.step, wrong ? await whyRefused(input.value) : error.status === 429 ? "Too many tries. Wait a minute, then try again." : "The code couldn't be checked. Check your connection and try again.");
     $("#code").focus();
@@ -561,15 +563,17 @@
   // ---- Questions ----
   function questions() {
     if (!D.check) return `<div class="two flip"><section class="card"><h2>Questions to check</h2>${loading}</section></div>`;
-    const list = listOf(S.qf);
+    S.qf ||= LISTS.map(([key]) => key).find((key) => listOf(key).length) || ""; // then it stays, also when a report comes in
+    const qf = S.qf || "reported";
+    const list = listOf(qf);
     const item = list.find((entry) => entry.id === S.q) || (wide() ? list[0] : null);
-    const line = (entry) => S.qf === "reported" ? entry.reports.filter((report) => report.open).map((report) => report.note ? `“${report.note}”` : REASONS[report.reason]).join(", ")
-      : S.qf === "key" ? `${rival(entry.stat)[1]} of ${entry.stat.people} people picked “${rival(entry.stat)[0]}”, but the answer key says “${entry.stat.answer}”`
+    const line = (entry) => qf === "reported" ? entry.reports.filter((report) => report.open).map((report) => report.note ? `“${report.note}”` : REASONS[report.reason]).join(", ")
+      : qf === "key" ? `${rival(entry.stat)[1]} of ${entry.stat.people} people picked “${rival(entry.stat)[0]}”, but the answer key says “${entry.stat.answer}”`
         : `${entry.stat.picks[entry.stat.answer] || 0} of ${entry.stat.people} got it right`;
     const rows = list.map((entry) => `<button class="qrow" data-a="question" data-k="${esc(entry.id)}" ${item === entry ? 'aria-current="true"' : ""}><b>${esc(questionName(entry.id))}</b><small>${esc((entry.question?.section || "").split(" ")[0])}</small><p>${esc(line(entry))}</p></button>`);
-    return `<div class="two flip"><div class="stack ${item ? "hide-ph" : ""}"><section class="card"><h2>Questions to check</h2><div class="chips">${LISTS.map(([key, label]) => `<button class="chip" data-a="list" data-k="${key}" aria-pressed="${S.qf === key}">${label} ${listOf(key).length}</button>`).join("")}</div>
-      <div class="list">${some(rows) || `<p class="muted">${{ reported: "No reports waiting. Players send them with the “Something's wrong?” button.", key: "No answer key looks wrong. A question lands here when at least 4 people answered it and 3 in 4 picked the same wrong choice.", missed: "Nothing stands out. A question lands here when at least 4 people answered it and most got it wrong." }[S.qf]}</p>`}</div>${rest(rows)}</section>
-      <section class="card"><div class="tray"><h2>${D.fixes.length} to fix</h2><button class="btn" data-a="copy" ${D.fixes.length ? "" : "disabled"}>${icon("copy", 20)}Copy for Claude</button></div>${D.fixes.length ? `<div class="fixes">${D.fixes.map((id) => `<div><span>${esc(questionName(id))}</span><button class="shut" data-a="mark" data-k="${esc(id)}" data-mark="fine" aria-label="${esc(questionName(id))} is fixed, take it off">${icon("x", 18)}</button></div>`).join("")}</div>` : '<p class="muted">Mark a question and it waits here.</p>'}</section></div>${item ? `<div class="stack stick">${backButton("list", "Questions", S.qf, true)}${questionCard(item)}</div>` : ""}</div>`;
+    return `<div class="two flip"><div class="stack ${item ? "hide-ph" : ""}"><section class="card"><h2>Questions to check</h2><div class="chips">${LISTS.map(([key, label]) => `<button class="chip" data-a="list" data-k="${key}" aria-pressed="${qf === key}">${label} ${listOf(key).length}</button>`).join("")}</div>
+      <div class="list">${some(rows) || `<p class="muted">${{ reported: "No reports waiting. Players send them with the “Something's wrong?” button.", key: "No answer key looks wrong. A question lands here when at least 4 people answered it and 3 in 4 picked the same wrong choice.", missed: "Nothing stands out. A question lands here when at least 4 people answered it and most got it wrong." }[qf]}</p>`}</div>${rest(rows)}</section>
+      <section class="card"><div class="tray"><h2>${D.fixes.length} to fix</h2><button class="btn" data-a="copy" ${D.fixes.length ? "" : "disabled"}>${icon("copy", 20)}Copy for Claude</button></div>${D.fixes.length ? `<div class="fixes">${D.fixes.map((id) => `<div><span>${esc(questionName(id))}</span><button class="shut" data-a="mark" data-k="${esc(id)}" data-mark="fine" aria-label="${esc(questionName(id))} is fixed, take it off">${icon("x", 18)}</button></div>`).join("")}</div>` : '<p class="muted">Mark a question and it waits here.</p>'}</section></div>${item ? `<div class="stack stick">${backButton("list", "Questions", qf, true)}${questionCard(item)}</div>` : ""}</div>`;
   }
 
   function questionCard({ id, question, reports, stat, lists }) {
@@ -749,7 +753,8 @@
     console.error(error);
     const refusal = /^An administrator account/.test(error?.message || "");
     const ended = (error?.code === "42501" && !refusal) || /^PGRST30/.test(error?.code || "");
-    if (ended && ["in", "door"].includes(S.step)) return step("door", "You were signed out. Sign in again."); // several requests can fail at once
+    // The missing session: a code typed in another window ends this one's sign-in. The door too: several requests can fail at once.
+    if (error?.name === "AuthSessionMissingError" || (ended && ["in", "door"].includes(S.step))) return step("door", "You were signed out. Sign in again.");
     if (S.step !== "in") return step("retry", "The page didn't open. Check your connection and try again.");
     toast(refusal || ["22023", "P0002"].includes(error?.code) ? error.message : "That didn't work. Check your connection and try again.");
   }
@@ -784,7 +789,7 @@
     retry: () => { step("wait"); return enter(); },
     out: async () => { S.step = "door"; sessionStorage.removeItem(SCAN); await db.auth.signOut({ scope: "local" }); history.replaceState(null, ""); step("door"); },
     hide: () => { S.hide = !S.hide; draw(true); },
-    tab: (button) => go({ tab: button.dataset.k }),
+    tab: (button) => go({ tab: button.dataset.k, qf: "" }),
     who: (button) => go({ tab: "people", who: button.dataset.k }),
     run: (button) => go({ tab: "people", who: button.dataset.who, run: button.dataset.k }),
     list: (button) => go({ tab: "questions", qf: button.dataset.k }),
@@ -832,7 +837,7 @@
       await ask("admin_mark_question", { p_question_id: id, p_mark: mark });
       await loadQuestions();
       // On to the next question, or the next list that still has one.
-      if (S.tab === "questions" && !listOf(S.qf).length) S.qf = LISTS.map(([key]) => key).find((key) => listOf(key).length) || S.qf;
+      if (S.tab === "questions" && !listOf(S.qf).length) S.qf = "";
       S.q = null;
       draw(true);
       toast(mark === "fix" ? `${questionName(id)} is on your fix list` : listed ? `${questionName(id)} is off your list` : "Marked as fine", async () => { await ask("admin_mark_question", { p_question_id: id, p_mark: listed ? "fix" : null }); await loadQuestions(); draw(true); });
@@ -872,7 +877,7 @@
 
   addEventListener("popstate", (event) => {
     if (S.step !== "in") return;
-    Object.assign(S, { tab: "today", who: null, run: null, q: null, qf: "reported", tile: null, tool: "", all: false, writing: false }, event.state);
+    Object.assign(S, { tab: "today", who: null, run: null, q: null, qf: "", tile: null, tool: "", all: false, writing: false }, event.state);
     settlePlace();
     draw();
     refresh().catch(failed);
