@@ -11,6 +11,15 @@ const text = (value) => `'${String(value).replace(/'/g, "''")}'`;
 const name = (value) => { if (!/^\w+$/.test(value)) throw new Error(`odd name ${value}`); return `"${value}"`; };
 const b64 = (value) => Buffer.from(typeof value === "string" ? value : JSON.stringify(value)).toString("base64url");
 
+// What an authenticator app shows for a key at a moment (RFC 6238).
+function phone(key, at = Date.now()) {
+  const bits = [...key].map((letter) => "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567".indexOf(letter).toString(2).padStart(5, "0")).join("");
+  const time = Buffer.alloc(8);
+  time.writeBigUInt64BE(BigInt(Math.floor(at / 30000)));
+  const sum = crypto.createHmac("sha1", Buffer.from(bits.match(/.{8}/g).map((byte) => parseInt(byte, 2)))).update(time).digest();
+  return String((sum.readUInt32BE(sum[19] & 15) & 0x7fffffff) % 1e6).padStart(6, "0");
+}
+
 // An empty database with every migration, in the order scripts/check-sql.mjs runs them.
 async function database() {
   const { PGlite } = require(DEPS);
@@ -24,7 +33,7 @@ async function database() {
 
 async function start() {
   const db = await database();
-  // google: the account picked on Google's page. code: what the phone shows. log: every request. refused: every 4xx/5xx. down(at, method): no
+  // google: the account picked on Google's page. code: always taken, beside what phone() shows for the key. log: every request. refused: every 4xx/5xx. down(at, method): no
   // connection. expired: the server no longer takes the session.
   const fake = { db, google: null, googleFails: "", code: "246810", factors: [], sessions: {}, codes: {}, challenges: {}, log: [], refused: [], down: null, expired: false };
   const rows = async (sql, values) => (await db.query(sql, values)).rows;
@@ -76,7 +85,7 @@ async function start() {
     if (at === "factors") {
       if (mine.some((factor) => factor.status === "verified") && claims.aal !== "aal2") return no(403, "insufficient_aal", "AAL2 required to enroll a new factor");
       if (mine.some((factor) => factor.friendly_name === body.friendly_name)) return no(422, "mfa_factor_name_conflict", "A factor with the friendly name already exists");
-      const factor = { id: crypto.randomUUID(), user: me.id, factor_type: "totp", friendly_name: body.friendly_name, status: "unverified", secret: "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP", created_at: new Date().toISOString() };
+      const factor = { id: crypto.randomUUID(), user: me.id, factor_type: "totp", friendly_name: body.friendly_name, status: "unverified", secret: Array.from({ length: 32 }, () => "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"[crypto.randomInt(32)]).join(""), created_at: new Date().toISOString() };
       fake.factors.push(factor);
       const squares = Array.from({ length: 29 * 29 }, (_, index) => crypto.createHash("md5").update(`${index}`).digest()[0] > 127 ? `<rect x="${index % 29}" y="${Math.floor(index / 29)}" width="1" height="1"/>` : "").join("");
       return reply(200, { id: factor.id, type: "totp", friendly_name: factor.friendly_name, totp: { qr_code: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" fill="#000">${squares}</svg>`, secret: factor.secret, uri: `otpauth://totp/${encodeURIComponent(body.issuer)}:${me.email}?secret=${factor.secret}` } });
@@ -95,7 +104,7 @@ async function start() {
       return reply(200, { id: challenge, type: "totp", expires_at: Math.floor(Date.now() / 1000) + 300 });
     }
     if (fake.challenges[body.challenge_id] !== id) return no(422, "mfa_challenge_expired", "MFA challenge has expired, verify against another challenge or create a new challenge.");
-    if (body.code !== fake.code) return no(422, "mfa_verification_failed", "Invalid TOTP code entered");
+    if (body.code !== fake.code && ![-30000, 0, 30000].some((off) => body.code === phone(factor.secret, Date.now() + off))) return no(422, "mfa_verification_failed", "Invalid TOTP code entered");
     factor.status = "verified";
     // As the real one does: a good code ends every session of this account that has none.
     for (const [key, session] of Object.entries(fake.sessions)) if (session.id === me.id && session.aal === "aal1") delete fake.sessions[key];
@@ -176,4 +185,4 @@ async function start() {
   return fake;
 }
 
-module.exports = { start, database };
+module.exports = { start, database, phone };

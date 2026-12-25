@@ -42,7 +42,9 @@ Admin page (`admin.html`, rebuilt and applied to the live project 2026-12-26):
   it isn't the admin), then run this in the SQL editor with the real address, and do not
   save it in this public repository:
   `insert into public.app_admins (user_id, label) select id, 'Owner' from auth.users where email = 'ADDRESS';`
-  Sign in again and scan the code.
+  Sign in again and scan the code. The square code stays the same while that browser tab
+  is open, also after a reload. A new tab makes a new one, and then a line scanned from an
+  older one never works again: delete it in the authenticator app and scan the new one.
 - Lost phone: Authentication > Users > the account > "Remove MFA factors", then sign in
   again and scan a new code.
 - Take the rights away: `delete from public.app_admins where user_id = '...';`

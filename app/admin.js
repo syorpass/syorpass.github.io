@@ -191,6 +191,8 @@
   }
 
   // ---- Signing in ----
+  const SCAN = "syorpass-admin-scan"; // this tab's square code, until a phone has used it
+
   async function boot() {
     draw();
     localStorage.removeItem("csc-reviewer-admin-auth"); // the old page's password session
@@ -232,12 +234,18 @@
       S.factor = factors.data.totp[0].id;
       return step("code");
     }
-    // The first sign-in, or the phone was removed in Supabase. Codes shown earlier but never used are cleared first.
-    for (const unused of factors.data.all) await db.auth.mfa.unenroll({ factorId: unused.id });
-    const made = await db.auth.mfa.enroll({ factorType: "totp", friendlyName: "Admin phone", issuer: "Syorpass admin" });
-    if (made.error) throw made.error;
-    const { qr_code: qr, secret } = made.data.totp;
-    Object.assign(S, { factor: made.data.id, secret, qr: `data:image/svg+xml;utf-8,${encodeURIComponent(qr.slice(qr.indexOf(",") + 1))}` });
+    // The first sign-in, or the phone was removed in Supabase. Opening the page again shows the same square code, because the
+    // phone may have scanned it already and a new one would make its numbers useless. Others never used are cleared.
+    let scan = JSON.parse(sessionStorage.getItem(SCAN));
+    if (!factors.data.all.some((factor) => factor.id === scan?.factor)) {
+      for (const unused of factors.data.all) await db.auth.mfa.unenroll({ factorId: unused.id });
+      const made = await db.auth.mfa.enroll({ factorType: "totp", friendlyName: "Admin phone", issuer: "Syorpass admin" });
+      if (made.error) throw made.error;
+      const { qr_code: qr, secret } = made.data.totp;
+      scan = { factor: made.data.id, secret, qr: `data:image/svg+xml;utf-8,${encodeURIComponent(qr.slice(qr.indexOf(",") + 1))}` };
+      sessionStorage.setItem(SCAN, JSON.stringify(scan));
+    }
+    Object.assign(S, scan);
     step("scan");
   }
 
@@ -245,13 +253,34 @@
     input.disabled = true;
     const { error } = await db.auth.mfa.challengeAndVerify({ factorId: S.factor, code: input.value }).catch((failure) => ({ error: failure }));
     if (!error) return open();
+    if (error.code === "mfa_factor_not_found") return enter(); // removed since the page opened, so there is a new one to scan
     const wrong = ["mfa_verification_failed", "mfa_challenge_expired"].includes(error.code);
-    step(S.step, wrong ? "That code didn't work. Wait for the next one and try again." : error.status === 429 ? "Too many tries. Wait a minute, then try again." : "The code couldn't be checked. Check your connection and try again.");
+    step(S.step, wrong ? await whyRefused(input.value) : error.status === 429 ? "Too many tries. Wait a minute, then try again." : "The code couldn't be checked. Check your connection and try again.");
     $("#code").focus();
+  }
+
+  // While a phone is being connected the page still has the key, so it can tell numbers from another line in the app apart from
+  // a phone whose clock is wrong (looked for 14 hours each way, which covers a wrong time zone).
+  async function whyRefused(code) {
+    const again = "That code didn't work. Wait for new numbers next to “Syorpass admin” and type those.";
+    if (S.step !== "scan") return again;
+    const bits = [...S.secret].map((letter) => "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567".indexOf(letter).toString(2).padStart(5, "0")).join("");
+    const key = await crypto.subtle.importKey("raw", Uint8Array.from(bits.match(/.{8}/g), (byte) => parseInt(byte, 2)), { name: "HMAC", hash: "SHA-1" }, false, ["sign"]);
+    const start = Math.floor(Date.now() / 30000) - 1680;
+    const shown = await Promise.all(Array.from({ length: 3361 }, async (_, index) => {
+      const time = new DataView(new ArrayBuffer(8));
+      time.setUint32(4, start + index);
+      const sum = new DataView(await crypto.subtle.sign("HMAC", key, time));
+      return (sum.getUint32(sum.getUint8(19) & 15) & 0x7fffffff) % 1e6;
+    }));
+    const at = shown.indexOf(Number(code));
+    if (at < 0) return "Those numbers are from another line in your app. Delete any old “Syorpass admin” line, scan the square code above, then type the new line's numbers.";
+    return Math.abs(at - 1680) < 2 ? again : "Your phone's clock is wrong, so its numbers are too. Turn on automatic date and time on the phone, then type the new numbers.";
   }
 
   async function open() {
     Object.assign(S, { qr: "", secret: "" });
+    sessionStorage.removeItem(SCAN);
     step("wait");
     await Promise.all([loadPeople(), loadToday()]);
     Object.assign(S, { step: "in", error: "" }, history.state?.tab ? history.state : {});
@@ -268,8 +297,8 @@
       wait: '<p class="muted" role="status">Opening…</p>',
       retry: `${error}<button class="btn dark" data-a="retry">Try again</button>`,
       door: `<h1>Admin</h1>${error}<p>Use your own Google account.</p><button class="btn dark" data-a="google">Sign in with Google</button><p class="muted">Then a 6-digit code from your phone. No admin password to remember.</p>`,
-      scan: `<h1>Connect your phone</h1>${error}<p>Open an authenticator app, like Google Authenticator, and scan this. You do this only once.</p><img class="qr" src="${esc(S.qr)}" alt="Code to scan with an authenticator app"><details><summary>Can't scan it?</summary><p>Type this key in the app instead:</p><p class="secret">${esc(S.secret)}</p></details><p><b>Then type the 6 numbers it shows</b></p>${boxes}`,
-      code: `<h1>Type the code from your phone</h1>${error}<p class="muted">Your authenticator app shows 6 numbers.</p>${boxes}<details><summary>Lost your phone?</summary><p>In Supabase, open Authentication, Users, then this account. Press “Remove MFA factors”. Sign in here again and scan a new code.</p></details>`
+      scan: `<h1>Connect your phone</h1><p>In your authenticator app, like Google Authenticator, tap + and scan this. You do this only once.</p><img class="qr" src="${esc(S.qr)}" alt="Code to scan with an authenticator app"><details><summary>Can't scan it?</summary><p>Type this key in the app instead:</p><p class="secret">${esc(S.secret)}</p></details>${error}<p><b>A new “Syorpass admin” line appears in the app. Type its 6 numbers:</b></p>${boxes}`,
+      code: `<h1>Type the code from your phone</h1>${error}<p class="muted">Your authenticator app shows 6 numbers next to “Syorpass admin”.</p>${boxes}<details><summary>Lost your phone?</summary><p>In Supabase, open Authentication, Users, then this account. Press “Remove MFA factors”. Sign in here again and scan a new code.</p></details>`
     }[S.step];
     const leave = ["scan", "code", "retry"].includes(S.step) ? '<button class="link" data-a="out">Use another account</button>' : "";
     return `<div class="door"><section class="card paper"><img class="logo" src="assets/challenge/logo-ink.webp" alt="Syorpass">${inside}${leave}</section></div>`;
@@ -718,9 +747,10 @@
   // Messages the database wrote for people are shown as they are; anything else is one plain line.
   function failed(error) {
     console.error(error);
-    if (S.step !== "in") return step("retry", "The page didn't open. Check your connection and try again.");
     const refusal = /^An administrator account/.test(error?.message || "");
-    if ((error?.code === "42501" && !refusal) || /^PGRST30/.test(error?.code || "")) return step("door", "You were signed out. Sign in again.");
+    const ended = (error?.code === "42501" && !refusal) || /^PGRST30/.test(error?.code || "");
+    if (ended && ["in", "door"].includes(S.step)) return step("door", "You were signed out. Sign in again."); // several requests can fail at once
+    if (S.step !== "in") return step("retry", "The page didn't open. Check your connection and try again.");
     toast(refusal || ["22023", "P0002"].includes(error?.code) ? error.message : "That didn't work. Check your connection and try again.");
   }
 
@@ -752,7 +782,7 @@
       if (error) throw error;
     },
     retry: () => { step("wait"); return enter(); },
-    out: async () => { S.step = "door"; await db.auth.signOut({ scope: "local" }); history.replaceState(null, ""); step("door"); },
+    out: async () => { S.step = "door"; sessionStorage.removeItem(SCAN); await db.auth.signOut({ scope: "local" }); history.replaceState(null, ""); step("door"); },
     hide: () => { S.hide = !S.hide; draw(true); },
     tab: (button) => go({ tab: button.dataset.k }),
     who: (button) => go({ tab: "people", who: button.dataset.k }),

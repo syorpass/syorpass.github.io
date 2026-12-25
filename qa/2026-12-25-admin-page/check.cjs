@@ -39,31 +39,46 @@ const PARTS = {
     await google();
     await page.locator(".qr").waitFor();
     ok("the first time shows a code to scan", await page.locator(".qr").evaluate((image) => image.decode().then(() => image.naturalWidth > 0)));
-    ok("the key can be typed instead", (await page.locator(".secret").textContent()).length > 15);
-    ok("the box for the code is ready to type in", await page.evaluate(() => document.activeElement !== null));
-    await page.locator("#code").fill("111111");
-    ok("a wrong code is refused", await says("That code didn't work"));
+    const key = () => page.locator(".secret").textContent(), first = await key(), type = (code) => page.locator("#code").fill(code);
+    ok("the key can be typed instead", first.length > 15);
+    ok("the pretend phone shows the published numbers", same([59, 1111111109, 2000000000].map((at) => supabase.phone("GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ", at * 1000)), ["287082", "081804", "279037"]));
+    const shown = new Set(Array.from({ length: 3601 }, (_, step) => supabase.phone(first, Date.now() + (step - 1800) * 30000))); // 15 hours each way
+    await type(Array.from({ length: 5000 }, (_, index) => String(111111 + index)).find((code) => !shown.has(code)));
+    ok("numbers from another line in the app are called that", await says("another line in your app"));
+    await type(supabase.phone(first, Date.now() + 600000));
+    ok("a phone clock ten minutes ahead is named", await says("clock is wrong"));
+    await type(supabase.phone(first, Date.now() - 8 * 3600000));
+    ok("and one eight hours behind", await says("clock is wrong"));
     ok("nobody's data is read before the phone code", !reads().length, reads());
     await context.route("**/verify", (route) => route.fulfill({ status: 429, headers: { "access-control-allow-origin": "*" }, contentType: "application/json", body: '{"error_code":"over_request_rate_limit","msg":"x"}' }));
-    await page.locator("#code").fill("111112");
+    await type("111112");
     ok("too many tries says to wait", await says("Too many tries"));
     await context.unroute("**/verify");
     fake.down = (at) => /verify|challenge/.test(at);
-    await page.locator("#code").fill("111113");
+    await type("111113");
     ok("no connection is not called a wrong code", await says("Check your connection"));
     fake.down = null;
-    await page.locator("#code").pressSequentially("24a6 810"); // letters and spaces are dropped
+    await page.reload();
+    await page.locator(".qr").waitFor();
+    ok("opening the page again keeps the square code the phone scanned", await key() === first && fake.factors.length === 1, fake.factors.length);
+    fake.factors = [];
+    await type("111114");
+    await until(async () => await key() !== first);
+    const second = await key();
+    ok("one the server no longer has is replaced", second !== first && fake.factors.length === 1);
+    const right = supabase.phone(second);
+    await page.locator("#code").pressSequentially(`${right.slice(0, 2)}a${right[2]} ${right.slice(3)}`); // letters and spaces are dropped
     await page.locator(".top").waitFor();
-    ok("the right code opens the page", await page.locator(".needs h1").isVisible());
+    ok("what the phone shows for the scanned code opens the page", await page.locator(".needs h1").isVisible());
     ok("the sign-in is kept for this tab only", await page.evaluate(() => Boolean(sessionStorage.getItem("syorpass-admin-auth")) && !Object.keys(localStorage).some((key) => /auth/.test(key))));
-    ok("the key is gone from the page", !(await page.content()).includes("JBSWY3DP"));
+    ok("the key is gone from the page and the tab", !(await page.content() + await page.evaluate(() => JSON.stringify(sessionStorage))).includes(second));
     await page.reload();
     await page.locator(".top").waitFor();
     ok("reloading stays signed in", await page.locator(".door").count() === 0);
-    const second = p.watch(await context.newPage());
-    await second.goto(p.admin);
-    ok("a new tab starts signed out", await second.getByRole("button", { name: "Sign in with Google" }).isVisible().catch(() => false) || await second.getByRole("button", { name: "Sign in with Google" }).waitFor().then(() => true));
-    await second.close();
+    const other = p.watch(await context.newPage());
+    await other.goto(p.admin);
+    ok("a new tab starts signed out", await other.getByRole("button", { name: "Sign in with Google" }).isVisible().catch(() => false) || await other.getByRole("button", { name: "Sign in with Google" }).waitFor().then(() => true));
+    await other.close();
     await tab(page, "safety");
     await page.getByRole("button", { name: "Sign out" }).click();
     await page.locator(".door").waitFor();
@@ -71,7 +86,9 @@ const PARTS = {
     await google();
     await page.getByText("Type the code from your phone").waitFor();
     ok("the second time only asks for the code", await page.locator(".qr").count() === 0);
-    await page.locator("#code").fill(fake.code);
+    await type("111115");
+    ok("a wrong code is refused, and names the line to use", await says("Syorpass admin"));
+    await type(supabase.phone(second));
     await page.locator(".top").waitFor();
     ok("one phone, not two", fake.factors.filter((factor) => factor.status === "verified").length === 1, fake.factors);
     fake.expired = true;
@@ -101,7 +118,10 @@ const PARTS = {
     await page.getByRole("button", { name: "Sign out" }).click();
     await google();
     await page.locator(".qr").waitFor();
-    ok("after a lost phone a new code can be scanned", true);
+    ok("after a lost phone a new code can be scanned", ![first, second].includes(await key()));
+    const third = await key();
+    await page.getByRole("button", { name: "Use another account" }).click();
+    ok("leaving takes the key with it", !(await page.evaluate(() => JSON.stringify(sessionStorage))).includes(third));
   },
 
   async today(p, ok) {
@@ -476,6 +496,10 @@ const PARTS = {
     await page.getByRole("button", { name: "Sign in with Google" }).click();
     await page.locator(".qr").waitFor();
     await look("scan");
+    await page.locator("#code").fill("111111");
+    await page.locator(".warn").waitFor();
+    await page.locator(".door details").evaluateAll((list) => list.forEach((item) => { item.open = true; }));
+    await look("scan, refused");
     await page.locator("#code").fill(p.fake.code);
     await page.locator(".top").waitFor();
     await page.locator(".need").first().waitFor();
@@ -518,7 +542,7 @@ const PARTS = {
     try {
       const p = await P.project(s.browser, s.base, { evil: name === "looks" });
       await PARTS[name](p, (what, good, detail) => { if (good) passed += 1; else bad.push(`${label}: ${what}${detail === undefined ? "" : ` ${JSON.stringify(detail).slice(0, 700)}`}`); }, size);
-      const errors = p.errors.filter((text) => !/Failed to fetch|JWT expired|MFA|AuthApiError|administrator account/i.test(text));
+      const errors = p.errors.filter((text) => !/Failed to fetch|JWT expired|MFA|AuthApiError|administrator account|factors\/[\w-]+\/challenge/i.test(text));
       if (errors.length) bad.push(`${label}: errors on the page ${JSON.stringify(errors.slice(0, 5))}`); else passed += 1;
     } catch (error) { bad.push(`${label}: stopped at ${error.message.slice(0, 500)} ${(error.stack || "").split("\n").find((line) => line.includes("check.cjs")) || ""}`); }
     console.log(`${label} done at ${((Date.now() - began) / 1000).toFixed(0)} s`);

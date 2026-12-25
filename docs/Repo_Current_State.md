@@ -88,7 +88,9 @@ Path:
   update ran on a throwaway local copy of the live backup: 47/47, no row changed).
   `app/admin.html`, `admin.js` and `admin.css` are new; the approved mockup is
   `qa/2026-12-25-admin-plan/mock.html`. Sign-in is Google plus a 6-digit phone code,
-  checked by the database (`private.is_app_admin()` needs `aal2`), kept for one tab. Tabs:
+  checked by the database (`private.is_app_admin()` needs `aal2`), kept for one tab. While a
+  phone is being connected the square code survives a reload (`SCAN` in `admin.js`), and a
+  refused code says why: another line in the app, or a wrong phone clock. Tabs:
   Today (what needs you, who plays now, 14 days, a message on players' Home), People
   (score line, sections, a coloured map of every run; delete with Undo, download, rename,
   delete account), Questions (players' reports, answer keys most people disagree with, most

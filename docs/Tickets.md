@@ -9,6 +9,8 @@ Status: done; SQL applied and app released 2026-12-26. Open: the owner's first s
 - Players can report a question; the owner can put a message on Home.
 - After the release: sign in once on `admin.html`, make that account the administrator, sign in again and
   scan the code (`docs/Supabase_Online_Setup.md`), then remove the old administrator account.
+- The first phone codes were refused (2026-12-26): every reload made a new square code, and the page could not say
+  why. Now the square code survives a reload and a refused code gives its reason.
 
 ## T0051 - Safety And Reliability
 
