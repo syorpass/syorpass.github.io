@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mock run (mockup)</title>
+<!-- Mockup with made-up numbers. Every figure is worked out from seconds and right/wrong per question, which the app already saves. -->
+<style>
+@font-face{font-family:F;src:url(../../app/assets/fonts/fredoka-latin.woff2);font-weight:300 700}
+:root{--bg:#111827;--s:#1d2940;--s2:#24324f;--track:#2a3754;--line:#33456a;--text:#fff7ea;--muted:#b9c2d6;--gold:#ffc93c;--goldE:#d99b00;--good:#5be08a;--warn:#ffb25e;--ink:#1f2433;--g:#ffc93c;--v:#ff9a7a;--n:#2bbfa4;--a:#7fc4ff}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--text);font:600 16px/1.35 F,sans-serif;min-height:100vh}
+.town{position:fixed;left:50%;bottom:0;width:max(100%,1180px);transform:translateX(-50%);filter:hue-rotate(-40deg) saturate(.75);opacity:.4;z-index:-1}
+main{max-width:1080px;margin:0 auto;padding:14px 14px 40px;display:grid;gap:14px}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;padding-top:22px}.side{display:grid;gap:14px}}
+.side{display:grid;gap:14px}
+.card{background:var(--s);border-radius:24px;padding:16px}
+h1{font-size:22px;font-weight:700}h2{font-size:18px;font-weight:700;margin-bottom:10px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+button{font:inherit;font-weight:700;border:0;border-bottom:4px solid var(--goldE);background:var(--gold);color:var(--ink);border-radius:14px;padding:9px 16px;cursor:pointer}
+button:active{transform:translateY(2px);border-bottom-width:2px}button:focus-visible{outline:3px solid var(--n);outline-offset:3px}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.hud div{background:var(--s2);border-radius:14px;padding:7px 10px}.hud b{display:block;font-size:clamp(16px,4.6vw,20px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15;white-space:nowrap}.hud span{font-size:13px;color:var(--muted)}
+.hud .gap b{color:var(--good)}.hud .gap.behind b{color:var(--warn)}
+.hud .dim b{font-weight:600;color:var(--muted)}
+.climb{position:relative;height:24px;border-radius:11px;background:var(--track);margin:30px 0 14px}.climb i{position:absolute;inset:0 auto 0 0;width:0;border-radius:11px;background:var(--good);box-shadow:inset 0 -6px 0 #0003}.climb u{position:absolute;top:-4px;bottom:-4px;width:4px;margin-left:-2px;border-radius:2px;background:var(--text);text-decoration:none}.climb u span{position:absolute;bottom:100%;font-size:13px;color:var(--muted)}#lb span{left:-2px}#lp span{right:-2px}#lb{background:#8b98b8}.climb u.past span{color:var(--good)}
+.trail{position:relative}
+.row{display:grid;grid-template-columns:repeat(10,1fr) 62px;gap:4px;height:28px;margin-bottom:4px;align-items:stretch}
+.t{border-radius:8px;background:var(--track);border-bottom:4px solid #1f2a44}
+.t.on{background:var(--c);border-bottom-color:color-mix(in srgb,var(--c) 68%,#000);animation:pop .28s}
+.t.no{background:#33415f;border-bottom-color:#222e49;animation:pop .28s;display:grid;place-items:center}.t.no::after{content:"";width:6px;height:6px;border-radius:50%;background:#7484a8}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.14)}}
+.sp{align-self:center;text-align:right;font-size:14px;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .25s;border-radius:9px;padding:2px 7px}.sp.in{opacity:1}
+.sp small{display:block;font-size:11px;line-height:1;color:var(--muted);font-weight:500}.sp.fast small{color:var(--ink)}.sp{line-height:1;font-size:14px;padding:1px 7px}.sp.fast{background:var(--gold);color:var(--ink);animation:land .5s}
+@keyframes land{0%{transform:scale(1.9)}70%{transform:scale(.92)}}
+.me,.me{position:absolute;left:0;top:0;border-radius:50%;z-index:3;will-change:transform;pointer-events:none}
+.me{width:42px;height:42px;margin:-22px 0 0 -21px;border:3px solid var(--text);background:#2bbfa4;overflow:hidden}.me img{width:100%;height:100%;display:block}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin-top:10px}.key i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.hide{opacity:0;transform:translateY(26px)}.show{opacity:1;transform:none;transition:opacity .35s,transform .45s cubic-bezier(.2,1.5,.4,1)}
+.win{display:flex;gap:14px;align-items:center;background:var(--gold);color:var(--ink);border-bottom:6px solid var(--goldE)}.win img{width:84px;height:84px;margin:-8px 0}.win h1{font-size:26px;line-height:1.1}.win p{font-weight:500}
+.show .cup{animation:cup 1s .15s}@keyframes cup{0%{transform:scale(.3) rotate(-25deg)}50%{transform:scale(1.18) rotate(10deg)}75%{transform:rotate(-5deg)}}
+.rec{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 12px;background:var(--s2);border-radius:16px;margin-top:8px}
+.rec small{color:var(--muted);font-weight:500;font-size:14px}.rec b{font-size:21px;font-variant-numeric:tabular-nums;text-align:right}.rec em{align-self:start;white-space:nowrap;font-style:normal;font-size:13px;justify-self:end;border-radius:9px;padding:2px 8px;background:var(--track);color:var(--text)}.rec.new em{background:var(--gold);color:var(--ink)}
+.sec{display:grid;grid-template-columns:92px 1fr 74px;gap:10px;align-items:center;margin-top:9px;font-size:15px}.sec .bar{height:20px;border-radius:9px;background:var(--track);position:relative}.sec i{position:absolute;inset:0 auto 0 0;width:0;border-radius:9px;background:var(--c);box-shadow:inset 0 -5px 0 #0003;transition:width .9s cubic-bezier(.2,.9,.3,1)}.sec u{position:absolute;top:-3px;bottom:-3px;width:4px;border-radius:2px;background:var(--text)}.sec span:last-child{text-align:right;line-height:1.1}.sec small{display:block;color:var(--good);font-size:13px}.sec .slow{color:var(--warn)!important}
+.small .rec b{font-size:17px}.hist{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end;height:150px}.hist div{display:grid;gap:4px;text-align:center;font-size:13px;color:var(--muted)}.hist i{display:block;border-radius:10px 10px 6px 6px;background:var(--track);height:0;transition:height .7s cubic-bezier(.2,1.3,.4,1);border-bottom:5px solid #1f2a44}.hist b{color:var(--text);font-size:15px}.hist .now i{background:var(--gold);border-color:var(--goldE)}
+.note{color:var(--muted);font-size:14px;font-weight:500;margin-top:10px}
+</style>
+<img class="town" src="../../app/assets/challenge/town.webp" alt="">
+<main>
+<section class="card"><div class="top"><h1>Your run: Mock 07</h1><button id="again">Watch again</button></div>
+<div class="hud"><div><b id="ok">0</b><span>right</span></div><div class="gap" id="gapbox"><b id="gap">Go!</b><span id="gapl">vs your best</span></div><div class="dim"><b id="clock">0:00:00</b><span id="pace">0s each</span></div></div>
+<div class="climb"><i id="fill"></i><u id="lb"><span>best</span></u><u id="lp"><span>pass</span></u></div>
+<div class="trail" id="trail"></div>
+<div class="key"><span style="--c:var(--g)"><i></i>General</span><span style="--c:var(--v)"><i></i>Verbal</span><span style="--c:var(--n)"><i></i>Numerical</span><span style="--c:var(--a)"><i></i>Analytical</span><span style="--c:#33415f"><i></i>Missed</span></div>
+<p class="note">Each row is 10 questions, with your right answers and time beside it. Gold = all 10 right.</p></section>
+<div class="side" id="side">
+<section class="card win hide"><img class="cup" src="../../app/assets/challenge/trophy.webp" alt=""><div><h1 id="wh"></h1><p id="wp"></p></div></section>
+<section class="card hide"><h2>Your records</h2><div id="recs"></div></section>
+<section class="card hide"><h2>Right answers by section</h2><div id="secs"></div><p class="note">White line = your best mock.</p></section>
+<section class="card hide small"><h2>Speed</h2><div id="quick"></div><p class="note">Speed only counts when at least 8 in 10 are right.</p></section>
+<section class="card hide"><h2>Your score, last 6 mocks</h2><div class="hist" id="hist"></div></section>
+</div></main>
+<script>
+const $=i=>document.getElementById(i),N=170,SEC=[["General",0,20,"g",31,.9],["Verbal",20,80,"v",50,.83],["Numerical",80,120,"n",74,.78],["Analytical",120,170,"a",63,.86]];
+const rnd=s=>()=>((s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0,((s^s>>>14)>>>0)/4294967296));
+const secOf=i=>SEC.find(s=>i<s[2]);
+function run(seed,slow){const r=rnd(seed),wave=[...Array(17)].map(()=>.8+r()*.42);return[...Array(N)].map((_,i)=>{const s=secOf(i);return{t:Math.round(s[4]*slow*wave[i/10|0]*(.55+r()*.9)),ok:r()<s[5]}})}
+const now=run(11,1),old=run(29,1.09);
+const sum=(a,i,j)=>a.slice(i,j).reduce((x,q)=>x+q.t,0),right=(a,i,j)=>a.slice(i,j).filter(q=>q.ok).length;
+const ms=s=>`${s/60|0}:${String(s%60|0).padStart(2,0)}`,hms=s=>`${s/3600|0}:${String(s/60%60|0).padStart(2,0)}:${String(s%60|0).padStart(2,0)}`;
+const cum=a=>{let x=0;return a.map(q=>x+=q.t)},cn=cum(now),co=cum(old),T=cn[N-1],TO=co[N-1];
+const best=(a,k)=>{let b=null;for(let i=0;i+k<=N;i++)if(right(a,i,i+k)>=k*.8){const t=sum(a,i,i+k);if(!b||t<b.t)b={t,i}}return b};
+const streak=a=>{let b=0,c=0,e=0;a.forEach((q,i)=>{c=q.ok?c+1:0;if(c>b){b=c;e=i}});return{n:b,i:e-b+1}};
+// trail: rows of 10 that turn back at each end
+const rows=[...Array(17)].map((_,r)=>`<div class="row" style="--c:var(--${secOf(r*10)[3]})">${[...Array(10)].map((_,c)=>`<div class="t" data-i="${r*10+(r%2?9-c:c)}"></div>`).join("")}<div class="sp" data-r="${r}">${right(now,r*10,r*10+10)}/10<small>${ms(sum(now,r*10,r*10+10))}</small></div></div>`).join("");
+$("trail").innerHTML=rows+`<div class="me"><img src="../../app/assets/challenge/chick-a.webp" alt="You"></div>`;
+const tiles=[];document.querySelectorAll(".t").forEach(t=>tiles[t.dataset.i]=t);const sps=[...document.querySelectorAll(".sp")],me=document.querySelector(".me");
+let P=[];const measure=()=>{const b=$("trail").getBoundingClientRect();P=tiles.map(t=>{const r=t.getBoundingClientRect();return[r.left-b.left+t.offsetWidth/2,r.top-b.top+r.height/2]})};
+const at=(c,t)=>{let i=c.findIndex(x=>x>t);if(i<0)return N-1;const p=i?c[i-1]:0;return i-1+(t-p)/(c[i]-p)};
+const place=(el,f)=>{f=Math.max(0,f);const i=f|0,a=P[i],b=P[Math.min(N-1,i+1)],k=f-i;el.style.transform=`translate(${a[0]+(b[0]-a[0])*k}px,${a[1]+(b[1]-a[1])*k}px)`};
+// records against the earlier mocks
+const f10=best(now,10),o10=best(old,10),f50=best(now,50),o50=best(old,50),sn=streak(now),so=streak(old);
+const S=right(now,0,N),SO=right(old,0,N),pc=(x,n=N)=>Math.round(x/n*100)+"%",b50=a=>{let b={n:-1};for(let i=0;i+50<=N;i++){const n=right(a,i,i+50);if(n>b.n)b={n,i}}return b},n50=b50(now),p50=b50(old);
+const sb=SEC.map(s=>({s,a:right(now,s[1],s[2]),b:right(old,s[1],s[2])}));
+const R=[["Best score",`${S}/170`,`${pc(S)} right`,S>SO,`${SO}`],["Longest streak of right answers",sn.n,`Questions ${sn.i+1} to ${sn.i+sn.n}`,sn.n>so.n,so.n],["Best 50 in a row",`${n50.n}/50`,`Questions ${n50.i+1} to ${n50.i+50}`,n50.n>p50.n,p50.n]];
+const Q=[["Fastest full mock",hms(T),"Passed, so it counts",T<TO,hms(TO)],["Fastest 10 questions",ms(f10.t),`Questions ${f10.i+1} to ${f10.i+10}`,f10.t<o10.t,ms(o10.t)]];
+const wins=R.filter(r=>r[3]).length;$("wh").textContent="Best score yet!";$("wp").textContent=`${S} right, ${S-SO} more than your best mock. Also ${Math.round((TO-T)/60)} minutes faster.`;
+const recs=L=>L.map(r=>`<div class="rec ${r[3]?"new":""}"><span>${r[0]}</span><b>${r[1]}</b><small>${r[2]}${r[3]?`. Before: ${r[4]}`:""}</small><em>${r[3]?"New record":`Best: ${r[4]}`}</em></div>`).join("");$("recs").innerHTML=recs(R);$("quick").innerHTML=recs(Q);
+$("secs").innerHTML=sb.map(({s,a,b})=>{const n=s[2]-s[1],d=a-b;return`<div class="sec" style="--c:var(--${s[3]})"><span>${s[0]}</span><div class="bar"><i data-w="${a/n*100}"></i><u style="left:calc(${b/n*100}% - 4px)"></u></div><span><b>${a}/${n}</b><small class="${d<0?"slow":""}">${d?`${Math.abs(d)} ${d>0?"more":"fewer"}`:"same"}</small></span></div>`}).join("");
+const H=[61,66,72,71,Math.round(SO/1.7),Math.round(S/1.7)];$("hist").innerHTML=H.map((h,i)=>`<div class="${i==5?"now":""}"><b>${h}%</b><i data-h="${h*1.05}"></i>${i==5?"Today":"Mock "+(i+2)}</div>`).join("");$("lp").style.left="80%";$("lb").style.left=SO/1.7+"%";
+const cards=[...document.querySelectorAll(".side>.card")];let raf,timers=[];
+function finish(quick){cards.forEach((c,i)=>timers.push(setTimeout(()=>{c.classList.replace("hide","show");c.querySelectorAll("[data-w]").forEach(b=>b.style.width=b.dataset.w+"%");c.querySelectorAll("[data-h]").forEach(b=>b.style.height=b.dataset.h+"px")},quick?0:500+i*650)));
+ if(!quick&&innerWidth<900)timers.push(setTimeout(()=>$("side").scrollIntoView({behavior:"smooth",block:"start"}),900))}
+function play(){cancelAnimationFrame(raf);timers.forEach(clearTimeout);timers=[];scrollTo({top:0});measure();tiles.forEach(t=>t.classList.remove("on","no"));sps.forEach(s=>s.classList.remove("in","fast"));
+ cards.forEach(c=>{c.classList.remove("show");c.classList.add("hide")});document.querySelectorAll("[data-w]").forEach(b=>b.style.width=0);document.querySelectorAll("[data-h]").forEach(b=>b.style.height=0);
+ const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,D=calm?1:14000;let done=0,t0;
+ const step=ts=>{t0??=ts+(calm?0:700);const k=Math.min(1,Math.max(0,(ts-t0)/D)),t=k*T,f=at(cn,t);
+  while(done<N&&cn[done]<=t+.001){tiles[done].classList.add(now[done].ok?"on":"no");done++;if(done%10==0){const e=sps[done/10-1];e.classList.add("in");if(right(now,done-10,done)==10)e.classList.add("fast")}}
+  place(me,k==1?N-1:f);$("clock").textContent=hms(t);
+  const n=right(now,0,done),g=n-right(old,0,done);$("ok").textContent=n;$("fill").style.width=n/1.7+"%";$("lp").classList.toggle("past",n>=136);$("lb").classList.toggle("past",n>SO);
+  $("pace").textContent=(done?Math.round(cn[done-1]/done):0)+"s each";$("gapbox").classList.toggle("behind",g<0);$("gap").textContent=done?g?`${Math.abs(g)} ${g>0?"more":"fewer"}`:"Level":"Go!";
+  k<1?raf=requestAnimationFrame(step):finish(calm)};raf=requestAnimationFrame(step)}
+$("again").onclick=play;addEventListener("resize",()=>{measure();place(me,N-1)});
+document.fonts.ready.then(play);
+</script></html>

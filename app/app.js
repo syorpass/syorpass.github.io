@@ -2936,7 +2936,10 @@
     if (screen !== motion.screen) {
       gx.classList.add("is-entering");
       gxCountUp(gx);
-      if (view.name === "results") gxCelebrate(gx);
+      if (view.name === "results") {
+        gxCelebrate(gx);
+        mockRunWait(attempt);
+      }
     } else if (question && question !== motion.question) {
       gx.querySelector(".gx-qcol, .gx-review-main")?.classList.add("is-next");
       const stimulus = current?.stimulus?.id || "";
@@ -3121,6 +3124,71 @@
     return { target, rows: rows.sort((a, b) => b.average - a.average).slice(0, 3) };
   }
 
+  // ---- The run of a finished mock (app/mock-run.js) ----
+  // It is measured against the full mocks finished before it, so an old result keeps the records of its day.
+  function mockRunStudy(attempt) {
+    const when = (one) => new Date(one.submitted_at || one.started_at);
+    const run = (one) => ({
+      answers: Object.values(one.answers).sort((a, b) => a.position - b.position).map((answer) => ({ right: Boolean(answer.selected_choice) && answer.selected_choice === answer.correct_choice, seconds: Number(answer.time_spent_seconds) || 0, section: answer.section })),
+      elapsed: Number(one.elapsed_seconds) || 0,
+      passed: resultPercent(one) >= PASSING_PERCENT,
+      label: `Mock ${examVersions.find((version) => version.id === one.exam_version_id)?.number || ""}`.trim()
+    });
+    const earlier = completedAttempts().filter((one) => one.id !== attempt.id && one.mode === "full" && one.total_questions === attempt.total_questions && Object.keys(one.answers).length === one.total_questions && when(one) < when(attempt)).sort((a, b) => when(a) - when(b));
+    return window.CSC_MOCK_RUN.study(run(attempt), earlier.map(run));
+  }
+
+  function mockRunStop() {
+    app.mockRun?.observer?.disconnect();
+    app.mockRun?.show?.stop();
+    if (app.mockRun?.show) chMusic(null);
+    app.mockRun = null;
+  }
+
+  // A mock finished just now plays by itself once its road is on screen. Older ones wait for the button.
+  function mockRunWait(attempt) {
+    const road = root.querySelector(".mr-road");
+    if (!road || !chMotion() || app.mockRunSeen === attempt.id || Date.now() - new Date(attempt.submitted_at) > 5 * 60000) return;
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      setTimeout(() => app.mockRun?.observer === observer && mockRunPlay(), 1200); // after the fanfare
+    }, { threshold: .4 });
+    app.mockRun = { observer };
+    observer.observe(road);
+  }
+
+  function mockRunPlay() {
+    if (app.mockRun?.show) return app.mockRun.show.skip();
+    const attempt = getAttempt(app.view.attemptId);
+    mockRunStop();
+    app.mockRunSeen = attempt.id;
+    const data = mockRunStudy(attempt);
+    const find = () => app.view.name === "results" && app.view.attemptId === attempt.id ? root.querySelector("[data-mr]") : null;
+    if (chMotion()) find().scrollIntoView({ behavior: "smooth", block: "start" });
+    chBand().wake();
+    chMusic("run");
+    const mine = app.mockRun = {};
+    mine.show = window.CSC_MOCK_RUN.show({
+      data, find, sound: chFx,
+      face: soFace(),
+      end: (played) => {
+        chMusic(null);
+        if (app.mockRun === mine) app.mockRun = null;
+        const win = root.querySelector(".mr-win");
+        if (!played || !win) return;
+        const cheer = win.classList.contains("is-cup");
+        chFx(cheer ? "done" : "good");
+        setTimeout(() => {
+          const card = find() && root.querySelector(".mr-win");
+          if (!card) return;
+          if (window.innerWidth < 900) card.scrollIntoView({ behavior: "smooth", block: "start" });
+          if (cheer) chConfetti(card, true);
+        }, 350);
+      }
+    });
+  }
+
   function renderResults() {
     const attempt = getAttempt(app.view.attemptId);
     if (!attempt) return setView({ name: "dashboard" });
@@ -3159,6 +3227,7 @@
         building: `You scored ${Math.round(pct)}% on Mock Exam ${versionLabel}; a pass needs 80%. Your biggest gains are in ${weakLabel}.`,
         start: `You scored ${Math.round(pct)}% on Mock Exam ${versionLabel}; a pass needs 80%. Start with short practice sets in ${weakLabel}, then try another mock.`
       }[tier];
+    const run = !isPractice && Object.keys(attempt.answers).length ? mockRunStudy(attempt) : null;
     const reviewHref = routeHref("review", { attempt: attempt.id });
     const practiceHref = routeHref("practice", { category: weakestSection });
     const retakeHref = routeHref("setup", { version: attempt.exam_version_id });
@@ -3185,6 +3254,7 @@
             ? `<button class="gx-btn" data-action="so-again" data-so-attempt="${escapeAttr(attempt.id)}" type="button">Repeat this set</button><button class="gx-btn" data-action="change-practice" type="button">Change practice</button>`
             : `<a class="gx-btn" data-action="practice-weakest" href="${escapeAttr(practiceHref)}">Practice ${escapeHtml(weakestSection.replace(" Information", "").replace(" Ability", ""))}</a><a class="gx-btn" data-action="retake-same-version" href="${escapeAttr(retakeHref)}">Retake this mock</a>`}
         </div>
+        ${run ? `<div class="mr">${window.CSC_MOCK_RUN.html(run)}</div>` : ""}
 
         <div class="gx-split">
           <section class="gx-card">
@@ -3192,15 +3262,16 @@
             <div class="gx-meters">
               ${ordered.map((stat) => {
                 const percent = Math.round((stat.correct / Math.max(1, stat.total)) * 100);
+                const more = run?.sections[stat.section] ?? null;
                 return `<div class="gx-meter" style="${gxToneStyle(stat.section)}">
-                  <span class="gx-meter-label">${escapeHtml(stat.section.replace(" Information", "").replace(" Ability", ""))}</span>
+                  <span class="gx-meter-label">${escapeHtml(stat.section.replace(" Information", "").replace(" Ability", ""))}${more === null ? "" : `<small class="mr-more ${more < 0 ? "is-warn" : "is-good"}">${more ? `${Math.abs(more)} ${more > 0 ? "more" : "fewer"}` : "same"}</small>`}</span>
                   <div class="gx-meter-bar"><i style="width: ${percent}%"></i><b style="left: ${PASSING_PERCENT}%"></b></div>
                   <strong class="${percent < PASSING_PERCENT ? "is-warn" : ""}">${stat.correct}/${stat.total}</strong>
                   <span class="gx-muted">${formatDuration(stat.averageTime || 0)}</span>
                 </div>`;
               }).join("")}
             </div>
-            <p class="gx-muted">White line = 80% pass mark. Last column = average time per question.</p>
+            <p class="gx-muted">White line = 80% pass mark. Last column = average time per question.${run?.top ? " Under each name: right answers against your best mock." : ""}</p>
           </section>
           <section class="gx-card gx-sidecard">
             <div class="gx-card-head"><h2>Where your time went</h2></div>
@@ -3645,8 +3716,8 @@
     else app.chBand?.play(null);
   }
 
-  function chFx(name) {
-    if (app.chBand) chBand().fx(name);
+  function chFx(name, n) {
+    if (app.chBand) chBand().fx(name, n);
   }
 
   function chMotion() {
@@ -3673,6 +3744,7 @@
       }
     }
     app.chReplay?.stop();
+    mockRunStop();
   }
 
   function chUserId() {
@@ -5845,6 +5917,7 @@
       if (challenge) chLiveAdvance(challenge, true);
       return true;
     }
+    if (action === "mock-run") return mockRunPlay();
     if (action === "ch-watch") {
       app.chReplay?.watch();
       return true;
@@ -6084,7 +6157,7 @@
       </div>`;
   }
 
-  // Sound effects plus the exam effects level; background music was retired (2026-11-22).
+  // Sound effects plus the exam effects level. The only music is in friends' games and the mock replay, and it follows this switch.
   function audioSettingsBlock() {
     return `<section class="gx-audio">
       <div class="gx-card-head"><strong>Sound and effects</strong></div>
@@ -6094,7 +6167,7 @@
 
   function gxSoundControls() {
     const level = app.audio.effects;
-    return `<button class="gx-sfx ${app.audio.sfx ? "is-on" : ""}" data-action="toggle-sfx" type="button" aria-pressed="${app.audio.sfx ? "true" : "false"}"><span>Sound effects<small>Taps, answers and celebrations</small></span><b>${app.audio.sfx ? "On" : "Off"}</b></button>
+    return `<button class="gx-sfx ${app.audio.sfx ? "is-on" : ""}" data-action="toggle-sfx" type="button" aria-pressed="${app.audio.sfx ? "true" : "false"}"><span>Sound and music<small>Taps, answers, games and celebrations</small></span><b>${app.audio.sfx ? "On" : "Off"}</b></button>
       <label class="gx-range">Effects volume<input data-audio-volume="sfxVolume" type="range" min="0" max="1" step="0.05" value="${escapeAttr(app.audio.sfxVolume)}" /></label>
       <div class="gx-fx-level"><span>Exam effects</span>
         <div class="gx-filters" role="group" aria-label="Exam effects">${GX_FX_LEVELS.map(([key, label]) => `<button class="${level === key ? "is-active" : ""}" data-fx-level="${key}" type="button" aria-pressed="${level === key ? "true" : "false"}">${label}</button>`).join("")}</div>

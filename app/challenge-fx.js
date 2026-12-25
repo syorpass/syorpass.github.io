@@ -1,5 +1,19 @@
 // Music, sound effects and confetti for the friends' challenge. Everything is generated in the browser: no audio files.
 (function () {
+  // The mock replay's own tune: 128 steps at 128 beats a minute = 15 seconds, the length of the replay (SECONDS in mock-run.js).
+  const RUN = {
+    bpm: 128,
+    tune: [
+      67, 0, 72, 0, 76, 0, 72, 74, 76, 0, 74, 72, 69, 0, 72, 0, 65, 0, 69, 72, 77, 0, 76, 74, 74, 0, 71, 0, 67, 69, 71, 0,
+      67, 0, 72, 0, 76, 0, 79, 0, 81, 0, 79, 76, 72, 0, 74, 0, 77, 0, 76, 74, 72, 0, 69, 72, 74, 0, 76, 77, 79, 0, 0, 0,
+      84, 0, 83, 81, 79, 0, 76, 0, 81, 0, 79, 77, 76, 0, 72, 0, 77, 0, 76, 74, 72, 0, 69, 72, 74, 0, 79, 0, 83, 81, 79, 0,
+      72, 76, 79, 0, 72, 76, 79, 0, 74, 77, 81, 0, 74, 77, 81, 0, 76, 79, 84, 0, 76, 79, 84, 0, 77, 79, 81, 83, 84, 0, 0, 0
+    ],
+    bass: [48, 45, 41, 43, 48, 45, 41, 43, 45, 41, 41, 43, 48, 50, 52, 43]
+  };
+  // One note higher for every right answer in a row; a miss starts again from the bottom.
+  const LADDER = [60, 62, 64, 67, 69, 72, 74, 76, 79, 81, 84, 86, 88, 91];
+
   class Band {
     constructor() { this.on = true; this.level = .8; this.mood = null; this.step = 0; }
     wake() {
@@ -46,11 +60,13 @@
         ? { bpm: 104, tune: [72, 0, 76, 79, 0, 76, 81, 0, 79, 0, 76, 74, 0, 72, 74, 0, 69, 0, 72, 76, 0, 74, 72, 0, 74, 0, 71, 67, 0, 71, 74, 0], bass: [48, 48, 45, 43] }
         : this.mood === 'race'
         ? { bpm: 132, tune: [72, 0, 72, 76, 79, 0, 76, 0, 81, 0, 79, 76, 77, 0, 74, 0, 72, 0, 72, 76, 79, 0, 84, 0, 83, 0, 79, 76, 74, 76, 77, 79], bass: [48, 53, 48, 43] }
+        : this.mood === 'run'
+        ? RUN
         : { bpm: this.mood === 'rush' ? 152 : 126, tune: [69, 0, 72, 0, 76, 74, 72, 0, 69, 0, 72, 0, 77, 76, 72, 0, 67, 0, 71, 0, 74, 72, 71, 0, 68, 0, 71, 0, 76, 74, 71, 68], bass: [45, 41, 43, 40] };
       const tick = 60 / S.bpm / 4;
       if (this.at < this.ctx.currentTime - .3) this.at = this.ctx.currentTime + .05;
       while (this.at < this.ctx.currentTime + .18) {
-        const i = this.step % 32, m = S.tune[i], b = S.bass[Math.floor(i / 8)];
+        const i = this.step % S.tune.length, m = S.tune[i], b = S.bass[Math.floor(i / 8)];
         if (m) this.note(m, this.at, .34, .26, 'sine', this.music, true);
         if (i % 4 === 0) this.note(b, this.at, .28, .34, 'triangle', this.music);
         if (i % 8 === 6) this.note(b + 12, this.at, .16, .2, 'triangle', this.music);
@@ -61,11 +77,13 @@
         this.at += tick; this.step++;
       }
     }
-    fx(name) {
+    fx(name, n = 0) {
       if (!this.ctx || !this.on) return;
       const t = this.ctx.currentTime, N = (m, d, l, v, w, o) => this.note(m, t + d, l, v, w, this.out, o);
       if (name === 'tap') { N(67, 0, .09, .3, 'triangle'); this.hit(t, .16, 2500, .03, this.out); }
       if (name === 'right') [72, 76, 79, 84].forEach((m, i) => N(m, .05 + i * .07, .4, .34, 'sine', true));
+      if (name === 'step') { N(LADDER[Math.min(n, LADDER.length) - 1] || 72, 0, .12, .1, 'sine'); N(48, 0, .04, .07, 'triangle'); }
+      if (name === 'miss') N(50, 0, .13, .16, 'triangle');
       if (name === 'streak') [84, 88, 91, 96].forEach((m, i) => N(m, .34 + i * .06, .3, .2, 'sine', true));
       if (name === 'wrong') { N(58, .04, .24, .3, 'triangle'); N(53, .2, .4, .32, 'triangle'); }
       if (name === 'tick') N(81, 0, .07, .18, 'square');
