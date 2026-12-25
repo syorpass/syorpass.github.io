@@ -15,16 +15,29 @@
   };
   const ATTEMPT_RECOVERY_KEY_PREFIX = "csc-reviewer-attempt-recovery";
   const QA_TIMING_ENABLED = new URLSearchParams(location.search).get("qaTiming") === "1";
-  const generatedVersions = window.CSC_EXAM_VERSIONS || [];
-  // The mocks' questions, plus the short ones only Quick Play and friends' games draw (question.game).
-  const questionBank = [...generatedVersions.flatMap((version) => version.questions || []), ...(window.CSC_GAME_QUESTIONS || [])];
-  const questionsById = new Map(questionBank.map((question) => [question.id, question]));
-  const examVersions = generatedVersions.map((version, index) => ({
-    id: version.id,
-    title: version.title || `Mock Version ${index + 1}`,
-    number: index + 1,
-    questions: version.questions || []
-  }));
+  // Empty until bankReady: the questions load behind the page, so Home and sign-in open first.
+  const questionBank = [];
+  const questionsById = new Map();
+  const examVersions = [];
+  // Views that draw without the questions; setView holds every other one on the opening screen until they are in.
+  const BANK_FREE_VIEWS = ["boot", "config", "fatal", "create", "signin", "dashboard", "friends", "me"];
+  const bankReady = (async () => {
+    // app.js is the last script before the bank's tags, so the page has to finish parsing first.
+    if (document.readyState === "loading") await new Promise((resolve) => document.addEventListener("DOMContentLoaded", resolve));
+    // One missing file would shift every later mock's number, so any failure counts as no questions at all.
+    await Promise.all([...document.querySelectorAll('script[type="text/bank"]')].map((tag) => new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      Object.assign(script, { src: tag.src, async: false, onload: resolve, onerror: () => reject(new Error("The questions didn't load. Check your connection and reload the page.")) });
+      document.head.append(script);
+    })));
+    const versions = window.CSC_EXAM_VERSIONS;
+    versions.forEach((version, index) => examVersions.push({ id: version.id, title: version.title || `Mock Version ${index + 1}`, number: index + 1, questions: version.questions || [] }));
+    // The mocks' questions, plus the short ones only Quick Play and friends' games draw (question.game).
+    questionBank.push(...examVersions.flatMap((version) => version.questions), ...(window.CSC_GAME_QUESTIONS || []));
+    questionBank.forEach((question) => questionsById.set(question.id, question));
+    DEFAULT_OPTIONS.versionId = examVersions[0].id;
+  })();
+  bankReady.then(() => app.view.name === "dashboard" && render(), () => {}); // Home shows its mistakes count once it can
   const SECTION_GROUPS = [
     { section: "General Information", label: "General", tone: "general", range: "1-20", start: 1, end: 20 },
     { section: "Verbal Ability", label: "Verbal", tone: "verbal", range: "21-80", start: 21, end: 80 },
@@ -111,7 +124,7 @@
     enablePause: true,
     shuffleQuestions: false,
     shuffleAnswers: false,
-    versionId: examVersions[0]?.id || "",
+    versionId: "",
     paperMode: false,
     paperPhase: "answering"
   };
@@ -166,6 +179,7 @@
   };
 
   const root = document.getElementById("app");
+  const openingScreen = root.innerHTML;
   new MutationObserver(() => { gxAfterRender(); window.CSC_FRAMES?.start(root); }).observe(root, { childList: true });
   // Stacked passage/chart panels fade at the bottom while more content sits below the panel edge.
   document.addEventListener("scroll", (event) => event.target.classList?.contains("gx-stim") && gxStimMore(event.target), { capture: true, passive: true });
@@ -208,6 +222,7 @@
   async function init() {
     const fixture = normalizeFixtureName(new URLSearchParams(location.search).get("fixture"));
     if (fixture) {
+      await bankReady;
       initFixture(fixture);
       return;
     }
@@ -1063,9 +1078,10 @@
   }
 
   function setView(view) {
-    const previousView = app.view.name;
+    const previousView = app.view.from || app.view.name;
     if (isGuest() && !AU_GUEST_VIEWS.includes(view.name)) view = { name: "friends" };
     if (isGuest() && view.step === "new") view = { name: "create", step: "save" };
+    if (!examVersions.length && !BANK_FREE_VIEWS.includes(view.name)) return waitForBank(view, previousView);
     chLeave(view.name);
     if (view.name !== previousView) app.cameFrom = previousView;
     // Results keep the tab they were opened from, so coming back from Review still returns there.
@@ -1075,6 +1091,19 @@
     app.audioMenuOpen = false;
     render();
     if (view.name === "results" && previousView !== "results") playSound("confirmation");
+  }
+
+  // The questions are still on their way: the opening screen shows, then the page that was asked for.
+  function waitForBank(next, from) {
+    const waiting = { name: "wait", from };
+    app.view = waiting;
+    app.audioMenuOpen = false;
+    render();
+    const here = (go) => () => app.view === waiting && go();
+    bankReady.then(here(() => setView(next)), here(() => {
+      app.fatal = { title: "The questions didn't load", message: "Check your connection, then reload." };
+      setView({ name: "fatal" });
+    }));
   }
 
   function render() {
@@ -1133,6 +1162,10 @@
       return;
     }
 
+    if (app.view.name === "wait") {
+      root.innerHTML = openingScreen;
+      return;
+    }
     if (app.view.name === "boot") return; // the opening screen is already on the page (index.html)
     if (app.view.name === "fatal") return renderFatal(app.fatal?.title || "Application unavailable", app.fatal?.message || "Syorpass could not start.");
     if (app.view.name === "config") return renderConfig();
@@ -1457,6 +1490,7 @@
         await loadUserData();
       }
       app.modal = null;
+      if (new URLSearchParams(location.search).get("view") === "setup") await bankReady.catch(() => {}); // it checks the mock in the link
       if (app.needsName) setView({ name: "create", step: "name" });
       else setView(requestedView() || { name: "dashboard" });
       if (app.passwordRecovery) openModal("password");
@@ -3843,7 +3877,7 @@
     const skills = [...state.draft.skills];
     if (!skills.length) return showToast("Pick at least one question type.");
     if (!chCountOk(state.draft)) return showToast(chLength(state.draft));
-    await chLoad();
+    await Promise.all([chLoad(), bankReady]);
     const draw = chDraw(skills, state.draft.count);
     if (draw.ids.length < state.draft.count) return showToast(`Not enough questions in those types (${draw.ids.length}). Add another type or pick fewer.`);
     const title = String(state.draft.title || "").trim() || "Speed round";
@@ -5129,13 +5163,12 @@
     const results = state.list.some((challenge) => chRevealed(challenge) && chMine(challenge) && !chWatched(challenge));
     let examLine = "170 questions in 3 hours 10 minutes, on screen or on paper.";
     if (exam) {
-      const version = examVersions.find((candidate) => candidate.id === exam.exam_version_id);
-      examLine = `Mock ${String(app.fixtureMode ? 7 : version?.number || 1).padStart(2, "0")} · ${answeredCount(exam)} of ${exam.total_questions}${exam.total_time_seconds ? ` · ${formatDuration(timeRemaining(exam))} left` : ""}`;
+      examLine = `${examTitle(exam).replace("Exam ", "")} · ${answeredCount(exam)} of ${exam.total_questions}${exam.total_time_seconds ? ` · ${formatDuration(timeRemaining(exam))} left` : ""}`;
     }
     const soloDone = solo ? soAnswers(solo).filter(soDone).length : 0;
     const modes = [
       ["is-yellow", "mode-topic", "Practice a topic", "Pick the question types. With a clock or without.", "START", `data-action="so-setup"`],
-      [`is-coral${toFix ? "" : " is-quiet"}`, "mode-fix", "Fix my mistakes", "Your wrong and flagged questions, back for a rematch.", toFix ? `${toFix} to fix` : "Nothing to fix yet", `data-action="fx-open"`],
+      [`is-coral${toFix ? "" : " is-quiet"}`, "mode-fix", "Fix my mistakes", "Your wrong and flagged questions, back for a rematch.", toFix ? `${toFix} to fix` : !examVersions.length ? "Loading…" : "Nothing to fix yet", `data-action="fx-open"`],
       ["is-blue", "mode-friends", "Play with friends", "Send a code. Race the group chat.", turns ? `${turns} waiting on you` : results ? "Results are in" : "Start one", `data-action="ch-list"`],
       ["is-mint", "mode-exam", "Real Exam", examLine, exam ? "CONTINUE" : "START", `data-action="${exam ? "resume-exam" : "open-setup"}"`]
     ];
@@ -5209,7 +5242,7 @@
 
   async function soStart(kind, skills, count) {
     if (!skills.length) return showToast("Pick at least one question type.");
-    await chLoad();
+    await Promise.all([chLoad(), bankReady]);
     const draw = chDraw(skills, count, kind === "quick"); // Quick Play is short like friends' rounds; topic practice keeps long questions
     if (draw.ids.length < count) return showToast("Not enough questions in those types. Add another type.");
     await soCreate(kind, draw.ids.map((id) => questionsById.get(id)), { skills, timers: kind === "study" ? null : draw.timers });
