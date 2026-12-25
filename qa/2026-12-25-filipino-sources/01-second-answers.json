@@ -1,0 +1,20 @@
+{
+ "v03-q049": {"prompt":"Sa pangungusap na 'Paulit-ulit niyang inulit ang mahabang paliwanag,' aling salita ang maaaring alisin upang maiwasan ang kalabisan?","wrong":{"C":"mahabang"}},
+ "v03-q061": {"prompt":"Alin ang malinaw na nagsasabing ang auditor ang nakahanap ng voucher?"},
+ "v04-q036": {"prompt":"_____ binaha ang plaza, natuloy ang pamamahagi ng relief goods sa covered court.","explanation":"Bagaman ang angkop dahil magkasalungat ang dalawang diwa: binaha ang plaza ngunit natuloy pa rin ang gawain."},
+ "v04-q057": {"wrong":{"A":"Ipinamahagi ang pagkain sa mga mainit na residente."}},
+ "v05-q049": {"prompt":"Piliin ang maling bahagi: [A] Pagkatapos suriin ng gusali, [B] ang ulat [C] ay agad isinulat [D] ng inhinyero.","correct":"Pagkatapos suriin ng gusali","explanation":"Ang gusali ang sinuri, kaya dapat ay 'suriin ang gusali.' Sa 'suriin ng gusali,' lumalabas na ang gusali ang gumawa ng pagsusuri."},
+ "v08-q049": {"prompt":"Aling pangungusap ang hindi nagsasabi kung sino ang sumusuri sa gusali?","explanation":"Walang binanggit na tagasuri sa 'Habang sinusuri ang gusali.' Inhinyero ang may-ari ng telepono, ngunit hindi sinasabing siya ang sumusuri."},
+ "v09-q049": {"prompt":"Aling pangungusap ang hindi nagsasabi kung sino ang naghambing ng mga bid?","wrong":{"C":"Pinili ang pinakamababang alok matapos ihambing ng komite ang mga bid."},"explanation":"Walang tagagawa ng kilos sa 'Pagkatapos ihambing ang mga bid.' Tinutukoy ng ibang pangungusap na ang komite ang naghambing."},
+ "v13-q065": {"wrong":{"C":"3-2-4-1"}},
+ "v15-q048": {"prompt":"Hindi pa ito nangyayari. Tukuyin ang mali: Bukas ay ipinadala ng opisina ang bagong iskedyul."},
+ "v16-q048": {"prompt":"Hindi pa ito nangyayari. Tukuyin ang mali: Sa susunod na buwan ay natapos ng pangkat ang bagong imbakan."},
+ "v17-q048": {"prompt":"Hindi pa ito nangyayari. Tukuyin ang mali: Mamayang hapon ay sinuri ng teknisyan ang bagong seal."},
+ "v17-q065": {"wrong":{"C":"IV - II - III - I"}},
+ "v18-q048": {"prompt":"Hindi pa ito nangyayari. Tukuyin ang mali: Bukas ay idinagdag ng opisina ang audible countdown."},
+ "v18-q065": {"wrong":{"B":"III - II - IV - I"}},
+ "v19-q048": {"prompt":"Hindi pa ito nangyayari. Tukuyin ang mali: Sa susunod na linggo ay sinimulan ng bayan ang bagong alert level."},
+ "v19-q065": {"wrong":{"B":"III - II - IV - I"}},
+ "v19-q066": {"wrong":{"C":"IV - II - I - III"}},
+ "v20-q066": {"wrong":{"D":"III - I - IV - II"}}
+}

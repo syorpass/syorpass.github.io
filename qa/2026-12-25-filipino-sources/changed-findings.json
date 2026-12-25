@@ -1,0 +1,65 @@
+{
+  "solved": 74,
+  "mismatches": [],
+  "findings": [
+    {
+      "id": "v03-q061",
+      "problem": "Two choices answer the question. Choice B ('Natagpuan ng auditor ang voucher sa nawawalang aparador') also says clearly that the auditor found the voucher; only the cabinet is described as missing.",
+      "fix": {
+        "prompt": "Alin ang malinaw na nagsasabing ang auditor ang nakahanap ng nawawalang voucher?"
+      }
+    },
+    {
+      "id": "v04-q047",
+      "problem": "The sentence is not wrong as written. 'Kina Ben' can mean Ben and his household or group (Panganiban has 'Dumalaw kami kina Luis'), so 'kina Ben at kay Carlo' can stand. If only Ben is meant, correcting 'kina Ben' to 'kay Ben' repairs it just as well, which makes D as good as A.",
+      "fix": {
+        "prompt": "Aling bahagi ang dapat itama? Ipinasa ni Liza / ang mga dokumento / kay Ben at Carlo / kahapon ng hapon.",
+        "choices": {
+          "A": "kay Ben at Carlo",
+          "B": "Ipinasa ni Liza",
+          "C": "ang mga dokumento",
+          "D": "kahapon ng hapon"
+        },
+        "correctChoice": "A",
+        "explanation": "Dalawang tao ang pinagbigyan, kaya pangmaramihang kina ang dapat gamitin: 'kina Ben at Carlo.' Ang kay ay para sa iisang tao."
+      }
+    },
+    {
+      "id": "v06-q047",
+      "problem": "The marked error is defensible. A title or family word used in place of a name takes si, ni and kay: the learner modules print 'kay ama' and 'ni Kapitan'. 'Kay hepe' follows the same pattern, so the explanation's flat rule (names only) is too strong.",
+      "fix": {
+        "prompt": "Aling bahagi ang di-wasto? Ibinigay ng kawani / ang listahan / kay mga kasamahan / bago magtanghali.",
+        "choices": {
+          "A": "Ibinigay ng kawani",
+          "B": "ang listahan",
+          "C": "bago magtanghali",
+          "D": "kay mga kasamahan"
+        },
+        "correctChoice": "D",
+        "explanation": "Ginagamit ang kay sa pangalan ng tao. Pangngalang pambalana ang kasamahan at maramihan ito, kaya dapat ay 'sa mga kasamahan.'"
+      }
+    },
+    {
+      "id": "v03-q049",
+      "problem": "The question says the word can be removed, but removing 'Paulit-ulit' leaves 'niyang inulit ang mahabang paliwanag', which is not a correct sentence: niya must move after the verb.",
+      "fix": {
+        "prompt": "Sa pangungusap na 'Paulit-ulit niyang inulit ang mahabang paliwanag,' aling salita ang nagdudulot ng kalabisan?",
+        "explanation": "Nasa 'inulit' na ang diwa ng pag-uulit, kaya kalabisan ang paulit-ulit. Mas maikli ang 'Inulit niya ang mahabang paliwanag.'"
+      }
+    },
+    {
+      "id": "v04-q049",
+      "problem": "The explanation gives a wrong repair. It suggests 'bukas' or 'sa susunod na araw', but the verb is the completed 'natanggap', so 'natanggap namin bukas' is still wrong. The key (B) is right.",
+      "fix": {
+        "explanation": "Tapos na ang kilos sa 'natanggap,' at panahong lumipas ang kasunod ng noong, kaya hindi ito maaaring samahan ng bukas. Dapat ay 'noong Lunes' o 'kahapon.'"
+      }
+    },
+    {
+      "id": "v18-q050",
+      "problem": "The explanation contradicts itself: it calls both nauna and muna superfluous, then keeps muna in the corrected form. The key (C) is right.",
+      "fix": {
+        "explanation": "Magkapareho ang diwa ng nauna at muna, kaya isa lamang ang kailangan. Sapat na ang 'Pinasimulan muna.'"
+      }
+    }
+  ]
+}

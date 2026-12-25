@@ -1,0 +1,35 @@
+{
+ "v03-q061": {
+  "prompt": "Alin ang malinaw na nagsasabing ang auditor ang nakahanap ng nawawalang voucher?"
+ },
+ "v04-q047": {
+  "prompt": "Aling bahagi ang dapat itama? Ipinasa ni Liza / ang mga dokumento / kay Ben at Carlo / kahapon ng hapon.",
+  "explanation": "Dalawang tao ang pinagbigyan, kaya pangmaramihang kina ang dapat gamitin: 'kina Ben at Carlo.' Ang kay ay para sa iisang tao.",
+  "correct": "kay Ben at Carlo",
+  "wrong": [
+   "Ipinasa ni Liza",
+   "ang mga dokumento",
+   "kahapon ng hapon"
+  ]
+ },
+ "v06-q047": {
+  "prompt": "Aling bahagi ang di-wasto? Ibinigay ng kawani / ang listahan / kay mga kasamahan / bago magtanghali.",
+  "explanation": "Ginagamit ang kay sa pangalan ng tao. Pangngalang pambalana ang kasamahan at maramihan ito, kaya dapat ay 'sa mga kasamahan.'",
+  "correct": "kay mga kasamahan",
+  "wrong": [
+   "Ibinigay ng kawani",
+   "ang listahan",
+   "bago magtanghali"
+  ]
+ },
+ "v03-q049": {
+  "prompt": "Sa pangungusap na 'Paulit-ulit niyang inulit ang mahabang paliwanag,' aling salita ang nagdudulot ng kalabisan?",
+  "explanation": "Nasa 'inulit' na ang diwa ng pag-uulit, kaya kalabisan ang paulit-ulit. Mas maikli ang 'Inulit niya ang mahabang paliwanag.'"
+ },
+ "v04-q049": {
+  "explanation": "Tapos na ang kilos sa 'natanggap,' at panahong lumipas ang kasunod ng noong, kaya hindi ito maaaring samahan ng bukas. Dapat ay 'noong Lunes' o 'kahapon.'"
+ },
+ "v18-q050": {
+  "explanation": "Magkapareho ang diwa ng nauna at muna, kaya isa lamang ang kailangan. Sapat na ang 'Pinasimulan muna.'"
+ }
+}

@@ -81,6 +81,7 @@ Reject an item when it:
 - gives the answer away by its format, length, exactness or wording (for example, one exact number among three round ones)
 - asks `how many more` in the wrong direction
 - has more than one valid logic arrangement or conclusion
+- calls "dahil ... kaya", "bagaman ... ngunit" or "tatlong mga" wrong: published grammars accept them (`qa/2026-12-25-filipino-sources/README.md`)
 - requires a calculator, specialist knowledge, or memorizing a non-scope fact
 - copies a commercial reviewer, leaked item, or purported official question
 

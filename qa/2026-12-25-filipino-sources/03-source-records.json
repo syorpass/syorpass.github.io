@@ -1,0 +1,1947 @@
+{
+ "v04-q041": {
+  "prompt": "Which part has an error? The chairman, / who have served two terms, / will retire / this June."
+ },
+ "v04-q043": {
+  "prompt": "Which part needs correction? After reviewing the bids, / the contract was awarded / by the committee / to the lowest responsive bidder."
+ },
+ "v05-q042": {
+  "prompt": "Which part contains an error? The advice / provided by the consultants / were useful / during the negotiation."
+ },
+ "v01-q031": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Filipino pronoun agreement",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://archive.org/details/balarila-ng-wikang-pambansa-1"
+  }
+ },
+ "v01-q035": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Filipino chronological paragraph organization",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v01-q036": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Filipino problem-solution paragraph organization",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v01-q055": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Filipino pronoun agreement",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://archive.org/details/balarila-ng-wikang-pambansa-1"
+  }
+ },
+ "v01-q057": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Filipino conjunction use",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v01-q058": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Filipino redundancy",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://eprajournals.com/IJMR/article/13576/download"
+  }
+ },
+ "v01-q063": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Filipino sentence structure",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://archive.org/details/balarila-ng-wikang-pambansa-1"
+  }
+ },
+ "v01-q064": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Filipino concise formal writing",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://eprajournals.com/IJMR/article/13576/download"
+  }
+ },
+ "v01-q065": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Filipino cause-and-effect structure",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v01-q066": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Filipino conjunction and sentence structure",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v01-q070": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Filipino process paragraph organization",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v01-q071": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Filipino cause-and-effect paragraph organization",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v01-q072": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Filipino chronological paragraph organization",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v02-q041": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original Filipino chronological paragraph-order item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v02-q042": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original Filipino problem-solution paragraph-order item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v02-q050": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Filipino conjunction use",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v02-q052": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Filipino redundancy",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://eprajournals.com/IJMR/article/13576/download"
+  }
+ },
+ "v02-q058": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Filipino sentence completeness; wrong choices rewritten 2026-11-21 as plausible, similar-length misreadings",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0016.pdf"
+  }
+ },
+ "v02-q059": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Filipino clause relationship",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v02-q068": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original Filipino paragraph-order item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v03-q041": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original Filipino problem-solution paragraph-order item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v03-q042": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original Filipino chronological paragraph-order item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v03-q049": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Filipino redundancy",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://eprajournals.com/IJMR/article/13576/download"
+  }
+ },
+ "v03-q051": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Filipino conjunction use",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v03-q058": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Filipino sentence completeness; wrong choices rewritten 2026-11-21 as plausible, similar-length misreadings",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0016.pdf"
+  }
+ },
+ "v03-q059": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Filipino logical comparison",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://learningtagalog.com/grammar/adjectives/comparing_persons_or_things/inequality/mas_kaysa_sa_phrase.html"
+  }
+ },
+ "v03-q061": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Filipino word-order clarity",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://www.hawaii.edu/filipino/Lessons/AAA-CDGrammar.html"
+  }
+ },
+ "v03-q068": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original Filipino paragraph-order item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v04-q036": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na pagpuno ng pangungusap sa Filipino",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/bagaman"
+  }
+ },
+ "v04-q037": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na pagpuno ng pangungusap sa Filipino",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/upang"
+  }
+ },
+ "v04-q038": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na pagpuno ng pangungusap sa Filipino",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://archive.org/details/balarila-ng-wikang-pambansa-1"
+  }
+ },
+ "v04-q040": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na pagpuno ng pangungusap sa Filipino",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0023.pdf"
+  }
+ },
+ "v04-q047": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na pagkilala sa kamalian sa Filipino",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://archive.org/details/balarila-ng-wikang-pambansa-1"
+  }
+ },
+ "v04-q048": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na pagkilala sa kamalian sa Filipino",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0023.pdf"
+  }
+ },
+ "v04-q049": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na pagkilala sa kamalian sa Filipino",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0023.pdf"
+  }
+ },
+ "v04-q050": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na pagkilala sa kamalian sa Filipino",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://eprajournals.com/IJMR/article/13576/download"
+  }
+ },
+ "v04-q056": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na tanong sa kayarian ng pangungusap",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v04-q059": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na tanong sa kalinawan at kaiklian",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://eprajournals.com/IJMR/article/13576/download"
+  }
+ },
+ "v04-q065": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na pagsasaayos ng prosesong talata",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v04-q066": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na pagsasaayos ng sanhi at bunga",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v04-q067": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na kronolohikal na pagsasaayos",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v04-q068": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na pagsasaayos ng panukala at limitasyon",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v05-q036": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na pagpuno ng pangungusap sa Filipino",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://learningtagalog.com/grammar/other_describing_words/expressing_time_frequency_or_duration/time_clauses/bago.html"
+  }
+ },
+ "v05-q037": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na pagpuno ng pangungusap sa Filipino",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v05-q039": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na pagpuno ng pangungusap sa Filipino",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://learningtagalog.com/grammar/other_describing_words/expressing_cause_result_or_purpose/dahil_gawa_ng.html"
+  }
+ },
+ "v05-q040": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na kondisyunal na pangungusap sa Filipino",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0023.pdf"
+  }
+ },
+ "v05-q047": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na pagkilala sa kamalian sa Filipino",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://archive.org/details/balarila-ng-wikang-pambansa-1"
+  }
+ },
+ "v05-q048": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na pagkilala sa kalabisan sa Filipino",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://learningtagalog.com/grammar/adjectives/comparing_persons_or_things/inequality/mas_kaysa_sa_phrase.html"
+  }
+ },
+ "v05-q049": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na tanong sa ang at ng",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://www.hawaii.edu/filipino/Lessons/AAA-CDGrammar.html"
+  }
+ },
+ "v05-q050": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na pagkilala sa dobleng pangatnig",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v05-q056": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na tanong sa sanhi at bunga",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v05-q058": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na tanong sa lohikal na paghahambing",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://learningtagalog.com/grammar/adjectives/comparing_persons_or_things/inequality/mas_kaysa_sa_phrase.html"
+  }
+ },
+ "v05-q059": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na tanong sa pagsasama ng pangungusap",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v05-q060": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na tanong sa kaiklian ng pahayag",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://eprajournals.com/IJMR/article/13576/download"
+  }
+ },
+ "v05-q065": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na pagsasaayos ng ulat sa Filipino",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v05-q066": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na problem-solution na ayos",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v05-q067": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na pagsasaayos ng proseso",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v05-q068": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na argumentong may kwalipikasyon",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v06-q036": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na pagpuno ng pangungusap sa Filipino",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/upang"
+  }
+ },
+ "v06-q037": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na pagpuno ng pangungusap sa Filipino",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/bagaman"
+  }
+ },
+ "v06-q038": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na pagpuno ng pangungusap sa Filipino",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/sapagkat"
+  }
+ },
+ "v06-q039": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na pagpuno ng pangungusap sa Filipino",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0023.pdf"
+  }
+ },
+ "v06-q040": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na kondisyunal na pangungusap sa Filipino",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0023.pdf"
+  }
+ },
+ "v06-q048": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na pagkilala sa panahunan",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0023.pdf"
+  }
+ },
+ "v06-q049": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na pagkilala sa malabong aktor",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://eprajournals.com/IJMR/article/13576/download"
+  }
+ },
+ "v06-q056": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na tanong sa kumpletong pangungusap; wrong choices rewritten 2026-11-21 as plausible, similar-length misreadings",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0016.pdf"
+  }
+ },
+ "v06-q057": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na tanong sa malinaw na sanhi",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v06-q059": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na tanong sa lohikal na paghahambing",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://learningtagalog.com/grammar/adjectives/comparing_persons_or_things/inequality/mas_kaysa_sa_phrase.html"
+  }
+ },
+ "v06-q065": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na pagsasaayos ng ulat sa Filipino",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v06-q066": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na problem-solution na ayos",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v06-q067": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na pagsasaayos ng proseso",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v06-q068": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na argumentong may limitasyon",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v07-q036": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na pagkumpleto ng pangungusap sa Filipino",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/bagaman"
+  }
+ },
+ "v07-q037": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na pagkumpleto ng pangungusap sa Filipino",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/upang"
+  }
+ },
+ "v07-q038": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino correlative completion",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://archive.org/details/balarila-ng-wikang-pambansa-1"
+  }
+ },
+ "v07-q039": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino cause-result completion",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v07-q047": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino redundancy-error item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://www.hawaii.edu/filipino/Lessons/AAA-CDGrammar.html"
+  }
+ },
+ "v07-q048": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino comparative redundancy item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://eprajournals.com/IJMR/article/13576/download"
+  }
+ },
+ "v07-q049": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino subject-verb number item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://archive.org/details/balarila-ng-wikang-pambansa-1"
+  }
+ },
+ "v07-q050": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino duplicated-cause marker item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://eprajournals.com/IJMR/article/13576/download"
+  }
+ },
+ "v07-q060": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino logical-comparison item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://learningtagalog.com/grammar/adjectives/comparing_persons_or_things/inequality/mas_kaysa_sa_phrase.html"
+  }
+ },
+ "v07-q065": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino procedural paragraph-order item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v07-q066": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino cause-result paragraph-order item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v07-q067": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino sampling-process paragraph-order item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v07-q068": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino evaluation paragraph-order item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v08-q036": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino transition-completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v08-q037": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino aspect-completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0023.pdf"
+  }
+ },
+ "v08-q038": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino conditional-completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/kung"
+  }
+ },
+ "v08-q047": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino agreement-and-redundancy item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://eprajournals.com/IJMR/article/13576/download"
+  }
+ },
+ "v08-q048": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino redundancy item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://eprajournals.com/IJMR/article/13576/download"
+  }
+ },
+ "v08-q050": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino preposition item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://archive.org/details/balarila-ng-wikang-pambansa-1"
+  }
+ },
+ "v08-q057": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino sentence-clarity item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://www.hawaii.edu/filipino/Lessons/AAA-CDGrammar.html"
+  }
+ },
+ "v08-q059": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino cause-effect structure item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v08-q065": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino process-order item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v08-q066": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino problem-solution ordering item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v08-q067": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino evidence-order item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v08-q068": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino chronological-order item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v09-q036": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino transition item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/subalit"
+  }
+ },
+ "v09-q037": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino cause-completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/sapagkat"
+  }
+ },
+ "v09-q038": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino purpose-completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/upang"
+  }
+ },
+ "v09-q057": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino sentence-completeness item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0016.pdf"
+  }
+ },
+ "v09-q058": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino directness item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://eprajournals.com/IJMR/article/13576/download"
+  }
+ },
+ "v09-q059": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino condition-scope item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v09-q060": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino logical-comparison item; wrong choices rewritten 2026-11-21 as plausible, similar-length misreadings",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://learningtagalog.com/grammar/adjectives/comparing_persons_or_things/inequality/mas_kaysa_sa_phrase.html"
+  }
+ },
+ "v09-q065": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino process-order item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v09-q066": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino problem-solution ordering item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v09-q067": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino evidence-order item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v09-q068": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino concept-to-implication ordering item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v10-q036": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/bagaman"
+  }
+ },
+ "v10-q037": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino completion item; rewritten 2026-11-22 to replace a near-identical copy of an item in another mock",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/kaya"
+  }
+ },
+ "v10-q039": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://learningtagalog.com/grammar/other_describing_words/expressing_condition/hanggat.html"
+  }
+ },
+ "v10-q040": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/bagaman"
+  }
+ },
+ "v10-q049": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino kung/kong item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/kung"
+  }
+ },
+ "v10-q050": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino aspect item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0023.pdf"
+  }
+ },
+ "v10-q056": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino sentence-structure item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://www.hawaii.edu/filipino/Lessons/AAA-CDGrammar.html"
+  }
+ },
+ "v10-q057": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino causal-structure item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v10-q063": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino process-order item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v10-q065": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino general-to-specific item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v10-q068": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino problem-response ordering item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v11-q036": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/sapagkat"
+  }
+ },
+ "v11-q038": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v11-q039": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://learningtagalog.com/grammar/other_describing_words/expressing_condition/bastat.html"
+  }
+ },
+ "v11-q040": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/bagaman"
+  }
+ },
+ "v11-q050": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino tense-logic item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0023.pdf"
+  }
+ },
+ "v11-q056": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino clarity item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://eprajournals.com/IJMR/article/13576/download"
+  }
+ },
+ "v11-q057": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino causal-structure item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v11-q063": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino process-order item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v11-q065": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino general-to-specific item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v11-q068": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na Filipino policy-evaluation order",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v12-q036": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na aytem sa pagbuo ng pangungusap",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://learningtagalog.com/grammar/other_describing_words/expressing_cause_result_or_purpose/dahil_gawa_ng.html"
+  }
+ },
+ "v12-q037": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na aytem sa pagbuo ng pangungusap",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/upang"
+  }
+ },
+ "v12-q038": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na aytem sa pagbuo ng pangungusap",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/bagaman"
+  }
+ },
+ "v12-q039": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na aytem sa pagbuo ng pangungusap",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/kung"
+  }
+ },
+ "v12-q040": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original item, 2026-12-22; replaces a question repeated in another mock",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v12-q046": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na aytem sa pagkilala ng kamalian",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://archive.org/details/balarila-ng-wikang-pambansa-1"
+  }
+ },
+ "v12-q056": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na aytem sa kayarian ng pangungusap; wrong choices rewritten 2026-11-21 as plausible, similar-length misreadings",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0016.pdf"
+  }
+ },
+ "v12-q057": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na aytem sa kayarian ng pangungusap",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v12-q065": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na aytem sa pagsasaayos ng talata",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v12-q066": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na aytem sa pagsasaayos ng talata",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v12-q067": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na aytem sa kohesyon ng talata",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v12-q068": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na aytem sa lohikal na ayos ng talata",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v13-q036": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na aytem sa pagbuo ng pangungusap",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/kaya"
+  }
+ },
+ "v13-q037": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na aytem sa pagbuo ng pangungusap",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0023.pdf"
+  }
+ },
+ "v13-q038": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na aytem sa pagbuo ng pangungusap",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://learningtagalog.com/grammar/other_describing_words/expressing_contrast/pwera_sa_maliban_sa.html"
+  }
+ },
+ "v13-q039": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na aytem sa pagbuo ng pangungusap",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://learningtagalog.com/grammar/other_describing_words/expressing_condition/bastat.html"
+  }
+ },
+ "v13-q040": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na aytem sa lohikal na pagbuo ng pangungusap",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/kung"
+  }
+ },
+ "v13-q049": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na aytem sa pagkilala ng kamalian",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://eprajournals.com/IJMR/article/13576/download"
+  }
+ },
+ "v13-q056": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na aytem sa kayarian ng pangungusap; wrong choices rewritten 2026-11-21 as plausible, similar-length misreadings",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0016.pdf"
+  }
+ },
+ "v13-q057": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na aytem sa kalinawan ng pangungusap",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://www.hawaii.edu/filipino/Lessons/AAA-CDGrammar.html"
+  }
+ },
+ "v13-q058": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na aytem sa pagsasama ng sugnay",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v13-q059": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na aytem sa lohikal na paghahambing",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://learningtagalog.com/grammar/adjectives/comparing_persons_or_things/inequality/mas_kaysa_sa_phrase.html"
+  }
+ },
+ "v13-q065": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na aytem sa pagsasaayos ng talata",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v13-q066": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na aytem sa pagsasaayos ng talata",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v13-q067": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na aytem sa kohesyon ng talata",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v13-q068": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na aytem sa lohikal na ayos ng talata",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v14-q036": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/upang"
+  }
+ },
+ "v14-q037": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://learningtagalog.com/grammar/other_describing_words/expressing_time_frequency_or_duration/time_clauses/pag_kapag_pagka_kapagka.html"
+  }
+ },
+ "v14-q038": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/bagaman"
+  }
+ },
+ "v14-q039": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v14-q040": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na lohikal na completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/kung"
+  }
+ },
+ "v14-q047": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na error item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/kung"
+  }
+ },
+ "v14-q049": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na error item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://archive.org/details/balarila-ng-wikang-pambansa-1"
+  }
+ },
+ "v14-q056": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na structure item; wrong choices rewritten 2026-11-21 as plausible, similar-length misreadings",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0016.pdf"
+  }
+ },
+ "v14-q058": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na structure item; wrong choices rewritten 2026-11-21 as plausible, similar-length misreadings",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v14-q059": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na comparison item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://learningtagalog.com/grammar/adjectives/comparing_persons_or_things/inequality/mas_kaysa_sa_phrase.html"
+  }
+ },
+ "v14-q065": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na ordering item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v14-q066": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na ordering item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v14-q067": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na cohesion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v14-q068": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na ordering item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v15-q036": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v15-q037": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/upang"
+  }
+ },
+ "v15-q038": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/bagaman"
+  }
+ },
+ "v15-q039": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://learningtagalog.com/grammar/other_describing_words/expressing_time_frequency_or_duration/time_clauses/pag_kapag_pagka_kapagka.html"
+  }
+ },
+ "v15-q040": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na lohikal na completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/kung"
+  }
+ },
+ "v15-q047": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na error item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://archive.org/details/balarila-ng-wikang-pambansa-1"
+  }
+ },
+ "v15-q048": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na error item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0023.pdf"
+  }
+ },
+ "v15-q049": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na error item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://eprajournals.com/IJMR/article/13576/download"
+  }
+ },
+ "v15-q050": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na error item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://eprajournals.com/IJMR/article/13576/download"
+  }
+ },
+ "v15-q058": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na sentence-structure item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v15-q065": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na paragraph-order item; sentence labels changed from A-D to I-IV 2026-11-22 so they no longer collide with answer letters",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v15-q066": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na paragraph-order item; sentence labels changed from A-D to I-IV 2026-11-22 so they no longer collide with answer letters",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v15-q068": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na paragraph-order item; sentence labels changed from A-D to I-IV 2026-11-22 so they no longer collide with answer letters",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v16-q036": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/upang"
+  }
+ },
+ "v16-q037": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/sapagkat"
+  }
+ },
+ "v16-q038": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/kaya"
+  }
+ },
+ "v16-q039": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/bagaman"
+  }
+ },
+ "v16-q040": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na lohikal na completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/kung"
+  }
+ },
+ "v16-q047": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na error item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://archive.org/details/balarila-ng-wikang-pambansa-1"
+  }
+ },
+ "v16-q048": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na error item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0023.pdf"
+  }
+ },
+ "v16-q050": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na error item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://eprajournals.com/IJMR/article/13576/download"
+  }
+ },
+ "v16-q058": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na sentence-structure item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v16-q059": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na sentence-structure item; wrong choices rewritten 2026-11-21 as plausible, similar-length misreadings",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://learningtagalog.com/grammar/adjectives/comparing_persons_or_things/inequality/mas_kaysa_sa_phrase.html"
+  }
+ },
+ "v16-q065": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na paragraph-order item; sentence labels changed from A-D to I-IV 2026-11-22 so they no longer collide with answer letters",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v16-q066": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na paragraph-order item; sentence labels changed from A-D to I-IV 2026-11-22 so they no longer collide with answer letters",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v16-q068": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na paragraph-order item; sentence labels changed from A-D to I-IV 2026-11-22 so they no longer collide with answer letters",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v17-q036": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/upang"
+  }
+ },
+ "v17-q037": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://learningtagalog.com/grammar/other_describing_words/expressing_time_frequency_or_duration/time_clauses/pag_kapag_pagka_kapagka.html"
+  }
+ },
+ "v17-q039": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v17-q040": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na lohikal na completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/kung"
+  }
+ },
+ "v17-q047": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na error item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://archive.org/details/balarila-ng-wikang-pambansa-1"
+  }
+ },
+ "v17-q048": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na error item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0023.pdf"
+  }
+ },
+ "v17-q050": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na error item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://eprajournals.com/IJMR/article/13576/download"
+  }
+ },
+ "v17-q058": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na sentence-structure item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v17-q065": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na paragraph-order item; sentence labels changed from A-D to I-IV 2026-11-22 so they no longer collide with answer letters",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v17-q066": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na paragraph-order item; sentence labels changed from A-D to I-IV 2026-11-22 so they no longer collide with answer letters",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v17-q068": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na paragraph-order item; sentence labels changed from A-D to I-IV 2026-11-22 so they no longer collide with answer letters",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v18-q036": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/upang"
+  }
+ },
+ "v18-q037": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/sapagkat"
+  }
+ },
+ "v18-q038": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/kung"
+  }
+ },
+ "v18-q039": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v18-q040": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na lohikal na completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://learningtagalog.com/grammar/other_describing_words/expressing_time_frequency_or_duration/time_clauses/pag_kapag_pagka_kapagka.html"
+  }
+ },
+ "v18-q047": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na error item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://archive.org/details/balarila-ng-wikang-pambansa-1"
+  }
+ },
+ "v18-q048": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na error item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0023.pdf"
+  }
+ },
+ "v18-q050": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na error item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://eprajournals.com/IJMR/article/13576/download"
+  }
+ },
+ "v18-q058": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na sentence-structure item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v18-q065": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na paragraph-order item; sentence labels changed from A-D to I-IV 2026-11-22 so they no longer collide with answer letters",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v18-q066": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na paragraph-order item; sentence labels changed from A-D to I-IV 2026-11-22 so they no longer collide with answer letters",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v18-q068": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na paragraph-order item; sentence labels changed from A-D to I-IV 2026-11-22 so they no longer collide with answer letters",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v19-q036": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/upang"
+  }
+ },
+ "v19-q037": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://learningtagalog.com/grammar/other_describing_words/expressing_time_frequency_or_duration/time_clauses/pag_kapag_pagka_kapagka.html"
+  }
+ },
+ "v19-q038": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/sapagkat"
+  }
+ },
+ "v19-q039": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v19-q040": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na lohikal na completion item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://diksiyonaryo.ph/search/kung"
+  }
+ },
+ "v19-q047": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na error item; rewritten 2026-11-22 to replace a near-identical copy of an item in another mock",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://archive.org/details/balarila-ng-wikang-pambansa-1"
+  }
+ },
+ "v19-q048": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na error item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0023.pdf"
+  }
+ },
+ "v19-q050": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na error item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://eprajournals.com/IJMR/article/13576/download"
+  }
+ },
+ "v19-q058": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na sentence-structure item; wrong choices rewritten 2026-11-21 as plausible, similar-length misreadings",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v19-q065": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na paragraph-order item; sentence labels changed from A-D to I-IV 2026-11-22 so they no longer collide with answer letters",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v19-q066": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na paragraph-order item; sentence labels changed from A-D to I-IV 2026-11-22 so they no longer collide with answer letters",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v19-q068": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na paragraph-order item; sentence labels changed from A-D to I-IV 2026-11-22 so they no longer collide with answer letters",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v20-q046": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na error-recognition item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://archive.org/details/balarila-ng-wikang-pambansa-1"
+  }
+ },
+ "v20-q047": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na error-recognition item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://learningtagalog.com/grammar/other_describing_words/expressing_cause_result_or_purpose/dahil_sa.html"
+  }
+ },
+ "v20-q048": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na error-recognition item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://archive.org/details/balarila-ng-wikang-pambansa-1"
+  }
+ },
+ "v20-q049": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na error-recognition item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://eprajournals.com/IJMR/article/13576/download"
+  }
+ },
+ "v20-q050": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na error-recognition item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://www.hawaii.edu/filipino/Lessons/AAA-CDGrammar.html"
+  }
+ },
+ "v20-q058": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na sentence-structure item; wrong choices rewritten 2026-11-21 as plausible, similar-length misreadings",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v20-q059": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na sentence-logic item; wrong choices rewritten 2026-11-21 as plausible, similar-length misreadings",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v20-q060": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na sentence-revision item",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://eprajournals.com/IJMR/article/13576/download"
+  }
+ },
+ "v20-q065": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na paragraph-order item; sentence labels changed from A-D to I-IV 2026-11-22 so they no longer collide with answer letters",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v20-q066": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na paragraph-order item; sentence labels changed from A-D to I-IV 2026-11-22 so they no longer collide with answer letters",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v20-q068": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Orihinal na paragraph-order item; sentence labels changed from A-D to I-IV 2026-11-22 so they no longer collide with answer letters",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+  }
+ },
+ "v22-q047": {
+  "provenance": {
+   "kind": "original_authored",
+   "basis": "Original error item; rewritten 2026-12-22 because the UP dictionary accepts pintuan for pinto",
+   "checkedOn": "2026-12-25",
+   "checkedAgainst": "https://www.hawaii.edu/filipino/Lessons/AAA-CDGrammar.html"
+  }
+ }
+}

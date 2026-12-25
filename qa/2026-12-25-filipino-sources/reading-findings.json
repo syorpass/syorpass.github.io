@@ -1,0 +1,236 @@
+{
+ "solved": 104,
+ "mismatches": [],
+ "findings": [
+  {
+   "id": "v02-q077",
+   "problem": "States a disputed word origin as fact. The UP Diksiyonaryong Filipino derives the word from 'bayani', not 'bayan'; other sources say 'bayan'. No question depends on it, so removing it is the safe fix.",
+   "evidence": "https://diksiyonaryo.ph/search/bayanihan gives '[ bayani+han ]'; https://en.wikipedia.org/wiki/Bayanihan says it is taken from 'bayan'.",
+   "fix": "passage (v02-reading-b, shared by all 4 questions): replace \"Ito ang bayanihan, mula sa salitang 'bayan.' Noong araw\" with \"Ito ang bayanihan. Noong araw\""
+  },
+  {
+   "id": "v02-q077",
+   "problem": "Wrong verb aspect: the sentence lists habitual steps (inaalis, itinatali), then switches to the future form 'bubuhatin'.",
+   "evidence": "Same sentence: 'Inaalis muna ang mga gamit sa loob, itinatali ang mga kawayan ... bubuhatin.'",
+   "fix": "passage (v02-reading-b, shared by all 4 questions): replace \"at sa isang hudyat ay sabay itong bubuhatin\" with \"at sa isang hudyat ay sabay-sabay itong binubuhat\""
+  },
+  {
+   "id": "v02-q077",
+   "problem": "Says the reverse of what is meant: 'nakapasan sa kawayan' describes someone riding on the poles, but the men carry the poles.",
+   "evidence": "Language judgment from the sentence itself; the rest of the passage says the men lift the house by the poles.",
+   "fix": "passage (v02-reading-b, shared by all 4 questions): replace \"nakapasan sa mahahabang kawayan, ang dalawampu\" with \"pasan ang mahahabang kawayan, ang dalawampu\""
+  },
+  {
+   "id": "v03-q080",
+   "problem": "Prompt does not match the passage: the mother asks Ana to help choose the name, not to choose it herself.",
+   "evidence": "Passage: 'gusto kong ikaw ang tumulong sa akin sa pagpili ng pangalan nito.'",
+   "fix": "prompt: replace \"Bakit gusto ng ina na si Ana ang pumili ng pangalan ng tindahan?\" with \"Bakit gusto ng ina na tumulong si Ana sa pagpili ng pangalan ng tindahan?\""
+  },
+  {
+   "id": "v05-q073",
+   "problem": "'Laging' is factually wrong: the fainter secondary rainbow has the colours in reverse order. No answer changes.",
+   "evidence": "https://en.wikipedia.org/wiki/Rainbow : the primary bow has red on the outer part; the colours reverse in a secondary rainbow.",
+   "fix": "passage (v05-read-b, shared by all 4 questions): replace \"Laging nasa itaas ang pula at nasa ibaba ang lila.\" with \"Sa pangunahing bahaghari, nasa itaas ang pula at nasa ibaba ang lila.\""
+  },
+  {
+   "id": "v06-q073",
+   "problem": "Spelling: the KWF manual keeps the O in hyphenated repeated words.",
+   "evidence": "KWF Manwal sa Masinop na Pagsulat, sections 7.5-7.6 ('anó-anó hindi anu-ano'; 'halò-halò' for mixed things), copy read at https://pdfcoffee.com/kwf-manwal-sa-masinop-na-pagsulat-pdf-free.html ; official copy: https://kwf.gov.ph/wp-content/uploads/MMP_Full.pdf (listed in search, not opened).",
+   "fix": "passage (v06-read-b, shared by all 4 questions): replace \"halu-halong Ingles at Filipino\" with \"halo-halong Ingles at Filipino\""
+  },
+  {
+   "id": "v11-q075",
+   "problem": "Spelling: for a feast, the KWF manual writes 'salusalo' as one word; 'salo-salo' means eating together.",
+   "evidence": "KWF Manwal sa Masinop na Pagsulat, section 7.6, copy read at https://pdfcoffee.com/kwf-manwal-sa-masinop-na-pagsulat-pdf-free.html",
+   "fix": "choice A: replace \"salu-salo\" with \"salusalo\""
+  },
+  {
+   "id": "v11-q073",
+   "problem": "Story contradiction: Mila sells on Saturdays and that Saturday's goods were all bought, so there are no goods the next day to set two kutsinta aside from. Change together with the v11-q076 explanation.",
+   "evidence": "Passage: 'Tuwing Sabado, nagtitinda si Mila', 'Magkano lahat?', 'hawak ang walang lamang bilao', then 'Kinabukasan ... mula sa paninda'.",
+   "fix": "passage (v11-read-b, shared by all 4 questions): replace \"Kinabukasan, nagtabi siya ng dalawang kutsinta mula sa paninda\" with \"Nang sumunod na Sabado, nagtabi siya ng dalawang kutsinta mula sa paninda\""
+  },
+  {
+   "id": "v11-q076",
+   "problem": "Must follow the passage fix filed under v11-q073; leave as is if that fix is not applied.",
+   "evidence": "Explanation repeats 'kinabukasan' from the passage.",
+   "fix": "explanation: replace \"at kinabukasan ay siya naman ang nagbigay\" with \"at nang sumunod na Sabado ay siya naman ang nagbigay\""
+  },
+  {
+   "id": "v21-q075",
+   "problem": "Grammar: 'presko' is an adjective but is used as a noun after 'ng'.",
+   "evidence": "The passage title uses it correctly: 'Bakit Presko sa Loob ng Bahay-Kubo'.",
+   "fix": "explanation: replace \"bilang dahilan ng presko sa loob\" with \"bilang dahilan kung bakit presko sa loob\""
+  },
+  {
+   "id": "v22-q073",
+   "problem": "Number contradiction: she taught for 40 years, but the passage gives only 15 years for the seed work, so it is not shown to be longer than her teaching.",
+   "evidence": "Passage: 'Apatnapung taong nagturo' and 'Pagkalipas ng labinlimang taon'.",
+   "fix": "passage (v22-read-b, shared by all 4 questions): replace \"isang gawaing mas matagal pa pala kaysa sa kanyang pagtuturo\" with \"isang gawaing tatagal pa pala nang maraming taon\""
+  }
+ ],
+ "facts": [
+  {
+   "passage": "Bakit Maalat ang Dagat?",
+   "claim": "Rain dissolves minerals from rocks and rivers carry them to the sea; seafloor vents and undersea volcanoes also add salts",
+   "url": "https://oceanservice.noaa.gov/facts/whysalty.html",
+   "verdict": "supported"
+  },
+  {
+   "passage": "Bakit Maalat ang Dagat?",
+   "claim": "Salt settles on the sea floor, so saltiness hardly changes now",
+   "url": "https://ponce.sdsu.edu/usgs_why_is_the_ocean_salty/usgs_why_is_the_ocean_salty.html",
+   "verdict": "supported (copy of a USGS booklet: input and outgo are probably balanced)"
+  },
+  {
+   "passage": "Bayanihan",
+   "claim": "The word comes from 'bayan'",
+   "url": "https://diksiyonaryo.ph/search/bayanihan",
+   "verdict": "disputed: this dictionary says bayani+han; see findings"
+  },
+  {
+   "passage": "Bayanihan",
+   "claim": "Neighbours carried the house on bamboo poles and the family fed them in thanks",
+   "url": "https://en.wikipedia.org/wiki/Bayanihan",
+   "verdict": "supported"
+  },
+  {
+   "passage": "Kidlat Muna, Bago Kulog",
+   "claim": "Lightning heats air, which expands fast and makes thunder",
+   "url": "https://www.weather.gov/safety/lightning-science-thunder",
+   "verdict": "supported"
+  },
+  {
+   "passage": "Kidlat Muna, Bago Kulog",
+   "claim": "Sound travels about 340 m/s, so seconds divided by 3 gives kilometres",
+   "url": "https://en.wikipedia.org/wiki/Speed_of_sound",
+   "verdict": "supported (343 m/s at 20 C, 1 km in 2.92 s)"
+  },
+  {
+   "passage": "Kidlat Muna, Bago Kulog",
+   "claim": "If you hear thunder you can be struck; wait 30 minutes after the last thunder",
+   "url": "https://www.weather.gov/safety/lightning-tips",
+   "verdict": "supported"
+  },
+  {
+   "passage": "Paano Nabubuo ang Bahaghari",
+   "claim": "Red is always on top and violet at the bottom",
+   "url": "https://en.wikipedia.org/wiki/Rainbow",
+   "verdict": "wrong as an absolute: reversed in a secondary rainbow; see findings"
+  },
+  {
+   "passage": "Ang Kalabaw sa Bukid",
+   "claim": "Few sweat glands, so it wallows to cool down",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10571975",
+   "verdict": "supported"
+  },
+  {
+   "passage": "Bakit Lumulutang ang Yelo",
+   "claim": "Water expands on freezing, so ice floats, protects the water below, bursts containers and cracks rock",
+   "url": "https://en.wikipedia.org/wiki/Ice",
+   "verdict": "supported (about 9% larger; the page names burst pipes, not bottles)"
+  },
+  {
+   "passage": "Ang Lupa sa Paanan ng Bulkan",
+   "claim": "Ash can first damage crops",
+   "url": "https://volcanoes.usgs.gov/volcanic_ash/effects_arable_crops.html",
+   "verdict": "supported"
+  },
+  {
+   "passage": "Ang Lupa sa Paanan ng Bulkan",
+   "claim": "Volcanic material breaks down into fertile soil after many years",
+   "url": "https://webarchive.library.unt.edu/web/20130213203807/http://vulcan.wr.usgs.gov/LivingWith/PlusSide/fertile_soils.html",
+   "verdict": "supported from the search summary of this USGS page only (tens to thousands of years); the page text itself did not load"
+  },
+  {
+   "passage": "Ang Lupa sa Paanan ng Bulkan",
+   "claim": "Experts watch earthquakes and gas to warn people",
+   "url": "https://en.wikipedia.org/wiki/Prediction_of_volcanic_activity",
+   "verdict": "earthquakes and gas supported; ground swelling not separately confirmed"
+  },
+  {
+   "passage": "Ang Alkansiya at ang Bangko",
+   "claim": "Bank deposits have protection",
+   "url": "https://business.inquirer.net/509149/pdic-doubles-bank-deposit-insurance-to-p1m",
+   "verdict": "supported from search results only (PDIC, up to 1 million pesos per depositor per bank)"
+  },
+  {
+   "passage": "Ang Buwan at ang Taog",
+   "claim": "Two bulges give most coasts two high and two low tides in about a day",
+   "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides05_lunarday.html",
+   "verdict": "supported (every 24 h 50 min, with some exceptions)"
+  },
+  {
+   "passage": "Ang Buwan at ang Taog",
+   "claim": "New and full moon give higher high tides and lower low tides",
+   "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides06_variations.html",
+   "verdict": "supported"
+  },
+  {
+   "passage": "Magbasa sa Sariling Wika",
+   "claim": "Children learn to read faster in a language they understand, which helps with a second language",
+   "url": "https://blogs.worldbank.org/en/education/improve-learning-teach-language-students-use-and-understand-best",
+   "verdict": "supported (some researchers find the evidence weaker)"
+  },
+  {
+   "passage": "Ang Pinagmulan ng Pangalang 'Pilipinas'",
+   "claim": "Villalobos named some islands in 1543 for Prince Felipe, later Felipe II",
+   "url": "https://en.wikipedia.org/wiki/Names_of_the_Philippines",
+   "verdict": "supported; some sources credit his captain Bernardo de la Torre"
+  },
+  {
+   "passage": "Ang Lamok na Nagdadala ng Dengue",
+   "claim": "Aedes aegypti has white markings and bites by day and near dusk and dawn",
+   "url": "https://www.ecdc.europa.eu/en/disease-vectors/facts/mosquito-factsheets/aedes-aegypti",
+   "verdict": "supported"
+  },
+  {
+   "passage": "Ang Lamok na Nagdadala ng Dengue",
+   "claim": "It breeds in clean still water, not dirty canals",
+   "url": "https://www.ecdc.europa.eu/en/disease-vectors/facts/mosquito-factsheets/aedes-aegypti",
+   "verdict": "mostly supported: containers are the main sites, but septic tanks are used too; see doubts"
+  },
+  {
+   "passage": "Ang Lamok na Nagdadala ng Dengue",
+   "claim": "Egg to adult takes about a week",
+   "url": "https://www.epa.gov/mosquitocontrol/mosquito-life-cycle",
+   "verdict": "plausible: for mosquitoes in general the range is 4 days to a month, typically up to two weeks"
+  },
+  {
+   "passage": "Ang Lamok na Nagdadala ng Dengue",
+   "claim": "See a health center for a fever lasting two days or more",
+   "url": "https://philstar.com/the-freeman/cebu-news/2024/06/12/2362276/doh-7-underscores-4s-fight-vs-dengue",
+   "verdict": "supported (DOH Region 7 says more than two days)"
+  },
+  {
+   "passage": "Huwag Munang Itapon",
+   "claim": "Making clothes uses resources, and many discarded clothes end up in landfills",
+   "url": "https://en.wikipedia.org/wiki/Environmental_impact_of_fashion",
+   "verdict": "general point supported; the slow rotting of plastic fibre was not separately confirmed"
+  },
+  {
+   "passage": "Bakit Presko sa Loob ng Bahay-Kubo",
+   "claim": "Raised floor, steep palm roof and large windows help with floods, rain and airflow",
+   "url": "https://en.wikipedia.org/wiki/Bahay_kubo",
+   "verdict": "supported"
+  }
+ ],
+ "doubts": [
+  {
+   "id": "v02-q069",
+   "note": "Passage: 'Mahalaga ito sa bahay, ngunit higit sa paglilingkod-bayan' is elliptical; 'ngunit lalo na sa paglilingkod-bayan' is clearer. Not counted as an error."
+  },
+  {
+   "id": "v10-q073",
+   "note": "Passage: 'hindi naglaro ang anak: hayaan ninyong maranasan nila ito' moves from singular 'anak' to plural 'nila'. Understandable; not counted."
+  },
+  {
+   "id": "v19-q074",
+   "note": "'hindi sa maruming kanal' is firmer than the science, which also finds this mosquito in septic tanks. The key still follows the passage."
+  },
+  {
+   "id": "v01-q077",
+   "note": "Screen-reader text (stimulus.alt), outside the requested fields: 'nahiyang hindi agad maibalik' reads wrongly; suggested 'nahiya dahil hindi agad ito naibalik'."
+  }
+ ]
+}

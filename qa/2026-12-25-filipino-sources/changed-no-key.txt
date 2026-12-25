@@ -1,0 +1,552 @@
+v01-q033
+Alin ang malinaw na nagsasabi kung sino ang nagsuri ng mga resibo at lumagda sa report?
+  A) Matapos suriin ang mga resibo, nilagdaan ni Ana ang liquidation report.
+  B) Matapos suriin ang mga resibo, nilagdaan ang liquidation report.
+  C) Ang mga resibo matapos suriin, ang report ay nilagdaan ni Ana.
+  D) Nilagdaan ni Ana, matapos ang mga resibo, ang report na sinuri.
+
+v01-q057
+Natuloy ang pagdinig. Aling salita ang maling nag-uugnay sa mga ideya? 'Natuloy ang pagdinig dahil malakas ang ulan at walang masakyan.'
+  A) malakas
+  B) at
+  C) walang
+  D) dahil
+
+v01-q065
+Alin ang wastong pangungusap na nagpapakita ng sanhi at bunga?
+  A) Hindi kumpleto ang kalakip, ngunit ibinalik ang aplikasyon.
+  B) Hindi kumpleto ang kalakip dahil ibinalik ang aplikasyon.
+  C) Dahil hindi kumpleto ang kalakip, ibinalik ang aplikasyon.
+  D) Bagaman hindi kumpleto ang kalakip, ibinalik ang aplikasyon.
+
+v01-q066
+Alin ang wastong paraan ng pag-uugnay sa dalawang magkasalungat na ideya?
+  A) Mabilis ang sistema, ngunit kailangan pa rin itong bantayan laban sa maling datos.
+  B) Mabilis ang sistema, kaya kailangan pa rin itong bantayan laban sa maling datos.
+  C) Mabilis ang sistema upang kailangan pa rin itong bantayan laban sa maling datos.
+  D) Mabilis ang sistema sapagkat kailangan pa rin itong bantayan laban sa maling datos.
+
+v02-q059
+Alin ang may wastong ayos at malinaw na ugnayan ng sanhi at bunga?
+  A) May tagas ang bubong sapagkat nabasa ang mga kahon.
+  B) Nabasa ang mga kahon, kaya may tagas ang bubong.
+  C) Nabasa ang mga kahon, bagaman may tagas ang bubong.
+  D) Nabasa ang mga kahon sapagkat may tagas ang bubong.
+
+v03-q049
+Sa pangungusap na 'Paulit-ulit niyang inulit ang mahabang paliwanag,' aling salita ang maaaring alisin upang maiwasan ang kalabisan?
+  A) niyang
+  B) Paulit-ulit
+  C) mahabang
+  D) paliwanag
+
+v03-q051
+Naantala ang trabaho dahil walang delivery. Aling salita ang maling nag-uugnay sa mga ideya? 'Hindi dumating ang delivery ngunit naantala ang trabaho.'
+  A) Hindi
+  B) dumating
+  C) ngunit
+  D) naantala
+
+v03-q061
+Alin ang malinaw na nagsasabing ang auditor ang nakahanap ng voucher?
+  A) Natagpuan sa aparador ng auditor ang nawawalang voucher.
+  B) Natagpuan ng auditor ang voucher sa nawawalang aparador.
+  C) Natagpuan sa nawawalang voucher ng auditor ang aparador.
+  D) Natagpuan ng auditor ang nawawalang voucher sa aparador.
+
+v03-q080 (Liham mula sa Malayo: Mahal kong Ana,
+
+Natanggap ko ang larawan mo sa iyong pagtatapos. Ilang beses ko itong tiningnan bago ako pumasok sa trabaho. Ang laki mo na. Parang kahapon lang nang iwan kita sa iyong lola, apat na taon ka pa lamang noon at umiiyak sa may pinto.
+
+Alam kong may mga panahong nagtampo ka sa akin. Noong Paskong hindi ako nakauwi, noong kaarawan mong video call lamang ako. Hindi kita masisisi. Gusto ko lang na malaman mo na hindi ko pinili ang malayo dahil mas mahalaga ang trabaho kaysa sa iyo. Pinili ko ito dahil ikaw ang pinakamahalaga.
+
+Sa susunod na taon, matatapos na ang kontrata ko. Hindi ko pa alam kung ano ang gagawin ko pag-uwi, pero alam kong hindi na ako aalis muli. Nag-iipon ako para sa isang maliit na tindahan, at gusto kong ikaw ang tumulong sa akin sa pagpili ng pangalan nito.
+
+Mag-aral kang mabuti, pero huwag mong kalilimutang magpahinga at maglaro. Ikumusta mo ako kay Nanay.
+
+Nagmamahal,
+Mama)
+Bakit gusto ng ina na tumulong si Ana sa pagpili ng pangalan ng tindahan?
+  A) Mas magaling si Ana sa negosyo kaysa sa kanya.
+  B) Si Ana ang magbabayad sa pagpapatayo ng tindahan.
+  C) Nais niyang maging bahagi si Ana ng bagong simula nila.
+  D) Wala pa siyang panahong mag-isip dahil sa trabaho.
+
+v04-q036
+_____ binaha ang plaza, natuloy ang pamamahagi ng relief goods sa covered court.
+  A) Dahil
+  B) Upang
+  C) Bagaman
+  D) Kung kaya
+
+v04-q041
+Which part has an error? The chairman, / who have served two terms, / will retire / this June.
+  A) The chairman
+  B) who have served two terms
+  C) will retire
+  D) this June
+
+v04-q042
+Locate the faulty segment: The technician / repaired / both printer / yesterday afternoon.
+  A) The technician
+  B) yesterday afternoon
+  C) repaired
+  D) both printer
+
+v04-q043
+Which part needs correction? After reviewing the bids, / the contract was awarded / by the committee / to the lowest responsive bidder.
+  A) After reviewing the bids
+  B) the contract was awarded
+  C) by the committee
+  D) to the lowest responsive bidder
+
+v04-q044
+Find the grammatical error: The director asked / whether the figures / had been verified / or not have they been checked.
+  A) The director asked
+  B) whether the figures
+  C) or not have they been checked
+  D) had been verified
+
+v04-q045
+Select the incorrect part: By the time the inspectors arrived, / the contractor already leaves / the site / with the delivery receipts.
+  A) By the time the inspectors arrived
+  B) the contractor already leaves
+  C) the site
+  D) with the delivery receipts
+
+v04-q046
+Tukuyin ang bahaging may mali: Maraming aplikante / ang naghintay / ng matiyaga / sa labas ng tanggapan.
+  A) Maraming aplikante
+  B) ang naghintay
+  C) sa labas ng tanggapan
+  D) ng matiyaga
+
+v04-q047
+Aling bahagi ang dapat itama? Ipinasa ni Liza / ang mga dokumento / kina Ben / at kay Carlo.
+  A) at kay Carlo
+  B) Ipinasa ni Liza
+  C) ang mga dokumento
+  D) kina Ben
+
+v04-q048
+Hanapin ang maling bahagi: Kung nakinig sana siya / sa tagubilin, / hindi siya mawawala / kahapon sa ruta.
+  A) Kung nakinig sana siya
+  B) sa tagubilin
+  C) hindi siya mawawala
+  D) kahapon sa ruta
+
+v04-q049
+Piliin ang may kamalian: Ang liham / na ipinadala mo / ay natanggap namin / noong bukas.
+  A) Ang liham
+  B) noong bukas
+  C) na ipinadala mo
+  D) ay natanggap namin
+
+v04-q050
+Tukuyin ang di-wastong bahagi: Nagpasya ang lupon / na ipagpaliban muna / ang pagpupulong / dahil sapagkat kulang ang kasapi.
+  A) Nagpasya ang lupon
+  B) na ipagpaliban muna
+  C) ang pagpupulong
+  D) dahil sapagkat kulang ang kasapi
+
+v04-q056
+Piliin ang pangungusap na malinaw at wasto ang ugnayan ng mga sugnay.
+  A) Kumpleto ang papeles, ngunit agad naiproseso ang aplikasyon.
+  B) Kumpleto ang papeles dahil agad naiproseso ang aplikasyon.
+  C) Dahil kumpleto ang papeles, agad naiproseso ang aplikasyon.
+  D) Bagaman kumpleto ang papeles, agad naiproseso ang aplikasyon.
+
+v04-q057
+Alin ang may pinakamalinaw na ayos ng panuring?
+  A) Ipinamahagi ang pagkain sa mga mainit na residente.
+  B) Ipinamahagi ang mainit na pagkain sa mga residente.
+  C) Ang pagkain sa mga residente ay ipinamahaging mainit.
+  D) Mainit sa mga residente ang ipinamahaging pagkain.
+
+v05-q041
+Find the incorrect segment: One of the applicants / have submitted / an unsigned affidavit / with the request.
+  A) have submitted
+  B) One of the applicants
+  C) an unsigned affidavit
+  D) with the request
+
+v05-q042
+Which part contains an error? The advice / provided by the consultants / were useful / during the negotiation.
+  A) The advice
+  B) provided by the consultants
+  C) were useful
+  D) during the negotiation
+
+v05-q043
+Identify the faulty portion: The manager recommended / that every branch / submits its report / before noon.
+  A) The manager recommended
+  B) that every branch
+  C) before noon
+  D) submits its report
+
+v05-q044
+Select the part that breaks parallelism: The officer was responsible for / checking identities, / recording serial numbers, and / to seal the envelopes.
+  A) The officer was responsible for
+  B) to seal the envelopes
+  C) checking identities
+  D) recording serial numbers
+
+v05-q045
+Locate the tense error: The team had finished the inspection / before the storm / reaches the province / on Saturday evening.
+  A) reaches the province
+  B) The team had finished the inspection
+  C) before the storm
+  D) on Saturday evening
+
+v05-q046
+Aling bahagi ang may mali? Nagbigay ang opisina / nang malinaw na paliwanag / tungkol sa bagong / proseso ng aplikasyon.
+  A) Nagbigay ang opisina
+  B) tungkol sa bagong
+  C) nang malinaw na paliwanag
+  D) proseso ng aplikasyon
+
+v05-q047
+Tukuyin ang di-wastong bahagi: Ang mga magsasaka / ay nagdala / ng kanyang mga ani / sa pamilihan.
+  A) Ang mga magsasaka
+  B) ay nagdala
+  C) sa pamilihan
+  D) ng kanyang mga ani
+
+v05-q048
+Hanapin ang bahaging dapat baguhin: Nalaman ng pangkat / na mas mahusay / ang bagong sistema / kumpara sa luma kaysa dati.
+  A) Nalaman ng pangkat
+  B) kumpara sa luma kaysa dati
+  C) na mas mahusay
+  D) ang bagong sistema
+
+v05-q049
+Piliin ang maling bahagi: Pagkatapos suriin ng gusali, / ang ulat / ay agad isinulat / ng inhinyero.
+  A) Pagkatapos suriin ng gusali
+  B) ang ulat
+  C) ay agad isinulat
+  D) ng inhinyero
+
+v05-q050
+Alin ang may kamalian? Kulang ang oras, / sapagkat natapos pa rin / ng pangkat / ang pag-iimpake.
+  A) Kulang ang oras
+  B) ng pangkat
+  C) sapagkat natapos pa rin
+  D) ang pag-iimpake
+
+v05-q056
+Alin ang wastong nag-uugnay sa dalawang magkakaugnay na diwa?
+  A) Nawala ang kuryente dahil gumamit ang sentro ng generator.
+  B) Nawala ang kuryente, kaya gumamit ang sentro ng generator.
+  C) Nawala ang kuryente upang gumamit ang sentro ng generator.
+  D) Nawala ang kuryente, ngunit kaya gumamit ang sentro ng generator.
+
+v05-q059
+Alin ang pinakamaayos na pagsasama ng mga ideya? 'Maliit ang silid. Maayos ang bentilasyon nito.'
+  A) Maliit ang silid dahil maayos ang bentilasyon nito.
+  B) Maliit ang silid upang maayos ang bentilasyon nito.
+  C) Maliit ang silid, kaya maayos ang bentilasyon nito.
+  D) Bagama't maliit ang silid, maayos ang bentilasyon nito.
+
+v06-q041
+Spot the error: Neither the keys nor the cabinet / were found / in the storage room / after the transfer.
+  A) Neither the keys nor the cabinet
+  B) in the storage room
+  C) were found
+  D) after the transfer
+
+v06-q042
+Choose the incorrect portion: The furniture / in both waiting rooms / need replacement / before the rainy season.
+  A) need replacement
+  B) The furniture
+  C) in both waiting rooms
+  D) before the rainy season
+
+v06-q043
+Which segment needs revision? The enumerators / look forward to meet / the residents / next week.
+  A) The enumerators
+  B) the residents
+  C) next week
+  D) look forward to meet
+
+v06-q044
+Find the faulty comparison: The new route is / shorter and more direct / than the old bus / used last year.
+  A) The new route is
+  B) than the old bus
+  C) shorter and more direct
+  D) used last year
+
+v06-q045
+Identify the tense inconsistency: When the alarm sounded, / the guard checks the panel / and called / the maintenance officer.
+  A) When the alarm sounded
+  B) and called
+  C) the guard checks the panel
+  D) the maintenance officer
+
+v06-q046
+Tukuyin ang maling bahagi: Maingat na ipinaliwanag / ng nars / ang paraan ng pag-inom / nang gamot.
+  A) nang gamot
+  B) Maingat na ipinaliwanag
+  C) ng nars
+  D) ang paraan ng pag-inom
+
+v06-q047
+Aling bahagi ang di-wasto? Ibinigay ng kawani / ang listahan / kay hepe / bago magtanghali.
+  A) Ibinigay ng kawani
+  B) ang listahan
+  C) bago magtanghali
+  D) kay hepe
+
+v06-q048
+Naganap na ang inspeksiyon. Hanapin ang bahaging dapat itama: Kahapon ng umaga, / darating ang opisyal / sa tanggapan / para sa inspeksiyon.
+  A) Kahapon ng umaga,
+  B) darating ang opisyal
+  C) sa tanggapan
+  D) para sa inspeksiyon
+
+v06-q049
+Piliin ang bahaging may kalabisan: Napansin ng kahera / na magkaiba ang halaga / sa resibo at sa talaan, / kaya't dahil dito ay itinigil niya ang bayad.
+  A) Napansin ng kahera
+  B) na magkaiba ang halaga
+  C) kaya't dahil dito ay itinigil niya ang bayad
+  D) sa resibo at sa talaan
+
+v06-q050
+Aling bahagi ang kailangang itama? Hindi lamang inayos / ng pangkat ang bubong / kundi pininturahan din nila / ang silid at paglilinis ng sahig.
+  A) ang silid at paglilinis ng sahig
+  B) Hindi lamang inayos
+  C) ng pangkat ang bubong
+  D) kundi pininturahan din nila
+
+v07-q047
+Aling bahagi ang may kamalian? Inilipat ng kawani / ng tatlong kahon / mula sa pasilyo / bago nagsara ang opisina.
+  A) Inilipat ng kawani
+  B) mula sa pasilyo
+  C) bago nagsara ang opisina
+  D) ng tatlong kahon
+
+v07-q048
+Tukuyin ang bahaging may kalabisan: Mas higit na malinaw / ang ikalawang paliwanag / kaysa sa nauna / ayon sa mga tagasuri.
+  A) ang ikalawang paliwanag
+  B) Mas higit na malinaw
+  C) kaysa sa nauna
+  D) ayon sa mga tagasuri
+
+v07-q050
+Aling bahagi ang may kalabisan? Ipinaliwanag ng tagapangulo / kung bakit dahil naantala / ang pagpupulong / noong Lunes.
+  A) Ipinaliwanag ng tagapangulo
+  B) ang pagpupulong
+  C) kung bakit dahil naantala
+  D) noong Lunes
+
+v08-q049
+Aling pangungusap ang hindi nagsasabi kung sino ang sumusuri sa gusali?
+  A) Habang sinusuri ng inhinyero ang gusali, biglang tumunog ang kaniyang telepono.
+  B) Tumunog ang telepono habang sinusuri ng inhinyero ang gusali.
+  C) Sinuri ng inhinyero ang gusali bago tumunog ang telepono.
+  D) Habang sinusuri ang gusali, biglang tumunog ang telepono ng inhinyero.
+
+v09-q049
+Aling pangungusap ang hindi nagsasabi kung sino ang naghambing ng mga bid?
+  A) Pagkatapos ihambing ng komite ang mga bid, pinili nito ang pinakamababang alok.
+  B) Pagkatapos ihambing ang mga bid, napili ang pinakamababang alok.
+  C) Pinili ang pinakamababang alok matapos ihambing ng komite ang mga bid.
+  D) Inihambing muna ng komite ang mga bid bago pumili.
+
+v11-q075 (Ang Kakanin at ang Ulan: Tuwing Sabado, nagtitinda si Mila ng puto at kutsinta sa tapat ng kapilya. Sampung taong gulang lamang siya, ngunit kabisado na niya ang presyo ng bawat isa at ang pangalan ng mga suki.
+
+Isang Sabado, malakas ang ulan. Kaunti ang taong lumabas, at pagsapit ng tanghali, kalahati pa ng bilao ang hindi nabebenta. Naisip ni Mila ang kanyang ina, na gumising nang alas-tres upang magluto.
+
+Dumaan si Aling Cora, ang matandang nakatira sa dulo ng kalye. 'Magkano lahat?' tanong nito. Nagulat si Mila. 'Bakit po ninyo bibilhin lahat? Kayo lang po ang nakatira sa bahay ninyo.'
+
+Ngumiti si Aling Cora. 'Hindi ko kakainin lahat. Ipamimigay ko sa mga batang naghihintay sa labas ng kapilya at sa mga trabahador sa kanto. Basa rin sila, at gutom.'
+
+Pauwi, hawak ang walang lamang bilao, napansin ni Mila na hindi lamang siya ang natulungan ni Aling Cora nang araw na iyon. Nang sumunod na Sabado, nagtabi siya ng dalawang kutsinta mula sa paninda at inihatid ito sa bahay sa dulo ng kalye.)
+Bakit binili ni Aling Cora ang lahat ng paninda?
+  A) Upang ihanda sa isang malaking salusalo sa kanyang bahay sa dulo ng kalye
+  B) Upang ibenta muli sa mas mataas na presyo sa palengke
+  C) Upang ipamigay sa mga batang naghihintay at sa mga trabahador
+  D) Upang makauwi na si Mila bago lumakas pa ang ulan
+
+v11-q076 (Ang Kakanin at ang Ulan: Tuwing Sabado, nagtitinda si Mila ng puto at kutsinta sa tapat ng kapilya. Sampung taong gulang lamang siya, ngunit kabisado na niya ang presyo ng bawat isa at ang pangalan ng mga suki.
+
+Isang Sabado, malakas ang ulan. Kaunti ang taong lumabas, at pagsapit ng tanghali, kalahati pa ng bilao ang hindi nabebenta. Naisip ni Mila ang kanyang ina, na gumising nang alas-tres upang magluto.
+
+Dumaan si Aling Cora, ang matandang nakatira sa dulo ng kalye. 'Magkano lahat?' tanong nito. Nagulat si Mila. 'Bakit po ninyo bibilhin lahat? Kayo lang po ang nakatira sa bahay ninyo.'
+
+Ngumiti si Aling Cora. 'Hindi ko kakainin lahat. Ipamimigay ko sa mga batang naghihintay sa labas ng kapilya at sa mga trabahador sa kanto. Basa rin sila, at gutom.'
+
+Pauwi, hawak ang walang lamang bilao, napansin ni Mila na hindi lamang siya ang natulungan ni Aling Cora nang araw na iyon. Nang sumunod na Sabado, nagtabi siya ng dalawang kutsinta mula sa paninda at inihatid ito sa bahay sa dulo ng kalye.)
+Ano ang ipinapakita ng huling ginawa ni Mila?
+  A) Gusto niyang maging suki si Aling Cora.
+  B) Bumabawi siya dahil kulang ang ibinigay niyang sukli.
+  C) Inutusan siya ng ina na pasalamatan ang matanda.
+  D) Natuto siyang magbigay gaya ng ginawa ni Aling Cora.
+
+v12-q057
+Alin ang may malinaw at wastong ugnayan ng mga sugnay?
+  A) Naantala ang biyahe, isinara ang tulay para sa agarang inspeksiyon.
+  B) Isinara ang tulay para sa agarang inspeksiyon, ngunit naantala ang biyahe.
+  C) Naantala ang biyahe upang isinara ang tulay para sa agarang inspeksiyon.
+  D) Naantala ang biyahe dahil isinara ang tulay para sa agarang inspeksiyon.
+
+v13-q065
+Ayusin ang mga pangungusap. (1) Tinimbang nila ang nabubuong compost bawat linggo. (2) Naglagay ang paaralan ng hiwalay na lalagyan para sa tirang pagkain. (3) Nang bumaba ang kontaminasyon, pinalawak ang programa sa ikalawang kantina. (4) Bago palawakin, tinuruan ang mga tagapagluto kung ano ang hindi dapat isama.
+  A) 2-4-1-3
+  B) 1-2-3-4
+  C) 3-2-4-1
+  D) 4-2-3-1
+
+v14-q058
+Alin ang may wastong ugnayan?
+  A) Nagsara ang daan, bumagsak ang malaking sanga ng puno.
+  B) Bumagsak ang malaking sanga dahil nagsara ang daan.
+  C) Bumagsak ang malaking sanga, ngunit nagsara ang daan.
+  D) Nagsara ang daan dahil bumagsak ang malaking sanga.
+
+v15-q048
+Hindi pa ito nangyayari. Tukuyin ang mali: Bukas ay ipinadala ng opisina ang bagong iskedyul.
+  A) Bukas
+  B) ng opisina
+  C) ipinadala
+  D) ang bagong iskedyul
+
+v15-q049
+Aling bahagi ang may kalabisan? Isinumite ng aplikante / ang kumpleto at walang kulang na papeles / sa kahera / kahapon.
+  A) Isinumite ng aplikante
+  B) ang kumpleto at walang kulang na papeles
+  C) sa kahera
+  D) kahapon
+
+v15-q050
+Tukuyin ang bahaging may kalabisan: Umakyat pataas ang mga manggagawa sa bubong upang palitan ang yero.
+  A) ang mga manggagawa
+  B) sa bubong
+  C) upang palitan ang yero
+  D) Umakyat pataas
+
+v16-q048
+Hindi pa ito nangyayari. Tukuyin ang mali: Sa susunod na buwan ay natapos ng pangkat ang bagong imbakan.
+  A) Sa susunod na buwan
+  B) natapos
+  C) ng pangkat
+  D) ang bagong imbakan
+
+v16-q050
+Tukuyin ang bahaging may kalabisan: Ang pangwakas na kongklusyon sa dulo ng ulat ay naglalaman ng dalawang mungkahi.
+  A) ng ulat
+  B) ay naglalaman
+  C) pangwakas na kongklusyon sa dulo
+  D) ng dalawang mungkahi
+
+v17-q048
+Hindi pa ito nangyayari. Tukuyin ang mali: Mamayang hapon ay sinuri ng teknisyan ang bagong seal.
+  A) Mamayang hapon
+  B) sinuri
+  C) ng teknisyan
+  D) ang bagong seal
+
+v17-q050
+Tukuyin ang bahaging may kalabisan: Pinagsama nang magkakasama ang magkakaparehong supplier record.
+  A) Pinagsama nang magkakasama
+  B) ang magkakaparehong
+  C) supplier
+  D) record
+
+v17-q058
+Piliin ang pangungusap na tama ang sanhi at bunga.
+  A) Mas madalas umandar ang cooling unit, kaya sira ang seal.
+  B) Sira ang seal, ngunit kaya mas madalas umandar ang cooling unit.
+  C) Dahil sira ang seal, mas madalas umandar ang cooling unit.
+  D) Bagaman sira ang seal, mas madalas umandar ang cooling unit.
+
+v17-q065
+Ayusin ang paalala. I. Ibalik ang hiniram na lalagyan sa alinman sa tatlong station. II. Magsisimula sa Lunes ang bagong sistema ng deposito. III. Ipakita ang resibo upang maibalik ang deposito. IV. Nasa tabi ng bawat labasan ang mga station.
+  A) II - I - IV - III
+  B) I - III - II - IV
+  C) IV - II - III - I
+  D) III - II - I - IV
+
+v18-q048
+Hindi pa ito nangyayari. Tukuyin ang mali: Bukas ay idinagdag ng opisina ang audible countdown.
+  A) Bukas
+  B) idinagdag
+  C) ng opisina
+  D) ang audible countdown
+
+v18-q050
+Tukuyin ang bahaging may kalabisan: Naunang pinasimulan muna ang pilot sa dalawang intersection.
+  A) ang pilot
+  B) sa dalawang
+  C) Naunang pinasimulan muna
+  D) intersection
+
+v18-q065
+Ayusin ang paanyaya. I. Maaaring dumalo sa bulwagan, online, o sa telephone line. II. Gaganapin sa Sabado ang konsultasyon sa badyet. III. Bukas ang child-friendly waiting area mula alas-nuwebe. IV. Magparehistro sa barangay desk bago Biyernes.
+  A) I - IV - II - III
+  B) III - II - IV - I
+  C) II - I - III - IV
+  D) IV - II - I - III
+
+v19-q048
+Hindi pa ito nangyayari. Tukuyin ang mali: Sa susunod na linggo ay sinimulan ng bayan ang bagong alert level.
+  A) Sa susunod na linggo
+  B) ng bayan
+  C) sinimulan
+  D) ang bagong alert level
+
+v19-q050
+Tukuyin ang bahaging may kalabisan: Muling binalikan ulit ng teknisyan ang dating failure report.
+  A) ng teknisyan
+  B) Muling binalikan ulit
+  C) ang dating
+  D) failure report
+
+v19-q065
+Ayusin ang tagubilin. I. Huwag pagsamahin ang binhi mula sa magkaibang batch. II. Itala muna ang source farm at petsa ng pagtanggap. III. Kumuha ng maliit na sample para sa moisture at germination tests. IV. I-seal at lagyan ng release status ang batch na pumasa.
+  A) I - III - II - IV
+  B) III - II - IV - I
+  C) IV - II - I - III
+  D) II - I - III - IV
+
+v19-q066
+Ayusin ang ulat. I. Nakitang saklaw pa ng warranty ang failure date at bahagi. II. Nagsumite ang operator ng work order na may serial number. III. Tinanggap ng supplier ang claim at pinalitan ang bahagi nang walang repair charge. IV. Itinigil muna ang sariling bayad habang hinihintay ang tugon.
+  A) I - II - III - IV
+  B) II - I - IV - III
+  C) IV - II - I - III
+  D) III - II - I - IV
+
+v20-q047
+Tukuyin ang maling bahagi: Dahil malakas na ulan, / ipinagpaliban ng pangkat / ang pagsukat / sa ilog.
+  A) ipinagpaliban ng pangkat
+  B) Dahil malakas na ulan
+  C) ang pagsukat
+  D) sa ilog
+
+v20-q049
+Aling bahagi ang may kalabisan? Isa sa mga dahilan / ay dahil / kulang ang inspeksiyon / sa malalayong lugar.
+  A) Isa sa mga dahilan
+  B) ay dahil
+  C) kulang ang inspeksiyon
+  D) sa malalayong lugar
+
+v20-q066
+Ayusin ang paliwanag. I. Kaya hindi maaaring ituring na ligtas ang lugar dahil lamang walang report. II. Mas maraming ulat ang maaaring manggaling sa lugar na mas aktibo ang volunteer at internet. III. Kinukumpara ang regular na inspeksiyon at citizen reports sa lahat ng purok. IV. Ipinakikita ng paghahambing kung saan kulang ang coverage ng kusang pag-uulat.
+  A) I - IV - II - III
+  B) II - I - III - IV
+  C) II - III - I - IV
+  D) III - I - IV - II
+
+v21-q075 (Bakit Presko sa Loob ng Bahay-Kubo: Kahit tirik ang araw, kapansin-pansing mas presko sa loob ng bahay-kubo kaysa sa maraming bahay na yari sa semento. Hindi ito nagkataon lamang. Bunga ito ng disenyong pinino ng maraming henerasyon.
+
+Una, nakaangat ang sahig sa mga haligi. Dumadaloy ang hangin sa ilalim ng bahay at pumapasok sa mga siwang ng sahig na kawayan, kaya hindi naiipon ang init sa loob. Hindi rin umaabot sa sahig ang baha at ang halumigmig ng lupa.
+
+Ikalawa, matarik at makapal ang bubong na nipa. Hindi madaling tumagos ang init ng araw sa makapal na patong ng dahon, at dahil matarik ito, mabilis na dumadausdos ang ulan. Ang mainit na hangin naman sa loob ay umaakyat at lumalabas sa mga puwang malapit sa tuktok ng bubong.
+
+Ikatlo, malalaki ang mga bintana at kadalasang magkatapat ang mga ito. Dahil dito, malayang nakadaraan ang hangin mula sa isang panig ng bahay patungo sa kabila.
+
+Siyempre, may kahinaan din ang bahay-kubo. Madali itong masira ng malakas na bagyo, at kailangang palitan ang bubong tuwing ilang taon. Gayunman, maraming arkitekto ngayon ang humahango ng aral dito: ang nakaangat na sahig, ang mataas na bubong, at ang malayang daanan ng hangin ay magagamit din sa mga bagong gusali upang mabawasan ang paggamit ng aircon.)
+Ano ang pangunahing layunin ng babasahin?
+  A) Hikayatin ang lahat na magpatayo ng bahay-kubo sa halip na bahay na semento
+  B) Isalaysay ang kasaysayan ng bahay-kubo sa iba't ibang rehiyon ng bansa
+  C) Ipaliwanag kung paano napananatiling presko ng disenyo ng bahay-kubo ang loob nito
+  D) Patunayan na mas matibay sa bagyo ang bahay-kubo kaysa sa bahay na semento

@@ -1,0 +1,231 @@
+{
+ "v01-q033": {
+  "prompt": "Alin ang malinaw na nagsasabi kung sino ang nagsuri ng mga resibo at lumagda sa report?",
+  "explanation": "Pinangalanan si Ana bilang lumagda, at siya rin ang nauunawaang nagsuri ng mga resibo. Walang binanggit na tao sa ikalawa, at magulo ang ayos ng iba."
+ },
+ "v01-q057": {
+  "prompt": "Natuloy ang pagdinig. Aling salita ang maling nag-uugnay sa mga ideya? 'Natuloy ang pagdinig dahil malakas ang ulan at walang masakyan.'",
+  "wrong": [
+   "malakas",
+   "at",
+   "walang"
+  ],
+  "correct": "dahil",
+  "explanation": "Hadlang ang ulan at hindi ito ang sanhi ng pagtuloy. Dapat ay 'Natuloy ang pagdinig kahit malakas ang ulan at walang masakyan.'"
+ },
+ "v01-q065": {
+  "wrong": {
+   "A": "Hindi kumpleto ang kalakip, ngunit ibinalik ang aplikasyon."
+  },
+  "explanation": "Ang kulang na kalakip ang sanhi at ang pagbabalik ng aplikasyon ang bunga. Dahil ang nagpapakilala sa sanhi."
+ },
+ "v01-q066": {
+  "wrong": {
+   "C": "Mabilis ang sistema upang kailangan pa rin itong bantayan laban sa maling datos."
+  }
+ },
+ "v02-q059": {
+  "wrong": {
+   "B": "Nabasa ang mga kahon, kaya may tagas ang bubong."
+  }
+ },
+ "v03-q051": {
+  "prompt": "Naantala ang trabaho dahil walang delivery. Aling salita ang maling nag-uugnay sa mga ideya? 'Hindi dumating ang delivery ngunit naantala ang trabaho.'",
+  "wrong": [
+   "Hindi",
+   "dumating",
+   "naantala"
+  ],
+  "correct": "ngunit",
+  "explanation": "Bunga ng hindi pagdating ng delivery ang pagkaantala, kaya dapat ay 'Hindi dumating ang delivery, kaya naantala ang trabaho.' Pansalungat ang ngunit."
+ },
+ "v04-q056": {
+  "wrong": {
+   "A": "Kumpleto ang papeles, ngunit agad naiproseso ang aplikasyon."
+  },
+  "explanation": "Ang kumpletong papeles ang sanhi ng mabilis na pagproseso, at dahil ang nagpapakilala rito. Baligtad o salungat ang ugnayan sa iba."
+ },
+ "v05-q050": {
+  "prompt": "Alin ang may kamalian? Kulang ang oras, / sapagkat natapos pa rin / ng pangkat / ang pag-iimpake.",
+  "wrong": [
+   "Kulang ang oras",
+   "ng pangkat",
+   "ang pag-iimpake"
+  ],
+  "correct": "sapagkat natapos pa rin",
+  "explanation": "Magkasalungat ang kulang na oras at ang pagtatapos ng gawain, kaya ngunit ang dapat gamitin, hindi sapagkat."
+ },
+ "v05-q056": {
+  "wrong": {
+   "C": "Nawala ang kuryente upang gumamit ang sentro ng generator."
+  }
+ },
+ "v05-q059": {
+  "wrong": {
+   "B": "Maliit ang silid upang maayos ang bentilasyon nito."
+  }
+ },
+ "v07-q047": {
+  "prompt": "Aling bahagi ang may kamalian? Inilipat ng kawani / ng tatlong kahon / mula sa pasilyo / bago nagsara ang opisina.",
+  "correct": "ng tatlong kahon",
+  "explanation": "Ang mga kahon ang inilipat, kaya dapat ay 'Inilipat ng kawani ang tatlong kahon.'"
+ },
+ "v12-q057": {
+  "wrong": {
+   "B": "Isinara ang tulay para sa agarang inspeksiyon, ngunit naantala ang biyahe."
+  }
+ },
+ "v14-q058": {
+  "wrong": {
+   "C": "Bumagsak ang malaking sanga, ngunit nagsara ang daan."
+  }
+ },
+ "v15-q049": {
+  "prompt": "Aling bahagi ang may kalabisan? Isinumite ng aplikante / ang kumpleto at walang kulang na papeles / sa kahera / kahapon.",
+  "wrong": [
+   "Isinumite ng aplikante",
+   "sa kahera",
+   "kahapon"
+  ],
+  "correct": "ang kumpleto at walang kulang na papeles",
+  "explanation": "Iisa ang diwa ng kumpleto at walang kulang. Sapat na ang 'ang kumpletong papeles.'"
+ },
+ "v17-q058": {
+  "wrong": {
+   "D": "Bagaman sira ang seal, mas madalas umandar ang cooling unit."
+  }
+ },
+ "v20-q047": {
+  "prompt": "Tukuyin ang maling bahagi: Dahil malakas na ulan, / ipinagpaliban ng pangkat / ang pagsukat / sa ilog.",
+  "correct": "Dahil malakas na ulan",
+  "explanation": "Pangngalan ang sinusundan, kaya dapat ay 'Dahil sa malakas na ulan.'"
+ },
+ "v20-q049": {
+  "prompt": "Aling bahagi ang may kalabisan? Isa sa mga dahilan / ay dahil / kulang ang inspeksiyon / sa malalayong lugar."
+ },
+ "v09-q049": {
+  "subtopic": "Pagkilala ng mali - hindi tukoy na tagaganap"
+ },
+ "v03-q080": {
+  "prompt": "Bakit gusto ng ina na tumulong si Ana sa pagpili ng pangalan ng tindahan?"
+ },
+ "v07-q048": {
+  "prompt": "Tukuyin ang bahaging may kalabisan: Mas higit na malinaw / ang ikalawang paliwanag / kaysa sa nauna / ayon sa mga tagasuri."
+ },
+ "v06-q049": {
+  "prompt": "Piliin ang bahaging may kalabisan: Napansin ng kahera / na magkaiba ang halaga / sa resibo at sa talaan, / kaya't dahil dito ay itinigil niya ang bayad."
+ },
+ "v07-q050": {
+  "prompt": "Aling bahagi ang may kalabisan? Ipinaliwanag ng tagapangulo / kung bakit dahil naantala / ang pagpupulong / noong Lunes."
+ },
+ "v15-q050": {
+  "prompt": "Tukuyin ang bahaging may kalabisan: Umakyat pataas ang mga manggagawa sa bubong upang palitan ang yero."
+ },
+ "v16-q050": {
+  "prompt": "Tukuyin ang bahaging may kalabisan: Ang pangwakas na kongklusyon sa dulo ng ulat ay naglalaman ng dalawang mungkahi."
+ },
+ "v17-q050": {
+  "prompt": "Tukuyin ang bahaging may kalabisan: Pinagsama nang magkakasama ang magkakaparehong supplier record."
+ },
+ "v18-q050": {
+  "prompt": "Tukuyin ang bahaging may kalabisan: Naunang pinasimulan muna ang pilot sa dalawang intersection."
+ },
+ "v19-q050": {
+  "prompt": "Tukuyin ang bahaging may kalabisan: Muling binalikan ulit ng teknisyan ang dating failure report."
+ },
+ "v11-q076": {
+  "explanation": "Napansin niyang marami ang natulungan ni Aling Cora, at nang sumunod na Sabado ay siya naman ang nagbigay."
+ },
+ "v21-q075": {
+  "explanation": "Isa-isang ipinaliliwanag ng babasahin ang sahig, bubong, at bintana bilang dahilan kung bakit presko sa loob. Inaamin pa nitong madaling masira ng bagyo ang bahay-kubo."
+ },
+ "v11-q075": {
+  "wrong": {
+   "A": "Upang ihanda sa isang malaking salusalo sa kanyang bahay sa dulo ng kalye"
+  }
+ },
+ "v04-q041": {
+  "prompt": "Identify the underlined part with an error: The chairman, / who have served two terms, / will retire / this June."
+ },
+ "v04-q042": {
+  "prompt": "Locate the faulty segment: The technician / repaired / both printer / yesterday afternoon."
+ },
+ "v04-q043": {
+  "prompt": "Which marked portion needs correction? After reviewing the bids, / the contract was awarded / by the committee / to the lowest responsive bidder."
+ },
+ "v04-q044": {
+  "prompt": "Find the grammatical error: The director asked / whether the figures / had been verified / or not have they been checked."
+ },
+ "v04-q045": {
+  "prompt": "Select the incorrect part: By the time the inspectors arrived, / the contractor already leaves / the site / with the delivery receipts."
+ },
+ "v04-q046": {
+  "prompt": "Tukuyin ang bahaging may mali: Maraming aplikante / ang naghintay / ng matiyaga / sa labas ng tanggapan."
+ },
+ "v04-q047": {
+  "prompt": "Aling bahagi ang dapat itama? Ipinasa ni Liza / ang mga dokumento / kina Ben / at kay Carlo."
+ },
+ "v04-q048": {
+  "prompt": "Hanapin ang maling bahagi: Kung nakinig sana siya / sa tagubilin, / hindi siya mawawala / kahapon sa ruta."
+ },
+ "v04-q049": {
+  "prompt": "Piliin ang may kamalian: Ang liham / na ipinadala mo / ay natanggap namin / noong bukas."
+ },
+ "v04-q050": {
+  "prompt": "Tukuyin ang di-wastong bahagi: Nagpasya ang lupon / na ipagpaliban muna / ang pagpupulong / dahil sapagkat kulang ang kasapi."
+ },
+ "v05-q041": {
+  "prompt": "Find the incorrect segment: One of the applicants / have submitted / an unsigned affidavit / with the request."
+ },
+ "v05-q042": {
+  "prompt": "Which labeled part contains an error? The advice / provided by the consultants / were useful / during the negotiation."
+ },
+ "v05-q043": {
+  "prompt": "Identify the faulty portion: The manager recommended / that every branch / submits its report / before noon."
+ },
+ "v05-q044": {
+  "prompt": "Select the part that breaks parallelism: The officer was responsible for / checking identities, / recording serial numbers, and / to seal the envelopes."
+ },
+ "v05-q045": {
+  "prompt": "Locate the tense error: The team had finished the inspection / before the storm / reaches the province / on Saturday evening."
+ },
+ "v05-q046": {
+  "prompt": "Aling bahagi ang may mali? Nagbigay ang opisina / nang malinaw na paliwanag / tungkol sa bagong / proseso ng aplikasyon."
+ },
+ "v05-q047": {
+  "prompt": "Tukuyin ang di-wastong bahagi: Ang mga magsasaka / ay nagdala / ng kanyang mga ani / sa pamilihan."
+ },
+ "v05-q048": {
+  "prompt": "Hanapin ang bahaging dapat baguhin: Nalaman ng pangkat / na mas mahusay / ang bagong sistema / kumpara sa luma kaysa dati."
+ },
+ "v05-q049": {
+  "prompt": "Piliin ang maling bahagi: Pagkatapos suriin ng gusali, / ang ulat / ay agad isinulat / ng inhinyero."
+ },
+ "v06-q041": {
+  "prompt": "Spot the error: Neither the keys nor the cabinet / were found / in the storage room / after the transfer."
+ },
+ "v06-q042": {
+  "prompt": "Choose the incorrect portion: The furniture / in both waiting rooms / need replacement / before the rainy season."
+ },
+ "v06-q043": {
+  "prompt": "Which segment needs revision? The enumerators / look forward to meet / the residents / next week."
+ },
+ "v06-q044": {
+  "prompt": "Find the faulty comparison: The new route is / shorter and more direct / than the old bus / used last year."
+ },
+ "v06-q045": {
+  "prompt": "Identify the tense inconsistency: When the alarm sounded, / the guard checks the panel / and called / the maintenance officer."
+ },
+ "v06-q046": {
+  "prompt": "Tukuyin ang maling bahagi: Maingat na ipinaliwanag / ng nars / ang paraan ng pag-inom / nang gamot."
+ },
+ "v06-q047": {
+  "prompt": "Aling bahagi ang di-wasto? Ibinigay ng kawani / ang listahan / kay hepe / bago magtanghali."
+ },
+ "v06-q048": {
+  "prompt": "Naganap na ang inspeksiyon. Hanapin ang bahaging dapat itama: Kahapon ng umaga, / darating ang opisyal / sa tanggapan / para sa inspeksiyon."
+ },
+ "v06-q050": {
+  "prompt": "Aling bahagi ang kailangang itama? Hindi lamang inayos / ng pangkat ang bubong / kundi pininturahan din nila / ang silid at paglilinis ng sahig."
+ }
+}

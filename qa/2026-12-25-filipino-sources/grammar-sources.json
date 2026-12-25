@@ -1,0 +1,441 @@
+{
+  "pronoun-number": {
+    "url": "https://archive.org/details/balarila-ng-wikang-pambansa-1",
+    "title": "Balarila ng Wikang Pambansa (Lope K. Santos), sec. 210, pp. 235-236",
+    "publisher": "Komisyon sa Wikang Filipino, 2019 edition (scan on the Internet Archive)",
+    "supports": "yes",
+    "says": "The personal pronoun table puts kaniya and niya under one person and kanila and nila under several.",
+    "caution": "Kaniya and kanya are spelling variants, so never make that the only difference between two choices. Kaniya is the main dictionary form.",
+    "also": [
+      {
+        "url": "https://archive.org/details/balarilang-pinagaan-bagong-edisyon",
+        "title": "Balarilang Pinagaan, Bagong Edisyon (Jose Villa Panganiban, 1984), p. 53",
+        "publisher": "Jose Villa Panganiban (scan on the Internet Archive)",
+        "supports": "yes",
+        "says": "Its table gives kanya and niya as singular, kanila and nila as plural."
+      },
+      {
+        "url": "https://diksiyonaryo.ph/search/kanya",
+        "title": "kanya",
+        "publisher": "Diksiyonaryo.ph (UP Diksiyonaryong Filipino online)",
+        "supports": "yes",
+        "says": "Lists kanya as a variant of kaniya."
+      }
+    ]
+  },
+  "inclusive": {
+    "url": "https://archive.org/details/balarila-ng-wikang-pambansa-1",
+    "title": "Balarila ng Wikang Pambansa (Lope K. Santos), sec. 210 (b) and (k), p. 236",
+    "publisher": "Komisyon sa Wikang Filipino, 2019 edition (scan on the Internet Archive)",
+    "supports": "yes",
+    "says": "Tayo, atin and natin take in the person spoken to; kami, amin and namin cover only the speakers.",
+    "caution": "The University of Hawaii long grammar page (Lessons/AAA-CDGrammar.html) swaps the labels 'inclusive' and 'exclusive' in its non-subject table. That looks like a slip; do not cite that table.",
+    "also": [
+      {
+        "url": "https://learningtagalog.com/grammar/pronouns/summary_markers_and_pronouns.html",
+        "title": "Tagalog Markers and Pronouns: Summary",
+        "publisher": "Learning Tagalog (Essential Tagalog Grammar, Fiona De Vos)",
+        "supports": "yes",
+        "says": "Marks kami/namin/amin as leaving out the listener and tayo/natin/atin as including the listener."
+      }
+    ]
+  },
+  "bawat-singular": {
+    "url": "https://archive.org/details/balarila-ng-wikang-pambansa-1",
+    "title": "Balarila ng Wikang Pambansa (Lope K. Santos), section on panghalip na panaklaw, 'Bawa', p. 248",
+    "publisher": "Komisyon sa Wikang Filipino, 2019 edition (scan on the Internet Archive)",
+    "supports": "yes",
+    "says": "It treats bawat as pointing to members one by one, says it has no plural, and puts a noun without mga after it in its examples.",
+    "caution": "No source read says in so many words that 'bawat mga' is wrong; the rule is drawn from 'no plural' and from the examples. 'Bawat isa sa mga ...' is correct and must not be marked wrong.",
+    "also": [
+      {
+        "url": "https://learningtagalog.com/grammar/other_describing_words/expressing_quantity_or_distribution/other_words_expressing_quantity_or_distribution/bawat.html",
+        "title": "Tagalog Bawa't",
+        "publisher": "Learning Tagalog (Essential Tagalog Grammar, Fiona De Vos)",
+        "supports": "yes",
+        "says": "Uses bawat straight before a singular noun, and 'bawat isa sa mga' for each one of a group."
+      }
+    ]
+  },
+  "number-mga": {
+    "url": "https://archive.org/details/balarila-ng-wikang-pambansa-1",
+    "title": "Balarila ng Wikang Pambansa (Lope K. Santos), sec. 180 (b), p. 193, and sec. 194, p. 210",
+    "publisher": "Komisyon sa Wikang Filipino, 2019 edition (scan on the Internet Archive)",
+    "supports": "partly",
+    "says": "Numbers above one are already plural in meaning, and its examples put the noun straight after the number without mga; mga before a number makes it approximate.",
+    "caution": "SOURCES DISAGREE. Learning Tagalog says mga may optionally be combined with a number, a quantity word or a plural adjective (its printed example is 'maraming mga', not a number). Unbabel's guide marks number + mga + noun wrong. Santos does not call 'tatlong mga kahon' an error, and on p. 196 even prefers adding mga after words such as lahat. Treat 'tatlong kahon' as the preferred form, not the only grammatical one; do not extend the rule to 'maraming mga' or 'lahat ng mga'. 'Mga tatlong kahon' (about three) is correct.",
+    "also": [
+      {
+        "url": "https://help.unbabel.com/hc/en-us/articles/16440565287447-Language-Guidelines-Filipino",
+        "title": "Language Guidelines: Filipino, sec. 2.7 Plurals",
+        "publisher": "Unbabel (translation company style guide)",
+        "supports": "yes",
+        "says": "Marks '3-7 mga araw' wrong and '3-7 araw' right."
+      },
+      {
+        "url": "https://learningtagalog.com/grammar/nouns/plurals.html",
+        "title": "Tagalog Noun Plurals",
+        "publisher": "Learning Tagalog (Essential Tagalog Grammar, Fiona De Vos)",
+        "supports": "no",
+        "says": "Says mga can optionally go together with a number or another quantity word; it only bars mga when the number is the predicate, as in 'Lima ang anak niya'."
+      }
+    ]
+  },
+  "redundancy": {
+    "url": "https://eprajournals.com/IJMR/article/13576/download",
+    "title": "Pagsusuri sa Kamalian sa Sanaysay ng mga Mag-aaral sa Antas Sekundarya (2024), p. 151",
+    "publisher": "EPRA International Journal of Multidisciplinary Research",
+    "supports": "partly",
+    "says": "A study of student essays counts two words of the same meaning side by side (importante with mahalaga) as an error of excess and corrects it to one word.",
+    "caution": "Supports the principle only. No source read lists 'muling inulit', 'umakyat pataas' or 'libreng regalo'; those are judged by analogy. Word the explanation as concise style, not as a grammar error. Repeated plural marking ('lahat ng mga', 'mga magagandang') is accepted by some sources and is not a safe example.",
+    "also": [
+      {
+        "url": "https://archive.org/details/balarila-ng-wikang-pambansa-1",
+        "title": "Balarila ng Wikang Pambansa (Lope K. Santos), rule 3, p. 10",
+        "publisher": "Komisyon sa Wikang Filipino, 2019 edition (scan on the Internet Archive)",
+        "supports": "partly",
+        "says": "Good sentence order avoids repeating a word needlessly and avoids drawing out or blurring what is meant."
+      }
+    ]
+  },
+  "double-connector": {
+    "url": "https://www.hawaii.edu/filipino/Grammar_Topics/Grammar_6.html",
+    "title": "Grammar: More on Conjoining",
+    "publisher": "University of Hawaii at Manoa, Filipino and Philippine Literature Program",
+    "supports": "no",
+    "says": "It lists 'dahil (sa) ... kaya', 'sapagka't ... kaya' and similar pairs as normal when the cause clause comes first, with the second connector optional or required.",
+    "caution": "SOURCES CONTRADICT THE RULE. Nothing read forbids either pair. The KWF-published Balarila itself often writes 'dahil sa ... kaya' and 'bagaman ... nguni't/datapwa't', and says palibhasa calls for a matching kaya. A translation style guide also accepts 'Dahil sa ... kung kaya'. Do not mark either pair as a grammar error; at most prefer one connector for brevity. For bagaman the evidence is usage: the Hawaii page lets a bagama't clause stand first without needing a second connector, so both forms are defensible.",
+    "also": [
+      {
+        "url": "https://archive.org/details/balarila-ng-wikang-pambansa-1",
+        "title": "Balarila ng Wikang Pambansa (Lope K. Santos), palibhasa rule, p. 461; author's own sentences, e.g. p. 458 (bagaman ... datapwat)",
+        "publisher": "Komisyon sa Wikang Filipino, 2019 edition (scan on the Internet Archive)",
+        "supports": "no",
+        "says": "Says palibhasa always asks for an answering kaya, and the author's own prose pairs bagaman with datapwat or ngunit and dahil sa with kaya."
+      },
+      {
+        "url": "https://help.unbabel.com/hc/en-us/articles/16440565287447-Language-Guidelines-Filipino",
+        "title": "Language Guidelines: Filipino, sentence order examples",
+        "publisher": "Unbabel (translation company style guide)",
+        "supports": "no",
+        "says": "Marks a 'Dahil sa ... kung kaya' sentence as correct."
+      }
+    ]
+  },
+  "dahil-dahil-sa": {
+    "url": "https://learningtagalog.com/grammar/other_describing_words/expressing_cause_result_or_purpose/dahil_sa.html",
+    "title": "Tagalog Dahil sa",
+    "publisher": "Learning Tagalog (Essential Tagalog Grammar, Fiona De Vos)",
+    "supports": "partly",
+    "says": "Dahil sa (or dahil kay) goes before a noun or pronoun; the companion page puts dahil alone before a clause.",
+    "caution": "SOURCES DISAGREE on the second half. 'Dahil sa' before a noun is safe. But Santos, Panganiban, the learner module and the University of Hawaii all use or list 'dahil sa' before a full clause too ('dahil sa siya'y hindi dumating'). So 'dahil' + bare noun can be marked wrong, but 'dahil sa' + clause should not be the only fault in a wrong choice. Before a personal name the form is 'dahil kay'.",
+    "also": [
+      {
+        "url": "https://learningtagalog.com/grammar/other_describing_words/expressing_cause_result_or_purpose/dahil_gawa_ng.html",
+        "title": "Tagalog Dahil, Gawa ng",
+        "publisher": "Learning Tagalog (Essential Tagalog Grammar, Fiona De Vos)",
+        "supports": "yes",
+        "says": "Dahil stands straight before a clause in any aspect."
+      },
+      {
+        "url": "https://diksiyonaryo.ph/search/dahil",
+        "title": "dahil",
+        "publisher": "Diksiyonaryo.ph (UP Diksiyonaryong Filipino online)",
+        "supports": "partly",
+        "says": "Says dahil is followed by sa when it means 'because of'."
+      },
+      {
+        "url": "https://archive.org/details/balarilang-pinagaan-bagong-edisyon",
+        "title": "Balarilang Pinagaan, Bagong Edisyon (Jose Villa Panganiban, 1984), sugnay na pang-abay, pp. 34-35",
+        "publisher": "Jose Villa Panganiban (scan on the Internet Archive)",
+        "supports": "no",
+        "says": "Its model subordinate clauses include dahil sa followed by a full clause."
+      },
+      {
+        "url": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0016.pdf",
+        "title": "Modyul 16: Pagbuo ng Pangungusap, p. 23",
+        "publisher": "Secondary-school Filipino learner module series, hosted by the National Library of the Philippines (the file itself names no publisher)",
+        "supports": "no",
+        "says": "Lists dahil sa among the connectors that introduce a dependent clause."
+      }
+    ]
+  },
+  "aspect-time": {
+    "url": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0023.pdf",
+    "title": "Modyul 23: Pagsulat ng Isang Salaysay, pp. 13-14",
+    "publisher": "Secondary-school Filipino learner module series, hosted by the National Library of the Philippines (the file itself names no publisher)",
+    "supports": "yes",
+    "says": "It names the three aspects naganap, nagaganap and magaganap, with kahapon in a completed example and bukas in one not yet begun.",
+    "caution": "Noong marks past time but does not force the completed aspect: Learning Tagalog gives 'noong nag-aaral sila' (were studying) and even an unstarted form. The module itself has 'Kumakain na sila nang kami'y dumating'. Mark an ongoing form with a past time word wrong only when the sentence clearly means a finished act.",
+    "also": [
+      {
+        "url": "https://archive.org/details/balarila-ng-wikang-pambansa-1",
+        "title": "Balarila ng Wikang Pambansa (Lope K. Santos), rule 2, p. 10; kahapon and bukas, p. 403",
+        "publisher": "Komisyon sa Wikang Filipino, 2019 edition (scan on the Internet Archive)",
+        "supports": "yes",
+        "says": "Calls 'umalis bukas' wrong and corrects it to 'aalis bukas'."
+      },
+      {
+        "url": "https://learningtagalog.com/grammar/other_describing_words/expressing_time_frequency_or_duration/time_clauses/noong.html",
+        "title": "Tagalog Noong",
+        "publisher": "Learning Tagalog (Essential Tagalog Grammar, Fiona De Vos)",
+        "supports": "yes",
+        "says": "Noong means 'when' for past actions or situations."
+      }
+    ]
+  },
+  "kung-kong": {
+    "url": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0023.pdf",
+    "title": "Modyul 23: Pagsulat ng Isang Salaysay, drills on pp. 14 and after",
+    "publisher": "Secondary-school Filipino learner module series, hosted by the National Library of the Philippines (the file itself names no publisher)",
+    "supports": "partly",
+    "says": "It drills kung against kong as a usage choice, for example at the start of a conditional clause, but does not state the rule.",
+    "caution": "The contrast is supported by putting two sources together (kung as a conditional word; ko plus the linker -ng). Clear statements of it turned up only on blogs, uploads and answer sites, which were not used. No source read disputes it.",
+    "also": [
+      {
+        "url": "https://diksiyonaryo.ph/search/kung",
+        "title": "kung",
+        "publisher": "Diksiyonaryo.ph (UP Diksiyonaryong Filipino online)",
+        "supports": "yes",
+        "says": "Defines kung as a conjunction setting a condition or a time."
+      },
+      {
+        "url": "https://learningtagalog.com/grammar/forming_and_connecting_words/na_ng.html",
+        "title": "Tagalog Na/-ng",
+        "publisher": "Learning Tagalog (Essential Tagalog Grammar, Fiona De Vos)",
+        "supports": "partly",
+        "says": "The linker is -ng after a vowel, which is what turns ko into kong; the page does not name kong."
+      }
+    ]
+  },
+  "prepositions": {
+    "url": "https://archive.org/details/balarila-ng-wikang-pambansa-1",
+    "title": "Balarila ng Wikang Pambansa (Lope K. Santos), sec. 326-327, pp. 445-447",
+    "publisher": "Komisyon sa Wikang Filipino, 2019 edition (scan on the Internet Archive)",
+    "supports": "yes",
+    "says": "Its preposition list includes ayon sa, sang-ayon sa, tungkol sa and ukol sa, all completed by sa.",
+    "caution": "Before a personal name sa becomes kay or kina ('ayon kay', 'tungkol kina'). The source treats tungkol sa, ukol sa and hinggil sa as near equals, so do not make one right and another wrong.",
+    "also": [
+      {
+        "url": "https://diksiyonaryo.ph/search/tungkol",
+        "title": "tungkol",
+        "publisher": "Diksiyonaryo.ph (UP Diksiyonaryong Filipino online)",
+        "supports": "yes",
+        "says": "Explains tungkol through hinggil sa and ukol sa."
+      },
+      {
+        "url": "https://diksiyonaryo.ph/search/ukol",
+        "title": "ukol",
+        "publisher": "Diksiyonaryo.ph (UP Diksiyonaryong Filipino online)",
+        "supports": "partly",
+        "says": "Says ukol may be followed by ng, sa or kay."
+      }
+    ]
+  },
+  "focus-case": {
+    "url": "https://www.hawaii.edu/filipino/Lessons/AAA-CDGrammar.html",
+    "title": "Grammar: The Verb, Aspect and Focus; Identifying Other Participants",
+    "publisher": "University of Hawaii at Manoa, Filipino and Philippine Literature Program",
+    "supports": "yes",
+    "says": "The verb's affix shows which role is the subject; that noun takes ang, while a doer or object that is not the subject takes ng, and a direction or place takes sa.",
+    "caution": "'Who is told takes sa' holds only when that person is not the focus: with sabihan or pagsabihan the person told takes ang or si ('Pagsabihan mo si Belen').",
+    "also": [
+      {
+        "url": "https://learningtagalog.com/grammar/markers/common_uses_of_sa_markers.html",
+        "title": "Common Uses of Tagalog Sa Markers",
+        "publisher": "Learning Tagalog (Essential Tagalog Grammar, Fiona De Vos)",
+        "supports": "yes",
+        "says": "The person toward whom the action goes, such as someone written to or asked, takes sa or kay when not the topic."
+      },
+      {
+        "url": "https://learningtagalog.com/grammar/markers/common_uses_of_ng_markers.html",
+        "title": "Common Uses of Tagalog Ng Markers",
+        "publisher": "Learning Tagalog (Essential Tagalog Grammar, Fiona De Vos)",
+        "supports": "yes",
+        "says": "A doer who is not the topic takes ng, as with an object-focus verb whose object takes ang."
+      }
+    ]
+  },
+  "comparison": {
+    "url": "https://learningtagalog.com/grammar/adjectives/comparing_persons_or_things/inequality/mas_kaysa_sa_phrase.html",
+    "title": "Tagalog Mas ... (Kaysa) + Sa Phrase",
+    "publisher": "Learning Tagalog (Essential Tagalog Grammar, Fiona De Vos)",
+    "supports": "yes",
+    "says": "Mas plus an adjective is followed by kaysa sa or kaysa kay, and kaysa may be dropped, leaving sa or kay.",
+    "caution": "'Kaysa sa' is not the only correct form: plain sa/kay is accepted here, and Hawaii and Santos also accept plain kaysa. Lalo, higit and labis can replace mas. No source read states the 'compare like with like' rule for Filipino; Santos only follows it in his examples (house with house, field with field), so call that part clear style.",
+    "also": [
+      {
+        "url": "https://www.hawaii.edu/filipino/Lessons/AAA-CDGrammar.html",
+        "title": "Grammar: Modifying the Single-Word Modifier, Non-Equality",
+        "publisher": "University of Hawaii at Manoa, Filipino and Philippine Literature Program",
+        "supports": "yes",
+        "says": "Kaysa sa or kaysa kay marks what is compared; mas is the common word, higit the formal one, and sa or kay may be left out."
+      },
+      {
+        "url": "https://archive.org/details/balarila-ng-wikang-pambansa-1",
+        "title": "Balarila ng Wikang Pambansa (Lope K. Santos), sec. 199-200, pp. 220-224",
+        "publisher": "Komisyon sa Wikang Filipino, 2019 edition (scan on the Internet Archive)",
+        "supports": "partly",
+        "says": "Uses sa, kaysa and kaysa sa side by side with lalo, higit and labis."
+      }
+    ]
+  },
+  "sentence-clause": {
+    "url": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0016.pdf",
+    "title": "Modyul 16: Pagbuo ng Pangungusap Mula sa Dalawa o Higit Pang Pahayag, pp. 22-23",
+    "publisher": "Secondary-school Filipino learner module series, hosted by the National Library of the Philippines (the file itself names no publisher)",
+    "supports": "yes",
+    "says": "A simple sentence is one full thought or independent clause; a dependent clause is tied to a main clause by words such as kaya, sapagkat, kapag and upang.",
+    "caution": "A Filipino sentence need not show a subject: Panganiban counts 'Umuulan' and 'Alis diyan' as sentences. Do not call something a fragment only because it lacks a subject.",
+    "also": [
+      {
+        "url": "https://archive.org/details/balarilang-pinagaan-bagong-edisyon",
+        "title": "Balarilang Pinagaan, Bagong Edisyon (Jose Villa Panganiban, 1984), pp. 32-35 on clauses; definition of the sentence in the lesson before",
+        "publisher": "Jose Villa Panganiban (scan on the Internet Archive)",
+        "supports": "yes",
+        "says": "A sentence gives one whole thought; a main clause can stand alone and a subordinate clause cannot."
+      }
+    ]
+  },
+  "connectors": {
+    "url": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf",
+    "title": "Modyul 14: Pagkilala sa Wastong Gamit ng mga Pangatnig, p. 8",
+    "publisher": "Secondary-school Filipino learner module series, hosted by the National Library of the Philippines (the file itself names no publisher)",
+    "supports": "yes",
+    "says": "It sorts connectors by job: opposing (bagama't, subalit, ngunit), conditional (kung), clarifying (samakatuwid) and concluding (dahil dito, bunga nito).",
+    "caution": "Points where sources differ: (1) Santos and Panganiban say subalit is best only when ngunit or datapwat came earlier; the module and dictionary treat subalit and ngunit as equals, so never offer both as rival choices. (2) Kung and kapag overlap: Santos (p. 459) lets kung replace kapag, though Learning Tagalog glosses kung 'if' and kapag 'when'. (3) Samantala can mean 'meanwhile', 'while', contrast, or even 'although' (Hawaii). (4) Dahil dito and bunga nito are both result links, so do not make them rivals. (5) Hangga't means 'as long as', so 'hangga't hindi' is 'as long as not', that is 'until'; Hawaii writes this 'habang hindi'. (6) Diksiyonaryo.ph lacks the 'as long as' sense of basta and gave no entry for samakatuwid.",
+    "also": [
+      {
+        "url": "https://www.hawaii.edu/filipino/Grammar_Topics/Grammar_5-3.html",
+        "title": "The Conjunctors (Part 2 of 2)",
+        "publisher": "University of Hawaii at Manoa, Filipino and Philippine Literature Program",
+        "supports": "yes",
+        "says": "Groups connectors by meaning: contrast, concession, purpose, condition and time."
+      },
+      {
+        "url": "https://archive.org/details/balarila-ng-wikang-pambansa-1",
+        "title": "Balarila ng Wikang Pambansa (Lope K. Santos), sec. 332-337, pp. 454-464",
+        "publisher": "Komisyon sa Wikang Filipino, 2019 edition (scan on the Internet Archive)",
+        "supports": "yes",
+        "says": "Lists the opposing, conditional, causal, clarifying and concluding conjunctions with examples."
+      }
+    ],
+    "words": {
+      "bagaman": "https://diksiyonaryo.ph/search/bagaman",
+      "sapagkat": "https://diksiyonaryo.ph/search/sapagkat",
+      "dahil": "https://learningtagalog.com/grammar/other_describing_words/expressing_cause_result_or_purpose/dahil_gawa_ng.html",
+      "upang": "https://diksiyonaryo.ph/search/upang",
+      "kung": "https://diksiyonaryo.ph/search/kung",
+      "kapag": "https://learningtagalog.com/grammar/other_describing_words/expressing_time_frequency_or_duration/time_clauses/pag_kapag_pagka_kapagka.html",
+      "basta": "https://learningtagalog.com/grammar/other_describing_words/expressing_condition/bastat.html",
+      "kaya": "https://diksiyonaryo.ph/search/kaya",
+      "ngunit": "https://diksiyonaryo.ph/search/ngunit",
+      "subalit": "https://diksiyonaryo.ph/search/subalit",
+      "samantala": "https://diksiyonaryo.ph/search/samantala",
+      "gayunman": "https://diksiyonaryo.ph/search/gayunman",
+      "samakatuwid": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf",
+      "habang": "https://learningtagalog.com/grammar/other_describing_words/expressing_time_frequency_or_duration/time_clauses/habang.html",
+      "bago": "https://learningtagalog.com/grammar/other_describing_words/expressing_time_frequency_or_duration/time_clauses/bago.html",
+      "hangga't hindi": "https://learningtagalog.com/grammar/other_describing_words/expressing_condition/hanggat.html",
+      "maliban": "https://learningtagalog.com/grammar/other_describing_words/expressing_contrast/pwera_sa_maliban_sa.html",
+      "hindi lamang ... kundi": "https://archive.org/details/balarila-ng-wikang-pambansa-1",
+      "bunga nito": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf",
+      "dahil dito": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf"
+    }
+  },
+  "lamang-halos": {
+    "url": "https://henrison.github.io/files/nthu-clitics.pdf",
+    "title": "Interpreting clitic adverb combinations in Tagalog, sec. 2 and 3.2",
+    "publisher": "Henrison Hsieh and Michael Yoshitaka Erlewine (linguistics workshop handout)",
+    "supports": "partly",
+    "says": "Lang and lamang mean 'only' and usually limit the phrase put at the front of the sentence, but can also limit the predicate or a later noun.",
+    "caution": "WEAK, and the simple rule is disputed. Lamang normally sits after the first word or phrase, and these authors say the order of such particles does not directly show what they limit; what is placed in front matters more. A question is safe only when lamang directly follows a fronted phrase ('Si Ana lamang ang ...' against 'Umawit lamang si Ana'). For halos no source states a placement rule; sources give only the meaning 'almost' and show it before the word it limits.",
+    "also": [
+      {
+        "url": "https://www.hawaii.edu/filipino/Lessons/AAA-CDGrammar.html",
+        "title": "Grammar: The Addition of Enclitics",
+        "publisher": "University of Hawaii at Manoa, Filipino and Philippine Literature Program",
+        "supports": "partly",
+        "says": "Such particles normally come after the first full word; lang and lamang mean 'just' or 'only'."
+      },
+      {
+        "url": "https://learningtagalog.com/grammar/other_describing_words/expressing_other_relationships/halos.html",
+        "title": "Tagalog Halos",
+        "publisher": "Learning Tagalog (Essential Tagalog Grammar, Fiona De Vos)",
+        "supports": "partly",
+        "says": "Halos means almost or nearly and stands before a verb or before a word like lahat."
+      },
+      {
+        "url": "https://archive.org/details/balarila-ng-wikang-pambansa-1",
+        "title": "Balarila ng Wikang Pambansa (Lope K. Santos), lamang, p. 418; halos, p. 441",
+        "publisher": "Komisyon sa Wikang Filipino, 2019 edition (scan on the Internet Archive)",
+        "supports": "partly",
+        "says": "Gives examples of both words, with halos also placed after the word it limits, but no rule on position."
+      }
+    ]
+  },
+  "parallelism": {
+    "url": "https://owl.purdue.edu/owl/general_writing/mechanics/parallel_structure.html",
+    "title": "Parallel Structure",
+    "publisher": "Purdue Online Writing Lab, Purdue University",
+    "supports": "partly",
+    "says": "Items joined in a series should keep one grammatical pattern, and forms should not be mixed.",
+    "caution": "WEAK FOR FILIPINO: this is an English writing guide. No KWF, DepEd or university page stating the rule for Filipino could be opened; the only Filipino ones found were student uploads, which were not used. Present it as good style, not as a Filipino grammar rule."
+  },
+  "dangling-modifier": {
+    "url": "https://owl.purdue.edu/owl/general_writing/mechanics/dangling_modifiers_and_how_to_correct_them.html",
+    "title": "Dangling Modifiers and How To Correct Them",
+    "publisher": "Purdue Online Writing Lab, Purdue University",
+    "supports": "partly",
+    "says": "An opening phrase with an action but no stated doer should be followed by a main clause whose subject is that doer.",
+    "caution": "WEAK FOR FILIPINO: this is an English guide and speaks only of English sentences. Searches found no Filipino source using 'nakalawit na panuring'. The English test (doer must be the subject) may not carry over, because the ang noun of a Filipino sentence is often not the doer. Keep only items where the doer is truly unclear or absurd, and avoid the Filipino term as if it were standard."
+  },
+  "pronoun-reference": {
+    "url": "https://help.unbabel.com/hc/en-us/articles/16440565287447-Language-Guidelines-Filipino",
+    "title": "Language Guidelines: Filipino, sec. 2.4 Pronouns",
+    "publisher": "Unbabel (translation company style guide)",
+    "supports": "partly",
+    "says": "The noun a Filipino pronoun stands for should already be stated; a sentence using siya with no earlier noun is marked wrong.",
+    "caution": "It covers a missing noun, not a pronoun that could point to two nouns. A pronoun may also come before its noun: the module below teaches that as a normal device. Mark an item wrong only when two nouns fit equally or none does.",
+    "also": [
+      {
+        "url": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0003.pdf",
+        "title": "Modyul 3: Pagpapahayag sa Iba't Ibang Paraan, pp. 12-13",
+        "publisher": "Secondary-school Filipino learner module series, hosted by the National Library of the Philippines (the file itself names no publisher)",
+        "supports": "partly",
+        "says": "Explains pronouns that point back to a noun already named and ones that point ahead to a noun named later."
+      }
+    ]
+  },
+  "paragraph-order": {
+    "url": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0014.pdf",
+    "title": "Modyul 14, lesson on related ideas, p. 31",
+    "publisher": "Secondary-school Filipino learner module series, hosted by the National Library of the Philippines (the file itself names no publisher)",
+    "supports": "yes",
+    "says": "A good paragraph needs connected ideas so that it has unity and clarity, and unrelated sentences should be taken out.",
+    "caution": "No single page gives all three orders; the sources under 'also' cover them. Time order is not compulsory: Modyul 6 of the same series notes that a story may begin in the middle. An ordering item therefore needs clear links (pronouns, connectors, dates) so that only one order works.",
+    "also": [
+      {
+        "url": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0009.pdf",
+        "title": "Modyul 9: Iba't Ibang Panandang Diskurso, p. 18",
+        "publisher": "Secondary-school Filipino learner module series, hosted by the National Library of the Philippines (the file itself names no publisher)",
+        "supports": "yes",
+        "says": "Gives signal words for sequence and for cause and effect."
+      },
+      {
+        "url": "https://nlpdl.nlp.gov.ph/PE02/ct004/PE02T0000013/PE02T0000013p0003.pdf",
+        "title": "Modyul 3: Pagpapahayag sa Iba't Ibang Paraan, pp. 33-34",
+        "publisher": "Secondary-school Filipino learner module series, hosted by the National Library of the Philippines (the file itself names no publisher)",
+        "supports": "yes",
+        "says": "Shows cause and effect and problem and solution as ways sentences are related."
+      },
+      {
+        "url": "https://www.deped.gov.ph/wp-content/uploads/2019/01/Filipino-CG.pdf",
+        "title": "K to 12 Gabay Pangkurikulum: Filipino",
+        "publisher": "Department of Education",
+        "supports": "yes",
+        "says": "Asks learners to write paragraphs with unity and connection, to put events in time order and to link cause and effect."
+      }
+    ]
+  }
+}
