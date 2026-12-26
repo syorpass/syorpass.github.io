@@ -17,6 +17,7 @@ const BASE = `http://127.0.0.1:${server.address().port}/index.html`;
 
 // Every check is declared up front; a missing or unexpected name fails the run.
 const EXPECTED = [
+  "paragraph order: the answer screen has the sentences in the right order",
   "hub d: fits without scrolling", "hub d: nothing sideways or clipped", "hub d: Today strip clear of cards, no characters in the corners", "hub d: four modes and Quick Play", "hub d: only the Quick Play icon loops", "hub d: reduced motion keeps them still", "hub d: level from history",
   "fix: home card counts the pile", "fix: wrong and flagged counted once each", "fix: oldest first with where it was missed", "fix: passage beside the question",
   "fix: passage and answers fit without scrolling", "fix: end screen shows the pile shrinking", "fix: XP is 15 per fix", "fix: the missed one stays in the pile",
@@ -292,7 +293,18 @@ function fits() {
     });
     check("paragraph order: sentences readable", order.contrast >= 4.5 && order.rows >= 4, JSON.stringify(order));
     await shot("order-d");
-    for (let i = 0; i < 5; i += 1) { if (i) await button("NEXT").click(); await answerTile(i % 4); }
+    let inOrder = 0;
+    for (let i = 0; i < 5; i += 1) {
+      if (i) await button("NEXT").click();
+      await answerTile(i % 4);
+      // The labels beside the sentences read the same as the right answer's tile, and the explanation is there too.
+      inOrder += await page.evaluate(() => {
+        const labels = [...document.querySelectorAll(".chx-order-head + .gx-order li b")].map((b) => b.textContent).join(), tile = document.querySelector(".chx-tile.is-right > span").textContent.match(/[A-Z0-9]+/g).join();
+        return labels === tile && document.querySelector(".chx-note").textContent.length > 20;
+      });
+    }
+    await shot("order-answer-d");
+    check("paragraph order: the answer screen has the sentences in the right order", inOrder === 5, `${inOrder} of 5`);
     await button("FINISH").click();
     await page.locator(".chx-saveline").waitFor({ state: "detached", timeout: 6000 }).catch(() => {});
 

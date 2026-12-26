@@ -282,7 +282,8 @@
         setView({ name: "create" });
       }
     } catch (error) {
-      renderFatal("Supabase is not ready", readableError(error));
+      console.error(error); // the page below is for players, the reason is for us
+      renderFatal("Can't connect right now", "Check your internet. If other sites work, the problem is on our side, so try again in a few minutes.");
     }
   }
 
@@ -1254,7 +1255,6 @@
     if (error?.code === "anonymous_provider_disabled" || /anonymous sign-ins are disabled/i.test(text)) return "Guest play isn't open yet.";
     if (error?.status === 429 || /rate limit/i.test(text)) return "Too many tries from this network. Wait a few minutes and try again.";
     if (/captcha/i.test(text)) return "The bot check didn't pass. Try again.";
-    if (/failed to fetch|networkerror|load failed/i.test(text)) return "No connection. Check your internet and try again.";
     return text;
   }
 
@@ -1786,6 +1786,15 @@
     return null;
   }
 
+  // The sentences of a paragraph-order question; null for any other question.
+  function gxOrdering(question) {
+    return /paragraph organization|pag-aayos ng talata|ayos ng talata|paragraph order/i.test(`${question.csc_skill || ""} ${question.subtopic || ""}`) ? gxOrderingParts(String(question.prompt || "")) : null;
+  }
+
+  function gxOrderList(statements, section) {
+    return `<ol class="gx-order" style="${gxToneStyle(section)}">${statements.map((statement) => `<li><b>${escapeHtml(statement.label)}</b><span>${escapeHtml(statement.text)}</span></li>`).join("")}</ol>`;
+  }
+
   function gxQuestionBody(current) {
     const prompt = String(current.prompt || "");
     const selected = current.choices.find((choice) => choice.id === current.selected_choice);
@@ -1801,11 +1810,11 @@
         grid: true
       };
     }
-    const ordering = /paragraph organization|pag-aayos ng talata|ayos ng talata|paragraph order/i.test(`${current.csc_skill || ""} ${current.subtopic || ""}`) ? gxOrderingParts(prompt) : null;
+    const ordering = gxOrdering(current);
     if (ordering) {
       return {
         html: `<h1 class="gx-lead">${escapeHtml(ordering.instruction || "Arrange the sentences.")}</h1>
-          <ol class="gx-order" style="${gxToneStyle(current.section)}">${ordering.statements.map((statement) => `<li><b>${escapeHtml(statement.label)}</b><span>${escapeHtml(statement.text)}</span></li>`).join("")}</ol>`,
+          ${gxOrderList(ordering.statements, current.section)}`,
         grid: false
       };
     }
@@ -4409,13 +4418,17 @@
     const say = feedback.correct ? (feedback.streak >= 3 ? "On fire!" : ["Tama!", "Syor na syor!", "Ayos!", "Galing!", "Panalo!"][feedback.index % 5]) : feedback.choice ? "Sayang!" : "Ubos oras!";
     const right = question?.choices.find((choice) => choice.id === question.correct);
     const why = question?.explanation || `The answer is ${right?.text || ""}.`;
+    // Paragraph order: the sentences stay on screen, now in the right order ("II - IV - I - III"), which is what the explanation talks about.
+    const ordering = question && gxOrdering(question);
+    const steps = String(right?.text || "").split(/[^A-Z0-9]+/);
+    const order = ordering ? `<p class="chx-order-head">The right order</p>${gxOrderList([...ordering.statements].sort((a, b) => steps.indexOf(a.label) - steps.indexOf(b.label)), question.section)}` : "";
     return `<div class="chx-verdict" role="status" aria-label="${escapeAttr(timed ? `${say} ${feedback.correct ? `${feedback.points + feedback.bonus} points.` : "0 points."}` : `${say} ${feedback.correct ? "Right." : "Wrong."}`)}">
         <div class="chx-mug ${feedback.correct ? "is-hop" : "is-sad"}">${face}</div>
         <div class="chx-say">${chBlocks(say, feedback.correct)}
           ${timed ? `<div class="chx-gains"><span class="chx-gain ${feedback.correct ? "" : "is-none"}">+${feedback.points}</span>${feedback.correct ? `<span class="chx-fast">in ${(feedback.ms / 1000).toFixed(1)} s</span>` : ""}${feedback.bonus ? `<span class="chx-bonus">${feedback.streak} in a row, +100</span>` : ""}</div>` : ""}
         </div>
       </div>
-      <div class="chx-foot"><p class="chx-note"><b>Bakit?</b><span>${escapeHtml(why)}</span></p>${button}</div>`;
+      ${order}<div class="chx-foot"><p class="chx-note"><b>Bakit?</b><span>${escapeHtml(why)}</span></p>${button}</div>`;
   }
 
   function chNext() {
@@ -8434,7 +8447,9 @@
   }
 
   function readableError(error) {
-    return error?.message || String(error || "Something went wrong.");
+    const text = error?.message || String(error || "Something went wrong.");
+    // Chrome, Firefox and Safari each have their own words for a lost connection.
+    return /failed to fetch|networkerror|load failed/i.test(text) ? "No connection. Check your internet and try again." : text;
   }
 
   boot();

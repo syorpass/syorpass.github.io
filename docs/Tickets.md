@@ -1,5 +1,22 @@
 # Tickets
 
+## T0055 - Plain Words, Paragraph Order, Newer Publishing Tools
+
+Status: done; released 2026-12-26
+
+- With no connection the app said "Supabase is not ready. TypeError: Failed to fetch". It now says it can't connect, to
+  check the internet, and offers RELOAD. Every other message that passed on the browser's own words says "No connection.
+  Check your internet and try again." The real reason still goes to the browser console.
+- Paragraph-order practice hid the sentences as soon as you answered, so the explanation talked about something you could
+  no longer see. They now stay, put in the right order, above the explanation (beside it from 900 px wide). All 184
+  questions were drawn at eight sizes from 360x640 to 1920x940: nothing is cut off. On a 360x640 phone the sentences are
+  13 px for most questions and 10.5 px for the longest one.
+- `npm test` checks that each of those answers names every sentence; the home check reads the order on screen.
+- `pages.yml` uses the current GitHub actions (Node 24): checkout v7, configure-pages v6, upload-pages-artifact v5,
+  deploy-pages v5. The upload now leaves out dotfiles; the only one is `app/.nojekyll`, which a site published by Actions
+  does not need.
+- The new publishing steps can only be tried by a release, so this release is their first run.
+
 ## T0054 - Two Players At Once
 
 Status: done; released 2026-12-26

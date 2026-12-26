@@ -12,7 +12,7 @@ const check = (name, ok, detail = "") => { console.log(ok ? "ok  " : "FAIL", nam
 (async () => {
   const { browser, base, stop } = await start();
   // One browser tab with its own fake account; the questions wait until release().
-  const open = async (query, { signedIn = true, broken = "" } = {}) => {
+  const open = async (query, { signedIn = true, broken = "", offline = false } = {}) => {
     const context = await browser.newContext({ viewport: { width: 1366, height: 768 } }), page = await context.newPage(), errors = [], attempts = [], answers = [];
     let release;
     const held = new Promise((resolve) => { release = resolve; });
@@ -21,6 +21,7 @@ const check = (name, ok, detail = "") => { console.log(ok ? "ok  " : "FAIL", nam
     await page.route("**/supabase-config.js*", (route) => route.fulfill({ contentType: "text/javascript", body: 'window.CSC_SUPABASE_CONFIG={url:"https://fake.supabase.co",publishableKey:"fake"};' }));
     await page.route("https://challenges.cloudflare.com/**", (route) => route.abort());
     await page.route("https://fake.supabase.co/**", (route) => {
+      if (offline) return route.abort();
       const request = route.request(), url = new URL(request.url()), table = url.pathname.split("/").pop(), one = /vnd\.pgrst\.object/.test(request.headers().accept || "");
       const reply = (status, body) => route.fulfill({ status, headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "*", "content-type": "application/json" }, body: JSON.stringify(body) });
       if (request.method() === "OPTIONS") return reply(200, {});
@@ -90,6 +91,13 @@ const check = (name, ok, detail = "") => { console.log(ok ? "ok  " : "FAIL", nam
       check("a file that fails: Quick Play says so", await seen(t.page.getByText("The questions didn't load. Check your connection and reload the page.")));
       await t.page.getByRole("button", { name: /Real Exam/ }).click();
       check("a file that fails: exam page offers a reload", await seen(t.page.getByRole("button", { name: "RELOAD", exact: true })) && !t.errors.length, t.errors.join());
+      await t.close();
+    },
+    async () => {
+      const t = await open("", { offline: true }); t.release();
+      const told = await seen(t.page.getByText("Can't connect right now")), text = await t.page.locator("#app").innerText();
+      check("no connection: said in plain words, with a reload", told && /Check your internet/.test(text) && /RELOAD/.test(text) && !/TypeError|fetch|Supabase/i.test(text), text.slice(0, 200));
+      await t.shot("no-connection");
       await t.close();
     }
   ];
