@@ -291,6 +291,8 @@ const fake = (uid, name) => `window.supabase = { createClient() {
     const ana = await open("ana", 600000, false);
     await onFriends(ana);
 
+    // Counts how long each number of the 3-2-1 can really be seen, not only whether it is on the page.
+    await host.evaluate(() => { const seen = window.__seen = {}; let last = performance.now(); const look = (now) => { const count = document.querySelector("[data-chx-live-count]"); if (count && getComputedStyle(count).opacity > 0.9) seen[count.textContent] = (seen[count.textContent] || 0) + now - last; last = now; requestAnimationFrame(look); }; requestAnimationFrame(look); });
     await host.getByRole("button", { name: /START · 3 players/ }).click();
     const pages = () => ["host", "mara", "jun", "ana"].map((key) => people[key]?.page).filter(Boolean);
     await Promise.all(pages().map((page) => page.locator("[data-chx-live-count]").waitFor({ timeout: 5000 })));
@@ -299,6 +301,8 @@ const fake = (uid, name) => `window.supabase = { createClient() {
     // Question 1: everyone answers, so it closes at once.
     await Promise.all(pages().map((page) => page.locator(".chx-tile").first().waitFor({ timeout: 8000 })));
     const prompts = await Promise.all(pages().map((page) => page.locator(".chx-card").innerText()));
+    const seen = await host.evaluate(() => window.__seen);
+    check("3, 2 and 1 can each be seen", ["3", "2", "1"].every((number) => seen[number] > 250), JSON.stringify(seen));
     check("everyone sees the same question", prompts.every((p) => p === prompts[0]), prompts.map((p) => p.slice(0, 30)).join(" / "));
     const correct = await host.evaluate(() => document.querySelector(".chx-tile") && null);
     const key = db.challenges[0].question_ids[0];

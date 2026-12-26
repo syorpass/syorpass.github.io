@@ -1,5 +1,18 @@
 # Tickets
 
+## T0053 - Tested On A Real Phone
+
+Status: done; released 2026-12-26
+
+- An Android phone (Chrome 159) driven by real taps, on a local copy with made-up players: hosted a live game against a
+  PC, a whole Quick Play set, parts of a mock exam (one answer, then passage, figures, table, chart, map, pause, save),
+  reports from all three places, the friends' race and a mock's replay. Every screen opened there fits, and both
+  animations run at 60 frames a second.
+- Fixed: a live game's countdown showed 3 and then nothing. The number fades out at the end of its animation, and 2 and 1
+  were written into the faded one. The live check now measures how long each number can be seen, not only whether it is there.
+- Fixed: Android painted the phone's button bar pale under the dark game; the page's base colour is now the game's own.
+- Not covered: an iPhone, paper mode with a camera, and two signed-in phones on the real site.
+
 ## T0052 - Admin Page Rebuilt
 
 Status: done; SQL applied and app released 2026-12-26. The owner signed in with a phone code and the old password administrator was deleted the same day
@@ -13,6 +26,8 @@ Status: done; SQL applied and app released 2026-12-26. The owner signed in with 
   why. Now the square code survives a reload and a refused code gives its reason.
 - Seen on the first real visit (2026-12-26): Questions opened on an empty list while another one had questions, and a
   window whose sign-in ended because a code was typed in another window said to check the connection. Both fixed.
+- The players' "Something's wrong?" button is now a small icon at the end of the answer's last line (2026-12-26, the
+  owner found the button too obvious). Its reasons open underneath; tapping it again closes them.
 
 ## T0051 - Safety And Reliability
 

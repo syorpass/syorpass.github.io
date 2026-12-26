@@ -98,8 +98,9 @@ Path:
   back, a log). The page only calls functions; every one asks for the administrator first.
   `levelOf` and `standings` in `admin.js` repeat the app's XP and points rules: change them
   together with `gxXpParts` and `chTally` in `app.js` (the check compares the two pages).
-- Players' side of it: "Something's wrong?" (`reportBox` in `app.js`) in the answer
-  review, a set's answer list and a friends' game, not for guests; the owner's message
+- Players' side of it: a quiet "!" (`reportBox` in `app.js`) at the end of an answer in the
+  review, a set's answer list and a friends' game, not for guests: it opens four reasons and
+  turns into a tick once sent, and it is always drawn closed; the owner's message
   (`hubNews`) on Home until that device closes it; reports are in Download my data.
 - Checks for both: `node qa/2026-12-25-admin-page/check.cjs [part ...]` clicks through the
   real pages on `scripts/qa-supabase.cjs`, a pretend Supabase that runs every SQL file with

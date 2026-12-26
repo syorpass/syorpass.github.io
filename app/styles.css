@@ -21,7 +21,8 @@ html, body {
   margin: 0;
   overflow: hidden;
 }
-html { background: #eef3f8; }
+/* The game's own night colour: Android paints the phone's button bar with it. */
+html { background: #111827; }
 body { min-height: 100vh; min-height: 100dvh; background: #02070a; color: #eef5f3; font-family: "Segoe UI", system-ui, sans-serif; }
 /* Hidden behind every screen, but without this layer Chromium smooths the text above it differently. */
 body::before { position: fixed; inset: 0; content: ""; pointer-events: none; background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(255, 255, 255, 0.009) 4px); }

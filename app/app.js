@@ -1672,7 +1672,9 @@
       mute: `<path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path d="M17 9.5l5 5M22 9.5l-5 5"/>`,
       camera: `<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/>`,
       back: `<path d="M15 18l-6-6 6-6"/>`,
-      refresh: `<path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/>`
+      refresh: `<path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/>`,
+      wrong: `<circle cx="12" cy="12" r="9"/><path d="M12 7.6v4.6M12 16.4v.01"/>`,
+      sent: `<circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.8 2.8 5-5.6"/>`
     };
     return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || ""}</svg>`;
   }
@@ -4816,7 +4818,8 @@
     if (count) {
       const left = String(Math.max(1, Math.min(3, Math.ceil((at - now) / 1000))));
       if (count.textContent !== left) {
-        count.textContent = left;
+        // A new element each time: the slam ends faded out, so a number written into the old one would never show.
+        count.outerHTML = `<b class="chx-count" data-chx-live-count>${left}</b>`;
         chFx("count");
       }
     }
@@ -5083,7 +5086,7 @@
       <div class="chx-awards">${awards.map(([who, title, text]) => `<div class="chx-award">${who ? chFace(challenge, who) : `<img class="chx-face" src="assets/challenge/trophy.webp" alt="" />`}<div><b>${title}</b><span>${escapeHtml(text)}</span></div></div>`).join("")}</div>
       ${rounds.length ? `<section class="chx-sheet chx-answers" aria-labelledby="rc-all"><h2 id="rc-all">All ${chCount(rounds.length, "question")}</h2><ol>${rounds.map((round) => {
         const mine = round.picks[chUserId()];
-        return `<li><details class="chx-qa ${mine?.correct ? "is-right" : "is-wrong"}"><summary><i aria-hidden="true">${mine?.correct ? "✓" : "✗"}</i><span>${round.index + 1}. ${escapeHtml(round.prompt)}</span><b>${ids.length > 1 ? `${got(round)} of ${ids.length} right` : mine?.correct ? "Right" : "Wrong"}</b></summary><div><p>${round.answer}</p><ul class="rc-picks" data-picks="${round.index}"></ul>${round.question ? reportBox(round.question.id) : ""}</div></details></li>`;
+        return `<li><details class="chx-qa ${mine?.correct ? "is-right" : "is-wrong"}"><summary><i aria-hidden="true">${mine?.correct ? "✓" : "✗"}</i><span>${round.index + 1}. ${escapeHtml(round.prompt)}</span><b>${ids.length > 1 ? `${got(round)} of ${ids.length} right` : mine?.correct ? "Right" : "Wrong"}</b></summary><div><p>${round.answer}</p>${round.question ? reportBox(round.question.id) : ""}<ul class="rc-picks" data-picks="${round.index}"></ul></div></details></li>`;
       }).join("")}</ol></section>` : ""}`;
   }
 
@@ -8139,47 +8142,46 @@
     };
   }
 
-  // "Something's wrong?" under an answer: in the review, at the end of a set and in a friends' game. What is sent lands
-  // on the admin page. Guests don't get the button: the server takes reports from accounts only.
+  // The quiet "!" at the end of an answer: in the review, at the end of a set and in a friends' game. It opens the
+  // reasons, and what is sent lands on the admin page. Guests don't get it: the server takes reports from accounts only.
   const REPORT_REASONS = [["typo", "Typo"], ["wrong", "Wrong answer"], ["confusing", "Confusing"], ["two", "Two answers"]];
 
-  function reportBox(questionId) {
+  function reportBox(questionId, open = false) {
     if (isGuest()) return "";
     const report = app.reports[questionId] || {};
+    const name = report.sent ? "Reported. Salamat!" : "Something's wrong?";
     const step = report.sent
       ? `<p tabindex="-1">Sent. Salamat!</p>${report.note ? "" : `<label>Want to tell us more?<textarea maxlength="300" rows="2"></textarea></label><button data-action="report-note" type="button">Send</button>`}`
-      : report.open ? REPORT_REASONS.map(([key, label]) => `<button data-action="report-send" data-reason="${key}" type="button">${label}</button>`).join("")
-        : `<button data-action="report-open" type="button">Something's wrong?</button>`;
-    return `<div class="gx-report" data-report="${escapeAttr(questionId)}" role="group" aria-label="Report this question">${step}${report.error ? `<p role="alert">${escapeHtml(report.error)}</p>` : ""}</div>`;
+      : `<p tabindex="-1">What's wrong with this question?</p>${REPORT_REASONS.map(([key, label]) => `<button data-action="report-send" data-reason="${key}" type="button">${label}</button>`).join("")}`;
+    return `<div class="gx-report" data-report="${escapeAttr(questionId)}"><button class="gx-report-mark" data-action="report-open" type="button" aria-expanded="${open}" aria-label="${name}" title="${name}">${gxIcon(report.sent ? "sent" : "wrong", 18)}</button>${open ? `<div role="group" aria-label="Report this question">${step}${report.error ? `<p role="alert">${escapeHtml(report.error)}</p>` : ""}</div>` : ""}</div>`;
   }
 
   async function reportClick(target, action) {
     const box = target.closest("[data-report]");
     const id = box.dataset.report;
     const report = { ...app.reports[id], error: "" };
-    if (action === "report-open") report.open = true;
-    else {
-      const note = box.querySelector("textarea")?.value.trim() || "";
-      if (action === "report-note" && !note) return box.querySelector("textarea").focus();
-      const reason = target.dataset.reason || report.reason;
-      box.querySelectorAll("button").forEach((button) => { button.disabled = true; });
-      const { error } = app.fixtureMode ? {} : await app.client.rpc("report_question", { p_question_id: id, p_reason: reason, p_note: note });
-      if (error) report.error = error.code === "PT429" ? readableError(error) : `${note ? "Your note wasn't sent" : "Not sent"}. Check your connection and try again.`;
-      else Object.assign(report, { sent: true, reason, note });
-      if (error && note) return reportDraw(id, report, note);
-    }
-    reportDraw(id, report);
+    if (action === "report-open") return reportDraw(id, report, target.getAttribute("aria-expanded") === "false");
+    const note = box.querySelector("textarea")?.value.trim() || "";
+    if (action === "report-note" && !note) return box.querySelector("textarea").focus();
+    const reason = target.dataset.reason || report.reason;
+    box.querySelectorAll("button").forEach((button) => { button.disabled = true; });
+    const { error } = app.fixtureMode ? {} : await app.client.rpc("report_question", { p_question_id: id, p_reason: reason, p_note: note });
+    if (error) report.error = error.code === "PT429" ? readableError(error) : `${note ? "Your note wasn't sent" : "Not sent"}. Check your connection and try again.`;
+    else Object.assign(report, { sent: true, reason, note });
+    reportDraw(id, report, true, error ? note : "");
   }
 
-  // Only this box is redrawn: a full render would close the open question and lose the place on the page.
-  function reportDraw(id, report, typed = "") {
+  // Only this box is redrawn: a full render would close the open question and lose the place on the page. It also draws
+  // the box closed, so coming back to a question shows only the mark.
+  function reportDraw(id, report, open, typed = "") {
     app.reports[id] = report;
     const box = root.querySelector(`[data-report="${CSS.escape(id)}"]`);
     if (!box) return;
-    box.outerHTML = reportBox(id);
+    box.outerHTML = reportBox(id, open);
     const fresh = root.querySelector(`[data-report="${CSS.escape(id)}"]`);
     if (typed) fresh.querySelector("textarea").value = typed;
-    fresh.querySelector(typed ? "textarea" : "[tabindex], button").focus({ preventScroll: true });
+    (fresh.querySelector(typed ? "textarea" : "[tabindex]") || fresh.querySelector("button")).focus({ preventScroll: true });
+    fresh.querySelector("div")?.scrollIntoView({ block: "nearest" });
   }
 
   function filteredReviewAnswers(attempt, filter) {

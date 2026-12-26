@@ -462,8 +462,22 @@ const PARTS = {
     const { fake, made } = p, { ID } = made;
     const reports = () => fake.rows("select question_id, reason, note from public.question_reports where user_id = $1 order by created_at", [ID.lito]);
     const page = await p.player(ID.lito, "phone", `?view=review&attempt=${made.made.lito[0]}`), box = page.locator(".gx-report");
-    await box.getByRole("button", { name: "Something's wrong?" }).click();
-    ok("four reasons to choose from", same(await box.locator("button").allInnerTexts(), ["Typo", "Wrong answer", "Confusing", "Two answers"]) && await page.evaluate(() => document.activeElement.textContent === "Typo"));
+    const mark = box.getByRole("button", { name: "Something's wrong?" }), reasons = box.locator("[data-reason]");
+    // The mark is quiet but easy to hit, sits on the answer's last line and never covers its words.
+    const place = (view) => view.locator(".gx-report-mark:visible").first().evaluate((button) => {
+      const spot = button.getBoundingClientRect(), icon = button.firstElementChild.getBoundingClientRect(), words = document.createRange();
+      words.selectNodeContents(button.parentElement.previousElementSibling);
+      const lines = [...words.getClientRects()], last = lines.at(-1);
+      return { text: button.textContent, target: Math.min(spot.width, spot.height), covers: lines.some((line) => line.right > icon.left && line.left < icon.right && line.bottom > icon.top && line.top < icon.bottom), off: Math.abs(icon.top + icon.bottom - last.top - last.bottom) / 2 };
+    });
+    const quiet = (at) => at.text === "" && at.target >= 44 && !at.covers && at.off <= 2;
+    await mark.waitFor();
+    ok("the report mark is one small icon, on the last line and over no words", quiet(await place(page)) && await reasons.count() === 0, await place(page));
+    await mark.click();
+    ok("four reasons to choose from", same(await reasons.allInnerTexts(), ["Typo", "Wrong answer", "Confusing", "Two answers"]) && await page.evaluate(() => document.activeElement.textContent === "What's wrong with this question?"));
+    await mark.click();
+    ok("the mark closes them again", await reasons.count() === 0 && await mark.getAttribute("aria-expanded") === "false" && await page.evaluate(() => document.activeElement.matches(".gx-report-mark")));
+    await mark.click();
     fake.down = (at) => at === "rpc/report_question";
     await box.getByRole("button", { name: "Confusing" }).click();
     ok("no connection says it was not sent", await box.getByText("Not sent. Check your connection").waitFor().then(() => true) && (await reports()).length === 1);
@@ -481,27 +495,28 @@ const PARTS = {
     await until(async () => await box.locator("textarea").count() === 0);
     ok("the note joins the same report", same((await reports()).slice(1), [{ question_id: "v01-q001", reason: "confusing", note: "Ano ang <i>tamang</i> sagot?" }]), await reports());
     await page.getByRole("button", { name: "NEXT" }).click();
-    ok("the next question has its own button", await box.getByRole("button", { name: "Something's wrong?" }).isVisible());
+    ok("the next question has its own mark", await mark.isVisible());
     await page.getByRole("button", { name: "PREV" }).click();
-    ok("and the first still says sent", await box.getByText("Sent. Salamat!").isVisible());
+    ok("and the first shows it was reported, closed", await box.getByRole("button", { name: "Reported. Salamat!" }).isVisible() && await box.getByText("Sent. Salamat!").count() === 0);
     await fake.rows("insert into public.question_reports (user_id, question_id, reason) select $1, 'v20-q' || lpad(n::text, 3, '0'), 'typo' from generate_series(1, 40) n", [ID.lito]);
     await page.getByRole("button", { name: "NEXT" }).click();
-    await box.getByRole("button", { name: "Something's wrong?" }).click();
+    await mark.click();
     await box.getByRole("button", { name: "Typo" }).click();
     ok("forty in a day is the limit, said kindly", await box.getByText("Try again tomorrow").waitFor().then(() => true));
 
-    // The admin sees the new report; the friends' game has the button; a guest does not.
+    // The admin sees the new report; the friends' game has the mark; a guest does not.
     const admin = await p.open("pc");
     await tab(admin, "questions");
     await admin.getByRole("button", { name: /Show all/ }).click();
     ok("it lands on the admin page", await admin.locator(".qrow", { hasText: "Mock 01, No. 1" }).first().waitFor().then(() => true));
     const game = async (id) => { const view = await p.player(id, "pc"); if (id !== made.GUEST) { await view.locator(".chx-hubtop").waitFor(); await view.locator('[data-action="ch-list"]').first().click(); } await view.locator(".chx-item", { hasText: "Merienda quiz" }).locator("button").first().click(); await view.locator('.rc-ready [data-ch-replay="end"]').click(); await view.locator(".rc-more .chx-qa summary").nth(3).click(); return view; };
     const [friend, guest] = await Promise.all([game(ID.jun), game(made.GUEST)]);
-    await friend.locator(".chx-qa[open] .gx-report button").click();
+    ok("in a friends' game the mark sits on the answer's line", quiet(await place(friend)), await place(friend));
+    await friend.locator(".chx-qa[open] .gx-report-mark").click();
     await friend.locator(".chx-qa[open] .gx-report button", { hasText: "Two answers" }).click();
     await friend.getByText("Sent. Salamat!").waitFor();
     ok("a friends' game reports the right question, and stays open", same(await fake.rows("select question_id, reason from public.question_reports where user_id = $1", [ID.jun]), [{ question_id: made.games[0].question_ids[3], reason: "two" }]) && await friend.locator(".chx-qa[open]").count() === 1);
-    ok("a guest gets no button", await guest.locator(".chx-qa[open]").count() === 1 && await guest.locator(".gx-report").count() === 0);
+    ok("a guest gets no mark", await guest.locator(".chx-qa[open]").count() === 1 && await guest.locator(".gx-report").count() === 0);
   },
 
   // Every screen at every size with a hostile account in the data: nothing spills, nothing runs.
