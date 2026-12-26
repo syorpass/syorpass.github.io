@@ -40,11 +40,11 @@ You need two phones and two different accounts (yours and a friend's, or a secon
 | Time | Phone A (host) | Phone B | You should see |
 | --- | --- | --- | --- |
 | 0:00 | Friends, New challenge, **Live**, type **5** in Custom, CREATE CHALLENGE | Log in and wait | A shows the lobby with a code |
-| 0:30 | Press **START** without B | | 3-2-1, then question 1 |
+| 0:30 | Press **START** without B | | Ready?, 3, 2, 1, then question 1 |
 | 0:45 | Answer question 1 | Join with a code, type the code, JOIN | B lands in the running game, not on an error |
 | 1:15 | | | The leaderboard on A lists B. B has 0 points for what they missed |
 | 1:30 | Answer | Answer | Same question on both, the timers match, and the next step comes at the same moment |
-| 2:15 | Answer | Answer, then refresh the page before the question ends | B comes back with the answer still locked in |
+| 2:15 | Answer | Answer, then refresh the page before the question ends | B lands straight back in the game, with the answer still locked in |
 | 3:00 | Close the browser on the leaderboard | Wait about 15 seconds | B goes on to the next question without A |
 | 3:30 | Open the game again: Friends, PLAY | Answer | A is back at the current question |
 | 4:30 | Skip to the podium | Skip to the podium | The same scores on both phones |

@@ -78,5 +78,16 @@ for (let run = 0; run < 100; run += 1) {
 assert.ok(drawn.game > 1000 && drawn.topic === 0, `game questions drawn: ${JSON.stringify(drawn)}`);
 console.log(`ok   game questions: ${Math.round(drawn.game / 20)}% of a General game round, none in topic practice`);
 
+// A row of tiles shows its gap once, whether the question ends in "8, ____." or "8, ____?". Runs app.js's own gxQuestionBody.
+vm.runInContext(`(() => {
+  const escapeHtml = String, escapeAttr = String, gxGlyphs = String, gxToneStyle = String, gxFigure = String, gxOrderingParts = () => null, toArray = (value) => value || [];
+  ${cut("function gxQuestionBody", "// Figure-series questions")}
+  window.gxQuestionBody = gxQuestionBody;
+})()`, context);
+const rows = [...all, ...window.CSC_GAME_QUESTIONS].map((question) => [question.id, window.gxQuestionBody({ ...question, csc_skill: question.cscSkill }).html]).filter(([, html]) => html.includes("gx-seqrow"));
+const odd = rows.filter(([, html]) => html.split("is-blank").length !== 2 || /gx-tile">[^<]*__/.test(html)).map(([id]) => id);
+assert.ok(rows.length > 100 && !odd.length, `${odd.length} of ${rows.length} rows do not show exactly one gap: ${odd}`);
+console.log(`ok   ${rows.length} rows of tiles, one gap in each`);
+
 const inMock = window.CSC_EXAM_VERSIONS.map((version) => [version.id, version.questions.flatMap((a, index) => version.questions.slice(index + 1).filter((b) => word(a) && word(a) === word(b)).map((b) => `${a.id}+${b.id}`))]).filter((row) => row[1].length);
 console.log("same word twice inside one mock:", inMock.length ? JSON.stringify(inMock) : "none");

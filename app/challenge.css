@@ -199,6 +199,7 @@
 #app .chx .chx-huge { font-size: clamp(56px, 11vh, 108px); font-weight: 700; line-height: 1; color: #b23c33; }
 #app .chx .chx-countbox { align-items: center; }
 #app .chx .chx-count { font-size: clamp(150px, 38vh, 330px); font-weight: 700; line-height: 1; color: #ffc93c; animation: chx-slam .85s cubic-bezier(.2, 1.5, .4, 1) both; }
+#app .chx .chx-count.is-word { font-size: clamp(64px, 20vw, 200px); }
 /* Play */
 #app .chx .chx-penbox { flex: 1 1 200px; min-width: 0; display: flex; align-items: center; gap: 12px; }
 #app .chx .chx-num { min-width: 1.6em; font-size: clamp(26px, 3vw, 40px); font-weight: 700; line-height: 1; text-align: center; font-variant-numeric: tabular-nums; }

@@ -1,5 +1,23 @@
 # Tickets
 
+## T0054 - Two Players At Once
+
+Status: done; released 2026-12-26
+
+- Two made-up players, each signed in on their own tab of one PC, played whole live games on a local copy with the real
+  database rules: joining, answers kept secret until a question closes, the same screens at the same moment, results.
+- Fixed: a reload during a game went to Home while the clock ran. The tab now remembers the game on its screen
+  (`csc-ch-here`, forgotten on leaving) and opens it again; a used invite link no longer stays in the address. An Anytime
+  game reloaded on question 1 says its clock is running, and CONTINUE goes straight in.
+- Fixed: after START the 3 came early and then nothing for a second and a half. The first second now says "Ready?", then
+  3, 2 and 1 come a second apart, also on a phone whose clock estimate is half a second off.
+- Fixed: 48 number questions ending in "____?" showed two blanks. `npm test` now draws every row of tiles.
+- Fixed: on phones up to 412 px wide the sound button had a row to itself and the card jumped 60 px when the answer came.
+  Who has answered now shows under the question.
+- Found on the way and fixed: small phones cut off "Next question in 9 s" on the answer screen. All 1,985 questions a live
+  game can draw were put on both screens at eight sizes from 360x640 to 1920x940; nothing is cut off.
+- Not covered: two accounts on the real site, and an iPhone.
+
 ## T0053 - Tested On A Real Phone
 
 Status: done; released 2026-12-26

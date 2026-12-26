@@ -152,9 +152,9 @@ const fake = (uid, name) => `window.supabase = { createClient() {
   if (mode === "shots") {
     const page = browser.contexts()[0].pages()[0];
     watch(page, "fixture");
-    for (const [tag, w, h] of [["d", 1536, 736], ["m", 390, 844]]) {
+    for (const [tag, w, h] of [["d", 1536, 736], ["s", 360, 640], ["m", 390, 844]]) {
       await page.setViewportSize({ width: w, height: h });
-      for (const step of ["challenge-new", "challenge-live", "challenge-live-guest", "challenge-live-ask", "challenge-live-verdict", "challenge-live-board", "challenge-live-late"]) {
+      for (const step of tag === "s" ? ["challenge-live-ask", "challenge-live-verdict"] : ["challenge-new", "challenge-live", "challenge-live-guest", "challenge-live-ask", "challenge-live-verdict", "challenge-live-board", "challenge-live-late"]) {
         await page.goto(`${BASE}?fixture=${step}`);
         await page.locator(".chx").first().waitFor({ timeout: 15000 });
         if (step === "challenge-new") {
@@ -165,8 +165,17 @@ const fake = (uid, name) => `window.supabase = { createClient() {
         await page.screenshot({ path: path.join(SHOTS, `${tag}-${step}.png`) });
         const bad = await overflow(page);
         check(`${tag} ${step} fits`, !bad.length, bad.join(" | "));
+        // The sound button never drops to a second row, and the card ends with its last line ("2 of 4 answered", "Next question in 9 s").
+        if (/-(ask|verdict)$/.test(step)) {
+          const at = await page.evaluate(() => {
+            const box = (selector) => document.querySelector(selector).getBoundingClientRect(), card = document.querySelector(".chx-card");
+            return { row: Math.abs(box("[data-chx-sound]").top - box(".chx-top button").top), over: card.scrollHeight - card.clientHeight, line: document.querySelector(".chx-card .chx-hint").textContent };
+          });
+          check(`${tag} ${step} keeps the sound button in the top row and its last line in the card`, at.row < 6 && at.over <= 1 && /answered$|in \d+ s$/.test(at.line), JSON.stringify(at));
+        }
         if (step === "challenge-live") check(`${tag} lobby players sit side by side`, await page.locator(".chx-mate").evaluateAll((els) => els[0].getBoundingClientRect().top === els[1].getBoundingClientRect().top));
       }
+      if (tag === "s") continue; // the smallest phone: only the crowded screens
       // The count is one row of quick picks, one picked at a time, plus a Custom field from 5 to 200 (100 live).
       await page.goto(`${BASE}?fixture=challenge-new`);
       await page.locator("[data-ch-count]").first().waitFor();
@@ -292,7 +301,7 @@ const fake = (uid, name) => `window.supabase = { createClient() {
     await onFriends(ana);
 
     // Counts how long each number of the 3-2-1 can really be seen, not only whether it is on the page.
-    await host.evaluate(() => { const seen = window.__seen = {}; let last = performance.now(); const look = (now) => { const count = document.querySelector("[data-chx-live-count]"); if (count && getComputedStyle(count).opacity > 0.9) seen[count.textContent] = (seen[count.textContent] || 0) + now - last; last = now; requestAnimationFrame(look); }; requestAnimationFrame(look); });
+    await host.evaluate(() => { const seen = window.__seen = {}, begins = window.__begins = {}; let last = performance.now(); const look = (now) => { const count = document.querySelector("[data-chx-live-count]"); if (count) begins[count.textContent] ??= now; if (count && getComputedStyle(count).opacity > 0.9) seen[count.textContent] = (seen[count.textContent] || 0) + now - last; last = now; requestAnimationFrame(look); }; requestAnimationFrame(look); });
     await host.getByRole("button", { name: /START · 3 players/ }).click();
     const pages = () => ["host", "mara", "jun", "ana"].map((key) => people[key]?.page).filter(Boolean);
     await Promise.all(pages().map((page) => page.locator("[data-chx-live-count]").waitFor({ timeout: 5000 })));
@@ -302,7 +311,9 @@ const fake = (uid, name) => `window.supabase = { createClient() {
     await Promise.all(pages().map((page) => page.locator(".chx-tile").first().waitFor({ timeout: 8000 })));
     const prompts = await Promise.all(pages().map((page) => page.locator(".chx-card").innerText()));
     const seen = await host.evaluate(() => window.__seen);
-    check("3, 2 and 1 can each be seen", ["3", "2", "1"].every((number) => seen[number] > 250), JSON.stringify(seen));
+    const begins = await host.evaluate(() => window.__begins), steps = ["Ready?", "3", "2", "1"];
+    check("Ready?, 3, 2 and 1 can each be seen", steps.every((step) => seen[step] > 250), JSON.stringify(seen));
+    check("they come about a second apart, without a gap", steps.slice(1).every((step, n) => Math.abs(begins[step] - begins[steps[n]] - 1000) < 350), JSON.stringify(begins));
     check("everyone sees the same question", prompts.every((p) => p === prompts[0]), prompts.map((p) => p.slice(0, 30)).join(" / "));
     const correct = await host.evaluate(() => document.querySelector(".chx-tile") && null);
     const key = db.challenges[0].question_ids[0];
@@ -313,8 +324,7 @@ const fake = (uid, name) => `window.supabase = { createClient() {
     // The host's phone reloads after answering: the answer stands and cannot be given twice.
     await host.reload();
     await host.locator('.chx-tile.is-picked, .chx-tab[data-action="ch-list"]').first().waitFor({ timeout: 8000 });
-    if (!(await host.locator(".chx-tile").count())) { await host.locator('.chx-tab[data-action="ch-list"]').click(); await host.locator('[data-ch-open="c-1"]').click(); }
-    await host.locator(".chx-tile.is-picked").waitFor({ timeout: 5000 });
+    check("a refresh lands straight back in the game", (await host.locator(".chx-tile.is-picked").count()) === 1);
     check("a refresh keeps the host's locked answer", /Locked in/.test(await host.locator("[data-chx-answered]").textContent()) && (await host.locator(".chx-tile:not(:disabled)").count()) === 0);
     await people.mara.page.locator(".chx-tile").nth(1).click();
     await people.jun.page.locator(".chx-tile").nth(0).click();

@@ -317,7 +317,8 @@
       }
       return { name: "setup" };
     }
-    return null;
+    const here = app.session && auStore(CH_HERE_KEY);
+    return here ? { name: "challenge-play", challengeId: here } : null;
   }
 
   function routeHref(view, values = {}) {
@@ -1083,6 +1084,11 @@
     if (isGuest() && view.step === "new") view = { name: "create", step: "save" };
     if (!examVersions.length && !BANK_FREE_VIEWS.includes(view.name)) return waitForBank(view, previousView);
     chLeave(view.name);
+    if (!app.fixtureMode && view.name !== "fatal") { // the error page is not a way out: its RELOAD goes back to the game
+      auStore(CH_HERE_KEY, view.name === "challenge-play" ? view.challengeId : "");
+      // The invite link has done its job: left in the address, a reload would open the link and not the game.
+      if (view.name === "challenge-play" && location.search) history.replaceState(null, "", location.pathname);
+    }
     if (view.name !== previousView) app.cameFrom = previousView;
     // Results keep the tab they were opened from, so coming back from Review still returns there.
     if (view.name === "results" && previousView !== "review") app.cameFromResults = previousView === "recent" ? ["recent-page", "Progress"] : ["dashboard", "Home"];
@@ -1218,6 +1224,8 @@
   const AU_GUEST_VIEWS = ["boot", "config", "fatal", "create", "signin", "friends", "challenge", "challenge-play"];
   const AU_CODE_KEY = "csc-join-code";
   const AU_CLAIM_KEY = "csc-guest-claim";
+  // The game on this tab's screen: a reload, or a phone that dropped the page, lands back in it while its clock runs.
+  const CH_HERE_KEY = "csc-ch-here";
   const AU_NAMES = ["Puyat Pero Pogi", "Kape Kapitan", "Bibo Kid", "Tsamba Queen", "Review Reyna", "Late Nagreview", "Boss Analogy", "Lodi ng Math", "Sagot Sniper"];
   const AU_EYE = `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12q10-15 20 0q-10 15-20 0z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/></svg>`;
   const AU_DICE = `<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.6"/>${[[8, 8], [16, 8], [12, 12], [8, 16], [16, 16]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.8" fill="currentColor"/>`).join("")}</svg>`;
@@ -1827,7 +1835,7 @@
       }
     }
     // "Lead text: term, term, term, ____." sequences become a row of tiles.
-    const sequence = prompt.match(/^(.*?[?:.])\s+((?:[^,]{1,14},\s*){2,}_{2,})\s*\.?\s*$/) || prompt.match(/^(.*?[?:.])\s+((?:[^,]{1,14},\s*){2,}[^,]{1,14})\s*\.?\s*$/);
+    const sequence = prompt.match(/^(.*?[?:.])\s+((?:[^,]{1,14},\s*){2,}_{2,})\s*[.?]?\s*$/) || prompt.match(/^(.*?[?:.])\s+((?:[^,]{1,14},\s*){2,}[^,]{1,14})\s*\.?\s*$/);
     if (sequence && (sequence[2].includes("_") || /[?:]$/.test(sequence[1]))) {
       const terms = sequence[2].split(/\s*,\s*/).map((term) => term.trim()).filter(Boolean);
       return { html: `<h1 class="gx-lead">${escapeHtml(sequence[1])}</h1><div class="gx-seqrow" role="group" aria-label="${escapeAttr(prompt)}">${terms.map(tile).join("")}${terms.some((term) => /^_{2,}$/.test(term)) ? "" : tile("?")}</div>`, grid: shortChoices };
@@ -4213,9 +4221,9 @@
   }
 
   // The one game screen. timer 0 means no clock and no points (Study).
-  function chPlayScreen({ index, total, question, feedback, timer, score, verdict, leave = "ch-leave", leaveLabel = "Leave the challenge for now", label = "", extra = "", topic = "", stimulus = "" }) {
+  function chPlayScreen({ index, total, question, feedback, timer, score, verdict, leave = "ch-leave", leaveLabel = "Leave the challenge for now", label = "", extra = "", note = "", topic = "", stimulus = "" }) {
     const sizes = stimulus ? { q: "is-l", t: "is-xl" } : chSizes(question);
-    const card = `<div class="chx-paper"><div class="chx-card ${sizes.q}"><div class="chx-fit">${feedback ? verdict : `<p class="chx-topic">${escapeHtml(topic || CH_GAME_SKILLS.find((skill) => skill[0] === question?.csc_skill)?.[1] || question?.csc_skill || "")}</p>${question ? gxQuestionBody(question).html : `<p class="chx-error">This question is missing from this copy of the app. Refresh the page to load the latest questions.</p>`}`}</div></div></div>`;
+    const card = `<div class="chx-paper"><div class="chx-card ${sizes.q}"><div class="chx-fit">${feedback ? verdict : `<p class="chx-topic">${escapeHtml(topic || CH_GAME_SKILLS.find((skill) => skill[0] === question?.csc_skill)?.[1] || question?.csc_skill || "")}</p>${question ? gxQuestionBody(question).html : `<p class="chx-error">This question is missing from this copy of the app. Refresh the page to load the latest questions.</p>`}${note}`}</div></div></div>`;
     const tiles = `<div class="chx-tiles ${sizes.t}" role="group" aria-label="Answers">${(question?.choices || []).map((choice, position) => {
           const mark = !feedback ? "" : choice.id === question.correct ? "is-right" : choice.id === feedback.choice ? "is-wrong" : "is-out";
           return `<button class="chx-tile ${mark}" data-ch-choice="${choice.id}" style="--i: ${position}" type="button" ${feedback ? "disabled" : ""}><b class="chx-let" aria-hidden="true">${"ABCD"[position]}</b><span>${gxChoiceText(choice.text, question.stimulus)}</span>${mark === "is-right" ? `<i class="chx-mark"><svg width="60%" height="60%" viewBox="0 0 24 24" role="img" aria-label="Correct answer"><path d="M4 13l5 5L20 6" fill="none" stroke="#128a63" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></i>` : mark === "is-wrong" ? `<i class="chx-mark"><svg width="56%" height="56%" viewBox="0 0 24 24" role="img" aria-label="Your answer, wrong"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="#c22843" stroke-width="5" stroke-linecap="round"/></svg></i>` : ""}</button>`;
@@ -4254,15 +4262,15 @@
       body: `<main class="chx-main"><section class="chx-sheet is-small chx-center">
         <div class="chx-crew">${challenge.players.slice(0, 5).map((player) => chFace(challenge, player.user_id)).join("")}</div>
         <h1>${escapeHtml(challenge.title)}</h1>
-        <p>${answered ? `${answered} of ${challenge.question_ids.length} answered.${running ? ` Heads up: the clock on question ${index + 1} is still running.` : ""}` : `${chCount(challenge.question_ids.length, "question")}${others.length ? ` against ${escapeHtml(others.slice(0, 3).map((player) => player.display_name).join(", "))}${others.length > 3 ? ` and ${others.length - 3} more` : ""}` : ""}. Fast and right beats slow and right. Every question has its own clock, and there's no going back.`}</p>
-        <button class="chx-btn is-mint is-big" data-action="ch-start" type="button">${answered ? "CONTINUE" : "START"}</button>
+        <p>${answered || running ? `${answered} of ${challenge.question_ids.length} answered.${running ? ` Heads up: the clock on question ${index + 1} is still running.` : ""}` : `${chCount(challenge.question_ids.length, "question")}${others.length ? ` against ${escapeHtml(others.slice(0, 3).map((player) => player.display_name).join(", "))}${others.length > 3 ? ` and ${others.length - 3} more` : ""}` : ""}. Fast and right beats slow and right. Every question has its own clock, and there's no going back.`}</p>
+        <button class="chx-btn is-mint is-big" data-action="ch-start" type="button">${answered || running ? "CONTINUE" : "START"}</button>
       </section></main>`
     });
   }
 
   function chStart() {
     const challenge = chFind(app.view.challengeId);
-    if (challenge) chCountIn(challenge.id, challenge.title, chAnswersOf(challenge, chUserId()).length > 0);
+    if (challenge) chCountIn(challenge.id, challenge.title, chAnswersOf(challenge, chUserId()).length > 0 || chQuestionStart(challenge, 0, true) > 0);
   }
 
   // 3, 2, 1 and go. Continuing a started run goes straight in: that question's clock is already running.
@@ -4719,8 +4727,7 @@
     }
 
     if (screen.startsWith("count")) {
-      const left = Math.max(1, Math.min(3, Math.ceil((chLiveAt(challenge) - chServerNow()) / 1000)));
-      if (chWorld(`live-count-${challenge.id}-${index}`, { top: chTop(`Question ${index + 1} of ${total}`, "ch-list", "", true), body: `<main class="chx-main chx-countbox" role="status"><b class="chx-count" data-chx-live-count>${left}</b></main>` })) {
+      if (chWorld(`live-count-${challenge.id}-${index}`, { top: chTop(`Question ${index + 1} of ${total}`, "ch-list", "", true), body: `<main class="chx-main chx-countbox" role="status">${chLiveCount(chLiveLeft(challenge))}</main>` })) {
         chMusic(null);
         chFx("count");
       }
@@ -4743,7 +4750,7 @@
       const picked = sync.picked?.index === index ? sync.picked : null;
       const fresh = chWorld(`live-ask-${challenge.id}-${index}-${picked ? "locked" : "open"}`, chPlayScreen({
         index, total, question, feedback: null, timer, score: chScore(challenge, chUserId()).total, ...leave,
-        extra: `<span class="chx-chip-top" data-chx-answered></span>`
+        note: `<p class="chx-hint" data-chx-answered></p>`
       }));
       chLiveUpdate(challenge);
       if (!fresh) return;
@@ -4775,7 +4782,6 @@
         verdict: chVerdict(chFace(challenge, chUserId()), question, feedback, last, true, `<p class="chx-hint" data-chx-next></p>`)
       }));
       if (fresh) {
-        chFit();
         chMusic(null);
         chDrawTime(timer, Math.max(0, timer * 1000 - feedback.ms));
         chRollScore(before, score.total);
@@ -4786,6 +4792,8 @@
         if (feedback.correct) chConfetti(root.querySelector(".chx-tile.is-right"), feedback.bonus > 0);
       }
       chLiveUpdate(challenge);
+      // Fitted once "Next question in 9 s" is written, or that line is cut off on a small phone.
+      if (fresh) chFit();
       return;
     }
 
@@ -4810,16 +4818,26 @@
     chLiveUpdate(challenge);
   }
 
+  // The first question comes 4 seconds after START, so every phone is there in time: a word fills the first of them.
+  function chLiveLeft(challenge) {
+    const left = Math.ceil((chLiveAt(challenge) - chServerNow()) / 1000);
+    return left > 3 && !challenge.live_index ? "Ready?" : String(Math.max(1, Math.min(3, left)));
+  }
+
+  function chLiveCount(left) {
+    return `<b class="chx-count ${left.length > 1 ? "is-word" : ""}" data-chx-live-count>${left}</b>`;
+  }
+
   // Small changes inside the current screen, without rebuilding it.
   function chLiveUpdate(challenge) {
     const now = chServerNow();
     const at = chLiveAt(challenge);
     const count = root.querySelector("[data-chx-live-count]");
     if (count) {
-      const left = String(Math.max(1, Math.min(3, Math.ceil((at - now) / 1000))));
+      const left = chLiveLeft(challenge);
       if (count.textContent !== left) {
         // A new element each time: the slam ends faded out, so a number written into the old one would never show.
-        count.outerHTML = `<b class="chx-count" data-chx-live-count>${left}</b>`;
+        count.outerHTML = chLiveCount(left);
         chFx("count");
       }
     }

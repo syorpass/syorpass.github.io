@@ -175,6 +175,15 @@ function measure() {
     check("one guest was made, with a tidy nickname", calls("signup").length === 1 && calls("signup")[0].body.data.nickname === "Bibo Kid");
     check("joined with that code, once", calls("rpc/join_challenge").length === 1 && calls("rpc/join_challenge")[0].body.p_code === "K7QX2M");
     check("no exam or profile data was touched", !db.log.some((row) => ["profiles", "attempts", "attempt_answers", "setup_drafts", "pause_events"].includes(row.what)), db.log.map((row) => row.what).join());
+    // A reload during a game goes back to it, for a guest too, and says that the clock kept running. Leaving is still leaving.
+    await page.getByRole("button", { name: /^PLAY/ }).first().click();
+    await button("START").click();
+    await page.locator(".chx-tile:not([disabled])").first().waitFor();
+    await page.reload();
+    check("a guest's reload lands back in the game", await says("the clock on question 1 is still running") && await button("CONTINUE").isVisible(), await key());
+    await button("CONTINUE").click();
+    await page.locator(".chx-tile:not([disabled])").first().waitFor();
+    await page.locator(".chx-top button").first().click();
     // 2. What a guest sees after a reload
     await page.goto(BASE);
     check("a reload keeps the guest", await says("Hi, Bibo Kid"));
